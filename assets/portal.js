@@ -198,8 +198,8 @@
     if (eventReports.length === 0) {
       els.latestList.innerHTML = '<div class="empty-state">本周深度特稿正在撰写中，敬请稍候。</div>';
     } else {
-      els.latestList.innerHTML = eventReports.map(function (a, idx) {
-        return renderArticleCard(a, "", idx === 0);
+      els.latestList.innerHTML = eventReports.map(function (a) {
+        return renderArticleCard(a, "", false);
       }).join("");
     }
   }
