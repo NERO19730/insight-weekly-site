@@ -72,7 +72,7 @@
       watchPillHtml = '<button type="button" class="r-watch-pill ' + esc(st) + '" data-open-watch="true">' + dot + esc(lbl) + "</button>";
     }
     crumb.innerHTML =
-      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">← 返回' + esc(meta.site_short_name || "深度洞察") + "</a>" +
+      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">← 返回 ' + esc(meta.site_short_name || "What Now") + "</a>" +
       watchPillHtml;
     mastheadInner.insertBefore(crumb, mastheadInner.firstChild);
   }

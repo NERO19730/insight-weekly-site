@@ -1,7 +1,7 @@
 {
-  "name": "深度洞察周刊",
-  "short_name": "深度洞察",
-  "description": "每周聚焦结构性社会议题与公共事件的多学科深度洞察特稿，针对手机阅读优化。",
+  "name": "What Now",
+  "short_name": "What Now",
+  "description": "What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度报告与长尾追踪。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -94,9 +94,10 @@ html, body {
   border-radius: 9px;
   background: var(--accent);
   color: #FFFFFF;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  font-size: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
   font-weight: 700;
+  font-style: italic;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -109,10 +110,11 @@ html, body {
 }
 
 .brand-title {
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  font-size: 17px;
+  font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
