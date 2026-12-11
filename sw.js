@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-ade639a341";
+const CACHE_NAME = "insight-weekly-3b37c92c40";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -32,7 +32,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isDynamic = url.pathname.endsWith(".html") || url.pathname.endsWith(".json") || url.pathname.endsWith("/");
+  const isDynamic =
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".json") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith("/");
   if (isDynamic) {
     event.respondWith(
       fetch(req)
