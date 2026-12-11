@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>深度洞察周刊</title>
+<meta name="description" content="每周聚焦结构性社会议题与公共事件的多学科深度洞察特稿，针对手机阅读优化。" />
+<meta name="theme-color" content="#FAF9F6" id="metaThemeColor" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="深度洞察" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<script>
+(function() {
+  try {
+    var pref = localStorage.getItem("insight_theme") || "light";
+    var isDark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      var m = document.getElementById("metaThemeColor");
+      if (m) m.setAttribute("content", "#141311");
+    }
+    var scale = localStorage.getItem("insight_font_scale") || "1";
+    document.documentElement.style.setProperty("--reader-scale", scale);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/portal.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true">深</span>
+      <div class="brand-text">
+        <div class="brand-title">深度洞察周刊</div>
+        <div class="brand-sub">结构性社会热点与公共议题深度追踪</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="全站搜索" title="全站搜索">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsToggleBtn" type="button" aria-label="阅读与外观设置" title="阅读设置">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-bar-wrap" id="searchBarWrap" hidden>
+    <div class="search-input-box">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索事件标题、领域标签或正文关键词…" autocomplete="off" enterkeyhint="search" />
+      <button class="search-clear" id="searchClearBtn" type="button" aria-label="清空搜索" hidden>&times;</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main" id="appMain">
+  <!-- Search Results Overlay View -->
+  <section class="view-section" id="viewSearch" hidden>
+    <div class="section-head">
+      <h2 class="section-title">搜索结果</h2>
+      <span class="section-meta" id="searchCount">0 篇</span>
+    </div>
+    <div class="card-list" id="searchResults"></div>
+  </section>
+
+  <!-- TAB 1: Latest -->
+  <section class="view-section" id="viewLatest">
+    <div class="issue-banner" id="issueBanner"></div>
+    <div id="weeklyHeroSlot"></div>
+    <div class="section-head">
+      <h2 class="section-title">最新深度特稿</h2>
+      <span class="section-meta" id="latestCount"></span>
+    </div>
+    <div class="card-list" id="latestList"></div>
+  </section>
+
+  <!-- TAB 2: Radar (> 8.0 tracking) -->
+  <section class="view-section" id="viewRadar" hidden>
+    <div class="radar-intro">
+      <div class="radar-kicker"><span class="pulse-dot"></span>持续发酵监测雷达</div>
+      <p>依据四维度 10 分制评估，仅对严格高于 <strong>8.0 分</strong> 的结构性议题启动滚动追踪；关键节点尘埃落定且重评降至 8.0 分及以下自动结案。</p>
+    </div>
+    <div class="section-head">
+      <h2 class="section-title">活跃追踪中</h2>
+      <span class="section-meta" id="activeRadarCount"></span>
+    </div>
+    <div class="card-list" id="activeRadarList"></div>
+
+    <div id="archivedRadarWrap" hidden>
+      <div class="section-head" style="margin-top:26px;">
+        <h2 class="section-title">已结案追踪</h2>
+        <span class="section-meta" id="archivedRadarCount"></span>
+      </div>
+      <div class="card-list" id="archivedRadarList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Archive -->
+  <section class="view-section" id="viewArchive" hidden>
+    <div class="filter-block">
+      <div class="filter-label">按周次筛选</div>
+      <div class="chip-row" id="weekFilterRow"></div>
+    </div>
+    <div class="filter-block">
+      <div class="filter-label">按议题领域筛选</div>
+      <div class="chip-row" id="tagFilterRow"></div>
+    </div>
+    <div class="section-head">
+      <h2 class="section-title">特稿归档</h2>
+      <span class="section-meta" id="archiveCount"></span>
+    </div>
+    <div class="card-list" id="archiveList"></div>
+  </section>
+</main>
+
+<!-- Bottom 3-Tab Navigation -->
+<nav class="bottom-nav" aria-label="主导航">
+  <button class="nav-tab active" type="button" data-tab="latest" aria-current="page">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+    <span>最新</span>
+  </button>
+  <button class="nav-tab" type="button" data-tab="radar">
+    <span class="tab-icon-wrap">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 12 18.5 5.5"/></svg>
+      <span class="tab-badge" id="radarBadge" hidden>0</span>
+    </span>
+    <span>追踪</span>
+  </button>
+  <button class="nav-tab" type="button" data-tab="archive">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+    <span>归档</span>
+  </button>
+</nav>
+
+<!-- Settings Bottom Sheet -->
+<div class="sheet-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="bottom-sheet" id="settingsSheet" aria-label="阅读与外观设置" hidden>
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <h3>阅读与外观设置</h3>
+    <button class="sheet-close" type="button" data-close-sheet="settingsSheet" aria-label="关闭">&times;</button>
+  </div>
+  <div class="sheet-body">
+    <div class="iframe-callout" id="iframeCallout" hidden>
+      <div class="ic-title">当前在 Google Sites 嵌入视图中</div>
+      <p class="ic-desc">在独立全屏窗口打开后，可一键「添加到手机主屏幕」并开启离线缓存阅读。</p>
+      <a class="ic-btn" id="openStandaloneLink" href="#" target="_blank" rel="noopener">在独立全屏窗口打开 ↗</a>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-label">外观主题</div>
+      <div class="seg-control" id="themeSeg">
+        <button type="button" data-theme-val="light">暖白纸媒</button>
+        <button type="button" data-theme-val="dark">护眼夜间</button>
+        <button type="button" data-theme-val="system">跟随系统</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-label">正文默认字号</div>
+      <div class="seg-control" id="fontSeg">
+        <button type="button" data-scale-val="0.94">偏小</button>
+        <button type="button" data-scale-val="1">标准</button>
+        <button type="button" data-scale-val="1.1">偏大</button>
+        <button type="button" data-scale-val="1.22">超大</button>
+      </div>
+    </div>
+
+    <div class="setting-group" id="pwaInstallGroup" hidden>
+      <div class="setting-label">离线应用</div>
+      <button class="primary-action-btn" id="pwaInstallBtn" type="button">安装到手机主屏幕</button>
+    </div>
+
+    <div class="sheet-footnote" id="buildMetaFoot"></div>
+  </div>
+</aside>
+
+<!-- Watch & Changelog Detail Sheet -->
+<div class="sheet-backdrop" id="watchBackdrop" hidden></div>
+<aside class="bottom-sheet" id="watchSheet" aria-label="重要性评分与跟踪动态" hidden>
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <h3 id="watchSheetTitle">评分与跟踪动态</h3>
+    <button class="sheet-close" type="button" data-close-sheet="watchSheet" aria-label="关闭">&times;</button>
+  </div>
+  <div class="sheet-body" id="watchSheetBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+window.__SITE_CONFIG__ = {"site_title": "深度洞察周刊", "site_subtitle": "结构性社会热点与公共议题深度追踪", "site_short_name": "深度洞察", "theme_color_light": "#FAF9F6", "theme_color_dark": "#141311", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
+</script>
+<script src="assets/portal.js"></script>
+</body>
+</html>
