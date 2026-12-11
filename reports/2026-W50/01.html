@@ -90,23 +90,10 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 960px;
+    max-width: 796px;
     margin: 0 auto;
     padding: 40px 28px 36px;
     color: #FFFFFF;
-  }
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent);
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 4px 12px;
-    border-radius: 3px;
-    margin-bottom: 18px;
   }
   h1.hero-title {
     font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
@@ -165,7 +152,7 @@
     border-bottom: 1px solid var(--line);
   }
   .toc-inner {
-    max-width: 960px;
+    max-width: 796px;
     margin: 0 auto;
     padding: 9px 28px;
     display: flex;
@@ -492,7 +479,7 @@
   .legend-item:hover, .legend-item.active {
     background: var(--ink);
     border-color: var(--ink);
-    color: #FFFFFF;
+    color: var(--bg);
   }
   .legend-line { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
 
@@ -746,7 +733,6 @@
     body { font-size: 15.5px; line-height: 1.82; }
     header.hero { min-height: 440px; height: 62vh; }
     .hero-content { padding: 24px 16px 24px; }
-    .hero-kicker { font-size: 11px; margin-bottom: 12px; }
     p.hero-dek { margin-bottom: 16px; }
     .toc-inner { padding: 8px 14px; gap: 6px; }
     .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
@@ -761,8 +747,10 @@
     .kpi-box { padding: 10px 11px; }
     .kpi-label { font-size: 12px; }
     .bar-meta { flex-direction: column; gap: 2px; }
-    .legend-row { gap: 6px; }
-    .legend-item { font-size: 12px; padding: 5px 8px; min-height: 32px; }
+    .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+    .legend-row::-webkit-scrollbar { display: none; }
+    .legend-item { font-size: 12px; padding: 5px 10px; min-height: 34px; flex-shrink: 0; }
+    .graph-stage svg { min-width: 460px; }
     footer.report-footer { padding: 18px 16px 68px; }
 
     .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
@@ -790,7 +778,7 @@
   }
 </style>
 
-<meta name="theme-color" content="#FAF9F6" />
+<meta name="theme-color" content="#F9F8F5" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="../../manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
@@ -839,7 +827,7 @@
       <h2 class="chapter-title">晚九点二十分的 D 线</h2>
 
       <h3 class="subhead">为什么偏偏是这班深夜地铁？</h3>
-      <p>11 月 25 日晚上走出布鲁克林那家粤菜馆后厨时，42 岁的梁杰财（Jacky Jie Cai Liang）离回家只剩八天。飞回广东恩平的机票早买好了，起飞日期是 12 月 3 日。2022 年赴美打工以来的四年里，这个话不多的烧腊厨师几乎没有休过长假。他每天在油烟里站满十一个小时以上，早年还和退伍军人表弟吴吉明（Jiming "Jimmy" Wu）在布鲁克林八大道推过小餐车卖广式肠粉。他盘算着攒够钱盘下自己的小店，同时一笔一笔往老家汇款，养着 75 岁的母亲、患病的妻子和 11 岁的儿子（生计背景摘录）。</p>
+      <p>11 月 25 日晚上走出布鲁克林那家粤菜馆后厨时，42 岁的梁杰财（Jacky Jie Cai Liang）离回家只剩八天。飞回广东恩平的机票早买好了，起飞日期是 12 月 3 日。2022 年赴美打工以来的四年里，这个话不多的烧腊厨师几乎没有休过长假。他每天在油烟里站满十一个小时以上，早年还和退伍军人表弟吴吉明（Jiming "Jimmy" Wu）在布鲁克林八大道推过小餐车卖广式肠粉。他盘算着攒够钱盘下自己的小店，同时一笔一笔往老家汇款，养着 75 岁的母亲、患病的妻子和 11 岁的儿子。</p>
       <p>他会在晚上九点二十分独自坐上地铁 D 线，背后是一本算得很死的生活账。纽约餐饮后厨的平均时薪，连布鲁克林单身成人的基本生活工资线都够不上。想从这份薪水里挤出跨国汇款，底层新移民几乎只有一条路：把工时拉长，去接餐饮业最晚收工的晚市班次。住处也没什么选择。曼哈顿（Manhattan）的房租远超厨师全月薪水，大家只能往外退，住进日落公园（Sunset Park）和本森赫斯特（Bensonhurst）的合租隔断房，每天靠 D 线往返。</p>
       <p>于是，安全感在这里悄悄有了标价。能居家办公或有私家车的中产，可以轻易躲开深夜车厢。但对后厨工人来说，哪怕只在下班那一程改叫网约车，一个月的车费就能吃掉税前月薪的近四分之一。</p>
     </div>
@@ -856,18 +844,18 @@
         <div class="panel-box">
           <div class="panel-heading">A. 时薪落差（美元 / 小时）</div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">纽约市 2026 法定最低工资</span><span class="bar-val" style="color:#475569;">17.00 美元</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:52%;background:#94A3B8;"></div></div>
+            <div class="bar-meta"><span class="bar-label">纽约市 2026 法定最低工资</span><span class="bar-val" style="color:var(--slate);">17.00 美元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--slate);opacity:0.75;"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">纽约餐馆厨师平均时薪（BLS）</span><span class="bar-val" style="color:#1B365D;">20.41 美元</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:63%;background:#1B365D;"></div></div>
+            <div class="bar-meta"><span class="bar-label">纽约餐馆厨师平均时薪（BLS）</span><span class="bar-val" style="color:var(--navy);">20.41 美元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:63%;background:var(--navy);"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">布鲁克林单身生活工资基准（MIT）</span><span class="bar-val" style="color:#C8322B;">27.00–32.48 美元</span></div>
+            <div class="bar-meta"><span class="bar-label">布鲁克林单身生活工资基准（MIT）</span><span class="bar-val" style="color:var(--accent);">27.00–32.48 美元</span></div>
             <div class="bar-track">
-              <div class="bar-fill range-bg" style="width:100%;background:#C8322B;"></div>
-              <div class="bar-fill" style="width:83%;background:#C8322B;"></div>
+              <div class="bar-fill range-bg" style="width:100%;background:var(--accent);"></div>
+              <div class="bar-fill" style="width:83%;background:var(--accent);"></div>
             </div>
           </div>
           <p class="bar-note">厨师均薪低于单身生活工资 24%–37%，被迫以“11 小时晚班 + 外围合租”维持跨国汇款。</p>
@@ -876,27 +864,27 @@
         <div class="panel-box">
           <div class="panel-heading">B. 月支出占厨师税前月薪（3,538 美元）比例</div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">大都会运输署（MTA）地铁（OMNY 140–152 美元/月）</span><span class="bar-val" style="color:#0F766E;">4.0%–4.3%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:6%;background:#0F766E;"></div></div>
+            <div class="bar-meta"><span class="bar-label">大都会运输署（MTA）地铁（OMNY 140–152 美元/月）</span><span class="bar-val" style="color:var(--teal);">4.0%–4.3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--teal);"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">仅下班单程网约车（550–910 美元/月）</span><span class="bar-val" style="color:#B45309;">15.5%–25.7% 安全税</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:26%;background:#B45309;"></div></div>
+            <div class="bar-meta"><span class="bar-label">仅下班单程网约车（550–910 美元/月）</span><span class="bar-val" style="color:var(--amber);">15.5%–25.7% 安全税</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--amber);"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">布鲁克林日落公园 1 卧（2,300–2,480 美元）</span><span class="bar-val" style="color:#C8322B;">65%–70%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:70%;background:#C8322B;"></div></div>
+            <div class="bar-meta"><span class="bar-label">布鲁克林日落公园 1 卧（2,300–2,480 美元）</span><span class="bar-val" style="color:var(--accent);">65%–70%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--accent);"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">曼哈顿 1 卧中位月租（4,795–4,975 美元）</span><span class="bar-val" style="color:#141413;">136%–141%（超全薪）</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#3D3B37;"></div></div>
+            <div class="bar-meta"><span class="bar-label">曼哈顿 1 卧中位月租（4,795–4,975 美元）</span><span class="bar-val" style="color:var(--ink);">136%–141%（超全薪）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink-soft);"></div></div>
           </div>
           <p class="bar-note">单程网约车按纽约出租车与豪华轿车委员会（NYC TLC）常见 25–35 美元区间、月 22–26 个晚班估算。</p>
         </div>
       </div>
 
       <div class="chart-source">
-        <strong>数据出处：</strong><a class="ref" href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">美国劳工统计局 BLS OEWS</a>（SOC 35-2014）；<a class="ref" href="https://livingwage.mit.edu/counties/36047" target="_blank" rel="noopener noreferrer">MIT Living Wage Calculator</a>（Kings County）；<a class="ref" href="https://www.mta.info/" target="_blank" rel="noopener noreferrer">MTA 2026 年 1 月生效 OMNY 费率</a>；2025–2026 租赁市场面板（详见本地数据摘录）。
+        <strong>数据出处：</strong><a class="ref" href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">美国劳工统计局 BLS OEWS</a>（SOC 35-2014）；<a class="ref" href="https://livingwage.mit.edu/counties/36047" target="_blank" rel="noopener noreferrer">MIT Living Wage Calculator</a>（Kings County）；<a class="ref" href="https://www.mta.info/" target="_blank" rel="noopener noreferrer">MTA 2026 年 1 月生效 OMNY 费率</a>；2025–2026 租赁市场面板。
       </div>
     </div>
 
@@ -937,12 +925,12 @@
 
       <div class="panel-heading" style="margin-top:6px;">犯罪经济学实证威慑弹性（绝对值越大，降低犯罪效果越强）</div>
       <div class="bar-group">
-        <div class="bar-meta"><span class="bar-label">青少年面对“拉长监禁刑期”的事前威慑弹性（Lee &amp; McCrary, 2017）</span><span class="bar-val" style="color:#B45309;">绝对值 ≤ 0.13（极弱）</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:13%;background:#B45309;"></div></div>
+        <div class="bar-meta"><span class="bar-label">青少年面对“拉长监禁刑期”的事前威慑弹性（Lee &amp; McCrary, 2017）</span><span class="bar-val" style="color:var(--amber);">绝对值 ≤ 0.13（极弱）</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--amber);"></div></div>
       </div>
       <div class="bar-group">
-        <div class="bar-meta"><span class="bar-label">常态可见警力规模对谋杀罪的遏制弹性（Chalfin &amp; McCrary, 2018）</span><span class="bar-val" style="color:#0F766E;">约 -1.0 量级（显著）</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:92%;background:#0F766E;"></div></div>
+        <div class="bar-meta"><span class="bar-label">常态可见警力规模对谋杀罪的遏制弹性（Chalfin &amp; McCrary, 2018）</span><span class="bar-val" style="color:var(--teal);">约 -1.0 量级（显著）</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--teal);"></div></div>
       </div>
 
       <div class="chart-source">
@@ -965,7 +953,7 @@
 
       <div class="cliff-grid">
         <div class="cliff-card">
-          <div class="age" style="color:#57534E;">0–11 岁</div>
+          <div class="age" style="color:var(--ink-muted);">0–11 岁</div>
           <div class="track">社区差异化应对</div>
           <div>杀人例外入家庭法院；禁止成人起诉</div>
           <div class="law">FCA § 301.2(1)</div>
@@ -1216,45 +1204,45 @@
         <span style="font-weight:400;">也可直接点击上方节点查看单方画像</span>
       </div>
       <div class="rel-cards" id="relCards">
-        <div class="rel-mini" style="border-left-color:#0F766E;" data-select="e_g1_g6">
-          <div class="rm-tag" style="color:#0F766E;">紧密同盟 · 上下联动</div>
+        <div class="rel-mini" style="border-left-color:var(--teal);" data-select="e_g1_g6">
+          <div class="rm-tag" style="color:var(--teal);">紧密同盟 · 上下联动</div>
           <div class="rm-title">第一代华人 × 侨团与华裔民代</div>
           <p class="rm-desc">微信群、同乡会和市议员第一次拧成一股绳。</p>
         </div>
-        <div class="rel-mini selected" style="border-left-color:#B45309;" data-select="e_g1_g3">
-          <div class="rm-tag" style="color:#B45309;">貌合神离 · 互相借力</div>
+        <div class="rel-mini selected" style="border-left-color:var(--amber);" data-select="e_g1_g3">
+          <div class="rm-tag" style="color:var(--amber);">貌合神离 · 互相借力</div>
           <div class="rm-title">第一代华人 × 美国保守派政界</div>
           <p class="rm-desc">眼下步调一致，但一个要夜班警察，一个要全国选票。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#6D28D9;" data-select="e_g1_g2">
-          <div class="rm-tag" style="color:#6D28D9;">内部张力 · 代际温差</div>
+        <div class="rel-mini" style="border-left-color:var(--purple);" data-select="e_g1_g2">
+          <div class="rm-tag" style="color:var(--purple);">内部张力 · 代际温差</div>
           <div class="rm-title">第一代华人 × 老牌亚裔民权与二代</div>
           <p class="rm-desc">都在哀悼梁杰财，却说着两套完全不同的政治语言。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#64748B;" data-select="e_g1_g5">
-          <div class="rm-tag" style="color:#475569;">平行错位 · 议程脱钩</div>
+        <div class="rel-mini" style="border-left-color:var(--slate);" data-select="e_g1_g5">
+          <div class="rm-tag" style="color:var(--slate);">平行错位 · 议程脱钩</div>
           <div class="rm-title">美国本地亚裔 × 中国国内社媒</div>
           <p class="rm-desc">涉外议程引导、平台流量和跨国共情，如何走出两条平行线。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g1_g4">
-          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 街头施压</div>
+        <div class="rel-mini" style="border-left-color:var(--accent);" data-select="e_g1_g4">
+          <div class="rm-tag" style="color:var(--accent);">公开博弈 · 街头施压</div>
           <div class="rm-title">街头抗议者 × 纽约民主党执政层</div>
           <p class="rm-desc">市长可以登门道歉、临时增警，但对修法寸步不松口。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g3_g4">
-          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 两党互搏</div>
+        <div class="rel-mini" style="border-left-color:var(--accent);" data-select="e_g3_g4">
+          <div class="rm-tag" style="color:var(--accent);">公开博弈 · 两党互搏</div>
           <div class="rm-title">美国保守派 × 纽约民主党执政层</div>
           <p class="rm-desc">布鲁克林的一起地铁惨案，三天内变成全国党争靶场。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g2_g3">
-          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 理念死结</div>
+        <div class="rel-mini" style="border-left-color:var(--accent);" data-select="e_g2_g3">
+          <div class="rm-tag" style="color:var(--accent);">公开博弈 · 理念死结</div>
           <div class="rm-title">进步派民权团体 × 美国保守派</div>
           <p class="rm-desc">少年司法数据与朴素报应观正面相撞，毫无妥协余地。</p>
         </div>
       </div>
 
       <div class="chart-source">
-        <strong>支持材料：</strong>综合 Documented NY、The Guardian、Time、SCMP、Oxygen、澎湃新闻、端传媒、虎嗅及微博 <code>@围脖侠</code> 2026 年 12 月公开报道与实地采访样本（详见动员纪实、跨国舆情样本与社区访谈样本）。
+        <strong>支持材料：</strong>综合 Documented NY、The Guardian、Time、SCMP、Oxygen、澎湃新闻、端传媒、虎嗅及微博 <code>@围脖侠</code> 2026 年 12 月公开报道与实地采访样本。
       </div>
     </div>
   </section>
@@ -1312,7 +1300,7 @@
   const details = {
     e_g1_g6: {
       badge: "紧密同盟 · 上下联动",
-      bg: "#EFFCF9", color: "#0F766E",
+      tone: "tone-ally", bg: "#EFFCF9", color: "#0F766E",
       title: "微信群、同乡会和市议员拧成了一股绳",
       sub: "G1（纽约第一代华人社群） × 恩平 12 侨团与华裔民选代表",
       paragraphs: [
@@ -1324,7 +1312,7 @@
     },
     e_g1_g3: {
       badge: "貌合神离 · 互相借力",
-      bg: "#FEF8EC", color: "#B45309",
+      tone: "tone-tactical", bg: "#FEF8EC", color: "#B45309",
       title: "眼下步调一致，心里算的却是两本账",
       sub: "G1（纽约第一代华人社群） × G3（美国保守派政界与右翼舆论）",
       paragraphs: [
@@ -1336,7 +1324,7 @@
     },
     e_g1_g2: {
       badge: "内部张力 · 代际温差",
-      bg: "#F5F2FF", color: "#6D28D9",
+      tone: "tone-rift", bg: "#F5F2FF", color: "#6D28D9",
       title: "同一张面孔，两套完全不同的语言",
       sub: "G1（第一代微信圈） × G2（老牌亚裔民权组织与 1.5/2 代）",
       paragraphs: [
@@ -1348,7 +1336,7 @@
     },
     e_g1_g5: {
       badge: "平行错位 · 议程脱钩",
-      bg: "#F8FAFC", color: "#475569",
+      tone: "tone-decouple", bg: "#F8FAFC", color: "#475569",
       title: "大洋彼岸的热搜，为什么走出了另一条线",
       sub: "G1（美国本地亚裔社群） × G5（中国国内社交平台舆论场）",
       paragraphs: [
@@ -1360,7 +1348,7 @@
     },
     e_g1_g4: {
       badge: "公开博弈 · 街头施压",
-      bg: "#FDF2F2", color: "#C8322B",
+      tone: "tone-conflict", bg: "#FDF2F2", color: "#C8322B",
       title: "道歉和增警可以给，修法口子绝不轻开",
       sub: "G1（街头抗议者） × G4（纽约州/市民主党执政层）",
       paragraphs: [
@@ -1371,7 +1359,7 @@
     },
     e_g3_g4: {
       badge: "公开博弈 · 两党互搏",
-      bg: "#FDF2F2", color: "#C8322B",
+      tone: "tone-conflict", bg: "#FDF2F2", color: "#C8322B",
       title: "一场三天升级为全国靶场的党争攻防",
       sub: "G3（美国保守派政界） × G4（纽约民主党执政层）",
       paragraphs: [
@@ -1382,7 +1370,7 @@
     },
     e_g2_g3: {
       badge: "公开博弈 · 理念死结",
-      bg: "#FDF2F2", color: "#C8322B",
+      tone: "tone-conflict", bg: "#FDF2F2", color: "#C8322B",
       title: "发育科学数据撞上朴素报应观",
       sub: "G2（进步派民权与少年司法团体） × G3（美国保守派）",
       paragraphs: [
@@ -1393,7 +1381,7 @@
     },
     n_g1: {
       badge: "核心参与方 · G1",
-      bg: "#EEF4FA", color: "#1B365D",
+      tone: "tone-navy", bg: "#EEF4FA", color: "#1B365D",
       title: "纽约第一代华人/亚裔工薪社群",
       sub: "直面夜班风险的普通打工者与小商户",
       paragraphs: [
@@ -1404,7 +1392,7 @@
     },
     n_g6: {
       badge: "组织枢纽 · 侨团与民代",
-      bg: "#EFFCF9", color: "#0F766E",
+      tone: "tone-ally", bg: "#EFFCF9", color: "#0F766E",
       title: "恩平 12 侨团、志愿组织与华裔民选代表",
       sub: "把零散怒火送进市政厅的关键桥梁",
       paragraphs: [
@@ -1415,7 +1403,7 @@
     },
     n_g3: {
       badge: "政治博弈方 · G3",
-      bg: "#FEF8EC", color: "#B45309",
+      tone: "tone-tactical", bg: "#FEF8EC", color: "#B45309",
       title: "美国保守派政界与右翼舆论场",
       sub: "唐纳德·特朗普、联邦与州共和党议员及右翼媒体",
       paragraphs: [
@@ -1426,7 +1414,7 @@
     },
     n_g2: {
       badge: "内部对照方 · G2",
-      bg: "#F5F2FF", color: "#6D28D9",
+      tone: "tone-rift", bg: "#F5F2FF", color: "#6D28D9",
       title: "老牌亚裔民权组织、1.5/2 代与少年司法团体",
       sub: "AALDEF · AAJC · JFREJ 及高校进步派青年",
       paragraphs: [
@@ -1437,7 +1425,7 @@
     },
     n_g4: {
       badge: "行政建制方 · G4",
-      bg: "#FDF2F2", color: "#C8322B",
+      tone: "tone-conflict", bg: "#FDF2F2", color: "#C8322B",
       title: "纽约州/市民主党行政建制",
       sub: "市长佐赫兰·马姆达尼 · 州长凯西·霍楚尔",
       paragraphs: [
@@ -1448,7 +1436,7 @@
     },
     n_g5: {
       badge: "跨国舆论场 · G5",
-      bg: "#F8FAFC", color: "#475569",
+      tone: "tone-decouple", bg: "#F8FAFC", color: "#475569",
       title: "中国国内社交平台舆论场",
       sub: "微博 · 抖音 · 小红书（涉外议程引导 + 算法 + 跨国共情）",
       paragraphs: [
@@ -1476,7 +1464,7 @@
 
     panel.innerHTML =
       '<div class="dp-top">' +
-        '<span class="dp-type" style="background:' + d.bg + ';color:' + d.color + ';">' + d.badge + '</span>' +
+        '<span class="dp-type ' + (d.tone || '') + '" style="background:' + d.bg + ';color:' + d.color + ';">' + d.badge + '</span>' +
         '<span class="dp-counter">' + counterText + '</span>' +
       '</div>' +
       '<h4>' + d.title + '</h4>' +

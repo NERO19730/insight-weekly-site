@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>What Now</title>
 <meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度特稿。" />
-<meta name="theme-color" content="#FAF9F6" id="metaThemeColor" />
+<meta name="theme-color" content="#F9F8F5" id="metaThemeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="What Now" />
@@ -33,19 +33,25 @@
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到顶部">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到首页">
       <span class="brand-mark" aria-hidden="true">?</span>
       <div class="brand-text">
         <div class="brand-title">What Now</div>
         <div class="brand-sub">天天大事看累了，挑几件拆开细看</div>
       </div>
     </div>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <button class="nav-tab active" type="button" data-tab="latest" aria-current="page">最新特稿</button>
+      <button class="nav-tab" type="button" data-tab="archive">全部归档</button>
+    </nav>
+
     <div class="header-actions">
       <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="全站搜索" title="全站搜索">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
       </button>
       <button class="icon-btn" id="settingsToggleBtn" type="button" aria-label="阅读与外观设置" title="阅读设置">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
     </div>
   </div>
@@ -60,13 +66,13 @@
 </header>
 
 <main class="app-main" id="appMain">
-  <!-- Search Results Overlay View -->
+  <!-- Search Results View -->
   <section class="view-section" id="viewSearch" hidden>
     <div class="section-head">
       <h2 class="section-title">搜索结果</h2>
       <span class="section-meta" id="searchCount">0 篇</span>
     </div>
-    <div class="card-list" id="searchResults"></div>
+    <div class="card-list mag-grid" id="searchResults"></div>
   </section>
 
   <!-- TAB 1: Latest -->
@@ -77,31 +83,10 @@
       <h2 class="section-title">最新深度特稿</h2>
       <span class="section-meta" id="latestCount"></span>
     </div>
-    <div class="card-list" id="latestList"></div>
+    <div class="card-list mag-grid" id="latestList"></div>
   </section>
 
-  <!-- TAB 2: Radar (> 8.0 tracking) -->
-  <section class="view-section" id="viewRadar" hidden>
-    <div class="radar-intro">
-      <div class="radar-kicker"><span class="pulse-dot"></span>持续发酵监测雷达</div>
-      <p>依据四维度 10 分制评估，仅对严格高于 <strong>8.0 分</strong> 的结构性议题启动滚动追踪；关键节点尘埃落定且重评降至 8.0 分及以下自动结案。</p>
-    </div>
-    <div class="section-head">
-      <h2 class="section-title">活跃追踪中</h2>
-      <span class="section-meta" id="activeRadarCount"></span>
-    </div>
-    <div class="card-list" id="activeRadarList"></div>
-
-    <div id="archivedRadarWrap" hidden>
-      <div class="section-head" style="margin-top:26px;">
-        <h2 class="section-title">已结案追踪</h2>
-        <span class="section-meta" id="archivedRadarCount"></span>
-      </div>
-      <div class="card-list" id="archivedRadarList"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: Archive -->
+  <!-- TAB 2: Archive -->
   <section class="view-section" id="viewArchive" hidden>
     <div class="filter-block">
       <div class="filter-label">按周次筛选</div>
@@ -115,25 +100,18 @@
       <h2 class="section-title">特稿归档</h2>
       <span class="section-meta" id="archiveCount"></span>
     </div>
-    <div class="card-list" id="archiveList"></div>
+    <div class="card-list mag-grid" id="archiveList"></div>
   </section>
 </main>
 
-<!-- Bottom 3-Tab Navigation -->
-<nav class="bottom-nav" aria-label="主导航">
+<!-- Mobile Bottom 2-Tab Navigation -->
+<nav class="bottom-nav" aria-label="移动端主导航">
   <button class="nav-tab active" type="button" data-tab="latest" aria-current="page">
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
     <span>最新</span>
   </button>
-  <button class="nav-tab" type="button" data-tab="radar" hidden>
-    <span class="tab-icon-wrap">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 12 18.5 5.5"/></svg>
-      <span class="tab-badge" id="radarBadge" hidden>0</span>
-    </span>
-    <span>追踪</span>
-  </button>
   <button class="nav-tab" type="button" data-tab="archive">
-    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
     <span>归档</span>
   </button>
 </nav>
@@ -181,21 +159,10 @@
   </div>
 </aside>
 
-<!-- Watch & Changelog Detail Sheet -->
-<div class="sheet-backdrop" id="watchBackdrop" hidden></div>
-<aside class="bottom-sheet" id="watchSheet" aria-label="重要性评分与跟踪动态" hidden>
-  <div class="sheet-handle"></div>
-  <div class="sheet-header">
-    <h3 id="watchSheetTitle">评分与跟踪动态</h3>
-    <button class="sheet-close" type="button" data-close-sheet="watchSheet" aria-label="关闭">&times;</button>
-  </div>
-  <div class="sheet-body" id="watchSheetBody"></div>
-</aside>
-
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#FAF9F6", "theme_color_dark": "#141311", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
+window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F9F8F5", "theme_color_dark": "#141311", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
 </script>
 <script src="assets/portal.js"></script>
 </body>

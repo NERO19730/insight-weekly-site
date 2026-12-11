@@ -19,28 +19,17 @@
     searchCount: document.getElementById("searchCount"),
     searchResults: document.getElementById("searchResults"),
     viewLatest: document.getElementById("viewLatest"),
-    viewRadar: document.getElementById("viewRadar"),
     viewArchive: document.getElementById("viewArchive"),
     issueBanner: document.getElementById("issueBanner"),
     weeklyHeroSlot: document.getElementById("weeklyHeroSlot"),
     latestCount: document.getElementById("latestCount"),
     latestList: document.getElementById("latestList"),
-    activeRadarCount: document.getElementById("activeRadarCount"),
-    activeRadarList: document.getElementById("activeRadarList"),
-    archivedRadarWrap: document.getElementById("archivedRadarWrap"),
-    archivedRadarCount: document.getElementById("archivedRadarCount"),
-    archivedRadarList: document.getElementById("archivedRadarList"),
-    radarBadge: document.getElementById("radarBadge"),
     weekFilterRow: document.getElementById("weekFilterRow"),
     tagFilterRow: document.getElementById("tagFilterRow"),
     archiveCount: document.getElementById("archiveCount"),
     archiveList: document.getElementById("archiveList"),
     settingsBackdrop: document.getElementById("settingsBackdrop"),
     settingsSheet: document.getElementById("settingsSheet"),
-    watchBackdrop: document.getElementById("watchBackdrop"),
-    watchSheet: document.getElementById("watchSheet"),
-    watchSheetTitle: document.getElementById("watchSheetTitle"),
-    watchSheetBody: document.getElementById("watchSheetBody"),
     iframeCallout: document.getElementById("iframeCallout"),
     openStandaloneLink: document.getElementById("openStandaloneLink"),
     pwaInstallGroup: document.getElementById("pwaInstallGroup"),
@@ -64,15 +53,6 @@
     return safe.replace(new RegExp("(" + q + ")", "gi"), '<mark class="hl">$1</mark>');
   }
 
-  function showToast(msg) {
-    els.toast.textContent = msg;
-    els.toast.hidden = false;
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () {
-      els.toast.hidden = true;
-    }, 2200);
-  }
-
   /* Theme & Font Scale */
   function applyTheme(pref) {
     try { localStorage.setItem("insight_theme", pref); } catch (e) {}
@@ -84,7 +64,7 @@
     }
     var meta = document.getElementById("metaThemeColor");
     if (meta) {
-      meta.setAttribute("content", isDark ? (cfg.theme_color_dark || "#141311") : (cfg.theme_color_light || "#FAF9F6"));
+      meta.setAttribute("content", isDark ? (cfg.theme_color_dark || "#141311") : (cfg.theme_color_light || "#F9F8F5"));
     }
     document.querySelectorAll("#themeSeg button").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-theme-val") === pref);
@@ -114,11 +94,11 @@
 
   /* Tab Switching */
   function setTab(tab) {
+    if (tab !== "latest" && tab !== "archive") tab = "latest";
     activeTab = tab;
     try { sessionStorage.setItem("insight_portal_tab", tab); } catch (e) {}
     els.viewSearch.hidden = true;
     els.viewLatest.hidden = tab !== "latest";
-    els.viewRadar.hidden = tab !== "radar";
     els.viewArchive.hidden = tab !== "archive";
 
     document.querySelectorAll(".nav-tab").forEach(function (btn) {
@@ -142,19 +122,8 @@
   }
 
   /* Article Card Renderer */
-  function renderArticleCard(item, query) {
-    var scoreBadge = "";
-    if (item.watch && typeof item.watch.score === "number") {
-      var st = item.watch.status || "normal";
-      var cls = st === "active" ? "active" : (st === "archived" ? "archived" : "normal");
-      var dot = st === "active" ? '<span class="pulse-dot"></span>' : "";
-      var label = st === "active"
-        ? item.watch.score.toFixed(1) + " 分 · 持续追踪"
-        : (st === "archived" ? item.watch.score.toFixed(1) + " 分 · 已结案" : item.watch.score.toFixed(1) + " 分");
-      scoreBadge = '<button type="button" class="score-pill ' + cls + '" data-watch-id="' + esc(item.id) + '">' + dot + esc(label) + "</button>";
-    } else if (item.kind === "weekly") {
-      scoreBadge = '<span class="score-pill normal">周度总报</span>';
-    }
+  function renderArticleCard(item, query, isLead) {
+    var kindBadge = item.kind === "weekly" ? '<span class="kind-pill">周度总报</span>' : "";
 
     var tagsHtml = (item.tags || []).map(function (t) {
       return '<span class="tag-chip">' + highlight(t, query) + "</span>";
@@ -175,13 +144,15 @@
       ? '<a class="ac-cover-wrap" href="' + esc(item.url) + '"><img class="ac-cover" src="' + esc(item.cover) + '" alt="' + esc(item.short_title || item.title) + '" loading="lazy" /></a>'
       : "";
 
+    var cls = "article-card" + (coverHtml ? " has-cover" : "") + (isLead && coverHtml ? " lead-card" : "");
+
     return (
-      '<article class="article-card' + (coverHtml ? ' has-cover' : '') + '">' +
+      '<article class="' + cls + '">' +
         coverHtml +
         '<div class="ac-body">' +
         '<div class="ac-top">' +
           '<span class="ac-week">' + esc(weekLabel) + "</span>" +
-          scoreBadge +
+          kindBadge +
         "</div>" +
         '<a class="ac-link" href="' + esc(item.url) + '">' +
           '<h3 class="ac-title">' + highlight(item.title, query) + "</h3>" +
@@ -196,123 +167,6 @@
         "</div>" +
       "</article>"
     );
-  }
-
-  /* Radar Card Renderer */
-  function renderRadarCard(item) {
-    var w = item.watch || {};
-    var dims = w.dimensions || [];
-    var dimsHtml = dims.length ? (
-      '<div class="dim-bars">' +
-      dims.map(function (d) {
-        var pct = Math.min(100, Math.round((d.score / d.max) * 100));
-        return (
-          '<div class="dim-item">' +
-            '<div class="di-top"><span>' + esc(d.name) + '</span><strong>' + d.score.toFixed(1) + "/" + d.max + "</strong></div>" +
-            '<div class="dim-track"><div class="dim-fill" style="width:' + pct + '%"></div></div>' +
-          "</div>"
-        );
-      }).join("") +
-      "</div>"
-    ) : "";
-
-    var milestones = (w.milestones || []).slice(0, 3);
-    var msHtml = milestones.length ? (
-      '<ul class="milestone-preview">' +
-      milestones.map(function (m) {
-        return "<li><strong>" + esc(m.title) + "：</strong>" + esc(m.detail) + "</li>";
-      }).join("") +
-      "</ul>"
-    ) : "";
-
-    var statusText = w.status === "active"
-      ? (w.schedule ? ("追踪节奏：" + w.schedule) : "活跃滚动追踪中")
-      : "已结案归档";
-
-    return (
-      '<article class="radar-card">' +
-        '<div class="radar-score-row">' +
-          '<div>' +
-            '<div class="ac-week">' + esc(item.week + " · #" + item.event_no) + "</div>" +
-            '<div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">' + esc(statusText) + "</div>" +
-          "</div>" +
-          '<div class="radar-big-score">' + (typeof w.score === "number" ? w.score.toFixed(1) : "-") + "<small> / 10</small></div>" +
-        "</div>" +
-        '<a class="ac-link" href="' + esc(item.url) + '">' +
-          '<h3 class="ac-title">' + esc(item.title) + "</h3>" +
-        "</a>" +
-        dimsHtml +
-        msHtml +
-        '<div class="radar-actions">' +
-          '<a class="btn-primary" href="' + esc(item.url) + '">阅读特稿</a>' +
-          '<button type="button" class="btn-secondary" data-watch-id="' + esc(item.id) + '">追踪日志</button>' +
-        "</div>" +
-      "</article>"
-    );
-  }
-
-  /* Open Watch Sheet */
-  function openWatchDetail(itemId) {
-    if (!catalog) return;
-    var item = catalog.articles.find(function (a) { return a.id === itemId; });
-    if (!item || !item.watch) return;
-    var w = item.watch;
-    els.watchSheetTitle.textContent = "评分与跟踪动态 · " + item.short_title;
-
-    var dimsHtml = (w.dimensions || []).length ? (
-      '<div class="dim-bars">' +
-      w.dimensions.map(function (d) {
-        var pct = Math.min(100, Math.round((d.score / d.max) * 100));
-        return (
-          '<div class="dim-item">' +
-            '<div class="di-top"><span>' + esc(d.name) + '</span><strong>' + d.score.toFixed(1) + "/" + d.max + "</strong></div>" +
-            '<div class="dim-track"><div class="dim-fill" style="width:' + pct + '%"></div></div>' +
-          "</div>"
-        );
-      }).join("") +
-      "</div>"
-    ) : "";
-
-    var msHtml = (w.milestones || []).length ? (
-      '<div class="watch-section-title">重点监测里程碑</div>' +
-      '<ul class="milestone-preview">' +
-      w.milestones.map(function (m) {
-        return "<li><strong>" + esc(m.title) + "：</strong>" + esc(m.detail) + "</li>";
-      }).join("") +
-      "</ul>"
-    ) : "";
-
-    var clHtml = (w.changelog || []).length ? (
-      '<div class="watch-section-title">报告演进与修订记录</div>' +
-      '<ul class="changelog-list">' +
-      w.changelog.map(function (c) {
-        return (
-          "<li>" +
-            '<div class="cl-date">' + esc(c.date) + "</div>" +
-            '<div class="cl-op">' + esc(c.action) + "</div>" +
-            '<div class="cl-summary">' + esc(c.summary) + "</div>" +
-          "</li>"
-        );
-      }).join("") +
-      "</ul>"
-    ) : "";
-
-    var statusLabel = w.status === "active" ? "活跃追踪（> 8.0 分）" : (w.status === "archived" ? "已结案归档" : "单次深研");
-    els.watchSheetBody.innerHTML =
-      '<div class="radar-score-row">' +
-        '<div>' +
-          '<div style="font-size:13px;font-weight:700;color:var(--ink);">' + esc(statusLabel) + "</div>" +
-          (w.schedule ? '<div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">' + esc(w.schedule) + "</div>" : "") +
-        "</div>" +
-        '<div class="radar-big-score">' + (typeof w.score === "number" ? w.score.toFixed(1) : "-") + "<small> / 10</small></div>" +
-      "</div>" +
-      (w.rationale ? '<p style="font-size:13.2px;color:var(--ink-soft);margin:8px 0 12px;line-height:1.6;">' + esc(w.rationale) + "</p>" : "") +
-      dimsHtml +
-      msHtml +
-      clHtml +
-      '<div style="margin-top:16px;"><a class="btn-primary" style="width:100%;" href="' + esc(item.url) + '">打开深度洞察特稿 →</a></div>';
-
-    openSheet(els.watchSheet, els.watchBackdrop);
   }
 
   /* Render Views */
@@ -344,32 +198,9 @@
     if (eventReports.length === 0) {
       els.latestList.innerHTML = '<div class="empty-state">本周深度特稿正在撰写中，敬请稍候。</div>';
     } else {
-      els.latestList.innerHTML = eventReports.map(function (a) { return renderArticleCard(a, ""); }).join("");
-    }
-  }
-
-  function renderRadar() {
-    var tracked = (catalog.articles || []).filter(function (a) { return a.watch && typeof a.watch.score === "number"; });
-    var active = tracked.filter(function (a) { return a.watch.status === "active"; })
-      .sort(function (a, b) { return b.watch.score - a.watch.score; });
-    var archived = tracked.filter(function (a) { return a.watch.status === "archived"; });
-
-    els.activeRadarCount.textContent = active.length + " 项";
-    if (active.length > 0) {
-      els.radarBadge.textContent = String(active.length);
-      els.radarBadge.hidden = false;
-      els.activeRadarList.innerHTML = active.map(renderRadarCard).join("");
-    } else {
-      els.radarBadge.hidden = true;
-      els.activeRadarList.innerHTML = '<div class="empty-state">当前暂无高于 8.0 分的活跃持续追踪事件。</div>';
-    }
-
-    if (archived.length > 0) {
-      els.archivedRadarWrap.hidden = false;
-      els.archivedRadarCount.textContent = archived.length + " 项";
-      els.archivedRadarList.innerHTML = archived.map(renderRadarCard).join("");
-    } else {
-      els.archivedRadarWrap.hidden = true;
+      els.latestList.innerHTML = eventReports.map(function (a, idx) {
+        return renderArticleCard(a, "", idx === 0);
+      }).join("");
     }
   }
 
@@ -397,7 +228,9 @@
     if (list.length === 0) {
       els.archiveList.innerHTML = '<div class="empty-state">当前筛选条件下暂无已成稿特稿。</div>';
     } else {
-      els.archiveList.innerHTML = list.map(function (a) { return renderArticleCard(a, ""); }).join("");
+      els.archiveList.innerHTML = list.map(function (a, idx) {
+        return renderArticleCard(a, "", list.length === 1 && idx === 0);
+      }).join("");
     }
   }
 
@@ -415,14 +248,13 @@
     });
 
     els.viewLatest.hidden = true;
-    els.viewRadar.hidden = true;
     els.viewArchive.hidden = true;
     els.viewSearch.hidden = false;
     els.searchCount.textContent = hits.length + " 篇匹配";
     if (hits.length === 0) {
       els.searchResults.innerHTML = '<div class="empty-state">未找到包含「' + esc(q) + '」的报告，试试换个关键词。</div>';
     } else {
-      els.searchResults.innerHTML = hits.map(function (a) { return renderArticleCard(a, q); }).join("");
+      els.searchResults.innerHTML = hits.map(function (a) { return renderArticleCard(a, q, false); }).join("");
     }
   }
 
@@ -467,15 +299,12 @@
     els.settingsBackdrop.addEventListener("click", function () {
       closeSheet(els.settingsSheet, els.settingsBackdrop);
     });
-    els.watchBackdrop.addEventListener("click", function () {
-      closeSheet(els.watchSheet, els.watchBackdrop);
-    });
 
     document.querySelectorAll("[data-close-sheet]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-close-sheet");
-        if (id === "settingsSheet") closeSheet(els.settingsSheet, els.settingsBackdrop);
-        if (id === "watchSheet") closeSheet(els.watchSheet, els.watchBackdrop);
+        if (btn.getAttribute("data-close-sheet") === "settingsSheet") {
+          closeSheet(els.settingsSheet, els.settingsBackdrop);
+        }
       });
     });
 
@@ -500,12 +329,6 @@
     });
 
     document.addEventListener("click", function (ev) {
-      var wBtn = ev.target.closest("[data-watch-id]");
-      if (wBtn) {
-        ev.preventDefault();
-        openWatchDetail(wBtn.getAttribute("data-watch-id"));
-        return;
-      }
       var wf = ev.target.closest("[data-filter-week]");
       if (wf) {
         archiveWeek = wf.getAttribute("data-filter-week");
@@ -518,6 +341,12 @@
         archiveTag = tf.getAttribute("data-filter-tag");
         renderArchiveFilters();
         renderArchiveList();
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !els.settingsSheet.hidden) {
+        closeSheet(els.settingsSheet, els.settingsBackdrop);
       }
     });
 
@@ -562,7 +391,7 @@
       savedTheme = localStorage.getItem("insight_theme") || "light";
       savedScale = localStorage.getItem("insight_font_scale") || "1";
       savedTab = sessionStorage.getItem("insight_portal_tab") || "latest";
-      if (savedTab === "radar") savedTab = "latest";
+      if (savedTab !== "latest" && savedTab !== "archive") savedTab = "latest";
     } catch (e) {}
 
     applyTheme(savedTheme);
@@ -575,7 +404,6 @@
         catalog = data;
         els.buildMetaFoot.textContent = "最近构建同步：" + (data.built_at || "-") + " · 已发布 " + (data.articles || []).length + " 篇";
         renderLatest();
-        renderRadar();
         renderArchiveFilters();
         renderArchiveList();
         setTab(savedTab);

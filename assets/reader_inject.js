@@ -2,11 +2,6 @@
   "use strict";
 
   var meta = window.__READER_META__ || {};
-  var watchEl = document.getElementById("watch-data");
-  var watchData = null;
-  if (watchEl) {
-    try { watchData = JSON.parse(watchEl.textContent || "null"); } catch (e) {}
-  }
 
   function esc(s) {
     return String(s || "")
@@ -23,7 +18,7 @@
     if (isDark) document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", isDark ? "#141311" : "#FAF9F6");
+    if (m) m.setAttribute("content", isDark ? "#141311" : "#F9F8F5");
     document.querySelectorAll("#rThemeSeg button").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-val") === pref);
     });
@@ -62,18 +57,8 @@
   if (mastheadInner) {
     var crumb = document.createElement("div");
     crumb.className = "r-crumb-bar";
-    var watchPillHtml = "";
-    if (watchData && typeof watchData.score === "number") {
-      var st = watchData.status || "normal";
-      var dot = st === "active" ? '<span class="r-pulse"></span>' : "";
-      var lbl = st === "active"
-        ? watchData.score.toFixed(1) + " 分 · 持续追踪"
-        : (st === "archived" ? watchData.score.toFixed(1) + " 分 · 已结案" : watchData.score.toFixed(1) + " 分");
-      watchPillHtml = '<button type="button" class="r-watch-pill ' + esc(st) + '" data-open-watch="true">' + dot + esc(lbl) + "</button>";
-    }
     crumb.innerHTML =
-      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">← 返回 ' + esc(meta.site_short_name || "What Now") + "</a>" +
-      watchPillHtml;
+      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">← 返回 ' + esc(meta.site_short_name || "What Now") + "</a>";
     mastheadInner.insertBefore(crumb, mastheadInner.firstChild);
   }
 
@@ -136,65 +121,6 @@
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-  }
-
-  /* Watch & Changelog Sheet */
-  function openWatchSheet() {
-    if (!watchData) return;
-    var w = watchData;
-    var dimsHtml = (w.dimensions || []).length ? (
-      '<div class="r-dim-grid">' +
-      w.dimensions.map(function (d) {
-        var pct = Math.min(100, Math.round((d.score / d.max) * 100));
-        return (
-          "<div>" +
-            '<div class="r-dim-top"><span>' + esc(d.name) + '</span><strong>' + d.score.toFixed(1) + "/" + d.max + "</strong></div>" +
-            '<div class="r-dim-track"><div class="r-dim-fill" style="width:' + pct + '%"></div></div>' +
-          "</div>"
-        );
-      }).join("") +
-      "</div>"
-    ) : "";
-
-    var msHtml = (w.milestones || []).length ? (
-      '<div class="r-sub-title">重点监测里程碑</div>' +
-      '<ul class="r-ms-list">' +
-      w.milestones.map(function (m) {
-        return "<li><strong>" + esc(m.title) + "：</strong>" + esc(m.detail) + "</li>";
-      }).join("") +
-      "</ul>"
-    ) : "";
-
-    var clHtml = (w.changelog || []).length ? (
-      '<div class="r-sub-title">报告修订与更新日志</div>' +
-      '<ul class="r-cl-list">' +
-      w.changelog.map(function (c) {
-        return (
-          "<li>" +
-            '<div style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">' + esc(c.date) + "</div>" +
-            '<div style="font-size:13px;font-weight:700;color:var(--ink);margin:2px 0;">' + esc(c.action) + "</div>" +
-            '<div style="font-size:12.8px;color:var(--ink-soft);line-height:1.55;">' + esc(c.summary) + "</div>" +
-          "</li>"
-        );
-      }).join("") +
-      "</ul>"
-    ) : "";
-
-    var statusText = w.status === "active"
-      ? "活跃滚动追踪（> 8.0 分）"
-      : (w.status === "archived" ? "已结案归档" : "单次深度洞察");
-
-    var html =
-      '<div class="r-watch-score-head">' +
-        '<div><div style="font-size:13.5px;font-weight:700;">' + esc(statusText) + "</div>" +
-        (w.schedule ? '<div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">' + esc(w.schedule) + "</div>" : "") +
-        "</div>" +
-        '<div class="r-watch-big">' + (typeof w.score === "number" ? w.score.toFixed(1) : "-") + "<small> / 10</small></div>" +
-      "</div>" +
-      (w.rationale ? '<p style="font-size:13.2px;color:var(--ink-soft);line-height:1.65;margin:8px 0 10px;">' + esc(w.rationale) + "</p>" : "") +
-      dimsHtml + msHtml + clHtml;
-
-    openSheet("重要性评分与持续跟踪", html);
   }
 
   /* Typography & Theme Sheet */
@@ -286,7 +212,20 @@
     document.body.removeChild(ta);
   }
 
-  /* Single-Handed Floating Bottom Dock */
+  /* Inject Desktop Utility Tools into Sticky TOC Bar (replaces bottom dock on desktop) */
+  var tocInner = document.querySelector(".toc-bar .toc-inner");
+  if (tocInner) {
+    var tools = document.createElement("div");
+    tools.className = "r-toc-tools";
+    tools.innerHTML =
+      '<button type="button" class="r-toc-tool-btn" id="rTocType" aria-label="排版与护眼模式">Aa 排版</button>' +
+      '<button type="button" class="r-toc-tool-btn" id="rTocShare" aria-label="分享文章链接">分享</button>';
+    tocInner.appendChild(tools);
+    document.getElementById("rTocType").addEventListener("click", openTypeSheet);
+    document.getElementById("rTocShare").addEventListener("click", shareArticle);
+  }
+
+  /* Single-Handed Floating Bottom Dock (Mobile / Tablet) */
   var dock = document.createElement("nav");
   dock.className = "r-dock";
   dock.setAttribute("aria-label", "阅读工具栏");
@@ -299,12 +238,6 @@
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>' +
       "<span>目录</span>" +
     "</button>" +
-    (watchData ? (
-      '<button type="button" class="r-dock-btn" id="rDockWatch" aria-label="评分与追踪">' +
-        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/></svg>' +
-        "<span>追踪</span>" +
-      "</button>"
-    ) : "") +
     '<button type="button" class="r-dock-btn" id="rDockType" aria-label="字号与夜间模式">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>' +
       "<span>排版</span>" +
@@ -316,27 +249,15 @@
   document.body.appendChild(dock);
 
   document.getElementById("rDockToc").addEventListener("click", openTocSheet);
-  if (watchData) {
-    document.getElementById("rDockWatch").addEventListener("click", openWatchSheet);
-  }
   document.getElementById("rDockType").addEventListener("click", openTypeSheet);
   document.getElementById("rDockShare").addEventListener("click", shareArticle);
 
-  /* Global watch trigger handler */
-  document.addEventListener("click", function (ev) {
-    var wt = ev.target.closest("[data-open-watch]");
-    if (wt) {
-      ev.preventDefault();
-      openWatchSheet();
-    }
-  });
-
-  /* Mobile auto-scroll detailPanel when tapping SVG node/edge */
+  /* Mobile visual flash on detailPanel when tapping SVG node/edge */
   var detailPanel = document.getElementById("detailPanel");
   if (detailPanel) {
     document.querySelectorAll(".svg-node, .svg-edge").forEach(function (el) {
       el.addEventListener("click", function () {
-        if (window.innerWidth <= 820) {
+        if (window.innerWidth <= 860) {
           detailPanel.classList.remove("r-detail-flash");
           void detailPanel.offsetWidth;
           detailPanel.classList.add("r-detail-flash");
@@ -399,14 +320,14 @@
     if (ev.target === document.getElementById("rLbStage")) closeLightbox();
   });
 
-  /* Attach Zoom Button to every Chart SVG */
-  document.querySelectorAll(".chart-card svg, .graph-stage svg").forEach(function (svg) {
-    var host = svg.closest(".graph-stage") || svg.parentElement;
-    if (!host || host.querySelector(".r-zoom-btn")) return;
-    host.classList.add("r-svg-host");
-    var card = svg.closest(".chart-card");
-    var titleEl = card ? card.querySelector(".chart-title") : null;
+  /* Place Zoom Button cleanly inside .chart-header (never overlaps SVG nodes!) */
+  document.querySelectorAll(".chart-card svg, .explorer-card .graph-stage svg").forEach(function (svg) {
+    var card = svg.closest(".explorer-card, .chart-card");
+    if (!card || card.querySelector(".r-zoom-btn")) return;
+    var header = card.querySelector(".chart-header");
+    var titleEl = card.querySelector(".chart-title");
     var titleText = titleEl ? titleEl.textContent.trim() : "图表放大检视";
+
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "r-zoom-btn";
@@ -415,19 +336,62 @@
       ev.stopPropagation();
       openLightbox(svg, titleText);
     });
-    host.appendChild(btn);
+
+    if (header) {
+      var tag = header.querySelector(".chart-tag");
+      var wrap = document.createElement("div");
+      wrap.className = "r-chart-tools";
+      if (tag) {
+        header.insertBefore(wrap, tag);
+        wrap.appendChild(tag);
+        wrap.appendChild(btn);
+      } else {
+        wrap.appendChild(btn);
+        header.appendChild(wrap);
+      }
+    }
+
+    /* Mobile scroll hint below interactive graph stage */
+    var stage = svg.closest(".graph-stage");
+    if (stage && !stage.nextElementSibling?.classList.contains("r-graph-hint")) {
+      var hint = document.createElement("div");
+      hint.className = "r-graph-hint";
+      hint.textContent = "← 左右滑动查看完整关系网 · 点击节点或下方卡片切换解读 →";
+      stage.parentNode.insertBefore(hint, stage.nextSibling);
+    }
   });
 
-  /* Scroll listener for reading progress & dock compact state */
+  /* Scroll listener: reading progress, active TOC chapter highlight, & mobile dock auto-hide */
   var lastY = window.scrollY;
+  var chapters = Array.prototype.slice.call(document.querySelectorAll("section.chapter"));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-bar .toc-inner a[href^='#']"));
+
+  function updateTocActive() {
+    if (!chapters.length || !tocLinks.length) return;
+    var pos = window.scrollY + 120;
+    var activeId = chapters[0].id;
+    chapters.forEach(function (sec) {
+      if (sec.offsetTop <= pos) activeId = sec.id;
+    });
+    tocLinks.forEach(function (a) {
+      a.classList.toggle("r-toc-active", a.getAttribute("href") === "#" + activeId);
+    });
+  }
+
+  updateTocActive();
   window.addEventListener("scroll", function () {
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
     progFill.style.width = pct.toFixed(1) + "%";
+    updateTocActive();
 
     var curY = window.scrollY;
-    if (curY > lastY + 18 && curY > 140) dock.classList.add("compact");
-    else if (curY < lastY - 10 || curY < 80) dock.classList.remove("compact");
+    var nearBottom = docH > 0 && (docH - curY) < 120;
+    if (curY > lastY + 18 && curY > 160 && !nearBottom) {
+      dock.classList.add("compact");
+    } else if (curY < lastY - 8 || curY < 80 || nearBottom) {
+      dock.classList.remove("compact");
+    }
     lastY = curY;
   }, { passive: true });
 
