@@ -176,40 +176,172 @@
     });
   }
 
-  /* Share Canonical Direct Link */
-  function shareArticle() {
-    var url = meta.canonical_url || window.location.href;
-    var title = meta.title || document.title;
-    if (navigator.share) {
-      navigator.share({ title: title, url: url }).catch(function () {});
-      return;
-    }
-    var text = title + "\n" + url;
+  /* Copy helper with reliable input fallback inside sandboxed iframes */
+  function copyTextReliable(text, inputEl, onSuccess) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () {
-        showToast("已复制文章直达链接");
+      navigator.clipboard.writeText(text).then(function () {
+        if (onSuccess) onSuccess();
       }).catch(function () {
-        fallbackCopy(text);
+        fallbackCopy(text, inputEl, onSuccess);
       });
     } else {
-      fallbackCopy(text);
+      fallbackCopy(text, inputEl, onSuccess);
     }
   }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast("已复制文章直达链接");
-    } catch (e) {
-      showToast("请复制当前链接分享");
+  function fallbackCopy(text, inputEl, onSuccess) {
+    var target = inputEl;
+    var temp = null;
+    if (!target) {
+      temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      target = temp;
     }
-    document.body.removeChild(ta);
+    target.focus();
+    target.select();
+    if (target.setSelectionRange) {
+      try { target.setSelectionRange(0, text.length); } catch (e) {}
+    }
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {}
+    if (temp) document.body.removeChild(temp);
+    if (ok) {
+      if (onSuccess) onSuccess();
+    } else {
+      showToast("已选中链接，请按 Ctrl+C / 长按复制");
+    }
+  }
+
+  /* Prepare editorial print view & trigger Save as PDF */
+  function triggerPdfExport() {
+    var inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+
+    var directUrl = meta.canonical_url || window.location.href;
+    if (inIframe) {
+      var sep = directUrl.indexOf("?") === -1 ? "?" : "&";
+      var exportUrl = directUrl + sep + "export=pdf";
+      closeSheet();
+      var win = window.open(exportUrl, "_blank", "noopener");
+      if (!win) {
+        showToast("浏览器拦截了新窗口，请点击下方直达链接后按 Ctrl+P 导出 PDF");
+      } else {
+        showToast("已在新窗口打开打印导出视图");
+      }
+      return;
+    }
+
+    closeSheet();
+    var drawers = Array.prototype.slice.call(document.querySelectorAll("details.audit-drawer"));
+    var prevStates = drawers.map(function (d) { return d.open; });
+    drawers.forEach(function (d) { d.open = true; });
+
+    var restored = false;
+    function restoreAfterPrint() {
+      if (restored) return;
+      restored = true;
+      drawers.forEach(function (d, i) { d.open = prevStates[i]; });
+      window.removeEventListener("afterprint", restoreAfterPrint);
+    }
+    window.addEventListener("afterprint", restoreAfterPrint);
+    setTimeout(function () {
+      window.print();
+      setTimeout(restoreAfterPrint, 1200);
+    }, 120);
+  }
+
+  /* Interactive Share & PDF Export Sheet */
+  function openShareSheet() {
+    var url = meta.canonical_url || window.location.href;
+    var title = meta.title || document.title;
+    var inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+    var canNativeShare = typeof navigator.share === "function" && !inIframe;
+
+    var html =
+      '<div class="r-share-card">' +
+        '<div class="r-share-head">' +
+          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+          '<span>分享文章链接</span>' +
+        '</div>' +
+        '<p class="r-share-desc">复制本文直达网址，可发给朋友或在任意设备直接打开阅读。</p>' +
+        '<div class="r-share-url-row">' +
+          '<input type="text" class="r-share-input" id="rShareUrlInput" readonly value="' + esc(url) + '" aria-label="文章直达链接" />' +
+        '</div>' +
+        '<div class="r-share-actions">' +
+          '<button type="button" class="r-share-btn primary" id="rCopyLinkBtn">复制链接</button>' +
+          (canNativeShare ? '<button type="button" class="r-share-btn" id="rNativeShareBtn">系统分享…</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="r-share-card">' +
+        '<div class="r-share-head">' +
+          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>' +
+          '<span>下载为 PDF</span>' +
+        '</div>' +
+        '<p class="r-share-desc">已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印对话框中将目标选为「另存为 PDF」即可保存。</p>' +
+        '<div class="r-share-actions">' +
+          '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>' +
+        '</div>' +
+      '</div>';
+
+    openSheet("分享与导出", html);
+
+    var urlInput = document.getElementById("rShareUrlInput");
+    var copyBtn = document.getElementById("rCopyLinkBtn");
+    var pdfBtn = document.getElementById("rExportPdfBtn");
+    var nativeBtn = document.getElementById("rNativeShareBtn");
+
+    if (urlInput) {
+      urlInput.addEventListener("click", function () { urlInput.select(); });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        copyTextReliable(url, urlInput, function () {
+          copyBtn.classList.add("copied");
+          copyBtn.textContent = "✓ 已复制链接";
+          showToast("已复制文章直达链接");
+          setTimeout(function () {
+            copyBtn.classList.remove("copied");
+            copyBtn.textContent = "复制链接";
+          }, 2200);
+        });
+      });
+    }
+    if (nativeBtn) {
+      nativeBtn.addEventListener("click", function () {
+        navigator.share({ title: title, url: url }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyTextReliable(url, urlInput, function () {
+            showToast("系统分享不可用，已为你复制链接");
+          });
+        });
+      });
+    }
+    if (pdfBtn) {
+      pdfBtn.addEventListener("click", triggerPdfExport);
+    }
+  }
+
+  function shareArticle() {
+    openShareSheet();
+  }
+
+  /* Auto-trigger print dialog if opened with ?export=pdf from Google Sites iframe */
+  if (window.location.search && window.location.search.indexOf("export=pdf") !== -1) {
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        try {
+          var cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState(null, "", cleanUrl);
+        } catch (e) {}
+        triggerPdfExport();
+      }, 450);
+    });
   }
 
   /* Inject Desktop Utility Tools into Sticky TOC Bar (replaces bottom dock on desktop) */
