@@ -6,26 +6,26 @@
 <title>深度洞察｜纽约华人厨师梁杰财遇袭身亡案</title>
 <style>
   :root {
-    --bg: #FAF9F6;
+    --bg: #F9F8F5;
     --surface: #FFFFFF;
-    --surface-muted: #F3F1EC;
-    --ink: #1C1917;
-    --ink-soft: #44403C;
-    --ink-muted: #78716C;
-    --line: #E7E5E4;
-    --accent: #9F1239;
-    --accent-soft: #FFF1F2;
-    --navy: #1E3A5F;
-    --navy-soft: #EFF6FF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;       /* WhyNot editorial vermilion */
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
     --teal: #0F766E;
-    --teal-soft: #F0FDFA;
+    --teal-soft: #EFFCF9;
     --amber: #B45309;
-    --amber-soft: #FFFBEB;
+    --amber-soft: #FEF8EC;
     --purple: #6D28D9;
-    --purple-soft: #F5F3FF;
+    --purple-soft: #F5F2FF;
     --slate: #475569;
-    --radius: 12px;
-    --shadow: 0 1px 3px rgba(28, 25, 23, 0.05), 0 8px 24px rgba(28, 25, 23, 0.04);
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; overflow-x: clip; }
@@ -34,82 +34,140 @@
     background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.85;
+    font-size: 16.5px;
+    line-height: 1.88;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
-  /* Masthead */
-  .masthead {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: 52px 24px 40px;
+  /* Unobtrusive inline editorial reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
   }
-  .masthead-inner {
-    max-width: 860px;
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* WhyNot-inspired Full-Bleed Hero Cover with Overlaid Typography */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    max-height: 700px;
+    height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    filter: contrast(1.04) brightness(0.92);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.22) 0%,
+      rgba(12, 14, 17, 0.36) 40%,
+      rgba(12, 14, 17, 0.84) 76%,
+      rgba(12, 14, 17, 0.96) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 960px;
     margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
   }
-  .kicker {
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
     font-size: 12px;
+    font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--accent);
-    font-weight: 700;
-    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 18px;
   }
-  .kicker span.dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block;
-  }
-  h1.report-title {
+  h1.hero-title {
     font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-    font-size: clamp(24px, 5vw, 40px);
-    line-height: 1.28;
-    margin: 0 0 14px;
-    color: var(--ink);
+    font-size: clamp(26px, 4.6vw, 46px);
+    line-height: 1.24;
     font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
     letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
   }
-  p.dek {
-    font-size: clamp(15.5px, 2.2vw, 17.5px);
-    line-height: 1.72;
-    color: var(--ink-soft);
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
     margin: 0 0 22px;
-    max-width: 740px;
+    max-width: 720px;
     text-align: left;
   }
-  .meta-bar {
+  .hero-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
     padding-top: 16px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--ink-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
   }
-  .meta-bar a {
-    color: var(--navy);
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-meta a {
+    color: #FFFFFF;
     text-decoration: none;
-    border-bottom: 1px solid rgba(30, 58, 95, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   }
-  .meta-bar a:hover { border-bottom-color: var(--navy); }
+  .hero-meta a:hover { border-bottom-color: #FFFFFF; }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.62);
+  }
 
-  /* Sticky Navigation */
+  /* Sticky Editorial Nav */
   .toc-bar {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(250, 249, 246, 0.94);
+    background: rgba(249, 248, 245, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   .toc-inner {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 8px 24px;
+    padding: 9px 28px;
     display: flex;
     gap: 8px;
     overflow-x: auto;
@@ -122,52 +180,64 @@
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
+    padding: 5px 12px;
+    border-radius: 4px;
     white-space: nowrap;
     flex-shrink: 0;
     transition: background 0.15s, color 0.15s;
   }
-  .toc-inner a:hover, .toc-inner a.active {
-    background: var(--surface-muted);
-    color: var(--accent);
-  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
 
-  /* Main body */
+  /* Reading Column + Wide Breakout Modules */
   main {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 36px 24px 80px;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
   }
   section.chapter {
-    margin-bottom: 60px;
-    scroll-margin-top: 64px;
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
   }
-  .chapter-label {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
     color: var(--accent);
-    margin-bottom: 6px;
     text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
   }
   h2.chapter-title {
     font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-    font-size: clamp(21px, 3.6vw, 28px);
-    line-height: 1.35;
-    margin: 0 0 22px;
-    padding-bottom: 12px;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
     border-bottom: 2px solid var(--ink);
   }
   h3.subhead {
     font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-    font-size: clamp(17.5px, 2.6vw, 19.5px);
+    font-size: clamp(18px, 2.5vw, 21px);
     line-height: 1.45;
-    color: var(--navy);
-    margin: 30px 0 12px;
+    color: var(--ink);
+    margin: 34px 0 14px;
   }
   p {
-    margin: 0 0 17px;
+    margin: 0 0 18px;
     color: var(--ink);
     text-align: justify;
   }
@@ -175,22 +245,23 @@
   /* Timeline */
   .timeline {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
     gap: 12px;
-    margin: 18px 0 26px;
+    margin: 22px 0 30px;
   }
   .tl-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-top: 3px solid var(--ink);
+    border-radius: 6px;
     padding: 14px 16px;
     box-shadow: var(--shadow);
   }
   .tl-date {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--accent);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
   .tl-text {
     font-size: 13.8px;
@@ -205,7 +276,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 12px;
-    margin: 16px 0 26px;
+    margin: 16px 0 28px;
   }
   .stance-card {
     background: var(--surface);
@@ -213,25 +284,11 @@
     border-radius: var(--radius);
     padding: 16px 18px;
   }
-  .stance-card h4 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: var(--navy);
-  }
-  .stance-card .who {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
-  }
-  .stance-card p {
-    font-size: 14px;
-    line-height: 1.68;
-    margin: 0;
-    color: var(--ink-soft);
-    text-align: left;
-  }
+  .stance-card h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .stance-card .who { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .stance-card p { font-size: 14px; line-height: 1.68; margin: 0; color: var(--ink-soft); text-align: left; }
 
-  /* Myth-busting Table (Desktop table -> Mobile stacked cards) */
+  /* Myth-busting Table */
   .table-wrap {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -240,11 +297,7 @@
     box-shadow: var(--shadow);
     margin: 16px 0 24px;
   }
-  table.fact-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
+  table.fact-table { width: 100%; border-collapse: collapse; font-size: 14px; }
   table.fact-table th {
     background: var(--surface-muted);
     color: var(--ink);
@@ -265,19 +318,19 @@
     font-size: 11.5px;
     font-weight: 700;
     padding: 2px 9px;
-    border-radius: 999px;
+    border-radius: 4px;
     white-space: nowrap;
   }
   .badge-err { background: var(--accent-soft); color: var(--accent); }
   .badge-warn { background: var(--amber-soft); color: var(--amber); }
 
-  /* Chart Card Container */
+  /* Chart Card Container (Wide Breakout!) */
   .chart-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 20px 22px 16px;
-    margin: 24px 0 28px;
+    padding: 22px 24px 18px;
+    margin: 28px 0 32px;
     box-shadow: var(--shadow);
   }
   .chart-header {
@@ -288,55 +341,30 @@
     gap: 8px;
     margin-bottom: 6px;
   }
-  .chart-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0;
-    line-height: 1.4;
-  }
+  .chart-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
   .chart-tag {
     font-size: 11.5px;
-    color: var(--navy);
-    background: var(--navy-soft);
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-muted);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
     white-space: nowrap;
   }
-  .chart-sub {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin: 0 0 16px;
-    text-align: left;
-    line-height: 1.55;
-  }
+  .chart-sub { font-size: 13.2px; color: var(--ink-muted); margin: 0 0 16px; text-align: left; line-height: 1.55; }
   .chart-source {
     margin-top: 16px;
     padding-top: 10px;
     border-top: 1px dashed var(--line);
     font-size: 12px;
     color: var(--ink-muted);
-    line-height: 1.6;
+    line-height: 1.62;
   }
   .chart-source strong { color: var(--ink-soft); }
-  .chart-source code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11.5px;
-    background: var(--surface-muted);
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
 
-  /* Responsive HTML/CSS Bar Charts (Crystal clear on mobile & tablet!) */
-  .dual-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .panel-box {
-    min-width: 0;
-  }
+  /* Responsive HTML/CSS Bar Charts */
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .panel-box { min-width: 0; }
   .panel-heading {
     font-size: 13.5px;
     font-weight: 700;
@@ -345,9 +373,7 @@
     padding-bottom: 6px;
     border-bottom: 1px solid var(--line);
   }
-  .bar-group {
-    margin-bottom: 13px;
-  }
+  .bar-group { margin-bottom: 13px; }
   .bar-group:last-child { margin-bottom: 0; }
   .bar-meta {
     display: flex;
@@ -368,50 +394,28 @@
     overflow: hidden;
     position: relative;
   }
-  .bar-fill {
-    height: 100%;
-    border-radius: 7px;
-  }
-  .bar-fill.range-bg {
-    position: absolute;
-    top: 0; left: 0;
-    opacity: 0.28;
-  }
-  .bar-note {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 10px;
-    line-height: 1.5;
-  }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-fill.range-bg { position: absolute; top: 0; left: 0; opacity: 0.28; }
+  .bar-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; line-height: 1.5; }
 
   /* KPI Strip */
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
     gap: 10px;
     margin: 12px 0 18px;
   }
   .kpi-box {
     background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 13px;
+    border-radius: 8px;
+    padding: 12px 14px;
   }
-  .kpi-num {
-    font-size: clamp(17px, 2.5vw, 21px);
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.25;
-    margin-bottom: 4px;
-  }
+  .kpi-num { font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 4px; }
   .kpi-num.alert { color: var(--accent); }
-  .kpi-label {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    line-height: 1.48;
-  }
+  .kpi-label { font-size: 12.5px; color: var(--ink-soft); line-height: 1.48; }
 
-  /* Responsive Age-Cliff Ladder (Chart 3) */
+  /* Responsive Age-Cliff Ladder */
   .cliff-grid {
     display: grid;
     grid-template-columns: 1fr 1.2fr auto 1.15fr 1.15fr;
@@ -419,8 +423,8 @@
     align-items: stretch;
   }
   .cliff-card {
-    border-radius: 10px;
-    padding: 13px 13px;
+    border-radius: 8px;
+    padding: 13px;
     border: 1px solid var(--line);
     background: var(--surface-muted);
     display: flex;
@@ -432,75 +436,43 @@
   .cliff-card .age { font-size: 14.5px; font-weight: 800; }
   .cliff-card .track { font-weight: 700; color: var(--ink); }
   .cliff-card .law { font-size: 11.5px; color: var(--ink-muted); margin-top: auto; padding-top: 4px; }
-  .cliff-card.focus {
-    background: var(--accent-soft);
-    border: 2px solid var(--accent);
-  }
+  .cliff-card.focus { background: var(--accent-soft); border: 2px solid var(--accent); }
   .cliff-card.focus .age, .cliff-card.focus .law { color: var(--accent); }
-  .cliff-card.jo {
-    background: var(--navy-soft);
-    border-color: var(--navy);
-  }
+  .cliff-card.jo { background: var(--navy-soft); border-color: var(--navy); }
   .cliff-card.jo .age { color: var(--navy); }
-  .cliff-card.ao {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #E2E8F0;
-  }
+  .cliff-card.ao { background: var(--navy); border-color: var(--navy); color: #E2E8F0; }
   .cliff-card.ao .age, .cliff-card.ao .track { color: #FFFFFF; }
   .cliff-card.ao .law { color: #CBD5E1; }
-  .cliff-divider {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 2px;
-  }
-  .cliff-line {
-    width: 2px;
-    flex: 1;
-    border-left: 2px dashed var(--accent);
-    min-height: 24px;
-  }
+  .cliff-divider { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 2px; }
+  .cliff-line { width: 2px; flex: 1; border-left: 2px dashed var(--accent); min-height: 24px; }
   .cliff-pill {
     writing-mode: vertical-rl;
     font-size: 11px;
     font-weight: 800;
     color: var(--accent);
     background: var(--accent-soft);
-    border: 1px solid rgba(159, 18, 57, 0.35);
+    border: 1px solid rgba(200, 50, 43, 0.35);
     border-radius: 999px;
     padding: 8px 4px;
     margin: 6px 0;
     letter-spacing: 0.08em;
   }
 
-  /* Interactive Tension Graph */
-  .graph-layout {
-    display: grid;
-    grid-template-columns: 1.32fr 1fr;
-    gap: 16px;
-    align-items: start;
-  }
-  .graph-stage {
-    background: var(--bg);
+  /* CHAPTER 3: Rich Interactive Identity-Politics Explorer */
+  .explorer-card {
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .graph-stage svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-width: 310px;
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 24px 0 12px;
+    box-shadow: var(--shadow);
   }
   .legend-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 10px 0 14px;
+    margin: 12px 0 16px;
     font-size: 12.5px;
     color: var(--ink-soft);
   }
@@ -509,108 +481,224 @@
     align-items: center;
     gap: 6px;
     cursor: pointer;
-    padding: 6px 10px;
+    padding: 6px 11px;
     min-height: 34px;
-    border-radius: 8px;
+    border-radius: 6px;
     border: 1px solid var(--line);
     background: var(--bg);
     transition: background 0.15s, border-color 0.15s;
     user-select: none;
   }
   .legend-item:hover, .legend-item.active {
-    background: var(--surface-muted);
-    border-color: var(--navy);
-    color: var(--ink);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
   }
-  .legend-line {
-    width: 18px;
-    height: 0;
-    border-top: 3px solid;
-    display: inline-block;
+  .legend-line { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+
+  .graph-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 20px;
+    align-items: start;
   }
+  .graph-stage {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 64px;
+  }
+  .graph-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 310px;
+  }
+  .svg-node { cursor: pointer; transition: opacity 0.2s; }
+  .svg-node:hover rect { stroke-width: 2.8; }
+  .svg-node.selected rect { stroke-width: 3.2; filter: drop-shadow(0 3px 8px rgba(20,20,19,0.22)); }
+  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
+  .svg-edge:hover path { stroke-width: 4.5; }
+  .svg-edge.selected path { stroke-width: 4.8; }
+  .svg-edge.selected rect { stroke-width: 2.2; filter: drop-shadow(0 2px 6px rgba(20,20,19,0.16)); }
+  .dimmed { opacity: 0.18; }
+
+  /* Rich Deep-Dive Reader Inside Interactive Graph */
   .detail-panel {
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 16px 18px;
-    min-height: 320px;
+    padding: 20px 22px 18px;
+    min-height: 410px;
+    display: flex;
+    flex-direction: column;
   }
-  .detail-panel .dp-type {
+  .dp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dp-type {
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    margin-bottom: 6px;
     display: inline-block;
     padding: 3px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
+  }
+  .dp-counter {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
   }
   .detail-panel h4 {
-    margin: 6px 0 10px;
-    font-size: 15.5px;
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    margin: 4px 0 6px;
+    font-size: 19px;
     color: var(--ink);
-    line-height: 1.4;
+    line-height: 1.38;
   }
-  .detail-panel p {
-    font-size: 14px;
-    line-height: 1.7;
+  .dp-subtitle {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dp-body p {
+    font-size: 14.5px;
+    line-height: 1.78;
     color: var(--ink-soft);
-    margin: 0 0 12px;
+    margin: 0 0 13px;
     text-align: left;
   }
-  .detail-panel .dp-meta {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    margin-top: 10px;
+  .dp-note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 13px;
+    margin-top: 6px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-soft);
   }
-  .svg-node { cursor: pointer; transition: opacity 0.2s; }
-  .svg-node:hover rect { stroke-width: 2.5; }
-  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
-  .svg-edge:hover path { stroke-width: 4; }
-  .dimmed { opacity: 0.2; }
+  .dp-note strong { color: var(--navy); }
+  .dp-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink); }
+
+  .rel-cards-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
   .rel-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
     gap: 10px;
-    margin-top: 16px;
   }
   .rel-mini {
     background: var(--bg);
     border: 1px solid var(--line);
     border-left: 4px solid;
     border-radius: 8px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
   }
-  .rel-mini:hover, .rel-mini.selected { background: var(--surface-muted); }
-  .rel-mini .rm-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
-  .rel-mini .rm-title { font-size: 13.8px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  .rel-mini .rm-desc { font-size: 12.8px; color: var(--ink-soft); line-height: 1.55; margin: 0; text-align: left; }
+  .rel-mini:hover { background: var(--surface-muted); }
+  .rel-mini.selected {
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(20, 20, 19, 0.08);
+    border-color: var(--ink);
+  }
+  .rel-mini .rm-tag { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+  .rel-mini .rm-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; line-height: 1.35; }
+  .rel-mini .rm-desc { font-size: 12.2px; color: var(--ink-muted); line-height: 1.5; margin: 0; text-align: left; }
 
-  /* Premise Callout */
-  .premise-box {
+  /* Editorial Closing Notes (Collapsible Premises & Boundaries) */
+  details.audit-drawer {
+    margin-top: 28px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--navy);
-    border-radius: 0 10px 10px 0;
-    padding: 14px 16px;
-    margin: 12px 0 26px;
-    font-size: 13.8px;
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-muted);
+    user-select: none;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开查看 +";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  details.audit-drawer[open] summary::after { content: "收起 −"; }
+  .audit-body {
+    padding: 16px 18px;
+    font-size: 13.5px;
     line-height: 1.72;
     color: var(--ink-soft);
+    border-top: 1px solid var(--line);
   }
-  .premise-box .p-row { margin-bottom: 8px; }
-  .premise-box .p-row:last-child { margin-bottom: 0; }
-  .premise-box strong { color: var(--navy); }
-  .premise-box strong.bound { color: var(--amber); }
+  .audit-item {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .audit-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .audit-item .ai-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .audit-item strong { color: var(--navy); }
+  .audit-item strong.bound { color: var(--amber); }
 
   /* Footer & Back-to-top */
   footer.report-footer {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 22px 24px 72px;
+    padding: 22px 28px 72px;
     border-top: 1px solid var(--line);
     font-size: 13px;
     color: var(--ink-muted);
@@ -619,7 +707,7 @@
     justify-content: space-between;
     gap: 10px;
   }
-  footer.report-footer a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(30, 58, 95, 0.25); }
+  footer.report-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(20, 20, 19, 0.3); }
   .back-top {
     position: fixed;
     right: 16px;
@@ -629,11 +717,11 @@
     height: 42px;
     border-radius: 50%;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--navy);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
     font-size: 18px;
     font-weight: 700;
-    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.12);
+    box-shadow: 0 4px 14px rgba(20, 20, 19, 0.14);
     cursor: pointer;
     display: none;
     align-items: center;
@@ -641,45 +729,34 @@
   }
   .back-top.show { display: inline-flex; }
 
-  /* Tablet Breakpoint (<= 820px) */
-  @media (max-width: 820px) {
+  /* Tablet Breakpoint */
+  @media (max-width: 860px) {
     .dual-panel { grid-template-columns: 1fr; gap: 20px; }
     .graph-layout { grid-template-columns: 1fr; }
+    .graph-stage { position: static; }
     .detail-panel { min-height: auto; }
-    .cliff-grid {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .cliff-divider {
-      flex-direction: row;
-      padding: 2px 0;
-    }
-    .cliff-line {
-      height: 2px;
-      width: auto;
-      min-height: 0;
-      border-left: none;
-      border-top: 2px dashed var(--accent);
-    }
-    .cliff-pill {
-      writing-mode: horizontal-tb;
-      padding: 4px 12px;
-      margin: 0 8px;
-      letter-spacing: 0.02em;
-    }
+    .cliff-grid { grid-template-columns: 1fr; gap: 10px; }
+    .cliff-divider { flex-direction: row; padding: 2px 0; }
+    .cliff-line { height: 2px; width: auto; min-height: 0; border-left: none; border-top: 2px dashed var(--accent); }
+    .cliff-pill { writing-mode: horizontal-tb; padding: 4px 12px; margin: 0 8px; letter-spacing: 0.02em; }
   }
 
-  /* Mobile Breakpoint (<= 640px) */
+  /* Mobile Breakpoint */
   @media (max-width: 640px) {
     body { font-size: 15.5px; line-height: 1.82; }
-    .masthead { padding: 28px 16px 24px; }
+    header.hero { min-height: 440px; height: 62vh; }
+    .hero-content { padding: 24px 16px 24px; }
+    .hero-kicker { font-size: 11px; margin-bottom: 12px; }
+    p.hero-dek { margin-bottom: 16px; }
     .toc-inner { padding: 8px 14px; gap: 6px; }
     .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
-    main { padding: 24px 16px 64px; }
-    section.chapter { margin-bottom: 46px; scroll-margin-top: 56px; }
+    main { padding: 28px 16px 64px; }
+    section.chapter { margin-bottom: 48px; scroll-margin-top: 56px; }
     p { text-align: left; }
-    .chart-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
-    .chart-title { font-size: 15px; }
+    .chart-card, .explorer-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
+    .chart-title { font-size: 15.5px; }
+    .detail-panel { padding: 16px 15px 14px; }
+    .detail-panel h4 { font-size: 17px; }
     .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
     .kpi-box { padding: 10px 11px; }
     .kpi-label { font-size: 12px; }
@@ -688,12 +765,8 @@
     .legend-item { font-size: 12px; padding: 5px 8px; min-height: 32px; }
     footer.report-footer { padding: 18px 16px 68px; }
 
-    /* Transform Fact Table into Mobile Stacked Cards */
     .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
-    table.fact-table, table.fact-table tbody, table.fact-table tr, table.fact-table td {
-      display: block;
-      width: 100%;
-    }
+    table.fact-table, table.fact-table tbody, table.fact-table tr, table.fact-table td { display: block; width: 100%; }
     table.fact-table thead { display: none; }
     table.fact-table tr {
       background: var(--surface);
@@ -704,22 +777,10 @@
       box-shadow: var(--shadow);
     }
     table.fact-table tr:last-child { margin-bottom: 0; }
-    table.fact-table td {
-      padding: 0;
-      border: none;
-      margin-bottom: 8px;
-    }
+    table.fact-table td { padding: 0; border: none; margin-bottom: 8px; }
     table.fact-table td:last-child { margin-bottom: 0; }
-    table.fact-table td.col-claim {
-      font-weight: 700;
-      color: var(--ink);
-      font-size: 14.5px;
-    }
-    table.fact-table td.col-evidence::before {
-      content: "支持材料：";
-      font-weight: 700;
-      color: var(--navy);
-    }
+    table.fact-table td.col-claim { font-weight: 700; color: var(--ink); font-size: 14.5px; }
+    table.fact-table td.col-evidence::before { content: "支持材料："; font-weight: 700; color: var(--navy); }
     table.fact-table td.col-evidence {
       font-size: 13.8px;
       color: var(--ink-soft);
@@ -742,14 +803,20 @@
 </head>
 <body>
 
-<header class="masthead" id="top">
-  <div class="masthead-inner">
-    <div class="kicker"><span class="dot"></span>深度洞察特稿 · 事件编号 2026-W50-01</div>
-    <h1 class="report-title">纽约华人厨师梁杰财遇袭身亡案：一张未登机的机票与四重制度裂缝</h1>
-    <p class="dek">感恩节前夜的布鲁克林 D 线站台，一场起于车厢滋扰的致命围殴击穿了纽约底层移民的通勤防线、超大城市的警力财政、一道写于 1978 年的刑责红线，以及跨太平洋五个彼此拉锯的舆论场。</p>
-    <div class="meta-bar">
-      <span>初版成稿：2026-12-11</span>
-      <span>追踪档案：<a href="#watch-sheet" class="watch-trigger" data-open-watch="true">评分与持续跟踪动态</a></span>
+<!-- WhyNot-style Full-Bleed Hero with Overlaid Headline -->
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/cover_01.jpg" alt="深夜安静的纽约布鲁克林地铁站台，远方站台边缘有一名背对镜头的独行通勤者" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">纽约华人厨师梁杰财遇袭身亡案：一张未登机的机票与四重制度裂缝</h1>
+    <p class="hero-dek">感恩节前夜的布鲁克林（Brooklyn）D 线站台，一场起于车厢滋扰的致命围殴击穿了纽约底层移民的通勤防线、超大城市的警力财政、一道写于 1978 年的刑责红线，以及跨太平洋五个彼此拉锯的身份政治舆论场。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-11</span>
+        
+        <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+      </div>
+      <div class="hero-credit">题图：AI 生成编辑部意象配图 · 非现场实拍</div>
     </div>
   </div>
 </header>
@@ -758,7 +825,7 @@
   <div class="toc-inner">
     <a href="#ch1">一、事实与六则误读</a>
     <a href="#ch2">二、晚九点二十分的 D 线</a>
-    <a href="#ch3">三、五个舆论场关系网</a>
+    <a href="#ch3">三、身份政治交互关系网</a>
     <a href="#ch4">四、风波之后的拉锯</a>
   </div>
 </nav>
@@ -767,55 +834,60 @@
 
   <!-- CHAPTER 1 -->
   <section class="chapter" id="ch1">
-    <div class="chapter-label">Chapter 01</div>
-    <h2 class="chapter-title">还原布鲁克林之夜：事实、立场与六则误读</h2>
-
-    <p>这起惨剧在跨太平洋社交网络发酵不到两周，便迅速卷入美国党争、族裔政治与跨国情绪，衍生出大量法律误读与拼接谣言。对照一手英文报道、布鲁克林检方与家属律师声明及纽约州与联邦成文法，先将校准后的基本脉络与舆论分歧摊开在桌面上。</p>
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">还原布鲁克林之夜：事实、立场与六则误读</h2>
+      <p>这起惨剧在跨太平洋社交网络发酵不到两周，便迅速卷入美国党争、族裔政治与跨国情绪，衍生出大量法律误读与拼接谣言。对照一手英文报道、布鲁克林检方与家属律师公开声明及纽约州与联邦成文法，先将校准后的基本脉络与舆论分歧摊开在桌面上。</p>
+    </div>
 
     <div class="timeline">
       <div class="tl-card">
         <div class="tl-date">2026-11-25 晚约 21:20</div>
-        <p class="tl-text">42 岁广东恩平籍厨师梁杰财下班乘 D 线遭多名青少年滋扰打落帽子，在 Fort Hamilton Parkway 站台遭尾随围殴、倒地后被踩踏头部（早期部分中文报道因时差写作 11 月 24 日深夜）。</p>
+        <p class="tl-text">42 岁广东恩平籍厨师梁杰财（Jacky Jie Cai Liang）下班乘 D 线遭多名青少年滋扰打落帽子，在汉密尔顿堡公园道车站（Fort Hamilton Parkway station）月台遭尾随围殴并踩踏头部（早期部分中文报道因时差写作 11 月 24 日深夜）。</p>
       </div>
       <div class="tl-card">
         <div class="tl-date">2026-12-03 → 12-04</div>
-        <p class="tl-text">原定 12 月 3 日飞回广东探亲的梁杰财，在迈蒙尼德医疗中心开颅抢救并靠维生系统支撑 9 天后，于 12 月 4 日伤重离世。</p>
+        <p class="tl-text">原定 12 月 3 日飞回广东探亲的梁杰财，在迈蒙尼德医疗中心（Maimonides Medical Center）开颅抢救并靠维生系统支撑 9 天后，于 12 月 4 日伤重离世。</p>
       </div>
       <div class="tl-card">
         <div class="tl-date">司法分轨起诉</div>
-        <p class="tl-text">17 岁主犯被大陪审团按成人起诉二级谋杀；案发当日 12 岁男童（有暴力前科）在家庭法院被控二级谋杀；15 岁少女经监控核查降级为轻罪（保释被驳）。</p>
+        <p class="tl-text">17 岁主犯被大陪审团按成人起诉二级谋杀；案发当日 12 岁男童（此前涉多起暴力前科）在家庭法院被控二级谋杀；15 岁少女经监控核查降级为轻罪（保释被驳）。</p>
       </div>
       <div class="tl-card">
         <div class="tl-date">2026-12-05 起</div>
-        <p class="tl-text">约万人跨布鲁克林大桥游行；GoFundMe 善款突破 1,000 万美元；市长致歉并每日增警 100 人，州长扩派国民警卫队，总统批出家属签证，州议员拟推“Jacky's Law”。</p>
+        <p class="tl-text">约万人跨布鲁克林大桥（Brooklyn Bridge）游行；GoFundMe 善款突破 1,000 万美元；市长致歉并每日增警 100 人，州长扩派国民警卫队，总统批出家属签证，州议员拟推“杰基法案”（Jacky's Law）。</p>
       </div>
     </div>
 
-    <h3 class="subhead">舆论场的四重声音</h3>
+    <div class="prose-col">
+      <h3 class="subhead">舆论场的四重声音</h3>
+    </div>
     <div class="stance-grid">
       <div class="stance-card">
         <h4>治安失灵与重惩诉求</h4>
         <div class="who">纽约第一代华人社群、受害者亲属、美国保守派</div>
-        <p>认为外围地铁长期失管、少年司法纵容累犯，呼吁将本案定性为仇恨犯罪、常驻站台警力并收紧青少年重罪量刑。</p>
+        <p>认为外围地铁长期失管、少年司法纵容累犯，呼吁将本案定性为仇恨犯罪（Hate Crime）、常驻站台警力并收紧青少年重罪量刑。</p>
       </div>
       <div class="stance-card">
         <h4>严惩个案，但反对司法改革倒退</h4>
-        <div class="who">AALDEF / AAJC 等老牌亚裔民权组织、1.5/2 代与进步派团体</div>
-        <p>哀悼受害者并支持社区安全，但反对借个案全面推翻 <em>Raise the Age</em>，警惕右翼将悲剧工具化以挑拨亚裔与非裔对立。</p>
+        <div class="who">亚美法律援助处（AALDEF）、亚美公义促进中心（AAJC）、1.5/2 代与进步派团体</div>
+        <p>哀悼受害者并支持社区安全，但反对借个案全面推翻提高刑事责任年龄法案（<em>Raise the Age</em>），警惕右翼将悲剧工具化以挑拨亚裔与非裔对立。</p>
       </div>
       <div class="stance-card">
         <h4>增警稳态、修法审慎</h4>
-        <div class="who">纽约市长 Mamdani、州长 Hochul 及民主党主流建制</div>
+        <div class="who">纽约市长佐赫兰·马姆达尼（Zohran Mamdani）、州长凯西·霍楚尔（Kathy Hochul）及民主党主流建制</div>
         <p>以增警、扩派国民警卫队和协助签证回应街头焦虑，同时避免在州议会背书下调刑责年龄，防止党团内部撕裂。</p>
       </div>
       <div class="stance-card">
         <h4>宏大体制归因与道德审视</h4>
         <div class="who">中国国内社交平台（微博、抖音、小红书）</div>
-        <p>将事件迅速编码为美国城市治理崩坏与“政治正确双标”的象征，同时衍生出针对未发声亚裔名人的“表态审判”。</p>
+        <p>在涉外议程引导与平台流量放大叠加下，事件迅速被编码为美国城市治理崩坏与“政治正确双标”的象征，并衍生出针对亚裔名人的“表态审判”。</p>
       </div>
     </div>
 
-    <h3 class="subhead">六则高频误读与谣言核查</h3>
+    <div class="prose-col">
+      <h3 class="subhead">六则高频误读与谣言核查</h3>
+    </div>
     <div class="table-wrap">
       <table class="fact-table">
         <thead>
@@ -827,34 +899,34 @@
         </thead>
         <tbody>
           <tr>
-            <td class="col-claim" data-label="流传说法">12 岁男童免于成人起诉，是因为 2017 年通过了 <em>Raise the Age</em> 法案。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-err">归因错位</span></td>
-            <td class="col-evidence" data-label="支持材料"><em>Raise the Age</em> 调整的是 16–17 岁管辖起点。纽约州 13 岁方对谋杀负成人刑责的红线写于 1978 年《纽约州刑法》§ 30.00(1)-(2)，与 2017 年修法无关（NY Penal Law）。</td>
+            <td class="col-claim">12 岁男童免于成人起诉，是因为 2017 年通过了提高刑事责任年龄法案（<em>Raise the Age</em>）。</td>
+            <td class="col-verdict"><span class="badge badge-err">归因错位</span></td>
+            <td class="col-evidence"><em>Raise the Age</em> 调整的是 16–17 岁管辖起点。纽约州 13 岁方对谋杀负成人刑责的红线写于 1978 年<a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/30.00" target="_blank" rel="noopener noreferrer">《纽约州刑法》§ 30.00</a>，与 2017 年修法无关。</td>
           </tr>
           <tr>
-            <td class="col-claim" data-label="流传说法">17 岁主犯也会借 <em>Raise the Age</em> 被转回家庭法院轻判。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-err">事实错误</span></td>
-            <td class="col-evidence" data-label="支持材料">纽约州 CPL § 722.23(1)(a) 明确将非毒品 Class A 重罪（含二级谋杀）排除在移送之外，CPL § 720.10(2)(a) 亦排除青年减刑待遇；该嫌犯正按成人受审，面临 15–25 年至终身监禁（Brooklyn DA / NY CPL）。</td>
+            <td class="col-claim">17 岁主犯也会借 <em>Raise the Age</em> 被转回家庭法院轻判。</td>
+            <td class="col-verdict"><span class="badge badge-err">事实错误</span></td>
+            <td class="col-evidence"><a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/722.23" target="_blank" rel="noopener noreferrer">纽约州《刑事诉讼法》CPL § 722.23(1)(a)</a> 明确将非毒品 Class A 重罪（含二级谋杀）排除在移送之外，<a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/720.10" target="_blank" rel="noopener noreferrer">CPL § 720.10(2)(a)</a> 亦排除青年保密减刑待遇；该嫌犯正按成人受审，面临 15–25 年至终身监禁。</td>
           </tr>
           <tr>
-            <td class="col-claim" data-label="流传说法">12 岁男童在家庭法院“最多关 18 个月就会放出来”。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-warn">表述片面</span></td>
-            <td class="col-evidence" data-label="支持材料">12 岁依 FCA § 301.2(8) 不构成指定重罪，初始安置上限确为 18 个月（FCA § 353.3）；但收容机构可逐年申请延期至其 18 周岁（约 5–6 年，FCA § 355.3(6)），满 18 岁后须本人同意方可延至 21 岁，且无成人案底。</td>
+            <td class="col-claim">12 岁男童在家庭法院“最多关 18 个月就会放出来”。</td>
+            <td class="col-verdict"><span class="badge badge-warn">表述片面</span></td>
+            <td class="col-evidence">12 岁依<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/301.2" target="_blank" rel="noopener noreferrer">《家庭法院法》FCA § 301.2(8)</a> 不构成指定重罪（Designated Felony Act），初始安置上限确为 18 个月（<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/353.3" target="_blank" rel="noopener noreferrer">FCA § 353.3</a>）；但收容机构可逐年申请延期至其 18 周岁（约 5–6 年，<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/355.3" target="_blank" rel="noopener noreferrer">FCA § 355.3(6)</a>），满 18 岁后须本人同意方可延至 21 岁，且无成人案底。</td>
           </tr>
           <tr>
-            <td class="col-claim" data-label="流传说法">只要联邦检方介入，就能把 12 岁男童按成人起诉。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-err">于法无据</span></td>
-            <td class="col-evidence" data-label="支持材料">美国《联邦少年犯罪法》（18 U.S.C. § 5032）规定的联邦成人转移最低年龄同样是 13 岁；联邦介入无法突破 12 岁红线。</td>
+            <td class="col-claim">只要联邦检方介入，就能把 12 岁男童按成人起诉。</td>
+            <td class="col-verdict"><span class="badge badge-err">于法无据</span></td>
+            <td class="col-evidence"><a class="ref" href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section5032&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">美国《联邦少年犯罪法》（18 U.S.C. § 5032）</a>规定的联邦成人转移最低年龄同样是 13 岁；联邦介入无法突破 12 岁红线。</td>
           </tr>
           <tr>
-            <td class="col-claim" data-label="流传说法">15 岁少女同样深度参与站台围殴致死，却被司法放纵。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-warn">与核查不符</span></td>
-            <td class="col-evidence" data-label="支持材料">检控机关复核监控确认其主要停留在车厢内、属次要/旁观角色，指控已降级为企图攻击、威胁与逃票等轻罪，保释申请被法官驳回（CBS News / The Guardian）。</td>
+            <td class="col-claim">15 岁少女同样深度参与站台围殴致死，却被司法放纵。</td>
+            <td class="col-verdict"><span class="badge badge-warn">与核查不符</span></td>
+            <td class="col-evidence">检控机关复核监控确认其主要停留在车厢内、属次要或旁观角色，指控已降级为企图攻击、威胁与逃票等轻罪，保释申请被法官驳回。</td>
           </tr>
           <tr>
-            <td class="col-claim" data-label="流传说法">网传“涉案嫌犯家属出面哭诉狡辩”视频引发公愤。</td>
-            <td class="col-verdict" data-label="核查结论"><span class="badge badge-err">明确谣言</span></td>
-            <td class="col-evidence" data-label="支持材料">澎湃新闻“明查”核实该视频系美国其他旧案画面被恶意嫁接；微博 <code>@围脖侠</code> 已清理一批借此编造谣言与煽动极端种族对立的账号。</td>
+            <td class="col-claim">网传“涉案嫌犯家属出面哭诉狡辩”视频引发公愤。</td>
+            <td class="col-verdict"><span class="badge badge-err">明确谣言</span></td>
+            <td class="col-evidence">澎湃新闻“明查”核实该视频系美国其他旧案画面被恶意嫁接；微博 <code>@围脖侠</code> 已清理一批借此编造谣言与煽动极端种族对立的账号。</td>
           </tr>
         </tbody>
       </table>
@@ -863,14 +935,16 @@
 
   <!-- CHAPTER 2 -->
   <section class="chapter" id="ch2">
-    <div class="chapter-label">Chapter 02</div>
-    <h2 class="chapter-title">晚九点二十分的 D 线地铁：底层安全税与制度裂缝</h2>
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">晚九点二十分的 D 线地铁：底层安全税与制度裂缝</h2>
 
-    <h3 class="subhead">一张未曾登机的机票，和一道写死在工资表里的算术题</h3>
-    <p>11 月 25 日晚上走出布鲁克林那家粤菜馆后厨时，42 岁的梁杰财离回家的日子只剩八天。他已经买好了 12 月 3 日飞回广东恩平的机票。2022 年赴美打工以来的四年里，这个寡言的烧腊厨师把生活压缩成一条笔直的线：每天在油烟里站满逾 11 个小时，曾和退伍军人表弟吴吉明在八大道推小餐车卖肠粉，一边攒钱盼着盘下自己的小店，一边往太平洋彼岸汇款，撑起 75 岁母亲、患病妻子和 11 岁儿子的生计。</p>
-    <p>他深夜九点二十分出现在地铁 D 线上，并不是偶然的个人选择，而是一道写死在纽约工资与房租里的算术题。纽约餐饮后厨的薪资远落后于布鲁克林的基本生活工资线，为了挤出跨国汇款，底层新移民只能靠拉长工时、接晚市班次换取收入，同时退居房租只有曼哈顿一半的日落公园与本森赫斯特外围合租房。对他们而言，公共安全在不知不觉中变成了一种累退税：能远程办公或打车的中产可以用金钱买断夜间风险，而哪怕只在下班单程改乘网约车，也会瞬间吞噬底层厨师近四分之一的税前月薪。</p>
+      <h3 class="subhead">一张未曾登机的机票，和一道写死在工资表里的算术题</h3>
+      <p>11 月 25 日晚上走出布鲁克林那家粤菜馆后厨时，42 岁的梁杰财离回家的日子只剩八天。他已经买好了 12 月 3 日飞回广东恩平的机票。2022 年赴美打工以来的四年里，这个寡言的烧腊厨师把生活压缩成一条笔直的线：每天在油烟里站满逾 11 个小时，曾和美国陆军退伍军人表弟吴吉明（Jiming "Jimmy" Wu）在布鲁克林八大道推小餐车卖肠粉，一边攒钱盼着盘下自己的小店，一边往太平洋彼岸汇款，撑起 75 岁母亲、患病妻子和 11 岁儿子的生计（生计背景摘录）。</p>
+      <p>他深夜九点二十分出现在地铁 D 线上，并不是偶然的个人选择，而是一道写死在纽约工资与房租里的算术题。纽约餐饮后厨的薪资远落后于布鲁克林的基本生活工资线，为了挤出跨国汇款，底层新移民只能靠拉长工时、接晚市班次换取收入，同时退居房租只有曼哈顿（Manhattan）一半的日落公园（Sunset Park）与本森赫斯特（Bensonhurst）外围合租房。对他们而言，公共安全在不知不觉中变成了一种累退税：能远程办公或打车的中产可以用金钱买断夜间风险，而哪怕只在下班单程改乘网约车，也会瞬间吞噬底层厨师近四分之一的税前月薪。</p>
+    </div>
 
-    <!-- CHART 1: Mobile-first Dual Responsive Bar Panels -->
+    <!-- CHART 1 -->
     <div class="chart-card">
       <div class="chart-header">
         <h4 class="chart-title">图表 1｜纽约餐馆厨师的“时空锁定”：薪资基准与月度居住/安全通勤成本</h4>
@@ -886,14 +960,14 @@
             <div class="bar-track"><div class="bar-fill" style="width:52%;background:#94A3B8;"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">纽约餐馆厨师平均时薪（BLS）</span><span class="bar-val" style="color:#1E3A5F;">20.41 美元</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:63%;background:#1E3A5F;"></div></div>
+            <div class="bar-meta"><span class="bar-label">纽约餐馆厨师平均时薪（BLS）</span><span class="bar-val" style="color:#1B365D;">20.41 美元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:63%;background:#1B365D;"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">布鲁克林单身生活工资基准（MIT）</span><span class="bar-val" style="color:#9F1239;">27.00–32.48 美元</span></div>
+            <div class="bar-meta"><span class="bar-label">布鲁克林单身生活工资基准（MIT）</span><span class="bar-val" style="color:#C8322B;">27.00–32.48 美元</span></div>
             <div class="bar-track">
-              <div class="bar-fill range-bg" style="width:100%;background:#9F1239;"></div>
-              <div class="bar-fill" style="width:83%;background:#9F1239;"></div>
+              <div class="bar-fill range-bg" style="width:100%;background:#C8322B;"></div>
+              <div class="bar-fill" style="width:83%;background:#C8322B;"></div>
             </div>
           </div>
           <p class="bar-note">厨师均薪低于单身生活工资 24%–37%，被迫以“11 小时晚班 + 外围合租”维持跨国汇款。</p>
@@ -902,7 +976,7 @@
         <div class="panel-box">
           <div class="panel-heading">B. 月支出占厨师税前月薪（3,538 美元）比例</div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">MTA 地铁（OMNY 140–152 美元/月）</span><span class="bar-val" style="color:#0F766E;">4.0%–4.3%</span></div>
+            <div class="bar-meta"><span class="bar-label">大都会运输署（MTA）地铁（OMNY 140–152 美元/月）</span><span class="bar-val" style="color:#0F766E;">4.0%–4.3%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:6%;background:#0F766E;"></div></div>
           </div>
           <div class="bar-group">
@@ -910,29 +984,31 @@
             <div class="bar-track"><div class="bar-fill" style="width:26%;background:#B45309;"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">布鲁克林日落公园 1 卧（2,300–2,480 美元）</span><span class="bar-val" style="color:#9F1239;">65%–70%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:70%;background:#9F1239;"></div></div>
+            <div class="bar-meta"><span class="bar-label">布鲁克林日落公园 1 卧（2,300–2,480 美元）</span><span class="bar-val" style="color:#C8322B;">65%–70%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:70%;background:#C8322B;"></div></div>
           </div>
           <div class="bar-group">
-            <div class="bar-meta"><span class="bar-label">曼哈顿 1 卧中位月租（4,795–4,975 美元）</span><span class="bar-val" style="color:#1C1917;">136%–141%（超全薪）</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#44403C;"></div></div>
+            <div class="bar-meta"><span class="bar-label">曼哈顿 1 卧中位月租（4,795–4,975 美元）</span><span class="bar-val" style="color:#141413;">136%–141%（超全薪）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#3D3B37;"></div></div>
           </div>
-          <p class="bar-note">单程网约车按 NYC TLC 常见 25–35 美元区间、月 22–26 个晚班估算。</p>
+          <p class="bar-note">单程网约车按纽约出租车与豪华轿车委员会（NYC TLC）常见 25–35 美元区间、月 22–26 个晚班估算。</p>
         </div>
       </div>
 
       <div class="chart-source">
-        <strong>数据出处：</strong>美国劳工统计局 BLS OEWS（SOC 35-2014，New York-Newark-Jersey City）；MIT Living Wage Calculator（Kings County/Brooklyn）；MTA 2026 年 1 月生效 OMNY 费率（单程 3 美元、周封顶 35 美元）；NYC TLC 费率区间及 2025–2026 租赁市场面板。
+        <strong>数据出处：</strong><a class="ref" href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">美国劳工统计局 BLS OEWS</a>（SOC 35-2014）；<a class="ref" href="https://livingwage.mit.edu/counties/36047" target="_blank" rel="noopener noreferrer">MIT Living Wage Calculator</a>（Kings County）；<a class="ref" href="https://www.mta.info/" target="_blank" rel="noopener noreferrer">MTA 2026 年 1 月生效 OMNY 费率</a>；2025–2026 租赁市场面板（详见本地数据摘录）。
       </div>
     </div>
 
-    <p>亚裔美国人联合会（AAF）的统计早已打破“亚裔皆中产”的幻象：纽约华裔占全部贫困与近贫困亚裔人口近半，逾 55% 存在英语能力有限（LEP）障碍。社会学家周敏指出的“飞地经济”用方言网络托住了新移民的第一口饭，却也将其锁在夜班通勤槽里。2024 年亚裔美国人基金会（TAAF）调查显示，41% 的纽约亚裔正在刻意回避地铁，但底层劳工无处可避；甚至在车厢突发挑衅时，语言隔阂也在瞬间收窄了梁杰财喝止或求助的空间，迫使他按新移民最熟悉的本能低头避让、提前下车，却没能走出那座站台。</p>
+    <div class="prose-col">
+      <p><a class="ref" href="https://www.aafederation.org/" target="_blank" rel="noopener noreferrer">亚裔美国人联合会（AAF, Asian American Federation）</a>的统计早已打破“亚裔皆中产”的幻象：纽约华裔占全部贫困与近贫困亚裔人口近半，逾 55% 存在英语能力有限（LEP, Limited English Proficiency）障碍。社会学家周敏（Min Zhou）指出的“民族飞地经济（Ethnic Enclave Economy）”用方言网络托住了新移民的第一口饭，却也将其锁在夜班通勤槽里。2024 年<a class="ref" href="https://www.taaf.org/" target="_blank" rel="noopener noreferrer">亚裔美国人基金会（TAAF, The Asian American Foundation）</a>的纽约安全调查显示，41% 的纽约亚裔正在刻意回避地铁，但底层劳工无处可避；甚至在车厢突发挑衅时，语言隔阂也在瞬间收窄了梁杰财喝止或求助的空间，迫使他按新移民最熟悉的本能低头避让、提前下车，却没能走出那座站台。</p>
 
-    <h3 class="subhead">四百七十二座车站、一道 1978 年的红线与说不出口的“仇恨”</h3>
-    <p>案发的汉密尔顿堡公园道车站，正好嵌在布鲁克林南区最敏感的社区拼贴带上：西北是粤语、福州话与西语交织的日落公园工薪区（拉丁裔约四成、亚裔近四分之一），东北几步之遥则是正统犹太教聚居的自治市公园。过去八年里，这里的华人居民先后为保卫特殊高中入学考试（SHSAT）和抵制社区庇护所选址走上街头，心里早早蓄起了一池“纳税却未获保护”的怨怼。</p>
-    <p>站台的空旷背后则是冰冷的公共财政账。纽约地铁坐拥全球最多的 472 座车站且全年 24 小时运行，但 NYPD 交通局常规警力长期仅约 2,500 人——折算三班倒与轮休，任意时刻平均每座车站不足 1.5 名在岗警员，且高度集中于曼哈顿核心枢纽。面对庞大的客流缺口与逃票漏损，市政当局习惯用 1.5 倍超时加班费做应急式增警；一旦专项补贴到期或风头过去，外围站台便再度陷入无人驻守的真空。</p>
+      <h3 class="subhead">四百七十二座车站、一道 1978 年的红线与说不出口的“仇恨”</h3>
+      <p>案发的汉密尔顿堡公园道车站，正好嵌在布鲁克林南区最敏感的社区拼贴带上：西北是粤语、福州话与西语交织的日落公园工薪区（拉丁裔约四成、亚裔近四分之一），东北几步之遥则是正统犹太教聚居的自治市公园（Borough Park）。过去八年里，这里的华人居民先后为保卫特殊高中入学考试（SHSAT）和抵制社区庇护所选址走上街头，心里早早蓄起了一池“纳税却未获保护”的怨怼。</p>
+      <p>站台的空旷背后则是冰冷的公共财政账。纽约地铁坐拥全球最多的 472 座车站且全年 24 小时运行，但纽约市警局（NYPD）交通局常规警力长期仅约 2,500 人——折算三班倒与轮休，任意时刻平均每座车站不足 1.5 名在岗警员，且高度集中于曼哈顿核心枢纽。面对庞大的客流缺口与逃票漏损，市政当局习惯用 1.5 倍超时加班费做应急式增警；一旦专项补贴到期或风头过去，外围站台便再度陷入无人驻守的真空。</p>
+    </div>
 
-    <!-- CHART 2: Mobile-friendly KPI + Responsive Deterrence Bars -->
+    <!-- CHART 2 -->
     <div class="chart-card">
       <div class="chart-header">
         <h4 class="chart-title">图表 2｜纽约地铁治安的“三重剪刀差”：财政警力、体感落差与威慑弹性</h4>
@@ -947,7 +1023,7 @@
         </div>
         <div class="kpi-box">
           <div class="kpi-num alert">9.6 亿美元</div>
-          <div class="kpi-label">NYPD FY 2025 全市加班费峰值（FY 2026 估 8.9 亿），高成本难持续</div>
+          <div class="kpi-label">NYPD 2025 财年全市加班费峰值（2026 财年估 8.9 亿），高成本难持续</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-num">5–7 亿美元/年</div>
@@ -970,13 +1046,15 @@
       </div>
 
       <div class="chart-source">
-        <strong>数据出处：</strong>MTA 2026 预算与 <em>Customers Count</em>（2026 春）；NYC Comptroller / CBC 年度 NYPD 加班费报告（FY 2025–2026）；NYPD/州府 2025 年地铁重大犯罪率（1.65 起/百万乘次）；TAAF <em>NYC Safety Study</em>（2024，N = 1,000）；Lee &amp; McCrary (2017, <em>Advances in Econometrics</em>)；Chalfin &amp; McCrary (2018, <em>REStat</em>)；CDC 少年转成人审理系统综述（暴力再犯率平均上升约 34%）。
+        <strong>数据出处：</strong><a class="ref" href="https://www.mta.info/" target="_blank" rel="noopener noreferrer">MTA 2026 预算与 <em>Customers Count</em>（2026 春）</a>；<a class="ref" href="https://comptroller.nyc.gov/" target="_blank" rel="noopener noreferrer">纽约市审计长办公室（NYC Comptroller）</a>与<a class="ref" href="https://cbcny.org/" target="_blank" rel="noopener noreferrer">公民预算委员会（CBC）</a>NYPD 加班费报告；NYPD/州府 2025 年地铁重大犯罪率（1.65 起/百万乘次）；<a class="ref" href="https://www.taaf.org/" target="_blank" rel="noopener noreferrer">TAAF <em>NYC Safety Study</em></a>（2024，N = 1,000）；Lee &amp; McCrary (2017, <em>Advances in Econometrics</em>)；Chalfin &amp; McCrary (2018, <em>REStat</em>)；美国疾控中心（CDC）少年转成人审理系统综述（暴力再犯率平均上升约 34%）。
       </div>
     </div>
 
-    <p>如果说站台真空点燃了恐惧，随之而来的司法分流则精准刺痛了朴素正义感。因踩踏受害者头部的男孩案发当日差几周才满 13 岁，纽约成文法将其绝对挡在成人法院之外。公众愤怒地指向 2017 年的 <em>Raise the Age</em>，但法律史的真相却指向 1978 年写定的刑责红线——甚至连联邦法律也将成人起诉下限划在 13 岁。这背后交织着现代司法最棘手的两难：犯罪学实证反复提醒，笼统把未成年人送入成人监狱会推高暴力再犯率，且重刑对一般少年的事前威慑极弱；可当一名 12 岁少年半年内接连卷入校内伤人、袭击流浪者乃至站台致死时，严密保密的家庭法院档案与低烈度干预，又实实在在暴露出对极端暴力累犯的“隔离失能”。</p>
+    <div class="prose-col">
+      <p>如果说站台真空点燃了恐惧，随之而来的司法分流则精准刺痛了朴素正义感。因踩踏受害者头部的男孩案发当日差几周才满 13 岁，纽约成文法将其绝对挡在成人法院之外。公众愤怒地指向 2017 年的 <em>Raise the Age</em>，但法律史的真相却指向 1978 年写定的<a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/30.00" target="_blank" rel="noopener noreferrer">刑责红线</a>——甚至连<a class="ref" href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section5032&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">联邦法律</a>也将成人起诉下限划在 13 岁。这背后交织着现代司法最棘手的两难：犯罪学实证反复提醒，笼统把未成年人送入成人监狱会推高暴力再犯率，且重刑对一般少年的事前威慑极弱；可当一名 12 岁少年半年内接连卷入校内伤人、袭击流浪者乃至站台致死时，严密保密的家庭法院档案与低烈度干预，又实实在在暴露出对极端暴力累犯的“隔离失能（Incapacitation Failure）”。</p>
+    </div>
 
-    <!-- CHART 3: Responsive Age Cliff Ladder -->
+    <!-- CHART 3 -->
     <div class="chart-card">
       <div class="chart-header">
         <h4 class="chart-title">图表 3｜几周之差划出的“年龄悬崖”：纽约州与联邦青少年谋杀罪管辖阶梯</h4>
@@ -1003,13 +1081,13 @@
           <div class="cliff-line"></div>
         </div>
         <div class="cliff-card jo">
-          <div class="age">13–15 岁（JO）</div>
+          <div class="age">13–15 岁（少年重罪犯 JO）</div>
           <div class="track">最高法院成人起诉</div>
           <div>13 岁二级谋杀 5–9 年至终身；移送家庭法院可判 3–5 年限制安置</div>
           <div class="law">Penal Law § 70.05 / FCA § 353.5</div>
         </div>
         <div class="cliff-card ao">
-          <div class="age">16–17 岁（本案主犯）</div>
+          <div class="age">16–17 岁（青少年罪犯 AO）</div>
           <div class="track">排除移送 · 成人审判</div>
           <div>15–25 年至终身监禁；无青年保密减刑资格</div>
           <div class="law">CPL § 722.23(1)(a) &amp; § 720.10</div>
@@ -1017,28 +1095,32 @@
       </div>
 
       <div class="chart-source">
-        <strong>支持材料：</strong>New York Penal Law § 30.00、§ 70.05、§ 125.25；NY CPL § 720.10、§ 722.23；NY Family Court Act § 301.2、§ 353.3、§ 353.5、§ 355.3(6)；Federal Juvenile Delinquency Act 18 U.S.C. § 5032；<em>Miller v. Alabama</em>, 567 U.S. 460 (2012)。
+        <strong>支持材料：</strong><a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/30.00" target="_blank" rel="noopener noreferrer">NY Penal Law § 30.00</a> / § 70.05 / § 125.25；<a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/722.23" target="_blank" rel="noopener noreferrer">NY CPL § 722.23</a> / <a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/720.10" target="_blank" rel="noopener noreferrer">§ 720.10</a>；<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/301.2" target="_blank" rel="noopener noreferrer">NY FCA § 301.2</a> / <a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/355.3" target="_blank" rel="noopener noreferrer">§ 355.3(6)</a>；<a class="ref" href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section5032&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">18 U.S.C. § 5032</a>；<a class="ref" href="https://supreme.justia.com/cases/federal/us/567/460/" target="_blank" rel="noopener noreferrer"><em>Miller v. Alabama</em>, 567 U.S. 460 (2012)</a>。
       </div>
     </div>
 
-    <p>同样的错位也横亘在“仇恨犯罪”认定之间。游行人群高呼 “Asian Lives Matter”，渴望的不仅是加刑，更是国家司法对亚裔日常脆弱性的正式承认；然而《纽约州刑法》§ 485.05 要求超越合理怀疑地证明偏见构成行凶的“全部或实质部分”，面对缺乏种族辱骂言辞的“沉默暴力”，检方与家属律师目前均确认尚无直接证据。政治学者克莱尔·金（Claire Jean Kim, 1999）提出的“种族三角定位”再次显影：亚裔在劳动中被称颂为勤劳温和的模范少数族裔，遭遇暴力时却屡屡难入主流民权与法定仇恨叙事。</p>
+    <div class="prose-col">
+      <p>同样的错位也横亘在“仇恨犯罪”认定之间。游行人群高呼 “Asian Lives Matter”，渴望的不仅是加刑，更是国家司法对亚裔日常脆弱性的正式承认；然而<a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/485.05" target="_blank" rel="noopener noreferrer">《纽约州刑法》§ 485.05</a> 要求超越合理怀疑地证明偏见构成行凶的“全部或实质部分（in whole or in substantial part）”，面对缺乏种族辱骂言辞的“沉默暴力”，布鲁克林地区检察官埃里克·冈萨雷斯（Eric Gonzalez）与家属律师均确认目前尚无直接证据。</p>
 
-    <h3 class="subhead">站台上的十秒、跨过太平洋的恐惧，与一千万美元的边界</h3>
-    <p>尽管官方数据指向每百万乘次 1.65 起重大犯罪的“统计学安全”，但袭击类案件高于 2020 年前基线，加上站内可见失序，使近半数乘客对候车心怀戒备。当监控与路人拍摄的暴力影像在短视频平台循环播放，媒体诱发急性应激（Holman et al., 2014）与替代性族裔创伤（Chae et al., 2021）迅速击穿了日常心理防线。餐饮从业者 Jeffrey Salas 对镜头直言 <em>“I no longer feel safe”</em>，八大道与曼哈顿夜班华工陆续出现换班、辞工与结伴通勤——恐惧已经真实地压缩了普通人的生活半径。</p>
-    <p>至于车厢挑衅为何会在几分钟内失控为致命群殴，Steinberg（2008）与 Chein 等人（2011）的神经科学实验表明，同伴在场会特异性激活青少年的奖赏中枢、令冒险行为翻倍，小群体内的责任扩散与强势规范（SIDE 模型，Postmes &amp; Spears, 1998）进一步充当了暴力放大器。但必须恪守边界：在无任何临床评估公开前，绝不可对涉案未成年人作臆测性精神诊断；且 12 岁男童的暴力前科亦说明，单靠“普遍青春期冲动”不足以覆盖长期反社会轨迹。</p>
-    <p>悲剧最终在物质世界凝聚成一个破纪录的数字：GoFundMe 上超过 1,000 万美元、由十三四万名捐赠者汇成的善款，几乎与美国交通部测算的统计生命价值基准（1,370 万至 1,420 万美元）比肩。它托住了梁家老小余生的生计，却正如 Kenworthy 与 Igra 关于众筹不平等的研究所警示的——千万美元是跨国媒体超级聚焦下的极端尾部特例，既买不回消逝的生命，也替代不了纽约其余 6.8 万名餐饮厨师今晚独自走入地铁站台时亟需的公共品供给。</p>
+      <h3 class="subhead">站台上的十秒、跨过太平洋的恐惧，与一千万美元的边界</h3>
+      <p>尽管官方数据指向每百万乘次 1.65 起重大犯罪的“统计学安全”，但袭击类案件高于 2020 年前基线，加上站内可见失序，使近半数乘客对候车心怀戒备。当监控与路人拍摄的暴力影像在短视频平台循环播放，<a class="ref" href="https://doi.org/10.1073/pnas.1316265110" target="_blank" rel="noopener noreferrer">媒体诱发急性应激（Holman et al., 2014）</a>与<a class="ref" href="https://doi.org/10.1177/00333549211018675" target="_blank" rel="noopener noreferrer">替代性族裔创伤（Vicarious Trauma，Chae et al., 2021）</a>在可得性启发（Availability Heuristic）与概率忽视（Probability Neglect）作用下迅速击穿日常心理防线。<a class="ref" href="sources/20261211_psy_公众情绪与媒体采访样本.md">餐饮从业者 Jeffrey Salas 对镜头直言 <em>“I no longer feel safe”</em>，八大道与曼哈顿夜班华工陆续出现换班、辞工与结伴通勤</a>——恐惧已经真实地压缩了普通人的生活半径。</p>
+      <p>至于车厢挑衅为何会在几分钟内失控为致命群殴，<a class="ref" href="https://doi.org/10.1016/j.dr.2007.08.002" target="_blank" rel="noopener noreferrer">Steinberg（2008）</a>与 <a class="ref" href="https://doi.org/10.1111/j.1467-7687.2010.01035.x" target="_blank" rel="noopener noreferrer">Chein 等人（2011）</a>的脑成像实验表明，同伴在场会特异性激活青少年的奖赏中枢、令冒险行为翻倍，小群体内的责任扩散与强势规范（<a class="ref" href="https://doi.org/10.1037/0033-2909.123.3.238" target="_blank" rel="noopener noreferrer">去个性化社会认同模型 SIDE，Postmes &amp; Spears, 1998</a>）进一步充当了暴力放大器。但必须恪守边界：在无任何临床评估公开前，绝不可对涉案未成年人作臆测性精神诊断；且 12 岁男童的暴力前科亦说明，单靠“普遍青春期冲动”不足以覆盖长期反社会轨迹。</p>
+      <p>悲剧最终在物质世界凝聚成一个破纪录的数字：GoFundMe 上超过 1,000 万美元、由十三四万名捐赠者汇成的善款，几乎与<a class="ref" href="https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-on-valuation-of-a-statistical-life-in-economic-analysis" target="_blank" rel="noopener noreferrer">美国交通部（USDOT）测算的统计生命价值（VSL, 1,370 万至 1,420 万美元）</a>比肩。它托住了梁家老小余生的生计，却正如 Kenworthy 与 Igra 关于众筹不平等的研究所警示的——千万美元是跨国媒体超级聚焦下的极端尾部特例，既买不回消逝的生命，也替代不了纽约其余 6.8 万名餐饮厨师今晚独自走入地铁站台时亟需的公共品供给。</p>
+    </div>
   </section>
 
-  <!-- CHAPTER 3 -->
+  <!-- CHAPTER 3: ALL DEEP IDENTITY-POLITICS DYNAMICS INTEGRATED INTO THE INTERACTIVE EXPLORER -->
   <section class="chapter" id="ch3">
-    <div class="chapter-label">Chapter 03</div>
-    <h2 class="chapter-title">五个舆论场与一张紧绷的关系网</h2>
-    <p>将社会情绪作为客观社会事实回收，会发现这场风暴远非简单的“支持与反对”两分。围绕梁杰财案，五个核心群体各自带着截然不同的现实处境入场，彼此之间交织出同盟、貌合神离、代际断层、平行错位与公开拉锯五种张力。轻触或点击下方关系图中的任意<strong>群体节点</strong>、<strong>关系连线</strong>或下方卡片，即可检视情绪事实与博弈实质。</p>
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03 · 交互式群体关系解剖</div>
+      <h2 class="chapter-title">身份政治的暗流：五个舆论场与一张紧绷的关系网</h2>
+      <p>如果只把梁杰财案看作一桩孤立的地铁凶案，便很难理解它为何能在七天内同时撬动美国总统、纽约市长、州议会两党、老牌亚裔民权组织以及大洋彼岸的中文舆论场。真正值得深挖的，不是单个群体的口号，而是<strong>身份政治群体两两之间的真实张力</strong>——谁与谁紧密耦合、谁与谁貌合神离、谁在同一张面孔下活成两个平行宇宙，以及跨太平洋舆论背后国家议程、商业算法与群体心理如何交织。点击下方交互图中的<strong>任意连线、节点或底部关系卡片</strong>（也可使用面板内的上/下一条翻阅），深入查看每一组关系的完整剖析。</p>
+    </div>
 
-    <div class="chart-card">
+    <div class="explorer-card">
       <div class="chart-header">
-        <h4 class="chart-title">图表 4｜舆论参与方与群体间张力关系图谱（支持触控检视）</h4>
-        <span class="chart-tag">社会情绪与群体博弈</span>
+        <h4 class="chart-title">图表 4｜身份政治群体间张力关系交互解剖图</h4>
+        <span class="chart-tag">7 组核心关系 · 6 个参与方</span>
       </div>
 
       <div class="legend-row" id="legendRow">
@@ -1047,25 +1129,25 @@
         <span class="legend-item" data-filter="tactical"><span class="legend-line" style="border-color:#B45309;border-top-style:dashed;"></span>貌合神离</span>
         <span class="legend-item" data-filter="rift"><span class="legend-line" style="border-color:#6D28D9;border-top-style:dotted;"></span>内部张力</span>
         <span class="legend-item" data-filter="decouple"><span class="legend-line" style="border-color:#64748B;border-top-style:dashed;"></span>平行错位</span>
-        <span class="legend-item" data-filter="conflict"><span class="legend-line" style="border-color:#9F1239;"></span>公开博弈</span>
+        <span class="legend-item" data-filter="conflict"><span class="legend-line" style="border-color:#C8322B;"></span>公开博弈</span>
       </div>
 
       <div class="graph-layout">
         <div class="graph-stage">
-          <svg viewBox="0 0 540 390" id="tensionSvg" role="img" aria-label="五个舆论群体之间的张力关系网络图">
+          <svg viewBox="0 0 540 390" id="tensionSvg" role="img" aria-label="五个舆论群体之间的张力关系交互网络图">
             <g class="svg-edge" data-id="e_g1_g6" data-kind="ally">
               <path d="M 260 146 L 136 74" fill="none" stroke="#0F766E" stroke-width="3.2"/>
-              <rect x="160" y="96" width="76" height="22" rx="11" fill="#F0FDFA" stroke="#0F766E"/>
+              <rect x="160" y="96" width="76" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E"/>
               <text x="198" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">紧密同盟</text>
             </g>
-            <g class="svg-edge" data-id="e_g1_g3" data-kind="tactical">
+            <g class="svg-edge selected" data-id="e_g1_g3" data-kind="tactical">
               <path d="M 308 146 L 424 76" fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="6,4"/>
-              <rect x="330" y="96" width="76" height="22" rx="11" fill="#FFFBEB" stroke="#B45309"/>
+              <rect x="330" y="96" width="76" height="22" rx="11" fill="#FEF8EC" stroke="#B45309"/>
               <text x="368" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">貌合神离</text>
             </g>
             <g class="svg-edge" data-id="e_g1_g2" data-kind="rift">
               <path d="M 256 202 L 132 310" fill="none" stroke="#6D28D9" stroke-width="3" stroke-dasharray="2,4"/>
-              <rect x="150" y="244" width="76" height="22" rx="11" fill="#F5F3FF" stroke="#6D28D9"/>
+              <rect x="150" y="244" width="76" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9"/>
               <text x="188" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6D28D9">内部张力</text>
             </g>
             <g class="svg-edge" data-id="e_g1_g5" data-kind="decouple">
@@ -1074,277 +1156,368 @@
               <text x="167" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">平行错位</text>
             </g>
             <g class="svg-edge" data-id="e_g1_g4" data-kind="conflict">
-              <path d="M 312 202 L 422 310" fill="none" stroke="#9F1239" stroke-width="3"/>
-              <rect x="334" y="244" width="76" height="22" rx="11" fill="#FFF1F2" stroke="#9F1239"/>
-              <text x="372" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9F1239">公开博弈</text>
+              <path d="M 312 202 L 422 310" fill="none" stroke="#C8322B" stroke-width="3"/>
+              <rect x="334" y="244" width="76" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B"/>
+              <text x="372" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8322B">公开博弈</text>
             </g>
             <g class="svg-edge" data-id="e_g3_g4" data-kind="conflict">
-              <path d="M 462 76 L 462 310" fill="none" stroke="#9F1239" stroke-width="2.6"/>
-              <rect x="425" y="182" width="74" height="22" rx="11" fill="#FFF1F2" stroke="#9F1239"/>
-              <text x="462" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9F1239">党争对垒</text>
+              <path d="M 462 76 L 462 310" fill="none" stroke="#C8322B" stroke-width="2.6"/>
+              <rect x="425" y="182" width="74" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B"/>
+              <text x="462" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8322B">党争对垒</text>
             </g>
             <g class="svg-edge" data-id="e_g2_g3" data-kind="conflict">
-              <path d="M 194 334 Q 332 302 426 76" fill="none" stroke="#9F1239" stroke-width="2" stroke-opacity="0.65"/>
-              <rect x="248" y="294" width="76" height="22" rx="11" fill="#FFF1F2" stroke="#9F1239"/>
-              <text x="286" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9F1239">价值敌对</text>
+              <path d="M 194 334 Q 332 302 426 76" fill="none" stroke="#C8322B" stroke-width="2" stroke-opacity="0.7"/>
+              <rect x="248" y="294" width="76" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B"/>
+              <text x="286" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8322B">价值敌对</text>
             </g>
 
             <g class="svg-node" data-id="n_g1">
-              <rect x="216" y="146" width="136" height="56" rx="10" fill="#1E3A5F" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="216" y="146" width="136" height="56" rx="8" fill="#1B365D" stroke="#0F172A" stroke-width="1.5"/>
               <text x="284" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">G1 纽约第一代华人</text>
               <text x="284" y="188" text-anchor="middle" font-size="10.5" fill="#CBD5E1">工薪社群 · 恐惧与愤怒</text>
             </g>
             <g class="svg-node" data-id="n_g6">
-              <rect x="42" y="24" width="144" height="50" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+              <rect x="42" y="24" width="144" height="50" rx="8" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.5"/>
               <text x="114" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">恩平侨团 &amp; 华裔民代</text>
-              <text x="114" y="62" text-anchor="middle" font-size="10.5" fill="#44403C">12 侨团 · 庄文怡等</text>
+              <text x="114" y="62" text-anchor="middle" font-size="10.5" fill="#3D3B37">12 侨团 · 庄文怡等</text>
             </g>
             <g class="svg-node" data-id="n_g3">
-              <rect x="374" y="24" width="154" height="52" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+              <rect x="374" y="24" width="154" height="52" rx="8" fill="#FEF8EC" stroke="#B45309" stroke-width="1.5"/>
               <text x="451" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">G3 美国保守派政界</text>
-              <text x="451" y="62" text-anchor="middle" font-size="10.5" fill="#44403C">Trump · 共和党议员</text>
+              <text x="451" y="62" text-anchor="middle" font-size="10.5" fill="#3D3B37">Trump · 共和党议员</text>
             </g>
             <g class="svg-node" data-id="n_g5">
-              <rect x="8" y="158" width="110" height="56" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+              <rect x="8" y="158" width="110" height="56" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
               <text x="63" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">G5 国内社媒</text>
               <text x="63" y="198" text-anchor="middle" font-size="10.5" fill="#64748B">微博/抖音/小红书</text>
             </g>
             <g class="svg-node" data-id="n_g2">
-              <rect x="36" y="310" width="158" height="54" rx="10" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.5"/>
+              <rect x="36" y="310" width="158" height="54" rx="8" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.5"/>
               <text x="115" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#6D28D9">G2 亚裔民权 &amp; 1.5/2 代</text>
-              <text x="115" y="350" text-anchor="middle" font-size="10.5" fill="#44403C">AALDEF · AAJC · JFREJ</text>
+              <text x="115" y="350" text-anchor="middle" font-size="10.5" fill="#3D3B37">AALDEF · AAJC · JFREJ</text>
             </g>
             <g class="svg-node" data-id="n_g4">
-              <rect x="370" y="310" width="160" height="54" rx="10" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
-              <text x="450" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#9F1239">G4 纽约州/市民主党</text>
-              <text x="450" y="350" text-anchor="middle" font-size="10.5" fill="#44403C">Mamdani · Hochul</text>
+              <rect x="370" y="310" width="160" height="54" rx="8" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.5"/>
+              <text x="450" y="333" text-anchor="middle" font-size="12" font-weight="700" fill="#C8322B">G4 纽约州/市民主党</text>
+              <text x="450" y="350" text-anchor="middle" font-size="10.5" fill="#3D3B37">Mamdani · Hochul</text>
             </g>
           </svg>
         </div>
 
-        <div class="detail-panel" id="detailPanel">
-          <span class="dp-type" style="background:#FFFBEB;color:#B45309;">貌合神离 · 策略性借力</span>
-          <h4>G1（第一代华人社群） × G3（美国保守派政界）</h4>
-          <p>双方在短期内形成了高度可见的利益交汇：特朗普批出家属紧急签证并点名批评青少年轻判，布鲁克林共和党议员顺势拟推“Jacky's Law”，精准回应了第一代华人最迫切的治安愤怒；而布鲁克林与皇后区华裔选民的摇摆右转，也是共和党撬动纽约深蓝版图的关键筹码。</p>
-          <p>但二者的底层目标并不重合：工薪华人要的是 D 线站台每晚看得见的常规警力与社区日常安宁；全国性保守派议程则倾向于将案件编码为打击对手的文化战争弹药，热度退去后能否兑现地方公共服务预算，仍存显著落差。</p>
-          <div class="dp-meta">提示：轻触上方图谱节点、连线或下方关系卡片，可随时切换查看详情。</div>
+        <div class="detail-panel" id="detailPanel" aria-live="polite">
+          <!-- Populated by JS on load -->
         </div>
       </div>
 
-      <div class="rel-cards">
+      <div class="rel-cards-heading">
+        <span>点击切换 7 组群体关系深度剖析</span>
+        <span style="font-weight:400;">也可直接点击上方节点查看单方画像</span>
+      </div>
+      <div class="rel-cards" id="relCards">
         <div class="rel-mini" style="border-left-color:#0F766E;" data-select="e_g1_g6">
           <div class="rm-tag" style="color:#0F766E;">紧密同盟 · 耦合共生</div>
           <div class="rm-title">第一代华人 × 侨团与华裔民代</div>
-          <p class="rm-desc">微信群扩散 + 12 恩平侨团后勤 + 庄文怡领衔，完成较 2016 梁彼得案的三层组织化跃迁。</p>
+          <p class="rm-desc">从 2016 梁彼得案“无组织微信抗议”到三层耦合政治动员。</p>
         </div>
         <div class="rel-mini selected" style="border-left-color:#B45309;" data-select="e_g1_g3">
           <div class="rm-tag" style="color:#B45309;">貌合神离 · 策略借力</div>
           <div class="rm-title">第一代华人 × 美国保守派政界</div>
-          <p class="rm-desc">短期共享强硬治安话语，但“落地社区安全”与“全国文化战争”长期目标错位。</p>
+          <p class="rm-desc">交易型右转背后的现实落差：地方警力诉求 vs 全国文化战争。</p>
         </div>
         <div class="rel-mini" style="border-left-color:#6D28D9;" data-select="e_g1_g2">
           <div class="rm-tag" style="color:#6D28D9;">内部张力 · 代际断层</div>
           <div class="rm-title">第一代华人 × 老牌亚裔民权与二代</div>
-          <p class="rm-desc">同情受害者却身处平行媒介宇宙，严惩自保诉求与防右翼武器化彼此摩擦。</p>
+          <p class="rm-desc">种族三角定位夹缝里，同源面孔下的两个平行舆论宇宙。</p>
         </div>
         <div class="rel-mini" style="border-left-color:#64748B;" data-select="e_g1_g5">
           <div class="rm-tag" style="color:#475569;">平行错位 · 议程脱钩</div>
           <div class="rm-title">美国本地亚裔 × 中国国内社媒</div>
-          <p class="rm-desc">跨国共情带来千万善款，但国内回音室滋生的假视频与“表态审判”和本地务实议程脱钩。</p>
+          <p class="rm-desc">国家涉外议程引导、算法与“黑羊效应”如何重塑跨国叙事。</p>
         </div>
-        <div class="rel-mini" style="border-left-color:#9F1239;" data-select="e_g1_g4">
-          <div class="rm-tag" style="color:#9F1239;">公开博弈 · 制度拉锯</div>
-          <div class="rm-title">严惩抗议压力 × 州/市民主党建制</div>
-          <p class="rm-desc">市政当局以增警、致歉与签证做战术让步，但在刑责年龄红线与党团基本盘上保持僵持。</p>
+        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g1_g4">
+          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 制度拉锯</div>
+          <div class="rm-title">街头抗议压力 × 州/市民主党建制</div>
+          <p class="rm-desc">战术让步（致歉/增警）与制度守线（刑责红线）之间的走钢丝。</p>
+        </div>
+        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g3_g4">
+          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 党争对垒</div>
+          <div class="rm-title">美国保守派 × 纽约民主党执政建制</div>
+          <p class="rm-desc">围绕地铁治安与州级立法权的零和全国化攻防。</p>
+        </div>
+        <div class="rel-mini" style="border-left-color:#C8322B;" data-select="e_g2_g3">
+          <div class="rm-tag" style="color:#C8322B;">公开博弈 · 价值敌对</div>
+          <div class="rm-title">进步派民权团体 × 美国保守派</div>
+          <p class="rm-desc">青少年发育法理/再犯率实证与罪责报应观的正面碰撞。</p>
         </div>
       </div>
 
       <div class="chart-source">
-        <strong>情绪与样本出处：</strong>综合 Documented NY、The Guardian、Time、SCMP、Oxygen、澎湃新闻、端传媒、虎嗅及微博 <code>@围脖侠</code> 2026 年 12 月公开报道与实地采访样本。
+        <strong>支持材料：</strong>综合 Documented NY、The Guardian、Time、SCMP、Oxygen、澎湃新闻、端传媒、虎嗅及微博 <code>@围脖侠</code> 2026 年 12 月公开报道与实地采访样本（详见动员纪实、跨国舆情样本与社区访谈样本）。
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 4 -->
+  <!-- CHAPTER 4: SEAMLESS EDITORIAL CLOSING -->
   <section class="chapter" id="ch4">
-    <div class="chapter-label">Chapter 04</div>
-    <h2 class="chapter-title">风波之后：法条、选票与深夜站台的漫长拉锯</h2>
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · 尾声</div>
+      <h2 class="chapter-title">风波之后：法条、选票与深夜站台的漫长拉锯</h2>
 
-    <h3 class="subhead">奥尔巴尼的修法博弈：回撤大法案难成现实，局部补漏更具窗口</h3>
-    <p>随着 2027 年纽约州议会立法季临近，舆论场上“推翻 <em>Raise the Age</em>”与“把成人谋杀起诉年龄下调至 12 岁”的呼声依然高涨，但从州议会两院的权力格局与法理脉络看，全面回撤大法案的概率仍然偏低。更可能落地的折中方案，是在《家庭法院法》内部做精准补漏：将 12 岁实施二级谋杀等极端致命暴力纳入 FCA § 301.2(8) 的指定重罪范围，允许判处 3 至 5 年安全设施限制性安置，同时在保护一般未成年人隐私与社区安全之间划出例外通道，打通低龄暴力累犯的跨院系预警与强制干预衔接。</p>
-    <div class="premise-box">
-      <div class="p-row"><strong>推断前提：</strong>纽约州参众两院仍由民主党占绝对多数，整体废除 <em>Raise the Age</em> 面临极高党团否决门槛与宪法第八修正案诉讼风险；且本案 17 岁嫌犯已在成人法院受审，削弱了推翻该法案的直接抓手。</div>
-      <div class="p-row"><strong class="bound">边界与反例：</strong>布鲁克林南区与皇后区华裔选区近年已显露明显的治安议题右转趋势。若 2027 年立法季前纽约公共交通再度爆发低龄累犯致死案，温和派民主党议员与州长的选举压力可能迫使修法幅度超出上述基准预期。</div>
-    </div>
+      <p>当 12 月 5 日跨过布鲁克林大桥（Brooklyn Bridge）的人潮渐渐散去，纪念烛光与募捐页面的数字终究会定格成历史切片。真正决定梁杰财之死能否留下制度回响的，是接下来数月发生在三个静默现场里的漫长拉锯——奥尔巴尼（Albany）的立法委员会、布鲁克林南区的下一次投票箱，以及圣诞假期过后重新归于冷清的 D 线夜班站台。</p>
 
-    <h3 class="subhead">华社政治的成人礼与隐忧：组织化已成常态，需防务实诉求被党争吸干</h3>
-    <p>从 2016 年梁彼得案到 2026 年梁杰财案，纽约华人社群已经完成了从碎片化微信发声向“数字微动员 + 侨团与志愿安全组织 + 亚裔选区民代”三层耦合维权的跃迁，未来市政厅在治安与社区选址上已难以轻视这一票仓的穿透力。但能见度跃升的背面，是议题被两党文化战争劫持的隐忧：一旦 D 线夜间常规巡逻、双语应急报案与高危失管少年干预这些琐碎却救命的基层诉求，被压缩成“支持特朗普式严打”与“捍卫进步派改革”的零和站队，风波退潮后最容易落空的，恰恰是需要长期财政兜底的日常公共服务。</p>
-    <div class="premise-box">
-      <div class="p-row"><strong>推断前提：</strong>基于布鲁克林第 43 亚裔机会选区设立后的选举政治演进、本次三层动员迅速促成市长致歉的事实，以及美国极化语境下地方民生议题屡被全国文化战争吸纳的既有规律。</div>
-      <div class="p-row"><strong class="bound">边界与反例：</strong>当前距离 12 月 5 日游行仅过去一周，这套组织架构在情绪退潮后能否沉淀为常态化的社区监督与跨代际对话机制，尚需一至两个地方选举周期的纵向检验。</div>
-    </div>
+      <p>在奥尔巴尼，关于“彻底推翻 <em>Raise the Age</em>”或“把谋杀成人起诉年龄压低至 12 岁”的口号声量最大，但只要民主党继续牢牢掌控纽约州参众两院、且本案 17 岁主犯已在成人法院受审，全面回撤大法案的政治否决门槛几乎难以逾越。在 2027 年立法季，真正存在跨党派落子空间的，反而是一场低调得多的局部补漏：针对 12 岁极端致命暴力修订<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/301.2" target="_blank" rel="noopener noreferrer">《家庭法院法》FCA § 301.2(8)</a>，将此类个案纳入 3 至 5 年安全设施限制性安置（Restrictive Placement），并在严守少年隐私原则与社区安全之间划出窄口，打通低龄暴力累犯的跨院系预警与强制干预。当然，这一温和基准并非铁板钉钉——若明春立法季前纽约地铁再度爆发涉低龄累犯的恶性致死案，来自布鲁克林南区与皇后区摇摆选区的选举压力，很可能会迫使温和派民主党人打破党团惯性。</p>
 
-    <h3 class="subhead">应急增警与商圈韧性：高成本加班难替代常态供给，商业外溢尚待数据验证</h3>
-    <p>圣诞与新年假期窗口期内，每日增派 100 名地铁警员与扩大国民警卫队驻守 200 余座车站，有望在短期内缓解部分站台焦虑。但从公共财政看，依靠每年近 9 亿至 9.6 亿美元规模的超时加班费和国民警卫队应急填补，无法替代全网 472 座车站的常态编配，也无法迅速走完逾 11 亿美元新式闸机的漫长改造周期。对依赖 D 线客流与晚市堂食的八大道及唐人街商圈而言，若夜间恐惧持续数月，有替代能力的消费群体减少夜间出行不仅会拖累晚市营收，还会因“街道之眼”自然监督密度下降，反过来加剧留存低薪夜班工人的暴露风险。</p>
-    <div class="premise-box">
-      <div class="p-row"><strong>推断前提：</strong>依据纽约市审计长办公室与公民预算委员会（CBC）对 NYPD 加班财政不可持续性的连续评估、MTA 2026 年预算约束及犯罪经济学对常规警力与高成本加班效率差异的实证结论。</div>
-      <div class="p-row"><strong class="bound">边界与反例（数据缺口）：</strong>截至 2026 年 12 月 11 日，纽约市销售税、POS 流水及八大道商户营收抽样均尚无本案专属统计。疫情期（2020–2022）亚裔商圈营收骤降 50%–75% 的历史数字叠加了封控因素，不可机械套用于本次单一治安事件。</div>
+      <p>对纽约华社而言，比单条法案成败更深远的考验，是这套刚刚成型的“微信群 + 地缘侨团 + 亚裔机会选区民代”三层动员机器，能否扛过新闻热度的自然退潮。选民已经证明自己足以迫使市长低头致歉，但正如前文群体关系所揭示的，一旦外围站台常态巡逻、双语应急报案和高危少年早期干预这些琐碎却救命的基层诉求，被两党文化战争吸纳成“挺严打”与“护改革”的零和站队（Issue Co-optation），等到全国镜头移向下一个热点，最先被从市政预算里悄悄划掉的，往往正是那些缺乏政治表演价值、却需要常年真金白银兜底的日常公共服务。</p>
+
+      <p>圣诞与新年假期里，每日增派的 100 名地铁警员和扩至 200 余座车站的国民警卫队，或许能暂时安抚一部分候车人的神经。但靠每年近 9 亿至 9.6 亿美元的高额加班费和临时调兵撑起的安全感终归脆弱，全网 472 座车站的常态编配与逾 11 亿美元新式闸机改造仍需以年计。而对高度依赖 D 线夜班客流与晚市堂食的八大道和唐人街而言，如果恐惧持续数月，有能力打车或绕行的消费者退出夜间街道，随之流失的不只是尚未见于官方统计的晚市营收，更是城市规划学者简·雅各布斯（Jane Jacobs）所称的“街道之眼（Eyes on the Street）”——当站台变得更空，留守在深夜 9 点 20 分车厢里的底层厨师与夜班劳工，反而会更加孤立。</p>
+
+      <details class="audit-drawer">
+        <summary>查看本章三项研判的推断前提、边界与数据缺口</summary>
+        <div class="audit-body">
+          <div class="audit-item">
+            <div class="ai-title">1. 奥尔巴尼修法走向（局部补漏优于全面回撤）</div>
+            <div><strong>推断前提：</strong>纽约州参众两院民主党保持多数席位，整体废除 <em>Raise the Age</em> 面临高党团阻力与宪法第八修正案风险，且 17 岁主犯已在成人法院受审削弱了推翻该法案的直接抓手。</div>
+            <div><strong class="bound">边界与反例：</strong>若 2027 年立法季前纽约公共交通再度发生低龄累犯致死案，温和派民主党议员与州长的连任压力可能推高实际修法烈度。</div>
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">2. 华社三层动员的留存与“议题被劫持”风险</div>
+            <div><strong>推断前提：</strong>基于第 43 亚裔机会选区重划后的选情转向、本次动员促成市长致歉的事实，以及美国极化语境下地方民生诉求易被全国文化战争吸纳的规律。</div>
+            <div><strong class="bound">边界与反例：</strong>距 12 月 5 日游行仅一周，社区组织化监督能否在情绪退潮后固化为跨选举周期的常态机制，尚需纵向观察。</div>
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">3. 应急增警可持续性与八大道商圈夜间外溢</div>
+            <div><strong>推断前提：</strong>依据纽约市审计长办公室与公民预算委员会（CBC）对 NYPD 加班财政不可持续的评估、MTA 2026 预算约束及犯罪经济学实证。</div>
+            <div><strong class="bound">数据缺口与边界：</strong>截至 2026 年 12 月 11 日，纽约市销售税、POS 流水及八大道商户营收尚无本案专属统计；疫情期（2020–2022）亚裔商圈营收骤降 50%–75% 叠加了封控因素，不可机械外推至本次事件。</div>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
 </main>
 
 <footer class="report-footer">
-  <div>事件重要性评分、持续跟踪决策与修订日志：<a href="#watch-sheet" class="watch-trigger" data-open-watch="true">点击查看评分与跟踪动态</a></div>
-  <div><a href="../../index.html">← 返回 What Now 首页</a></div>
+  <div>编辑部说明：本文严格区隔已核查事实、公众情绪记录与带前提的趋势研判，正文中带下划线词句均可点击查阅支持材料。</div>
+  <div>What Now · 深度特稿</div>
 </footer>
 
 <button class="back-top" id="backTop" aria-label="返回顶部" title="返回顶部">↑</button>
 
 <script>
 (function() {
+  const edgeOrder = ["e_g1_g6", "e_g1_g3", "e_g1_g2", "e_g1_g5", "e_g1_g4", "e_g3_g4", "e_g2_g3"];
+
   const details = {
-    n_g1: {
-      badge: "核心参与方 · G1",
-      bg: "#EFF6FF", color: "#1E3A5F",
-      title: "纽约第一代华人/亚裔工薪社群",
-      p1: "可观测情绪：强烈不安全感、愤怒与长期被忽视的相对剥夺感（市议员庄文怡概括为 “scared, angry and fed up”）。游行标语高频出现 “We are Jacky” “He just wanted to go home” “Where is Mamdani?”。",
-      p2: "现实行为样本：12 月 5 日约万人跨布鲁克林大桥游行；部分曼哈顿及八大道夜班华工换班、辞工或结伴通勤、避免眼神接触；GoFundMe 善款突破 1,000 万美元。",
-      meta: "核心诉求：外围站台可见常规警力、严惩低龄暴力累犯、获得市政与司法体系的实质重视。"
-    },
-    n_g6: {
-      badge: "组织枢纽 · 侨团与民代",
-      bg: "#F0FDFA", color: "#0F766E",
-      title: "恩平 12 侨团、志愿巡逻组织与华裔民选代表",
-      p1: "纽约恩平同乡会、美洲恩平联谊会等 12 个侨团迅速联动海内外乡亲对接律所、丧葬与善款；Asian American Cohesion 调度大巴从法拉盛与布鲁克林接送游行居民。",
-      p2: "布鲁克林首位华裔市议员庄文怡（第 43 亚裔机会选区）领衔游行并联动市议长，直接促成市长会见 30 余位亚太裔领袖并公开致歉。",
-      meta: "角色定位：将社区草根愤怒转化为可谈判的体制内议程。"
-    },
-    n_g3: {
-      badge: "政治博弈方 · G3",
-      bg: "#FFFBEB", color: "#B45309",
-      title: "美国保守派政界与右翼舆论场",
-      p1: "总统 Donald Trump 批出梁家紧急签证并公开批评青少年轻判；联邦众议员 Nicole Malliotakis 致信东区联邦检方要求介入；布鲁克林共和党州议员 Stephen Chan 与 Lester Chang 拟推 “Jacky's Law”。",
-      p2: "右翼媒体将此案框定为进步派城市治理破产与主流媒体“种族双标”的典型案例，强化“法律与秩序”选民动员。",
-      meta: "政治意图：巩固纽约亚裔选区的治安右转势头，打击民主党进步派执政威信。"
-    },
-    n_g2: {
-      badge: "内部对照方 · G2",
-      bg: "#F5F3FF", color: "#6D28D9",
-      title: "老牌亚裔民权组织、1.5/2 代与少年司法团体",
-      p1: "AALDEF、AAJC 等亚裔民权组织与 JFREJ 等进步派团体在哀悼受害者的同时，公开呼吁警惕右翼将悲剧武器化以制造亚裔—非裔对立或一刀切回撤刑事司法改革。",
-      p2: "强调 CDC 再犯率研究与青少年发育法理，主张投向高危少年早期干预、心理支持与社区暴力预防。",
-      meta: "话语坐标：嵌入英文主流交叉性民权框架，与第一代中文微信圈存在显著代际差异。"
-    },
-    n_g4: {
-      badge: "行政建制方 · G4",
-      bg: "#FFF1F2", color: "#9F1239",
-      title: "纽约州/市民主党行政建制（Mamdani、Hochul 等）",
-      p1: "面对初期回应滞后的强烈抗议，市长 Zohran Mamdani 会见 30 余位亚太裔领袖致歉，宣布 NYPD 每日地铁增警 100 人并协助家属签证；州长 Kathy Hochul 扩大国民警卫队巡逻至 200 余站。",
-      p2: "两位行政首长均聚焦短期可见警力与人道协助，尚未在公开表态中背书废除 Raise the Age 或下调刑责年龄。",
-      meta: "执政约束：在街头安全压力与民主党进步基本盘之间维持微妙平衡。"
-    },
-    n_g5: {
-      badge: "跨国舆论场 · G5",
-      bg: "#F8FAFC", color: "#475569",
-      title: "中国国内社交平台（微博、抖音、小红书）",
-      p1: "高度共情受害者“42 岁底层厨师、买好机票探亲”的普通人身份，带动跨国关注与捐款；同时将事件迅速上升为对美国大城市治安崩坏与“政治正确双标”的宏大体制批判。",
-      p2: "在回音室与道德传染下，衍生出张冠李戴的“嫌犯家属哭诉”假视频（澎湃明查辟谣）及针对未发声亚裔名人的“表态审判”（黑羊效应）；微博 @围脖侠 介入清理极端对立账号。",
-      meta: "传播机制：终极归因偏差与道德传染使焦点显著偏离纽约本地具体修法与警务技术。"
-    },
     e_g1_g6: {
       badge: "紧密同盟 · 耦合共生",
-      bg: "#F0FDFA", color: "#0F766E",
-      title: "G1（第一代华人社群） × 侨团与亚裔选区民代",
-      p1: "较 2016 年梁彼得案时期的“无组织化微信抗议”，本次形成了“微信群微动员 + 12 恩平侨团与志愿组织后勤 + 第 43 选区民代领衔”的三层耦合架构。",
-      p2: "街头万人压力赋予民代与市政厅谈判的筹码，体制内代表则把社区愤怒精准转化为警力增配与市政问责。",
-      meta: "关系性质：利益高度一致，已构成布鲁克林华社新的政治动员范式。"
+      bg: "#EFFCF9", color: "#0F766E",
+      title: "从“无组织微信抗议”到三层耦合",
+      sub: "G1（纽约第一代华人社群） × 恩平 12 侨团与华裔民选代表",
+      paragraphs: [
+        "十年前，当华裔警员梁彼得（Peter Liang）过失杀人定罪案触发全美华人大游行时，传播学者曾将其界定为去中心化的“无组织化抗议（Organizationless Protest）”——人们靠微信群情绪共振涌上街头，却缺乏常规社区后勤与体制内政治代理人，风波过后往往难以留下制度抓手。",
+        "2026 年 12 月 5 日的万人跨布鲁克林大桥游行，则展现出成熟的三层耦合结构：最底层是数十个纽约本地微信群完成 72 小时即时扩散与拼车协调；中层是12 个恩平地缘侨团对接律所丧葬，配合志愿组织 Asian American Cohesion 从法拉盛（Flushing）与布鲁克林南区成建制派大巴接送居民抵达卡德曼广场（Cadman Plaza）；最顶层则是 2023 年第 43“亚裔机会选区（Asian Opportunity District）”重划后当选的布鲁克林首位华裔市议员庄文怡（Susan Zhuang）领衔联动市议长。",
+        "草根万人声势赋予民代与市政厅叫板的底气，体制内代理人又把社区愤怒精准转化为“市长致歉、会见 30 余位亚太裔领袖、每日地铁增警 100 人”的可见回应。这是五组关系中最稳固的同盟，标志着纽约工薪华社正彻底告别“沉默少数（Mute Americans）”旧标签。"
+      ],
+      note: "<strong>关系实质：</strong>利益高度一致、分工互补的共生同盟，构成布鲁克林华社新的政治动员范式。"
     },
     e_g1_g3: {
       badge: "貌合神离 · 策略性借力",
-      bg: "#FFFBEB", color: "#B45309",
-      title: "G1（第一代华人社群） × G3（美国保守派政界）",
-      p1: "短期内高度交汇：保守派提供了第一代华人最渴望的强硬治安表态、全国曝光与家属紧急签证，华裔选民转向则为共和党在深蓝纽约打开缺口。",
-      p2: "但底层诉求存在错位：工薪华人要的是 D 线每晚看得见的警力与社区日常安宁；保守派的文化战争议程倾向于将案件宏大化为全国政治弹药，热度退去后能否兑现地方公共投入尚存悬念。",
-      meta: "关系性质：战术互补、长期目标未必一致的交易型合作。"
+      bg: "#FEF8EC", color: "#B45309",
+      title: "一场精明的交易型结盟与隐秘裂缝",
+      sub: "G1（纽约第一代华人社群） × G3（美国保守派政界与右翼舆论）",
+      paragraphs: [
+        "历史上长期属于民主党稳固票仓的布鲁克林南区工薪华裔，在 2022 至 2025 年间已因反对取消特殊高中入学考试（SHSAT）、抵制庇护所选址及地铁失序，转化为典型的<strong>议题驱动型摇摆选民</strong>，并先后将共和党籍州众议员郑永佳（Lester Chang）与州参议员陈学理（Stephen Chan）送入奥尔巴尼（Albany）。",
+        "本案发生后，保守派反应速度精准命中第一代华裔的情感刚需：总统唐纳德·特朗普（Donald Trump）批出梁母与幼子赴美奔丧紧急签证并痛批少年轻判；联邦众议员妮可·马利奥塔基斯（Nicole Malliotakis）致信东区联邦检方施压；布鲁克林共和党州议员顺势拟推“杰基法案”（Jacky's Law）。相比之下，进步派市长初期回应迟缓，把大批心寒的华裔进一步推向“法律与秩序（Law and Order）”阵营。",
+        "但拉长时间轴便能看清双方的<strong>“貌合神离”</strong>：第一代工薪华人要的是 D 线外围站台每晚看得见的常规巡逻、双语报警与社区日常安宁；而全国性保守派生态与右翼媒体更看重将此案作为攻击民主党大城市治理破产的文化战争弹药。一旦事件退出头条，共和党在民主党主导的纽约州与市预算中既缺乏主控权，其减税紧缩公共支出的传统意识形态，也未必与地铁扩张常态警力和底层社区服务的长期资金需求兼容。"
+      ],
+      note: "<strong>关系实质：</strong>战术高度互补、但“地方公共品诉求”与“全国文化战争议程”存在长期错位的交易型合作。"
     },
     e_g1_g2: {
       badge: "内部张力 · 代际断层",
-      bg: "#F5F3FF", color: "#6D28D9",
-      title: "G1（第一代华人社群） × G2（老牌亚裔民权与 1.5/2 代）",
-      p1: "共享族裔身份与对梁杰财的深切哀悼，却身处几乎平行的媒介与思想宇宙：第一代聚焦中文微信圈的“严惩自保”，1.5/2 代与老牌民权机构担忧严刑峻法回潮与跨少数族裔撕裂。",
-      p2: "这种内部话语错位削弱了亚裔社群作为统一政治主体向州议会提出连贯修法蓝图的合力。",
-      meta: "关系性质：同源共情下的代际与框架摩擦。"
+      bg: "#F5F2FF", color: "#6D28D9",
+      title: "同一张面孔，两个平行舆论宇宙",
+      sub: "G1（第一代微信圈） × G2（老牌亚裔民权组织与 1.5/2 代）",
+      paragraphs: [
+        "政治学者克莱尔·金（Claire Jean Kim, 1999）在“种族三角定位（Racial Triangulation）”理论中指出，亚裔在美国种族秩序中长期被夹在白人与非裔之间——既被吹捧为勤劳守法的“模范少数族裔（Model Minority）”，又在政治叙事中遭遇“公民排斥（Civic Ostracism）”。当施暴者同样来自其他弱势少数族裔社区时，这道夹缝立刻转化为亚裔内部最尖锐的路线撕裂。",
+        "第一代新移民沉浸在中文微信生态中，直面夜班通勤、小商铺与语言受限的一线风险。当 12 岁累犯免于成人审判、部分英文主流媒体与民权组织初期表态克制时，第一代华裔深感自己在进步派身份政治排序中被“排在队尾”。",
+        "相反，嵌入英文主流与高校交叉性民权话语的 1.5/2 代及亚美法律援助处（AALDEF）、亚美公义促进中心（AAJC）等老牌民权机构，怀着另一套历史警觉：他们警惕保守派重演“以模范少数族裔作楔子离间亚裔与非裔、拉丁裔联盟”的历史剧本，担忧严刑峻法回潮反噬所有有色人种。双方同样哀悼梁杰财，却一个呼吁立即严惩自保，一个强调警惕右翼武器化（Weaponization）——彼此错位的平行话语显著分散了亚裔整体向立法机关施压的政治合力。"
+      ],
+      note: "<strong>关系实质：</strong>同源哀痛之下的代际、媒介与政治生存策略断层。"
     },
     e_g1_g5: {
       badge: "平行错位 · 议程脱钩",
       bg: "#F8FAFC", color: "#475569",
-      title: "G1（美国本地亚裔） × G5（中国国内社交平台）",
-      p1: "跨太平洋的共情为梁家汇聚了破纪录善款与声量，但两地受众的现实约束完全不同：本地华人仍须在多元族裔城市长期生活并推动具体市政治理。",
-      p2: "当国内回音室滋生的假视频、“名人表态审判”及极端种族标签倒灌进海外微信群时，反而可能挤压在美华人建立跨族群互信的现实空间。",
-      meta: "关系性质：情绪强烈共振，但现实行动议程彼此脱钩。"
+      title: "跨太平洋回音室：国家议程引导、算法与“黑羊效应”",
+      sub: "G1（美国本地亚裔社群） × G5（中国国内社交平台舆论场）",
+      paragraphs: [
+        "梁杰财案在中国微博、抖音、小红书触发了罕见的跨国情感共振，既源于“42 岁广东打工父亲、买好机票准备回家”的朴素共情，也切实汇聚了大量跨国捐款。但如果把国内舆论场的极速升温与宏大化仅仅归因于商业推荐算法，就忽略了中国互联网最核心的结构变量——<strong>国家层面的涉外宣传议程与选择性放大（State Propaganda &amp; Asymmetric Agenda-Setting）</strong>。",
+        "在涉美恶性治安事件上，官方媒体矩阵与涉外叙事框架天然拥有极高的流通权限与热搜置顶权重，能够顺畅将海外底层华人遇害嵌入“美国街头治安失控、西方治理衰败与身份政治双标”的既有宏大话语；与之形成对照的是，国内同类基层治安或社会结构议题往往面临更严格的审核阈值。正是这种<strong>制度性的议题许可不对称</strong>，与平台追求高唤醒情绪的流量算法、<a class=\"ref\" href=\"https://doi.org/10.1073/pnas.1618923114\" target=\"_blank\" rel=\"noopener noreferrer\">道德传染（Moral Contagion，Brady et al., 2017）</a>以及<a class=\"ref\" href=\"https://doi.org/10.1177/014616727900500407\" target=\"_blank\" rel=\"noopener noreferrer\">终极归因偏差（Ultimate Attribution Error，Pettigrew, 1979）</a>三者叠加，才迅速把一桩地方成文法与城市警务难题压缩为非黑即白的体制批判。",
+        "与此同时，这种舆论场也呈现出“可控升温、溢出纠偏”的双重边界：当情绪演变为拼接旧案假视频（澎湃“明查”辟谣）、极端种族仇恨言论，或触发围攻未发声亚裔名人的“表态审判”（即<a class=\"ref\" href=\"https://doi.org/10.1002/ejsp.2420180102\" target=\"_blank\" rel=\"noopener noreferrer\">内群体“黑羊效应” Black Sheep Effect，Marques et al., 1988</a>）时，平台管理方（如微博 <code>@围脖侠</code>）又会及时划线清理。对纽约本地华人而言，现实困境在于：当大洋彼岸高度情绪化甚至失真的叙事经由微信群倒灌回本地，它无法帮八大道多换来一名夜班巡警，反而可能收窄在美华人在多元族裔城市中寻求跨族群盟友的现实空间。"
+      ],
+      note: "<strong>分析前提与边界：</strong>上述关于中国社媒“国家涉外议程引导 + 议题许可不对称 + 商业算法”三重驱动的判断，基于官媒议程权重、平台热搜生态与 <code>@围脖侠</code> 事后划线治理等公开可观测结构特征的机制推演，不涉及任何未公开内部指令文本。"
     },
     e_g1_g4: {
       badge: "公开博弈 · 制度拉锯",
-      bg: "#FFF1F2", color: "#9F1239",
-      title: "G1（街头抗议压力） × G4（纽约州/市民主党行政建制）",
-      p1: "万人跨桥游行与 “Where is Mamdani?” 标语迫使市政厅迅速从迟缓应对转为道歉、每日增警 100 人并协调签证。",
-      p2: "但在是否修订少年刑责红线与 Raise the Age 这一深水区，行政建制与抗议群体仍处于明显僵持。",
-      meta: "关系性质：选票与街头压力倒逼行政让步，核心制度阵地持续拉锯。"
+      bg: "#FDF2F2", color: "#C8322B",
+      title: "在选票警报与进步基本盘之间走钢丝",
+      sub: "G1（街头抗议压力） × G4（纽约州/市民主党行政建制）",
+      paragraphs: [
+        "处于风暴眼中的纽约市长佐赫兰·马姆达尼（Zohran Mamdani）与州长凯西·霍楚尔（Kathy Hochul），面对的是极难调和的双重政治挤压：一方面，布鲁克林南区与皇后区华裔选民的加速流失已成实质性选举警报，游行现场高频出现的 “Where is Mamdani?” 标语直接冲击执政合法性；另一方面，他们在市议会与奥尔巴尼州议会的进步派核心票仓，将 2017 年少年司法改革视为不可动摇的政治遗产。",
+        "因此，执政建制采取了典型的“战术让步、制度守线”平衡术：迅速会见 30 余位亚太裔领袖致歉、宣布 NYPD 每日地铁增警 100 人、扩大国民警卫队巡逻至 200 余座车站并协助家属签证，以高能见度行政举措缓解街头压力；但在是否下调《纽约州刑法》年龄红线这一深水区，始终保持审慎沉默，与抗议群体的核心修法诉求形成持久僵持。"
+      ],
+      note: "<strong>关系实质：</strong>街头声势与摇摆选票倒逼行政层做出战术妥协，核心立法防线仍处拉锯状态。"
     },
     e_g3_g4: {
       badge: "公开博弈 · 党争对垒",
-      bg: "#FFF1F2", color: "#9F1239",
-      title: "G3（美国保守派政界） × G4（纽约民主党执政建制）",
-      p1: "保守派以本案为典型证据，将纽约地铁治安与少年司法改革描绘为民主党进步派治理失灵的象征；民主党行政层则强调地铁总体犯罪率低于疫情前并依靠增警稳态。",
-      p2: "双方在媒体与立法提案层面形成正面攻防，直接推高了地方治安议题的全国党争烈度。",
-      meta: "关系性质：零和党派攻防。"
+      bg: "#FDF2F2", color: "#C8322B",
+      title: "地方治安悲剧的全国化零和攻防",
+      sub: "G3（美国保守派政界） × G4（纽约民主党执政建制）",
+      paragraphs: [
+        "在高度极化的美国两党政治中，布鲁克林地铁站台的悲剧在 72 小时内被迅速升级为联邦级党争舞台。保守派借总统发声、国会致信东区联邦检方与州级“杰基法案”动议，将纽约地铁失序与家庭法院 12 岁上限描绘为民主党“轻罪化”治理全面破产的活教材。",
+        "民主党执政层则反复援引纽约地铁 2025 年重大犯罪率低于 2019 年疫情前基线的宏观统计数据，强调个案不能否定整体治安趋势，并指责保守派在成文法上混淆 1978 年旧法与 2017 年 <em>Raise the Age</em>、借悲剧谋取选举红利。双方在媒体与议会层面的零和攻防，显著放大了案件热度，却也使跨党派务实协商变得更加困难。"
+      ],
+      note: "<strong>关系实质：</strong>围绕大城市治理叙事权与选区版图的正面零和党争。"
     },
     e_g2_g3: {
       badge: "公开博弈 · 价值敌对",
-      bg: "#FFF1F2", color: "#9F1239",
-      title: "G2（进步派民权与少年司法团体） × G3（美国保守派）",
-      p1: "JFREJ、AALDEF 等倡议组织公开批驳右翼政客借亚裔遇害悲剧反攻刑事司法改革，认为将低龄少年推向成人监狱既违背发育法理亦加剧系统性种族不公。",
-      p2: "保守派则反指进步派倡议者“同情施暴者胜过勤恳受害者”，双方在法理与价值观上几乎不存在妥协空间。",
-      meta: "关系性质：底层法理与意识形态正面敌对。"
+      bg: "#FDF2F2", color: "#C8322B",
+      title: "发育法理与罪责报应观的正面碰撞",
+      sub: "G2（进步派民权与少年司法团体） × G3（美国保守派）",
+      paragraphs: [
+        "以犹太人争取种族与经济正义组织（JFREJ）、AALDEF 与少年司法倡议联盟为代表的进步阵营，与保守派在本案中不存在中间地带。进步派援引联邦最高法院发育法理判例（如 <em>Miller v. Alabama</em>）及 CDC 系统综述（未成年人转入成人监狱使暴力再犯率平均上升约 34%），痛批右翼政客消费亚裔遇害悲剧以推动刑事司法全面倒退。",
+        "保守派则反指进步派倡议者沉浸在抽象数据与意识形态中，“同情屡次施暴的惯犯胜过勤恳遇害的底层移民”，坚持对极端暴力行为必须施以与后果相称的严厉隔离与惩戒。两组群体在底层法理、人性假设与种族公平定义上呈现根本性的价值敌对。"
+      ],
+      note: "<strong>关系实质：</strong>刑事司法哲学与意识形态层面的根本敌对，毫无妥协空间。"
+    },
+    n_g1: {
+      badge: "核心参与方 · G1",
+      bg: "#EEF4FA", color: "#1B365D",
+      title: "纽约第一代华人/亚裔工薪社群",
+      sub: "事件直接冲击承受者 · 恐惧、愤怒与相对剥夺感",
+      paragraphs: [
+        "可观测情绪事实：市议员庄文怡概括社区整体心态为 “scared, angry and fed up”；游行高频标语包括 “We are Jacky” “He just wanted to go home” “Where is Mamdani?”。",
+        "现实行为样本：12 月 5 日约万人跨布鲁克林大桥游行；部分曼哈顿及八大道夜班华工出现换班、辞工、结伴通勤与避免眼神接触；GoFundMe 善款突破 1,000 万美元。"
+      ],
+      note: "<strong>核心诉求：</strong>外围站台常驻可见警力、严惩低龄暴力累犯、获得市政与司法体系的实质平等对待。"
+    },
+    n_g6: {
+      badge: "组织枢纽 · 侨团与民代",
+      bg: "#EFFCF9", color: "#0F766E",
+      title: "恩平 12 侨团、志愿组织与华裔民选代表",
+      sub: "地缘互助网络与体制内议程放大器",
+      paragraphs: [
+        "纽约恩平同乡会、美洲恩平联谊会等 12 个侨团迅速联动海内外乡亲对接律所、丧葬与善款；Asian American Cohesion 调度大巴成建制接送法拉盛与布鲁克林居民参与游行。",
+        "布鲁克林第 43 亚裔机会选区首位华裔市议员庄文怡（Susan Zhuang）领衔抗议并联动市议长，迫使市政厅迅速回应。"
+      ],
+      note: "<strong>角色定位：</strong>打通草根微信动员与体制内市政谈判的关键枢纽。"
+    },
+    n_g3: {
+      badge: "政治博弈方 · G3",
+      bg: "#FEF8EC", color: "#B45309",
+      title: "美国保守派政界与右翼舆论场",
+      sub: "唐纳德·特朗普、联邦与州共和党议员及右翼媒体",
+      paragraphs: [
+        "总统特朗普批出家属紧急签证并批评少年轻判；联邦众议员马利奥塔基斯致信东区联邦检方要求介入；布鲁克林共和党州议员陈学理（Stephen Chan）与郑永佳（Lester Chang）拟推“杰基法案”（Jacky's Law）。",
+        "右翼媒体将本案框定为进步派大城市治理失灵与主流媒体“种族双标”的典型例证。"
+      ],
+      note: "<strong>政治意图：</strong>强化“法律与秩序”动员，巩固纽约亚裔选区右转并打击民主党执政威信。"
+    },
+    n_g2: {
+      badge: "内部对照方 · G2",
+      bg: "#F5F2FF", color: "#6D28D9",
+      title: "老牌亚裔民权组织、1.5/2 代与少年司法团体",
+      sub: "AALDEF · AAJC · JFREJ 及高校进步派青年",
+      paragraphs: [
+        "在哀悼梁杰财并支持社区安全的同时，公开呼吁警惕右翼将个案武器化以制造亚裔—非裔对立或全面回撤刑事司法改革。",
+        "强调青少年发育法理与再犯率实证，主张把财政资源投向高危少年早期干预、心理支持与社区预防。"
+      ],
+      note: "<strong>话语坐标：</strong>嵌入英文主流交叉性民权框架，与第一代中文微信社群存在明显代际与议题温差。"
+    },
+    n_g4: {
+      badge: "行政建制方 · G4",
+      bg: "#FDF2F2", color: "#C8322B",
+      title: "纽约州/市民主党行政建制",
+      sub: "市长佐赫兰·马姆达尼 · 州长凯西·霍楚尔",
+      paragraphs: [
+        "面对初期回应滞后的强烈质疑，市长马姆达尼会见 30 余位亚太裔领袖致歉、宣布 NYPD 每日地铁增警 100 人并协调家属签证；州长霍楚尔将国民警卫队地铁巡逻扩至 200 余站。",
+        "两人均聚焦短期可见警力与人道协助，尚未公开背书废除 Raise the Age 或下调刑责年龄。"
+      ],
+      note: "<strong>执政约束：</strong>在亚裔摇摆选票压力与党内进步基本盘之间艰难维持平衡。"
+    },
+    n_g5: {
+      badge: "跨国舆论场 · G5",
+      bg: "#F8FAFC", color: "#475569",
+      title: "中国国内社交平台舆论场",
+      sub: "微博 · 抖音 · 小红书（国家涉外议程 + 算法 + 心理偏差）",
+      paragraphs: [
+        "普通网民出于对底层打工父亲的朴素共情贡献了高热度与跨国善款；同时在国家涉外宣传议程的选择性放大、商业算法与终极归因偏差共同作用下，舆论迅速滑向“西方治安崩坏与政治正确双标”的宏大体制评判。",
+        "次生现象包括拼接旧案假视频（澎湃“明查”辟谣）与针对未发声亚裔名人的“表态审判”（黑羊效应）；当失控极端言论越界时，微博 @围脖侠 等平台治理力量介入划线清理。"
+      ],
+      note: "<strong>驱动机制：</strong>并非单纯的算法回音室，而是国家议题许可不对称、平台流量激励与群体心理共振的复合产物。"
     }
   };
 
+  let currentId = "e_g1_g3";
   const panel = document.getElementById("detailPanel");
   const relCards = document.querySelectorAll(".rel-mini");
+  const allEdges = document.querySelectorAll(".svg-edge");
+  const allNodes = document.querySelectorAll(".svg-node");
+
   function renderDetail(id, scrollIfMobile) {
     const d = details[id];
     if (!d) return;
+    currentId = id;
+    const edgeIdx = edgeOrder.indexOf(id);
+    const counterText = edgeIdx >= 0 ? ("关系 " + (edgeIdx + 1) + " / " + edgeOrder.length) : "参与方画像";
+    const prevId = edgeIdx >= 0 ? edgeOrder[(edgeIdx - 1 + edgeOrder.length) % edgeOrder.length] : edgeOrder[edgeOrder.length - 1];
+    const nextId = edgeIdx >= 0 ? edgeOrder[(edgeIdx + 1) % edgeOrder.length] : edgeOrder[0];
+
     panel.innerHTML =
-      '<span class="dp-type" style="background:' + d.bg + ';color:' + d.color + ';">' + d.badge + '</span>' +
+      '<div class="dp-top">' +
+        '<span class="dp-type" style="background:' + d.bg + ';color:' + d.color + ';">' + d.badge + '</span>' +
+        '<span class="dp-counter">' + counterText + '</span>' +
+      '</div>' +
       '<h4>' + d.title + '</h4>' +
-      '<p>' + d.p1 + '</p>' +
-      '<p>' + d.p2 + '</p>' +
-      '<div class="dp-meta">' + d.meta + '</div>';
+      '<div class="dp-subtitle">' + d.sub + '</div>' +
+      '<div class="dp-body">' + d.paragraphs.map(p => '<p>' + p + '</p>').join('') + '</div>' +
+      '<div class="dp-note">' + d.note + '</div>' +
+      '<div class="dp-pager">' +
+        '<button type="button" class="pager-btn" data-jump="' + prevId + '">← 上一组关系</button>' +
+        '<button type="button" class="pager-btn" data-jump="' + nextId + '">下一组关系 →</button>' +
+      '</div>';
+
+    panel.querySelectorAll(".pager-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderDetail(btn.dataset.jump, false));
+    });
+
     relCards.forEach(c => c.classList.toggle("selected", c.dataset.select === id));
-    if (scrollIfMobile && window.innerWidth <= 820) {
+    allEdges.forEach(e => e.classList.toggle("selected", e.dataset.id === id));
+    allNodes.forEach(n => n.classList.toggle("selected", n.dataset.id === id));
+
+    if (scrollIfMobile && window.innerWidth <= 860) {
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
 
-  document.querySelectorAll(".svg-node, .svg-edge").forEach(el => {
-    el.addEventListener("click", () => renderDetail(el.dataset.id, true));
-  });
-  relCards.forEach(el => {
-    el.addEventListener("click", () => renderDetail(el.dataset.select, true));
-  });
+  renderDetail(currentId, false);
+
+  allNodes.forEach(el => el.addEventListener("click", () => renderDetail(el.dataset.id, true)));
+  allEdges.forEach(el => el.addEventListener("click", () => renderDetail(el.dataset.id, true)));
+  relCards.forEach(el => el.addEventListener("click", () => renderDetail(el.dataset.select, true)));
 
   const legendItems = document.querySelectorAll(".legend-item");
-  const edges = document.querySelectorAll(".svg-edge");
   legendItems.forEach(item => {
     item.addEventListener("click", () => {
       legendItems.forEach(x => x.classList.remove("active"));
       item.classList.add("active");
       const f = item.dataset.filter;
-      edges.forEach(e => {
-        if (f === "all" || e.dataset.kind === f) e.classList.remove("dimmed");
-        else e.classList.add("dimmed");
+      let firstVisible = null;
+      allEdges.forEach(e => {
+        const match = (f === "all" || e.dataset.kind === f);
+        e.classList.toggle("dimmed", !match);
+        if (match && !firstVisible) firstVisible = e.dataset.id;
       });
+      if (f !== "all" && firstVisible) renderDetail(firstVisible, false);
     });
   });
 
@@ -1356,9 +1529,7 @@
 })();
 </script>
 
-<script id="watch-data" type="application/json">{"score": 8.7, "status": "active", "schedule": "每周三、周六 10:00（本地时间 Australia/Sydney，错峰运行）", "dimensions": [{"name": "结构代表性", "score": 2.6, "max": 3.0}, {"name": "政策/修法潜力", "score": 2.4, "max": 3.0}, {"name": "后续演化空间", "score": 1.9, "max": 2.0}, {"name": "多群体长尾张力", "score": 1.8, "max": 2.0}], "rationale": "高度折射底层移民时空风险暴露、纽约地铁财政警力约束与 1978 年少年刑责红线；三名嫌犯庭审/裁决未结、联邦检方待复、2027 州议会“Jacky's Law”与家庭法院法微调在即、12·12 多城纪念活动展开。", "milestones": [{"title": "司法庭审进展", "detail": "17 岁嫌犯布鲁克林最高法院审理/动议；12 岁嫌犯家庭法院裁决与安置年限；15 岁少女案进展；检方是否发现仇恨犯罪新证据。"}, {"title": "联邦层面回应", "detail": "纽约东区联邦检察官对国会议员 Malliotakis 介入呼吁的答复。"}, {"title": "立法与政策落地", "detail": "2027 纽约州议会“Jacky's Law”及《家庭法院法》FCA § 301.2(8) / 累犯档案共享修法动向；假期后 NYPD 地铁增警 100 人的留存情况。"}, {"title": "社会与社区长尾", "detail": "12·12 纪念活动、家属善款信托安排及八大道社区与商圈实态。"}], "changelog": [{"date": "2026-12-11 16:00", "action": "手机/平板端响应式改版", "summary": "① 将图表 1–3 由宽幅 780px SVG 升级为自适应 HTML/CSS 水平条形图与纵横自适应年龄阶梯（手机端文字清晰不缩水）；② 辟谣表在 ≤ 640px 自动转为堆叠卡片，消除窄屏挤压；③ 手机端改为左对齐防词距空洞、补齐 scroll-margin-top 与返回顶部悬浮按钮、加大图例与图表触控热区并支持点击联动滚动。"}, {"date": "2026-12-11 15:53", "action": "视觉预览微调", "summary": "经内置浏览器实测，修复图表 4 中 G5 国内社媒 遮挡 平行错位 标签与 G2–G3 连线穿背问题，并精简顶部导航栏文字消除横向滚动条。"}, {"date": "2026-12-11 15:42", "action": "HTML 视觉化升级与日志剥离", "summary": "① 将终稿升级为离线可独立打开的 HTML 杂志特稿，内嵌 4 组数据/法条/交互式群体张力关系图并逐一注明数据出处；② 全文章节标题改用新闻特稿风格，精炼正文，将“权威依据与技术真相”改为“支持材料”；③ 将持续跟踪评分与改动日志剥离落盘至本文件，删除旧 .md 终稿。"}, {"date": "2026-12-11 15:20", "action": "文体改版与重命名", "summary": "按编辑反馈改为事件专属命名，扩展第一部分（脉络+立场+6 条辟谣），将第二、四部分改写为特稿叙事段落，第三部分新增群体关系分析，并移除旧 初版稿件。"}, {"date": "2026-12-11 15:05", "action": "初版整合", "summary": "生成首版单事件综合洞察报告，加入跨子报告事实纠偏（明确 12 岁刑责源于 1978 年 § 30.00、15 岁少女降级轻罪）。"}]}</script>
 <script>window.__READER_META__ = {"title": "纽约华人厨师梁杰财遇袭身亡案：一张未登机的机票与四重制度裂缝", "home_url": "../../index.html", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/01.html"};</script>
 <script src="../../assets/reader_inject.js"></script>
-
 </body>
 </html>

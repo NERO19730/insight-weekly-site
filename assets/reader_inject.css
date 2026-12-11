@@ -43,8 +43,15 @@
 :root[data-theme="dark"] .panel-box,
 :root[data-theme="dark"] .kpi-box,
 :root[data-theme="dark"] .detail-panel,
-:root[data-theme="dark"] .rel-mini {
+:root[data-theme="dark"] .rel-mini,
+:root[data-theme="dark"] .explorer-card,
+:root[data-theme="dark"] details.audit-drawer {
   background: #25221E;
+}
+
+:root[data-theme="dark"] details.audit-drawer summary {
+  background: #2D2924;
+  color: var(--ink);
 }
 
 :root[data-theme="dark"] .cliff-card.focus {
@@ -127,6 +134,26 @@ table.fact-table td {
 
 .r-crumb-link:hover {
   color: var(--accent);
+}
+
+.hero-content .r-crumb-bar {
+  margin-bottom: 18px;
+}
+
+.hero-content .r-crumb-link {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 5px 13px;
+  text-decoration: none;
+}
+
+.hero-content .r-crumb-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF !important;
 }
 
 .r-watch-pill {

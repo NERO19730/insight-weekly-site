@@ -171,8 +171,14 @@
     var metaText = [item.date || "", item.read_minutes ? ("约 " + item.read_minutes + " 分钟") : ""].filter(Boolean).join(" · ");
     var weekLabel = item.kind === "weekly" ? (item.week + " · 周度总报") : (item.week + " · #" + item.event_no);
 
+    var coverHtml = item.cover
+      ? '<a class="ac-cover-wrap" href="' + esc(item.url) + '"><img class="ac-cover" src="' + esc(item.cover) + '" alt="' + esc(item.short_title || item.title) + '" loading="lazy" /></a>'
+      : "";
+
     return (
-      '<article class="article-card">' +
+      '<article class="article-card' + (coverHtml ? ' has-cover' : '') + '">' +
+        coverHtml +
+        '<div class="ac-body">' +
         '<div class="ac-top">' +
           '<span class="ac-week">' + esc(weekLabel) + "</span>" +
           scoreBadge +
@@ -186,6 +192,7 @@
         '<div class="ac-foot">' +
           "<span>" + esc(metaText) + "</span>" +
           '<a class="ac-cta" href="' + esc(item.url) + '">阅读特稿 →</a>' +
+        "</div>" +
         "</div>" +
       "</article>"
     );
@@ -555,6 +562,7 @@
       savedTheme = localStorage.getItem("insight_theme") || "light";
       savedScale = localStorage.getItem("insight_font_scale") || "1";
       savedTab = sessionStorage.getItem("insight_portal_tab") || "latest";
+      if (savedTab === "radar") savedTab = "latest";
     } catch (e) {}
 
     applyTheme(savedTheme);

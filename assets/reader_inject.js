@@ -57,8 +57,8 @@
   document.body.appendChild(progTrack);
   var progFill = document.getElementById("rProgFill");
 
-  /* Inject breadcrumb bar into masthead */
-  var mastheadInner = document.querySelector(".masthead-inner");
+  /* Inject breadcrumb bar into masthead or WhyNot hero */
+  var mastheadInner = document.querySelector(".masthead-inner, .hero-content");
   if (mastheadInner) {
     var crumb = document.createElement("div");
     crumb.className = "r-crumb-bar";
