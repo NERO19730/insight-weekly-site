@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>从 163 元存折到挂牌八个月的老房：中央经济工作会议照进年末账本｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;       /* WhyNot editorial vermilion */
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Unobtrusive inline editorial reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* WhyNot-inspired Full-Bleed Hero Cover with Overlaid Typography */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    max-height: 700px;
+    height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    filter: contrast(1.04) brightness(0.92);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.22) 0%,
+      rgba(12, 14, 17, 0.36) 40%,
+      rgba(12, 14, 17, 0.84) 76%,
+      rgba(12, 14, 17, 0.96) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.4vw, 44px);
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
+    margin: 0 0 22px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-meta a {
+    color: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .hero-meta a:hover { border-bottom-color: #FFFFFF; }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.62);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Reading Column + Wide Breakout Modules */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 14px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+    margin: 22px 0 30px;
+  }
+  .tl-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .tl-date {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .tl-text {
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    margin: 0;
+    text-align: left;
+  }
+
+  /* Stances */
+  .stance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+    margin: 16px 0 28px;
+  }
+  .stance-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .stance-card h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .stance-card .who { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .stance-card p { font-size: 14px; line-height: 1.68; margin: 0; color: var(--ink-soft); text-align: left; }
+
+  /* Myth-busting Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 16px 0 24px;
+  }
+  table.fact-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.fact-table th {
+    background: var(--surface-muted);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.fact-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.66;
+  }
+  table.fact-table tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-err { background: var(--accent-soft); color: var(--accent); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* Chart Card Container (Wide Breakout!) */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 18px;
+    margin: 28px 0 32px;
+    box-shadow: var(--shadow);
+  }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .chart-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
+  .chart-tag {
+    font-size: 11.5px;
+    color: var(--ink);
+    background: var(--surface-muted);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .chart-sub { font-size: 13.2px; color: var(--ink-muted); margin: 0 0 16px; text-align: left; line-height: 1.55; }
+  .chart-source {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.62;
+  }
+  .chart-source strong { color: var(--ink-soft); }
+
+  /* Responsive HTML/CSS Bar Charts */
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .panel-box { min-width: 0; }
+  .panel-heading {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-group { margin-bottom: 13px; }
+  .bar-group:last-child { margin-bottom: 0; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  .bar-label { color: var(--ink-soft); }
+  .bar-val { font-weight: 700; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 14px;
+    background: var(--surface-muted);
+    border-radius: 7px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; line-height: 1.5; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: 10px;
+    margin: 12px 0 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .kpi-num { font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 4px; }
+  .kpi-num.alert { color: var(--accent); }
+  .kpi-num.teal { color: var(--teal); }
+  .kpi-label { font-size: 12.5px; color: var(--ink-soft); line-height: 1.48; }
+
+  /* Pension Fiscal Ladder (Responsive Cards) */
+  .ladder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .ladder-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .ladder-card.highlight {
+    background: var(--teal-soft);
+    border-color: rgba(15, 118, 110, 0.35);
+    border-top-color: var(--teal);
+  }
+  .ladder-step { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .ladder-cost { font-size: 18px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .ladder-card.highlight .ladder-cost { color: var(--teal); }
+  .ladder-desc { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* CHAPTER 3: Interactive Cross-Group Resonance Explorer (Mode B) */
+  .explorer-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 24px 0 12px;
+    box-shadow: var(--shadow);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px 11px;
+    min-height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .legend-item:hover, .legend-item.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .legend-line { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+
+  .graph-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .graph-stage {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 64px;
+  }
+  .graph-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 310px;
+  }
+  .svg-node { cursor: pointer; transition: opacity 0.2s; }
+  .svg-node:hover rect { stroke-width: 2.8; }
+  .svg-node.selected rect { stroke-width: 3.2; filter: drop-shadow(0 3px 8px rgba(20,20,19,0.22)); }
+  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
+  .svg-edge:hover path { stroke-width: 4.5; }
+  .svg-edge.selected path { stroke-width: 4.8; }
+  .svg-edge.selected rect { stroke-width: 2.2; filter: drop-shadow(0 2px 6px rgba(20,20,19,0.16)); }
+  .dimmed { opacity: 0.18; }
+
+  .detail-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px 18px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dp-type {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .dp-counter {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .detail-panel h4 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    margin: 4px 0 6px;
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .dp-subtitle {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dp-body p {
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+    margin: 0 0 13px;
+    text-align: left;
+  }
+  .dp-note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 13px;
+    margin-top: 6px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .dp-note strong { color: var(--navy); }
+  .dp-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink); }
+
+  .rel-cards-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+    gap: 10px;
+  }
+  .rel-mini {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid;
+    border-radius: 8px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+  }
+  .rel-mini:hover { background: var(--surface-muted); }
+  .rel-mini.selected {
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(20, 20, 19, 0.08);
+    border-color: var(--ink);
+  }
+  .rel-mini .rm-tag { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+  .rel-mini .rm-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; line-height: 1.35; }
+  .rel-mini .rm-desc { font-size: 12.2px; color: var(--ink-muted); line-height: 1.5; margin: 0; text-align: left; }
+
+  /* Editorial Closing Notes (Collapsible Premises & Boundaries) */
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-muted);
+    user-select: none;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开查看 +";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  details.audit-drawer[open] summary::after { content: "收起 −"; }
+  .audit-body {
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+  }
+  .audit-item {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .audit-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .audit-item .ai-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .audit-item strong { color: var(--navy); }
+  .audit-item strong.bound { color: var(--amber); }
+
+  /* Footer & Back-to-top */
+  footer.report-footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 22px 28px 72px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer.report-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(20, 20, 19, 0.3); }
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(20, 20, 19, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.show { display: inline-flex; }
+
+  /* Tablet Breakpoint */
+  @media (max-width: 860px) {
+    .dual-panel { grid-template-columns: 1fr; gap: 20px; }
+    .graph-layout { grid-template-columns: 1fr; }
+    .graph-stage { position: static; }
+    .detail-panel { min-height: auto; }
+    .ladder-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile Breakpoint */
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; line-height: 1.82; }
+    header.hero { min-height: 440px; height: 62vh; }
+    .hero-content { padding: 24px 16px 24px; }
+    p.hero-dek { margin-bottom: 16px; }
+    .toc-inner { padding: 8px 14px; gap: 6px; }
+    .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
+    main { padding: 28px 16px 64px; }
+    section.chapter { margin-bottom: 48px; scroll-margin-top: 56px; }
+    p { text-align: left; }
+    .chart-card, .explorer-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
+    .chart-title { font-size: 15.5px; }
+    .detail-panel { padding: 16px 15px 14px; }
+    .detail-panel h4 { font-size: 17px; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi-box { padding: 10px 11px; }
+    .kpi-label { font-size: 12px; }
+    .bar-meta { flex-direction: column; gap: 2px; }
+    .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+    .legend-row::-webkit-scrollbar { display: none; }
+    .legend-item { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1; text-align: center; padding: 9px 10px; }
+    .rel-cards { grid-template-columns: 1fr; }
+
+    /* Auto-cardify wide fact-check table on mobile */
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table.fact-table, table.fact-table thead, table.fact-table tbody, table.fact-table tr, table.fact-table td { display: block; width: 100%; }
+    table.fact-table thead { display: none; }
+    table.fact-table tr {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    table.fact-table td {
+      border: none;
+      padding: 5px 0;
+      font-size: 13.8px;
+    }
+    table.fact-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    footer.report-footer { padding: 18px 16px 64px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F9F8F5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=1a41e068d0" />
+
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_02.jpg" alt="冬日午后县城街角提着菜篮走过餐馆与居民楼的老人意象图" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">从 163 元存折到挂牌八个月的老房：中央经济工作会议照进年末账本</h1>
+    <p class="hero-dek">2026 年 12 月的北京会议把“提高两个比重”、基础养老金提标和打通“卖旧买新”写进同一份公报。当宏大定调落到普通家庭的年底算盘上，五个看似互不相干的社会群体，正被同一根现金流链条悄悄绑在一起。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026 年 12 月 12 日</span>
+        <span>宏观分配 · 社会心理 · 跨群体传导</span>
+        <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、年末账本里的温差</a>
+    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch3">三、跨群体隐性传导图谱</a>
+    <a href="#ch4">四、尾声：明年开春的几张账单</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">年末账本里的温差</h2>
+
+      <p>北京郊区的一家商场里，67 岁的胡德喜（Hu Dexi）每天要握着拖把干满十三个小时。他和老伴此前在西安街头卖了三十年包子，如今年近七旬，依然不敢回村歇着。两人每人每月能挣四千元；一旦回乡，手里只剩一张每月一百多元的城乡居民基础养老金存折。拖地间隙，他对着<a class="ref" href="https://www.reuters.com/" target="_blank" rel="noopener">路透社（Reuters）</a>的镜头说得很直白：“没人能照顾我们……我不想成为两个孩子的负担，而国家几乎没给我们什么钱。”</p>
+
+      <p>千里之外的广州海珠区，一套楼龄二十年的楼梯两房，在网上挂了整整八个月。看房的人来过几拨，出价却总让业主陈先生下不去手。直到 2026 年 6 月，他签下当地国企“卖旧买新”试点的第一份收购合同，成交价比最初挂牌价低了百分之十几。他在接受<a class="ref" href="https://www.sina.com.cn/" target="_blank" rel="noopener">《新快报》</a>采访时吐出一口气：“以前怕旧的卖不掉，新的不敢买，现在国企直接收购，我心里就有底了。”</p>
+
+      <p>2026 年 12 月 9 日至 10 日，<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">中央经济工作会议</a>在北京召开。会后公报里，几句话很快刷了屏：提高劳动报酬和居民收入“两个比重”，适当提高城乡居民基础养老金和退休人员基本养老金，年底前向困难群众发放一次性生活补助，加强外包领域治理、深化欠薪治理；与此同时，房地产首次从“防范化解重点领域风险”移进“推动经济转型发展”板块，明确定调“坚定不移控增量、分类施策去库存”。</p>
+
+      <p>文件写得很满。可从北京的会议室，到胡德喜手里的拖把、陈先生卖了八个月的老房、再到一个街角包子铺老板年底的微信账本，中间隔着很长一段路。</p>
+
+      <h3 class="subhead">“两个比重”为何迟迟传不到工资条？</h3>
+
+      <p>按<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局</a> 2025 年国民经济公报，全国国内生产总值（GDP）已达 140.19 万亿元，居民人均可支配收入 43,377 元。把人均收入乘以总人口再除以 GDP，这个住户调查口径的占比长期停在 43% 到 44% 之间。即便换算成国际通行的<a class="ref" href="https://data.worldbank.org/indicator/NE.CON.PRVT.ZS" target="_blank" rel="noopener">世界银行（World Bank）</a>支出法口径，中国居民最终消费支出占 GDP 比重也只在 40% 左右——比<a class="ref" href="https://data.oecd.org/" target="_blank" rel="noopener">经济合作与发展组织（OECD）</a>均值低了 15 到 18 个百分点，比美国低了近 28 个百分点。</p>
+
+      <p>钱不是没在经济体里转，而是卡在了结构缝隙里。2025 年，全国城镇非私营单位年平均工资是 129,441 元，实际增长 4.2%；城镇私营单位只有 71,590 元，实际增长 2.9%；3.01 亿农民工月均收入 5,075 元，增长 2.3%。体制内与大型合规企业能最快感受到薪酬指导和涨薪信号，而超过两亿灵活就业人员和大量小微企业雇员，却站在这套传导机制的最外圈。</p>
+
+      <p>泉州外卖骑手江峰向<a class="ref" href="https://www.stcn.com/" target="_blank" rel="noopener">《证券时报》</a>算过一笔极实在的账：“自己一个月只能赚 7000 元左右，缴养老保险就要 800 多元，每个月要少赚不少钱。”直到平台给出五成补贴，他才办了参保。另一头，京东外卖全职骑手小林向<a class="ref" href="https://www.cyol.com/" target="_blank" rel="noopener">《中国青年报》</a>亮出工资条：“住房公积金是企业和个人各缴纳 125 元，社保是企业缴纳 1314.64 元，个人缴纳 505.26 元……从近 3 次缴纳情况看，这些钱确实全是平台出的。”两张账单摆在一起，就能明白为何全国两亿多灵活就业人群的职工社保参保率长期停在 35% 左右，也就能明白本次会议为何专门写进“加强外包领域治理”。</p>
+    </div>
+
+    <!-- CHART 1: International Share & Five-Quintile Income/MPC -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">图 1｜国际消费坐标与国内五等份收入落差</h3>
+        <span class="chart-tag">国家统计局 · World Bank · CHFS</span>
+      </div>
+      <p class="chart-sub">左侧为主要经济体居民最终消费支出占 GDP 比重（2023–2024 可比口径）；右侧为中国 2025 年五等份分组人均可支配收入与实证边际消费倾向（MPC）。</p>
+      <div class="dual-panel">
+        <div class="panel-box">
+          <div class="panel-heading">居民最终消费占 GDP 比重（%）</div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">美国</span><span class="bar-val" style="color:var(--navy)">68.5%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:91%;background:var(--navy);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">OECD 均值</span><span class="bar-val" style="color:var(--slate)">56.5%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--slate);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">日本</span><span class="bar-val" style="color:var(--slate)">55.0%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:73%;background:#64748B;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">德国</span><span class="bar-val" style="color:var(--slate)">51.0%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%;background:#94A3B8;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label"><strong>中国（2024–2025）</strong></span><span class="bar-val" style="color:var(--accent)">40.2%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--accent);"></div></div>
+          </div>
+          <div class="bar-note">注：国际比较统一采用支出法 GDP 口径；中国资金流量表宽口径住户可支配收入占国民总收入为 62.0%（2024），与住户调查估算的 43.1% 存在实物福利与高收入抽样差异。</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">2025 年五等份人均可支配收入（元/年）与 MPC</div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">高收入组（前 20%）· MPC ≈ 0.3–0.4</span><span class="bar-val" style="color:var(--navy)">103,778 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">中间偏上组（20%）</span><span class="bar-val" style="color:var(--slate)">55,586 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:53.6%;background:#475569;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">中间收入组（20%）</span><span class="bar-val" style="color:var(--slate)">35,536 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:34.2%;background:#64748B;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">中间偏下组（20%）</span><span class="bar-val" style="color:var(--teal)">22,702 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:21.9%;background:#0D9488;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label"><strong>低收入组（后 20%）· MPC ≈ 0.8–0.9</strong></span><span class="bar-val" style="color:var(--accent)">10,150 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:9.8%;background:var(--accent);"></div></div>
+          </div>
+          <div class="bar-note">高低收入组倍数达 10.2 倍；低收入组每多得 100 元，有 80 至 90 元会直接花在吃穿医药等日常开支上。</div>
+        </div>
+      </div>
+      <div class="chart-source">
+        <strong>支持材料：</strong>世界银行 WDI 数据库（<code>NE.CON.PRVT.ZS</code>，2023–2024）、OECD 国民账户统计；国家统计局《2025 年国民经济和社会发展统计公报》；边际消费倾向（MPC）区间引自西南财经大学中国家庭金融调查（CHFS）及中金研究院实证测算（统计局年度公报未公布分五组消费支出，属公开数据缺口）。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">利率越降，为什么大家越抢五年期定存？</h3>
+
+      <p>看懂家庭账本，不能只盯收入，还得看人心里的那道安全线。过去两年，存款利率一降再降，可老百姓存钱的手反而攥得更紧。根据<a class="ref" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">中国人民银行</a>城镇储户问卷调查，2024 至 2025 年，倾向于“更多储蓄”的城镇居民占比始终在 61.4% 到 65.0% 之间高位徘徊；到了 2025 年四季度，“更多消费”的比例反而滑落至 22.5%。</p>
+
+      <p>2026 年下半年，多家银行的五年期大额存单年化利率已跌到 1.55% 至 1.8%，可一放额度就被抢光。<a class="ref" href="https://www.cqnews.net/" target="_blank" rel="noopener">华龙网与潮新闻</a>在 2026 年 10 月采访了一位上市银行客户经理，对方讲起刚经手的一单业务：“近期有一位客户看到我们行 5 年期存款产品出来后，果断来存了 500 万元，享受年化利率 1.8%，5 年后利息 45 万元。”</p>
+
+      <p>放着五百万元锁五年，图的早不是高利息，而是本金一分不少的踏实感。经济学者早年在研究<a class="ref" href="https://doi.org/10.1162/003355397555109" target="_blank" rel="noopener">缓冲存量储蓄</a>和<a class="ref" href="https://doi.org/10.1257/mac.2.1.93" target="_blank" rel="noopener">中国城镇高储蓄率</a>时就发现，只要普通人对未来饭碗和医疗养老心里没底，就会在脑子里画一条现金安全垫。安全垫没攒够，政策喊得再响，钱包也不会轻易打开。国家统计局 2026 年 9 月的<a class="ref" href="https://www.cei.cn/" target="_blank" rel="noopener">消费者信心指数</a>给出最直白的注脚：总指数停在 89.0（低于 100 荣枯线），其中收入预期指数其实已回到 98.4，真正往下拽的，是掉到 76.7 的就业预期指数。</p>
+
+      <p>房产的缩水，又给这本账加了一道锁。行为经济学里有个很贴切的说法叫<a class="ref" href="https://doi.org/10.1002/(SICI)1099-0771(199909)12:3%3C183::AID-BDM318%3E3.0.CO;2-F" target="_blank" rel="noopener">心理账户（Mental Accounting）</a>：人脑会把房子和银行卡里的活钱分开记账。二手房估值回调后，就算房子没卖，业主心里也觉得“家底薄了一截”。为了补回这份踏实感，家庭本能地把现金账户锁成“防身钱”，甚至拿存款去提前还房贷。这种<a class="ref" href="https://doi.org/10.1016/J.CHIECO.2021.101655" target="_blank" rel="noopener">住房负财富效应</a>，把原本可能流向商场和餐馆的活水，悄悄截留在了银行柜台里。</p>
+
+      <p>到了“卖旧买新”的谈判桌上，<a class="ref" href="https://www.jstor.org/stable/1914185" target="_blank" rel="noopener">损失厌恶（Loss Aversion）</a>把交易卡得更死。人割肉亏掉十万块的痛感，往往是赚到十万块快乐的两倍。广州链家一位分店店长莫兴其对媒体坦言：“有时只差一两万元，业主也不愿意再让步。”他所在的门店，近期有二十多套房源因为业主不肯接受买家报价直接下架。即便像荔湾区一位居民向<a class="ref" href="https://www.10jqka.com.cn/" target="_blank" rel="noopener">《21 世纪经济报道》</a>说的那样，觉得国企评估价“和市场价差别不大”，可算到同片区换新房还要再添两百多万元，面对当下的就业预期，一家人还是选择了守旧不动。</p>
+
+      <h3 class="subhead">土地减收一半之后，钱该往哪儿投？</h3>
+
+      <p>一边是城市家庭捂紧钱包，另一边是地方财政的旧引擎明显失速。根据<a class="ref" href="https://www.mof.gov.cn/" target="_blank" rel="noopener">财政部</a>历年收支决算，全国国有土地使用权出让收入从 2021 年 87,051 亿元的峰值，一路跌至 2025 年的 41,518 亿元，五年净少了 4.55 万亿元，累计降幅 52.3%。2026 年前十个月，这项收入为 18,526 亿元，同比再降 25.8%。</p>
+
+      <p>正是在这个约束下，把钱花在刀刃上的算盘变得格外清晰。截至 2025 年末，全国<a class="ref" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">城乡居民基本养老保险</a>实际领取待遇人数高达 18,820 万人，比城镇职工离退休人数还多出三千多万。可 2026 年全国基础养老金最低标准连续第三年涨 20 元后，仍只有每月 163 元。全国政协委员白岩松在 2026 年两会直言：“农村养老金现在一个月不到 200 块钱，的确太低了。”“让农村老人收入增加一些，也是在帮助他们的孩子。”</p>
+
+      <p>如果把提标步长从每月 20 元放大到 50 元或 100 元，国家财政扛得住吗？拿 1.882 亿领取人数静态算一笔明白账：每月涨 20 元，全年增支约 451.7 亿元，不到全国一般公共预算支出的 0.16%；就算一次涨 100 元，全年也只需 2,258.4 亿元，占总支出不到 0.8%。更重要的是，对<a class="ref" href="https://doi.org/10.1257/app.20170789" target="_blank" rel="noopener">中国新农保的实证研究</a>早已证明，这笔钱几乎没有储蓄滞后，当天领出来，转身就进了镇上集市的粮油店和卫生室。</p>
+    </div>
+
+    <!-- CHART 2: Land Sales 5-Year Drop & Rural Pension Fiscal Cost -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">图 2｜土地出让收入五年走势与基础养老金提标财政测算</h3>
+        <span class="chart-tag">财政部 · 人社部官方公报</span>
+      </div>
+      <p class="chart-sub">上栏为 2021–2026 年全国国有土地使用权出让收入走势；下栏按 2025 年末 18,820 万城乡居民领取人口静态测算不同提标幅度的年度财政成本。</p>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-num alert">-52.3%</div>
+          <div class="kpi-label">2025 年土地出让收入较 2021 年峰值累计降幅</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">1.882 亿人</div>
+          <div class="kpi-label">2025 年末全国城乡居民养老保险实际领取人数</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num teal">163 元/月</div>
+          <div class="kpi-label">2026 年全国城乡居民基础养老金最低标准（上海为 1,555 元）</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">约 1.2</div>
+          <div class="kpi-label">中金测算低收入民生转移支付长期财政乘数</div>
+        </div>
+      </div>
+
+      <div class="panel-heading" style="margin-top:8px;">全国国有土地使用权出让收入（亿元）</div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2021 年（历史峰值）</span><span class="bar-val" style="color:var(--navy)">87,051 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2022 年（同比 -23.3%）</span><span class="bar-val" style="color:var(--slate)">66,854 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:76.8%;background:#475569;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2023 年（同比 -13.2%）</span><span class="bar-val" style="color:var(--slate)">57,996 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:66.6%;background:#64748B;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2024 年（同比 -16.0%）</span><span class="bar-val" style="color:var(--amber)">48,699 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:55.9%;background:var(--amber);"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2025 年（同比 -14.7%）</span><span class="bar-val" style="color:var(--accent)">41,518 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:47.7%;background:var(--accent);"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-label">2026 年 1–10 月（同比 -25.8%）</span><span class="bar-val" style="color:var(--accent)">18,526 亿元</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:21.3%;background:#991B1B;"></div></div>
+      </div>
+
+      <div class="panel-heading" style="margin-top:22px;">城乡居民基础养老金提标静态财政成本阶梯（按 1.882 亿人计）</div>
+      <div class="ladder-grid">
+        <div class="ladder-card">
+          <div class="ladder-step">现行步长：+20 元/月</div>
+          <div class="ladder-cost">约 451.7 亿元/年</div>
+          <div class="ladder-desc">人均年增 240 元，占全国一般公共预算支出不足 0.16%；中央对中西部全额补助、东部补助 50%。</div>
+        </div>
+        <div class="ladder-card highlight">
+          <div class="ladder-step">中档方案：+50 元/月</div>
+          <div class="ladder-cost">约 1,129.2 亿元/年</div>
+          <div class="ladder-desc">人均年增 600 元，约占全国一般公共预算支出 0.4%；财政压力可控，县域集市消费拉动立竿见影。</div>
+        </div>
+        <div class="ladder-card">
+          <div class="ladder-step">学界呼声：+100 元/月</div>
+          <div class="ladder-cost">约 2,258.4 亿元/年</div>
+          <div class="ladder-desc">人均年增 1,200 元，约占预算支出 0.75%–0.8%；需中央统筹或国债配合，避免东部财政偏紧县市配套吃力。</div>
+        </div>
+      </div>
+
+      <div class="chart-source">
+        <strong>支持材料：</strong>财政部 2021–2025 年全国财政收支决算及 2026 年 1–10 月快报；人社部《2025 年度人力资源和社会保障事业发展统计公报》；2026 年《政府工作报告》；中金研究院财政乘数测算。静态测算未计入老龄化带来的领取人数年均 2%–3% 自然增长。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+
+      <p>这次会议并非凭空转向，而是过去两年多里，一系列宏观数据与微观司法、财政节点撞在一起后的结果。把时间线拉直，能看清政策转向的真实来路。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-date">2024.09</div>
+        <p class="tl-text">民政部、财政部在国庆前向 1,100 多万困难群众发放一次性生活补助，中央未设全国统一金额，由地方按财力执行。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2025.09</div>
+        <p class="tl-text"><a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>施行，明确“自愿放弃社保”一律无效，街头小微商户用工合规摩擦浮出水面。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.01–06</div>
+        <p class="tl-text">城乡居民基础养老金最低标准连续第三年涨 20 元至 163 元/月；广州、南京等百城扩围国企“卖旧买新”收购；最高法建工解释支持农民工绕过工程款诉讼主张垫付。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.12.09–10</div>
+        <p class="tl-text"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">中央经济工作会议</a>定调提高“两个比重”、加强外包治理、续提养老金与年底困难补助，并将房地产移入“推动经济转型发展”板块。</p>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <p>公报落地 48 小时内，社交平台与财经圈里很快分出三种声音。可要读懂这些声音，得先记住一点：我们在微博热搜和小红书上刷到的，从来不是中国社会的完整切片。</p>
+    </div>
+
+    <div class="stance-grid">
+      <div class="stance-card">
+        <h4>温和期待派：盯住养老金与外包纠偏</h4>
+        <div class="who">官媒评论区 · 职场外包群体 · 县域家庭</div>
+        <p>公报里“加强外包领域治理”和“提高基础养老金”呼声最高。不少平台和外包员工把这视作迟来的纠偏，县域网友则关心明年基础养老金能否跳出“每年只涨 20 元”的台阶。</p>
+      </div>
+      <div class="stance-card">
+        <h4>细账观望派：追问怎么落到工资条</h4>
+        <div class="who">知乎职场问答 · 小红书理财与置换业主</div>
+        <p>不再满足于宏观口号，直接拿自家账本对照：中小企业订单没涨，工资怎么涨？老破小找国企收购要打几折？年底困难补助在财政吃紧的县里能发多少？</p>
+      </div>
+      <div class="stance-card">
+        <h4>防御避险派：继续锁死低息定存</h4>
+        <div class="who">一二线工薪中产 · 提前还贷与定存储户</div>
+        <p>在就业预期偏弱与二手房阴跌的夹击下，以“1.8% 也要抢五年定存”“低欲过冬”自嘲，本质是主动压缩弹性消费，守住手里的现金防线。</p>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <p>讨论热火朝天，几条流传甚广的误解也跟着跑了出来。把口径、法条和财政底数摊开核对，真相其实很清楚。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="fact-table">
+        <thead>
+          <tr>
+            <th style="width:27%">流传说法</th>
+            <th style="width:15%">核查结论</th>
+            <th>支持材料与事实校准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="流传说法">“有人说中国居民收入占 GDP 43%，官方又说 62%，肯定有一边造假。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">口径混用</span></td>
+            <td data-label="支持材料与事实校准">两者统计边界不同。43%–44% 是用<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">住户抽样调查</a>人均可支配收入推算，不含政府提供的医疗教育等实物社会转移，且易低估高收入财产收益；62.0%（2024）是国民经济核算资金流量表宽口径。无论哪种口径，按国际可比支出法算，中国居民消费率约 40%，仍明显低于 OECD 均值（55%–58%）。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“农村老人有 1.88 亿，基础养老金要是每月涨 100 元，国家财政肯定扛不住。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">夸大负担</span></td>
+            <td data-label="支持材料与事实校准">按<a class="ref" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">人社部 2025 年公报</a> 18,820 万领取人数静态测算，每人每月多发 100 元，全年新增财政总支出约 2,258.4 亿元，占全国一般公共预算支出不到 0.8%。真正卡脖子的不是国家总盘子，而是现行分担机制下东部部分财政偏紧县市的 50% 地方配套压力。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“餐馆员工自己签了‘自愿放弃社保、折发现金’的协议，老板就不用担责。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">明显违法</span></td>
+            <td data-label="支持材料与事实校准">2025 年 9 月 1 日施行的<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>第十九条明确规定，任何“自愿放弃社保”约定或承诺一律无效，劳动者可据此解除合同并主张经济补偿金。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“会议不再把房地产放进‘防风险’，说明楼市要重启大涨了。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">过度解读</span></td>
+            <td data-label="支持材料与事实校准">公报虽将房地产移至“推动经济转型发展”板块，但总体定调反而从过往“着力稳定”微调为“努力稳住”，并强调“坚定不移控增量、分类施策去库存”。重心在打通二手房流动性和“好房子”更新，而非重回高杠杆扩张。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“热搜上对会议一片叫好，说明居民消费信心很快就会掉头向上。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">以偏概全</span></td>
+            <td data-label="支持材料与事实校准">公开社交平台存在议程分发倾斜与城市白领发声偏差；行为经济学与<a class="ref" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">央行储户问卷</a>均显示，居民需在工资条真实上涨、就业预期企稳后才会放松预防性储蓄，政策表态到实际花钱存在显著滞后期。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">五个陌生人，同一本账</h2>
+
+      <p>讨论中央经济工作会议，最容易落入两种错觉：要么觉得那是宏观经济学家才听得懂的数字游戏，要么把它简化成网上“乐观派”和“悲观派”的口水仗。其实，这次会议触动的，是一条看不见的传导链。它把五个平日里几乎没有交集的群体——领着 163 元存折的农村老人、街角月赚一万的小餐馆老板、在工地等结薪的瓦工、老破小挂了八个月的城市中产，以及盯着土地财政报表的地方干部——紧紧绑在了同一根绳子上。</p>
+
+      <p>同样需要保持清醒的是，当这些群体的处境进入微博、抖音和小红书时，我们看到的图景会被三股力量同时改写：一是<a class="ref" href="https://doi.org/10.1017/S0003055417000144" target="_blank" rel="noopener">议程许可不对称（Asymmetric Agenda-Setting）</a>——“民生温度”“以旧换新补贴”等正向政策议题在公域拥有高分发权重，而年底工地讨薪聚集或断供困境则面临显著的可见度边界；二是<a class="ref" href="https://doi.org/10.1073/pnas.1618923114" target="_blank" rel="noopener">商业平台的流量算法</a>，天然偏爱“500 万抢定存”“挂牌八个月降价”这类强反差话题；三是普通人自身的经验直觉——身边一位同事被裁的冲击，远胜公报里上涨的百分点。加上 1.88 亿领养老金的乡村老人和近 1 亿 50 岁以上农民工大多不在城市热搜里发声，公域讨论的“热”与民间账本的“冷”，才会差出这么大一截。</p>
+
+      <p>点击下方图谱里的任意节点、连线，或使用翻页器，可以逐一拆解这五个群体之间隐秘的现金流传导。</p>
+    </div>
+
+    <!-- INTERACTIVE MODE-B CROSS-GROUP RESONANCE EXPLORER -->
+    <div class="explorer-card" id="resonance-explorer">
+      <div class="chart-header">
+        <h3 class="chart-title">跨群体隐性传导与命运共振图谱（可交互）</h3>
+        <span class="chart-tag">点击节点 / 连线或翻页阅读</span>
+      </div>
+      <p class="chart-sub">按传导机制筛选连线；右侧面板收录 6 组跨群体传导的完整拆解与证据边界。</p>
+
+      <div class="legend-row" id="legend-filters" role="group" aria-label="传导机制筛选">
+        <button type="button" class="legend-item active" data-filter="all">全部关系 (6)</button>
+        <button type="button" class="legend-item" data-filter="spillover"><span class="legend-line" style="border-color:#0F766E;"></span>消费外溢</button>
+        <button type="button" class="legend-item" data-filter="family"><span class="legend-line" style="border-color:#1B365D;"></span>代际暗线</button>
+        <button type="button" class="legend-item" data-filter="cost"><span class="legend-line" style="border-color:#B45309;"></span>成本转嫁</button>
+        <button type="button" class="legend-item" data-filter="fiscal"><span class="legend-line" style="border-color:#C8322B;"></span>资产-财政反馈</button>
+        <button type="button" class="legend-item" data-filter="chain"><span class="legend-line" style="border-color:#6D28D9;"></span>账期倒置</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-stage">
+          <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五个社会群体之间的现金流与政策传导关系图">
+            <defs>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" />
+              </marker>
+              <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309" />
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8322B" />
+              </marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9" />
+              </marker>
+            </defs>
+
+            <!-- EDGES -->
+            <!-- E1: G1 -> G2 (Spillover) -->
+            <g class="svg-edge selected" data-id="e1" data-type="spillover" tabindex="0">
+              <path d="M 162 84 Q 108 135 112 184" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arr-teal)" />
+              <rect x="64" y="122" width="70" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="99" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">消费外溢</text>
+            </g>
+
+            <!-- E2: G1 <-> G4 (Family Intergenerational) -->
+            <g class="svg-edge" data-id="e2" data-type="family" tabindex="0">
+              <path d="M 332 76 Q 388 128 394 184" fill="none" stroke="#1B365D" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arr-navy)" marker-start="url(#arr-navy)" />
+              <rect x="358" y="114" width="76" height="22" rx="11" fill="#EEF4FA" stroke="#1B365D" stroke-width="1.2" />
+              <text x="396" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#1B365D">代际暗线</text>
+            </g>
+
+            <!-- E3: G2 <-> G3 (Cost Shifting) -->
+            <g class="svg-edge" data-id="e3" data-type="cost" tabindex="0">
+              <path d="M 118 256 Q 130 315 156 350" fill="none" stroke="#B45309" stroke-width="3.2" marker-end="url(#arr-amber)" />
+              <rect x="62" y="295" width="72" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="98" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">成本转嫁</text>
+            </g>
+
+            <!-- E4: G4 <-> G5 (Asset-Fiscal Feedback) -->
+            <g class="svg-edge" data-id="e4" data-type="fiscal" tabindex="0">
+              <path d="M 416 256 Q 408 312 382 350" fill="none" stroke="#C8322B" stroke-width="3.2" marker-end="url(#arr-red)" marker-start="url(#arr-red)" />
+              <rect x="382" y="294" width="96" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="430" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">资产-财政反馈</text>
+            </g>
+
+            <!-- E5: G5 -> G3 (Arrears Chain Inversion) -->
+            <g class="svg-edge" data-id="e5" data-type="chain" tabindex="0">
+              <path d="M 304 382 L 242 382" fill="none" stroke="#6D28D9" stroke-width="3.2" marker-end="url(#arr-purple)" />
+              <rect x="236" y="352" width="70" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.2" />
+              <text x="271" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">账期倒置</text>
+            </g>
+
+            <!-- E6: G5 -> G1 & G2 (Fiscal Cushion vs Local Constraint) -->
+            <g class="svg-edge" data-id="e6" data-type="fiscal" tabindex="0">
+              <path d="M 335 344 Q 266 225 266 106" fill="none" stroke="#C8322B" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arr-red)" />
+              <rect x="218" y="218" width="98" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="267" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">兜底配套约束</text>
+            </g>
+
+            <!-- NODES -->
+            <!-- G1 Top Center -->
+            <g class="svg-node" data-node="g1" tabindex="0">
+              <rect x="158" y="24" width="218" height="72" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+              <text x="267" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G1 农村基础养老金老人</text>
+              <text x="267" y="70" text-anchor="middle" font-size="11.5" fill="#76726A">1.88 亿领取底座 · 月最低 163 元</text>
+            </g>
+
+            <!-- G2 Middle Left -->
+            <g class="svg-node" data-node="g2" tabindex="0">
+              <rect x="18" y="186" width="184" height="68" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2" />
+              <text x="110" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G2 县域小微商户</text>
+              <text x="110" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">街角餐馆 · 净利 5%–10%</text>
+            </g>
+
+            <!-- G4 Middle Right -->
+            <g class="svg-node" data-node="g4" tabindex="0">
+              <rect x="336" y="186" width="186" height="68" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2" />
+              <text x="429" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G4 城市改善中产</text>
+              <text x="429" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">卡在卖旧买新 · 抢五年定存</text>
+            </g>
+
+            <!-- G3 Bottom Left -->
+            <g class="svg-node" data-node="g3" tabindex="0">
+              <rect x="34" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" />
+              <text x="136" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G3 一线建筑与灵活劳工</text>
+              <text x="136" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">等清欠的瓦工 · 两亿灵活就业</text>
+            </g>
+
+            <!-- G5 Bottom Right -->
+            <g class="svg-node" data-node="g5" tabindex="0">
+              <rect x="306" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#C8322B" stroke-width="2" />
+              <text x="408" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G5 地方财政与基层部门</text>
+              <text x="408" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">土地减收 52.3% · 民生兜底承压</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="detail-panel" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <div class="rel-cards-heading">
+        <span>全部 6 组跨群体传导链条（点击快速切换）</span>
+      </div>
+      <div class="rel-cards" id="rel-cards">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · Epilogue</div>
+      <h2 class="chapter-title">尾声：明年开春的几张账单</h2>
+
+      <p>中央经济工作会议定下的是方向，真正决定温度的，是接下来半年里陆续开出的几张账单。第一张在 2027 年 3 月的两会预算案里：如果城乡居民基础养老金的涨幅仍停在每年 20 元的惯性台阶，胡德喜们在城里握着拖把的手依然松不开；如果能靠中央统筹迈向 50 元甚至更高的步长，县城集市的米面摊和药房，大概会在开春最先感受到暖意。</p>
+
+      <p>第二张账单在街头小微商户的社保申报表上。最高法已经把“自愿放弃社保”的口子封死了，公报也点名要整治层层外包。如果明年配套跟不上——比如针对雇佣三五个人的小餐馆给出阶段性社保费率减免，或者像部分外卖平台那样引入财政与平台分担——那合规账单就很可能继续变成缩减人手、改签小时工的现实推力。</p>
+
+      <p>第三张账单挂在二线城市中介门店的玻璃窗上。只要挂牌半年的老房子还能靠国企合理收购或税费减免顺利变现，让置换家庭不必背上两百多万元的新债焦虑，居民手里的“防身钱”才有可能慢慢从五年期大额存单里松动出来。反过来，如果土地出让继续滑坡、上游工程款清欠卡在半路，十堰工地那种拖了几年的欠薪旧账，就会在更多地方反复上演。</p>
+
+      <p>宏观经济从来不在公报的形容词里，而在每个普通家庭年底合上账本的那一刻：老家的存折多了几十块，店里的流水够不够交下月房租，手里的老房能不能换来一口踏实气。明年开春，这几笔账会给出最诚实的答案。</p>
+
+      <details class="audit-drawer">
+        <summary>推断前提、边界与公开数据缺口说明</summary>
+        <div class="audit-body">
+          <div class="audit-item">
+            <div class="ai-title">1. 基础养老金提标财政测算与消费外溢</div>
+            <strong>推断前提：</strong>以人社部 2025 年末 18,820 万城乡居民领取人口为静态基数，并假设转移支付无明显漏损、低收入组边际消费倾向维持在 0.8–0.9 区间。<br />
+            <strong class="bound">边界与反例：</strong>未计入老龄化带来的领取人口年均 2%–3% 自然增长；若未来提标继续要求东部财政偏紧县市承担 50% 配套，可能挤出当地其他民生支出。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">2. 小微企业社保合规与外包治理的微观摩擦</div>
+            <strong>推断前提：</strong>建立在当前社会保险以标准劳动关系为主要缴费锚点、且 2025–2026 年小微餐饮与服务业提价能力偏弱的经营环境之上。<br />
+            <strong class="bound">边界与反例：</strong>若 2027 年出台针对小微企业的阶段性社保减免、税收抵扣或灵活就业财政补贴，则“合规即亏损”的成本转嫁压力将明显缓解。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">3. 居民预防性储蓄与“卖旧买新”心理门槛</div>
+            <strong>推断前提：</strong>基于 2026 年 9 月就业预期指数（76.7）仍显著低于 100 荣枯线、且二手房价格预期尚未全面企稳的现实条件。<br />
+            <strong class="bound">边界与反例：</strong>国企收购若能以接近市场价提供确定性成交，可部分化解业主损失厌恶；但若置换差价仍需背负高额新增房贷，中产风险偏好短期难以逆转。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">4. 公开数据缺口标注</div>
+            截至 2026 年 12 月 12 日，以下四项权威公开数据尚未披露或存在发布滞后：① 中国人民银行 2026 年第 1–3 季度《城镇储户问卷调查报告》完整分项占比；② 国家统计局 2026 年 10–12 月消费者信心指数及 9 月“消费意愿”单分项精确读数；③ 国家统计局 2025 年资金流量表（非金融交易）及分五等份消费支出年鉴细表；④ 2024–2026 年连续基础养老金提标对进城子女代际转账金额的全国大样本弹性测算。
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 深度洞察编辑部 · 2026 年 12 月 12 日 · 离线自包含特稿</div>
+  <div>What Now · 深度特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  const relations = [
+    {
+      id: "e1",
+      type: "spillover",
+      typeLabel: "消费外溢",
+      color: "#0F766E",
+      bg: "#EFFCF9",
+      title: "G1 农村养老金老人 → G2 县域小微商户",
+      subtitle: "每月多出的几十元，怎么当天流进镇上集市？",
+      paragraphs: [
+        "在县城和乡镇，领基础养老金的老人几乎是全社会最舍得把新增收入花掉的人。西南财经大学中国家庭金融调查（CHFS）实证显示，低收入组的边际消费倾向高达 0.8 到 0.9，高收入组只有 0.3 到 0.4。对月均到手 163 元到 250 元的农村老人来说，基础养老金多出几十元，不会变成银行里的五年期定存，而是当天就变成集市上的米面油、降压药和热豆腐。",
+        "这笔钱落下去，最先接住的正是街角苦撑的小微商户和乡镇餐馆。对靠薄利走量的县域小店而言，几百位老人每月稳定多花几十元，比一二线城市高端商场的促销券更能直接续命。中金研究院测算，面向低收入群体的民生转移支付长期财政乘数可达 1.2 左右。"
+      ],
+      note: "<strong>证据边界：</strong>目前公开统计缺少 2024–2026 年连续三次基础养老金提标（累计 +60 元/月）对县域零售额的全国微观追踪数据，上述传导依据基于新农保历史实证与五等份 MPC 差异推演。"
+    },
+    {
+      id: "e2",
+      type: "family",
+      typeLabel: "代际暗线",
+      color: "#1B365D",
+      bg: "#EEF4FA",
+      title: "G1 农村养老金老人 ↔ G4 城市打工与改善中产",
+      subtitle: "隔着城乡户口，其实共用同一本家庭账本",
+      paragraphs: [
+        "城乡二元制度把老家和城里切成了两套社保，但在普通家庭的手机银行里，这两头一直连着线。北京郊区 67 岁的保洁员胡德喜每天干满十三个小时，理由很朴素：“我不想成为两个孩子的负担。”基层走访中，农村老人常说的一句话也是“手里有一点钱，就免得去找孩子们要”。",
+        "反过来看，当城市里背着房贷、面临就业预期波动的子女，知道父母在老家有一笔更稳当的养老钱兜底时，每个月往老家转账的刚性压力和预防性存钱焦虑就会轻一分。以前是父母掏空“六个钱包”帮城里孩子买房；现在房价回调，国家给农村老人多发一笔基础养老金，反而成了悄悄帮城市年轻家庭减负的暗线。"
+      ],
+      note: "<strong>证据边界：</strong>代际转账减负效应在农村社会学田野与两会代表走访中反复出现，但尚无 2026 年全国大样本家庭问卷量化其对城市子女消费的具体弹性。"
+    },
+    {
+      id: "e3",
+      type: "cost",
+      typeLabel: "成本转嫁",
+      color: "#B45309",
+      bg: "#FEF8EC",
+      title: "G2 县域小微商户 ↔ G3 一线建筑与灵活劳工",
+      subtitle: "净利一万的包子铺，撞上硬性社保合规线",
+      paragraphs: [
+        "提高劳动报酬比重听着顺理成章，一落到街角三五个人的小餐馆，立刻变成一道生死算术题。2025 年 9 月最高法司法解释施行后，“自愿放弃社保”一律无效。据界面新闻与第一财经走访，一家房租占去三成流水的小餐馆，月净利润常常只有一万元上下；如果给每个月薪五千的店员全额交社保，企业每月每人要多掏一千到一千二百元。",
+        "有夫妻店老板直言：“现在本来就已经不怎么赚钱了，还要全部员工买社保的话，那可以说就是做得越多、亏得越多了。”客单价涨不上去，部分小微雇主只能压减人手、改用小时工或外包，或者把压力转成拖延结薪。与此同时，泉州骑手江峰月赚七千，自费交八百多养老保险也肉疼。没有财政减负或平台分担，微利雇主和一线劳工很容易在合规线上互相挤压。"
+      ],
+      note: "<strong>证据边界：</strong>上述微观账本来自 2025 年 8–10 月财经媒体对中小餐饮与外卖骑手的实地采访，不同城市社保缴费基数下限与租金水平存在地区差异。"
+    },
+    {
+      id: "e4",
+      type: "fiscal",
+      typeLabel: "资产-财政反馈",
+      color: "#C8322B",
+      bg: "#FDF2F2",
+      title: "G4 城市改善中产 ↔ G5 地方财政与基层部门",
+      subtitle: "老破小卖不掉，土地财政怎么也跟着卡壳？",
+      paragraphs: [
+        "二线城市主城区的老小区，现在挂牌六到九个月卖不出去已成常态。业主盯着历史高点舍不得割肉，像广州链家门店那样“差一两万就下架”；买家又怕接盘后继续跌，双方僵在原地。广州荔湾居民算完同片区换新房要再添两百多万元，直接放弃了置换。",
+        "中产的置换链条一冻住，改善型新房就卖不动，开发商自然不敢拿地。财政部数据显示，全国国有土地出让收入已从 2021 年的 8.71 万亿元腰斩至 2025 年的 4.15 万亿元，2026 年前十个月同比再降 25.8%。地方财力一紧，城市更新和公共投入被迫收缩，又反过来压低本地就业与房价预期，让想换房的家庭更加不敢动弹。"
+      ],
+      note: "<strong>证据边界：</strong>核心一线及强二线城市局部试点国企收旧已出现破冰案例（如广州海珠陈先生），但评估折价幅度与收购资金池规模仍限制其全国放量速度。"
+    },
+    {
+      id: "e5",
+      type: "chain",
+      typeLabel: "账期倒置",
+      color: "#6D28D9",
+      bg: "#F5F2FF",
+      title: "G5 地方财政与房企资金链 → G3 一线建筑劳工",
+      subtitle: "上游账期拖一年，工地瓦工的九万元去哪了？",
+      paragraphs: [
+        "土地财政减收和房企预售遇冷，沿着“开发商—总包—分包—工人”一层层往下掉，最终全压在最没议价权的一线建筑工人肩上。《人民日报》2026 年 2 月披露的湖北十堰“汉水金岸”小区案例极具代表性：房企资金链断裂后，瓦工王明（化名）干了四年活，每月只领到一两千元生活费，完工后被拖欠九万多元；整个工地 127 名农民工合计被欠 725 万余元。",
+        "中国社科院法学所研究员王天玉直言：“欠薪属于违法行为，该进行行政处罚的一定不能推给调解、仲裁。”2026 年 6 月最高法建工解释已允许农民工绕过企业间工程款纠纷直接主张垫付，本次会议又把“解决大企业拖欠中小企业账款”写进公报。上游清欠如果打不通，岁末讨薪的老账就会年年重演。"
+      ],
+      note: "<strong>证据边界：</strong>公域社交平台上年底讨薪维权内容因涉及线下聚集风险存在显著低可见度，公开媒体报道与司法案例仅能呈现冰山一角，不能据此推断全国欠薪总额变动。"
+    },
+    {
+      id: "e6",
+      type: "fiscal",
+      typeLabel: "兜底配套约束",
+      color: "#C8322B",
+      bg: "#FDF2F2",
+      title: "G5 地方财政 → G1 农村老人与困难群众",
+      subtitle: "同样是发补贴，上海与中西部县城差在哪里？",
+      paragraphs: [
+        "公报提出年底前向困难群众发放一次性生活补助、继续提高城乡居民基础养老金，但落地时的温度很大程度取决于地方腰包。目前城乡居民基础养老金最低标准全国统一为 163 元，上海靠市、区两级财力托举到了 1,555 元，而甘肃等地大多在 170 到 250 元之间。",
+        "参照 2024 年国庆前向 1,100 万困难群众发放一次性补助的做法，中央不设全国统一绝对金额，而是由地方结合财力自定标准。在土地收入连续五年下滑的当下，如果基础养老金提标和民生补助不进一步向中央财政上收，中西部紧平衡县城与东部强市之间的获得感落差还会继续拉大。"
+      ],
+      note: "<strong>证据边界：</strong>2026 年底一次性生活补助的各地具体发放金额与覆盖名单截至 12 月 12 日尚未汇总公布，需待各省市民政与财政部门后续披露。"
+    }
+  ];
+
+  const nodeToEdges = {
+    g1: ["e1", "e2", "e6"],
+    g2: ["e1", "e3"],
+    g3: ["e3", "e5"],
+    g4: ["e2", "e4"],
+    g5: ["e4", "e5", "e6"]
+  };
+
+  let currentIdx = 0;
+  let activeFilter = "all";
+
+  const detailPanel = document.getElementById("detail-panel");
+  const relCardsEl = document.getElementById("rel-cards");
+  const svgEdges = Array.from(document.querySelectorAll(".svg-edge"));
+  const svgNodes = Array.from(document.querySelectorAll(".svg-node"));
+  const filterBtns = Array.from(document.querySelectorAll("#legend-filters .legend-item"));
+
+  function renderCards() {
+    relCardsEl.innerHTML = relations.map((r, i) => `
+      <div class="rel-mini ${i === currentIdx ? "selected" : ""}" data-idx="${i}" style="border-left-color:${r.color}" tabindex="0" role="button">
+        <div class="rm-tag" style="color:${r.color}">${r.typeLabel} · ${i + 1}/${relations.length}</div>
+        <div class="rm-title">${r.title}</div>
+        <p class="rm-desc">${r.subtitle}</p>
+      </div>
+    `).join("");
+
+    relCardsEl.querySelectorAll(".rel-mini").forEach((el) => {
+      const select = () => {
+        currentIdx = Number(el.dataset.idx);
+        activeFilter = "all";
+        updateFilterButtons();
+        renderAll();
+      };
+      el.addEventListener("click", select);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); }
+      });
+    });
+  }
+
+  function renderPanel() {
+    const r = relations[currentIdx];
+    detailPanel.innerHTML = `
+      <div class="dp-top">
+        <span class="dp-type" style="background:${r.bg};color:${r.color};">${r.typeLabel}</span>
+        <span class="dp-counter">第 ${currentIdx + 1} 组 / 共 ${relations.length} 组</span>
+      </div>
+      <h4>${r.title}</h4>
+      <div class="dp-subtitle">${r.subtitle}</div>
+      <div class="dp-body">
+        ${r.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      </div>
+      <div class="dp-note">${r.note}</div>
+      <div class="dp-pager">
+        <button type="button" class="pager-btn" id="btn-prev">← 上一组关系</button>
+        <button type="button" class="pager-btn" id="btn-next">下一组关系 →</button>
+      </div>
+    `;
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      currentIdx = (currentIdx - 1 + relations.length) % relations.length;
+      activeFilter = "all";
+      updateFilterButtons();
+      renderAll();
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      currentIdx = (currentIdx + 1) % relations.length;
+      activeFilter = "all";
+      updateFilterButtons();
+      renderAll();
+    });
+  }
+
+  function updateGraphHighlight() {
+    const currentId = relations[currentIdx].id;
+    svgEdges.forEach((edge) => {
+      const id = edge.dataset.id;
+      const type = edge.dataset.type;
+      edge.classList.toggle("selected", id === currentId);
+      if (activeFilter === "all") {
+        edge.classList.toggle("dimmed", id !== currentId);
+      } else {
+        edge.classList.toggle("dimmed", type !== activeFilter);
+      }
+    });
+
+    svgNodes.forEach((node) => {
+      const nid = node.dataset.node;
+      const connected = nodeToEdges[nid] || [];
+      if (activeFilter === "all") {
+        const isRel = connected.includes(currentId);
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      } else {
+        const matchingIds = relations.filter((r) => r.type === activeFilter).map((r) => r.id);
+        const isRel = connected.some((eid) => matchingIds.includes(eid));
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      }
+    });
+  }
+
+  function updateFilterButtons() {
+    filterBtns.forEach((b) => {
+      b.classList.toggle("active", b.dataset.filter === activeFilter);
+    });
+  }
+
+  function renderAll() {
+    renderPanel();
+    renderCards();
+    updateGraphHighlight();
+  }
+
+  svgEdges.forEach((edge) => {
+    const activate = () => {
+      const idx = relations.findIndex((r) => r.id === edge.dataset.id);
+      if (idx >= 0) {
+        currentIdx = idx;
+        activeFilter = "all";
+        updateFilterButtons();
+        renderAll();
+      }
+    };
+    edge.addEventListener("click", activate);
+    edge.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+    });
+  });
+
+  svgNodes.forEach((node) => {
+    const activate = () => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (!connected.length) return;
+      const curId = relations[currentIdx].id;
+      const nextEdgeId = connected[(connected.indexOf(curId) + 1) % connected.length];
+      const idx = relations.findIndex((r) => r.id === nextEdgeId);
+      if (idx >= 0) {
+        currentIdx = idx;
+        activeFilter = "all";
+        updateFilterButtons();
+        renderAll();
+      }
+    };
+    node.addEventListener("click", activate);
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+    });
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      updateFilterButtons();
+      if (activeFilter !== "all") {
+        const idx = relations.findIndex((r) => r.type === activeFilter);
+        if (idx >= 0) currentIdx = idx;
+      }
+      renderAll();
+    });
+  });
+
+  renderAll();
+
+  const backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", () => {
+    backTop.classList.toggle("show", window.scrollY > 420);
+  }, { passive: true });
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+<script>window.__READER_META__ = {"title": "从 163 元存折到挂牌八个月的老房：中央经济工作会议照进年末账本", "home_url": "../../index.html", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/02.html"};</script>
+<script src="../../assets/reader_inject.js?v=1a41e068d0"></script>
+</body>
+</html>
