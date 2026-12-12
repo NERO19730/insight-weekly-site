@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>请对父母说“我是朋友”：3.23 亿银发浪潮里的七元午饭与自助挂号机｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    max-height: 700px;
+    height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: contrast(1.03) brightness(0.92);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12,14,17,0.22) 0%, rgba(12,14,17,0.38) 40%, rgba(12,14,17,0.84) 76%, rgba(12,14,17,0.96) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.4vw, 43px);
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
+    margin: 0 0 22px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-meta a { color: #FFFFFF; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+  .hero-meta a:hover { border-bottom-color: #FFFFFF; }
+  .hero-credit { font-size: 11.5px; color: rgba(240, 238, 233, 0.62); }
+
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 44px 28px 84px; }
+  .prose-col { max-width: 740px; margin-left: auto; margin-right: auto; }
+  section.chapter { margin-bottom: 72px; scroll-margin-top: 66px; }
+  .chapter-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .chapter-kicker::before { content: ""; width: 18px; height: 2px; background: var(--accent); display: inline-block; }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p { margin: 0 0 18px; color: var(--ink); text-align: justify; }
+
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin: 22px 0 30px; }
+  .tl-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 6px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tl-date { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+  .tl-text { font-size: 13.8px; line-height: 1.62; color: var(--ink-soft); margin: 0; text-align: left; }
+
+  .stance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 16px 0 28px; }
+  .stance-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .stance-card h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .stance-card .who { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .stance-card p { font-size: 14px; line-height: 1.68; margin: 0; color: var(--ink-soft); text-align: left; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 16px 0 24px; }
+  table.fact-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.fact-table th { background: var(--surface-muted); color: var(--ink); font-weight: 700; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.fact-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.66; }
+  table.fact-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 4px; white-space: nowrap; }
+  .badge-err { background: var(--accent-soft); color: var(--accent); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 18px; margin: 28px 0 32px; box-shadow: var(--shadow); }
+  .chart-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .chart-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
+  .chart-tag { font-size: 11.5px; color: var(--ink); background: var(--surface-muted); padding: 3px 9px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+  .chart-sub { font-size: 13.2px; color: var(--ink-muted); margin: 0 0 16px; text-align: left; line-height: 1.55; }
+  .chart-source { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-muted); line-height: 1.62; }
+  .chart-source strong { color: var(--ink-soft); }
+
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .panel-box { min-width: 0; }
+  .panel-heading { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .bar-group { margin-bottom: 13px; }
+  .bar-group:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 5px; line-height: 1.4; }
+  .bar-label { color: var(--ink-soft); }
+  .bar-val { font-weight: 700; white-space: nowrap; }
+  .bar-track { width: 100%; height: 14px; background: var(--surface-muted); border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; line-height: 1.5; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .kpi-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi-num { font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 4px; }
+  .kpi-num.alert { color: var(--accent); }
+  .kpi-num.teal { color: var(--teal); }
+  .kpi-label { font-size: 12.5px; color: var(--ink-soft); line-height: 1.48; }
+
+  .explorer-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; margin: 26px 0 32px; box-shadow: var(--shadow); }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .legend-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink-soft); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; min-height: 34px;
+  }
+  .legend-item:hover { border-color: var(--ink-muted); }
+  .legend-item.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .legend-line { width: 14px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; }
+
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .graph-stage { position: sticky; top: 68px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+  .graph-stage svg { width: 100%; height: auto; display: block; }
+  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
+  .svg-edge.dimmed { opacity: 0.16; }
+  .svg-edge.selected path { stroke-width: 4.4; }
+  .svg-node { cursor: pointer; transition: opacity 0.2s; }
+  .svg-node.dimmed { opacity: 0.35; }
+  .svg-node.selected rect { stroke-width: 3; filter: drop-shadow(0 3px 8px rgba(20,20,19,0.14)); }
+
+  .detail-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 16px; min-height: 390px; display: flex; flex-direction: column; }
+  .dp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dp-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+  .dp-counter { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+  .detail-panel h4 { margin: 0 0 4px; font-size: 18px; line-height: 1.38; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", Georgia, serif; }
+  .dp-subtitle { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+  .dp-body p { font-size: 14.5px; line-height: 1.78; margin: 0 0 12px; color: var(--ink-soft); text-align: left; }
+  .dp-note { margin-top: auto; padding: 10px 12px; background: var(--surface); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); }
+  .dp-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .pager-btn { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px; }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink-muted); }
+
+  .rel-cards-heading { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin: 20px 0 10px; }
+  .rel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+  .rel-mini { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 11px 13px; cursor: pointer; transition: all 0.15s; }
+  .rel-mini:hover { background: var(--surface); }
+  .rel-mini.selected { background: var(--surface); border-color: var(--ink); box-shadow: 0 2px 10px rgba(20,20,19,0.08); }
+  .rm-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .rm-title { font-size: 13.8px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .rm-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; line-height: 1.5; text-align: left; }
+
+  details.audit-drawer { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; overflow: hidden; }
+  details.audit-drawer summary { padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; background: var(--surface-muted); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.audit-drawer summary::after { content: "展开 ▾"; font-size: 12px; color: var(--accent); font-weight: 600; }
+  details.audit-drawer[open] summary::after { content: "收起 ▴"; }
+  .audit-body { padding: 16px 18px; font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+  .audit-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .audit-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .audit-item .ai-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .audit-item strong { color: var(--navy); }
+  .audit-item strong.bound { color: var(--amber); }
+
+  footer.report-footer { max-width: 960px; margin: 0 auto; padding: 22px 28px 72px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer.report-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(20, 20, 19, 0.3); }
+  .back-top { position: fixed; right: 16px; bottom: 20px; z-index: 40; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.95); color: var(--ink); font-size: 18px; font-weight: 700; box-shadow: 0 4px 14px rgba(20,20,19,0.14); cursor: pointer; display: none; align-items: center; justify-content: center; }
+  .back-top.show { display: inline-flex; }
+
+  @media (max-width: 860px) {
+    .dual-panel { grid-template-columns: 1fr; gap: 20px; }
+    .graph-layout { grid-template-columns: 1fr; }
+    .graph-stage { position: static; }
+    .detail-panel { min-height: auto; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; line-height: 1.82; }
+    header.hero { min-height: 440px; height: 62vh; }
+    .hero-content { padding: 24px 16px 24px; }
+    p.hero-dek { margin-bottom: 16px; }
+    .toc-inner { padding: 8px 14px; gap: 6px; }
+    .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
+    main { padding: 28px 16px 64px; }
+    section.chapter { margin-bottom: 48px; scroll-margin-top: 56px; }
+    p { text-align: left; }
+    .chart-card, .explorer-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
+    .chart-title { font-size: 15.5px; }
+    .detail-panel { padding: 16px 15px 14px; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bar-meta { flex-direction: column; gap: 2px; }
+    .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+    .legend-row::-webkit-scrollbar { display: none; }
+    .legend-item { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1; text-align: center; padding: 9px 10px; }
+    .rel-cards { grid-template-columns: 1fr; }
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table.fact-table, table.fact-table thead, table.fact-table tbody, table.fact-table tr, table.fact-table td { display: block; width: 100%; }
+    table.fact-table thead { display: none; }
+    table.fact-table tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    table.fact-table td { border: none; padding: 5px 0; font-size: 13.8px; }
+    table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    footer.report-footer { padding: 18px 16px 64px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F9F8F5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=bc9470e127" />
+
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_04.jpg" alt="清晨医院大厅里一位老人在自助挂号机前停下脚步，身旁的陪诊员轻声指引屏幕" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">请对父母说“我是朋友”：3.23 亿银发浪潮里的七元午饭与自助挂号机</h1>
+    <p class="hero-dek">2026 年末，中国 60 岁以上人口超过 3.23 亿。当全国老龄工作会议、首个陪诊国标与长护险扩围陆续落地，一头是热炒的“30 万亿银发经济”，另一头却是自助挂号机前的窘迫、七块钱两人的社区午饭，和异地独生子女藏在手机里的愧疚。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026 年 12 月 13 日</span>
+        <span>人口老龄化 · 照护外包 · 代际伦理</span>
+        <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、挂号机前的十分钟</a>
+    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch3">三、照护账本里的五群人</a>
+    <a href="#ch4">四、尾声：当父母与自己同时变老</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">挂号机前的十分钟</h2>
+
+      <p>清晨六点零二分，上海一名年轻的持证陪诊员背着文件袋走出家门。半小时后，他要在三甲医院门诊大厅接过一位独居老人的病历本。看完病，他还会拿粗笔把医生的方言医嘱抄成大字，帮老人贴在冰箱门上。而在<a class="ref" href="https://www.xinhuanet.com/" target="_blank" rel="noopener">新华网</a>记录的另一桩北京陪诊单里，人在外地的子女下单后，特意给陪诊师发来一条嘱咐：见面千万别提花了钱，“就说是朋友”。</p>
+
+      <p>这句轻声的叮嘱，道破了当下中国养老最真实的夹缝。截至 2025 年末，全国 60 岁及以上人口已达<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener"> 32,338 万人</a>，占总人口的 23.0%；全国失能老人约 3,500 万，空巢家庭占比近六成。2026 年 11 月中旬，<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">全国老龄工作会议</a>在北京召开，提出“分层分类做好老龄工作”；十几天前，全国首个陪诊国家标准<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener">《社会化陪同就医服务基本要求》</a>也刚刚落地。</p>
+
+      <p>宏观数字一派热闹，可普通老人推开医院大门的那一刻，先撞上的是一排发着蓝光的自助机。扫码预约、医保电子凭证、跨楼层取报告，把一次普通复诊变成了高门槛考试。接受<a class="ref" href="https://www.cyol.com/" target="_blank" rel="noopener">《中国青年报》</a>采访的一位老人叹气说：“老年人眼睛也不好使，看也看不清楚，要预约，我们都不会。”有<a class="ref" href="https://doi.org/10.17645/mac.8106" target="_blank" rel="noopener">实证研究</a>指出，医院全流程数字化给老人带来的是一种“双重负担”：手脚跟不上屏幕，心里的尊严也跟着往下掉。在家做了一辈子主的人，站在大厅里突然成了处处要开口求人的“麻烦”。</p>
+
+      <p>陪诊师接住的，正是这块掉在地上的体面。有护士背景的陪诊员说，医生讲的术语患者听不懂，自己正好翻成大白话。可这一行远没有短视频里吹的“月入三万”。<a class="ref" href="https://www.jiemian.com/" target="_blank" rel="noopener">界面新闻</a>采访的一位杭州从业者算得很干脆：“两小时一百多，四小时两百多。一天八小时接两单大约收入 500 元，已接近上限。”接入平台的单子抽成也不轻。<a class="ref" href="https://www.36kr.com/" target="_blank" rel="noopener">36 氪</a>调查发现，某头部出行平台上线陪诊后抽佣高达 28%，两小时收费 178 元，陪诊师到手只剩 124 元。新国标要求服务主体必须是正规机构，并划出六条医疗红线——不准解读报告，不准代签文书。上海市中医医院主任医师陶颖娜还提到一个细微的难题：老年女患者撩衣服不便，陪诊员帮忙暴露皮疹给医生看，诊室里的身体隐私该怎么守？</p>
+
+      <h3 class="subhead">七块钱的午饭，和十倍的养老金落差</h3>
+
+      <p>走出医院，走进小区楼下的长者食堂，账本同样绷得很紧。为了让老人吃上一顿热乎饭，各地把社区食堂的售价死死压在 10 到 15 元，可一份饭的食材、房租与人工成本普遍在 15 到 17 元以上。北京西城一家社区食堂的负责人对<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>讲起最常见的画面：两位老人合点一份 4 元素菜、一碗 3 元米饭，再打两碗免费汤粥，一共花 7 块钱，人均 3.5 元。这笔消费连当地“满 10 元才补 3 元”的财政门槛都够不上。负责人苦笑：“来就餐的老人越多，亏损反而越大。”</p>
+
+      <p>这不是个例。国家统计局北京调查总队调研的 40 家社区食堂里，55% 难与成本同步；苏州建成的 2,059 家助餐点里，实际还在营业的只有 913 家，其中一半在亏钱。许多能活下来的食堂，最后都走了同一条路：向周边写字楼白领开放，靠年轻人买咖啡和盖浇饭的利润，去填老人那碗几块钱红烧肉的窟窿。</p>
+
+      <p>为什么连十块钱的午饭都要掰成两半花？翻开养老金结构就明白了。市场机构热捧的“2035 年 30 万亿银发经济”，把医疗、养老金融和适老化基建全都算了进去，并不是老人兜里的纯消费钱。现实里，3.23 亿老人之间横着一道十倍以上的支付鸿沟：城镇职工月均养老金在 3,500 到 3,800 元之间；而惠及 1.88 亿人的城乡居民养老保险，2026 年全国基础养老金最低标准连涨三年后，每月也只有 163 元，实际全国人均仅 240 至 250 元。在北大田野调研里，一位农村老人摊开手：“住院给你报，不住院他不给你报。这个药一回就七八十、八九十，那一分钱也报不回来呀。”</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">图 1｜银发群体内部十倍支付落差与社区食堂微利账本</h3>
+        <span class="chart-tag">人社部 · CHARLS · 多地调研</span>
+      </div>
+      <p class="chart-sub">左侧为不同群体月均养老金水平对比；右侧为社区长者食堂典型亏损面与单份餐食成本倒挂情况。</p>
+      <div class="dual-panel">
+        <div class="panel-box">
+          <div class="panel-heading">不同老人群体月均养老金对比（元/月）</div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">机关事业单位退休中位数（CHARLS）</span><span class="bar-val" style="color:var(--navy)">约 4,500 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城镇职工养老金月均水平</span><span class="bar-val" style="color:var(--teal)">3,500–3,800 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--teal);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城镇企业退休中位数（替代率 ~42%）</span><span class="bar-val" style="color:var(--slate)">约 3,000 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:67%;background:#64748B;"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城乡居民养老金全国月人均</span><span class="bar-val" style="color:var(--amber)">240–250 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--amber);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label"><strong>2026 全国城乡基础养老金最低标准</strong></span><span class="bar-val" style="color:var(--accent)">163 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:4.5%;background:var(--accent);"></div></div>
+          </div>
+          <div class="bar-note">城镇企业职工实际替代率约 40%–45%，低于国际劳工组织（ILO）55% 警戒线；农村 60–69 岁继续务农比例约 60%。</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">社区长者食堂经营压力与长护险覆盖</div>
+          <div class="kpi-strip" style="margin-top:0;">
+            <div class="kpi-box">
+              <div class="kpi-num alert">55%–62%</div>
+              <div class="kpi-label">北京 40 家样本难同步成本比例（55%）及中部某省亏损面（61.8%）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">15–17 元+</div>
+              <div class="kpi-label">社区老年餐单份综合成本（售价普遍锁在 10–15 元）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num teal">超 3.4 亿人</div>
+              <div class="kpi-label">2026 年底全国长期护理保险覆盖人数（累计支出超 1,300 亿元）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">0.3%</div>
+              <div class="kpi-label">长护险全国制度总体费率（单位与个人各约 0.15%）</div>
+            </div>
+          </div>
+          <div class="bar-note">福州鼓楼某长者食堂月收 6.3 万元、支出 7.8 万元（月亏 1.5 万）；北京海淀某食堂初始投入 145 万元、月亏 3–4 万元。</div>
+        </div>
+      </div>
+      <div class="chart-source">
+        <strong>支持材料：</strong>民政部《2025 年度国家老龄事业发展公报》、国家统计局北京调查总队、中国健康与养老追踪调查（CHARLS）、国际劳工组织（ILO）替代率基准、国家发改委及 2026 年多地长护险与助餐调研数据。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">停车场里的独生子女，和提前“备老”的 90 后</h3>
+
+      <p>老人怕添麻烦，子女心里压着另一座山。深圳开餐馆的 80 后独生子女杨天（化名），在母亲老家摔倒脑出血后，把老人接进三房一厅的书房。夫妻俩既要盯店，又要照顾幼子，家里绷到极限，最后不得不送老人进养老院。<a class="ref" href="https://www.huxiu.com/" target="_blank" rel="noopener">虎嗅</a>记下了那个瞬间：办完手续那天，杨天独自在停车场坐了很久，脑子里翻来覆去都是“抛弃”两个字。另一位接受<a class="ref" href="https://www.jfdaily.com/" target="_blank" rel="noopener">上观新闻</a>采访的子女说得更直接：“我们只想到了老人最讨厌的名词——养老院。仅仅这样想了一下，心里就充斥着无限放大的愧疚感。”</p>
+
+      <p>心理学里把这种撕裂叫作<a class="ref" href="https://doi.org/10.1046/j.1467-839X.2003.00122.x" target="_blank" rel="noopener">双元孝道（Dual Filial Piety）</a>的碰撞：理智上，独生子女早已明白请专业护工、找陪诊师是对父母更稳妥的照顾；可情感深处，“床前尽孝”的旧道德依然像一根刺。一旦父母觉得子女陪伴少了，心里产生<a class="ref" href="https://doi.org/10.1093/gerona/glx040" target="_blank" rel="noopener">孝道落差（Filial Discrepancy）</a>，抑郁风险就会明显抬头。这也正是为什么社区嵌入式养老——不离开熟悉邻里、子女下班绕路就能看一眼——成了两代人心里最容易接受的折中方案。</p>
+
+      <p>目睹父辈变老的这一代年轻人，开始提早给自己算账。中国青年报社社会调查中心问卷显示，近九成受访青年高度关注养老，其中 85 后最愁父母照护，90 后最愁自己老了怎么办，担心“时间与人手不足”的比例甚至超过担心缺钱。一些高税档的 80 后每年顶格存进 1.2 万元个人养老金；不少 90 后在三十岁前就买好了家用血氧仪，在豆瓣“备老互助”小组里研究适老化扶手。这种<a class="ref" href="https://doi.org/10.1037/0033-2909.121.3.417" target="_blank" rel="noopener">预防性应对（Proactive Coping）</a>把一部分焦虑变成了攒钱和体检，却也让年轻人的日常消费变得更加保守。</p>
+    </div>
+  </section>
+
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <p>2026 年末的养老转型，不是单靠一场会议推出来的，而是人口红线、基层试错与国家标准一步步叠在一起的结果。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-date">2025 年末</div>
+        <p class="tl-text">全国 60 岁以上人口达 3.23 亿（23.0%），全国养老服务机构与设施 39.5 万个、老年助餐点 8 万个，但多地社区食堂亏损面显现。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.01–10</div>
+        <p class="tl-text">城乡居民基础养老金最低标准连续第三年上调 20 元至 163 元/月；长护险制度向 27 省及兵团铺开，覆盖超 3.4 亿人。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.11.01</div>
+        <p class="tl-text">首个陪诊国标<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 正式实施，强制要求机构化运营，划出 12 项服务清单与 6 项医疗红线。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.11.18–19</div>
+        <p class="tl-text"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">全国老龄工作会议</a>在京召开，明确分层分类推进居家、社区、机构贯通协调，并大力发展银发经济。</p>
+      </div>
+    </div>
+
+    <div class="stance-grid">
+      <div class="stance-card">
+        <h4>商业乐观派：押注“新老人”蓝海</h4>
+        <div class="who">创投机构 · 康养地产 · 旅居与智能硬件商</div>
+        <p>盯紧 60 后这批有退休金、有积蓄的城里“活力老人”，热推旅居康养、老年大学和适老化改造，视“30 万亿银发经济”为少有的确定性增量赛道。</p>
+      </div>
+      <div class="stance-card">
+        <h4>照护刚需派：卡在时间与价格之间</h4>
+        <div class="who">80/90 后独生子女 · 独居空巢家庭</div>
+        <p>不在乎宏大产值，只盼三件事：医院挂号有人帮、社区食堂别关门、爸妈真失能时长护险能把每月几千块护理费扛走大半。</p>
+      </div>
+      <div class="stance-card">
+        <h4>财政与运营务实派：算不平的微利账</h4>
+        <div class="who">社区养老运营商 · 基层民政与医保部门</div>
+        <p>公益定价锁死了收入上限，房租人工却刚性上涨；没有长期免租、交叉补贴和独立长护险筹资池，社区“15 分钟服务圈”很难自己站稳。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="fact-table">
+        <thead>
+          <tr>
+            <th style="width:27%">流传说法</th>
+            <th style="width:15%">核查结论</th>
+            <th>支持材料与事实校准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="流传说法">“2035 年银发经济规模 30 万亿元，说明老年人消费潜力巨大、随便做都能赚。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">口径误读</span></td>
+            <td data-label="支持材料与事实校准">30 万亿元是广义全产业链测算，囊括了公立医疗、养老金融与基础设施投资。现实中城乡老人月均养老金相差十余倍，近八成农村老人月领不足 200 元，商业消费高度集中在少数城市高退休金群体。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“陪诊师是蓝海暴利新职业，拿个证轻松月入两三万。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">夸大宣传</span></td>
+            <td data-label="支持材料与事实校准">据<a class="ref" href="https://www.jiemian.com/" target="_blank" rel="noopener">界面新闻</a>与<a class="ref" href="https://www.36kr.com/" target="_blank" rel="noopener"> 36 氪</a>实测，陪诊受体力与医院门诊时段限制，每天最多接 1–2 单；一线全职月收多在 5,000–8,000 元，平台抽佣可达 28%，且新国标已禁止个人单干。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“社区长者食堂是政府开的公益食堂，永远不会倒闭。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">与事实不符</span></td>
+            <td data-label="支持材料与事实校准">多数长者食堂由社会企业承接运营。国家统计局北京总队调研显示 55% 难同步成本，苏州建成 2,059 家仅 913 家在营且半数亏损，需靠减租、财政补贴或向年轻人开放交叉补贴才能存续。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“长护险已经全国铺开，以后老人失能全都由国家免费包养。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">过度乐观</span></td>
+            <td data-label="支持材料与事实校准">截至 2026 年底长护险已覆盖超 3.4 亿人，但目前主要聚焦重度失能人群的基础生活照料，实行个人与单位共担缴费（约 0.3% 费率），向农村与灵活就业人群全面扩围仍面临筹资紧约束。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“陪诊师只要签了协议，就可以帮老人看检查报告、代签手术同意书。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">明确违规</span></td>
+            <td data-label="支持材料与事实校准">2026 年 11 月 1 日实施的<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 明确划出六条红线：严禁判读报告、提供诊疗建议、参与医疗操作或代签任何医疗知情同意文书。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">照护账本里的五群人</h2>
+
+      <p>养老不是“老人和年轻人谁占谁便宜”的零和吵架，而是一张牵一发而动全身的照护网络。住在海南旅居的城市活力老人、在村里自费买降压药的高龄失能老人、在深圳停车场里发呆的 80 后独生子女、清晨六点出门的陪诊员，以及守着长护险池子的地方医保干部——这五群人彼此陌生，却被同一套老龄化账本紧紧连在一起。</p>
+
+      <p>在中文社交平台上刷到养老话题时，我们也得留个心眼。公域热搜里常见的，往往是“90 后住进养老院”“陪诊师月入过万”“银发经济风口”这类画面感极强的话题。这背后同样有三股力量在起作用：官媒与政策议程更倾向传播“老有所乐”“银发新赛道”的积极样本；商业平台的流量算法偏爱“30 岁备老”“卖房养老”的强反差叙事；而农村失能老人和基层护工几乎不在小红书和微博里发声。看得见的“银发热闹”与看不见的“失能沉默”，就这么被拉开了距离。</p>
+    </div>
+
+    <div class="explorer-card" id="resonance-explorer">
+      <div class="chart-header">
+        <h3 class="chart-title">跨群体隐性传导与命运共振图谱（可交互）</h3>
+        <span class="chart-tag">点击节点 / 连线或翻页阅读</span>
+      </div>
+      <p class="chart-sub">按传导机制筛选连线；右侧面板收录 6 组跨群体传导的完整拆解与证据边界。</p>
+
+      <div class="legend-row" id="legend-filters" role="group" aria-label="传导机制筛选">
+        <button type="button" class="legend-item active" data-filter="all">全部关系 (6)</button>
+        <button type="button" class="legend-item" data-filter="siphon"><span class="legend-line" style="border-color:#C8322B;"></span>供给虹吸</button>
+        <button type="button" class="legend-item" data-filter="price"><span class="legend-line" style="border-color:#B45309;"></span>价格错配</button>
+        <button type="button" class="legend-item" data-filter="fiscal"><span class="legend-line" style="border-color:#0F766E;"></span>财政与筹资紧约束</button>
+        <button type="button" class="legend-item" data-filter="guilt"><span class="legend-line" style="border-color:#6D28D9;"></span>代际愧疚与备老传导</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-stage">
+          <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="老龄化社会五个群体之间的照护与资金传导关系图">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C8322B" /></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309" /></marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" /></marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9" /></marker>
+            </defs>
+
+            <g class="svg-edge selected" data-id="e1" data-type="siphon" tabindex="0">
+              <path d="M 162 84 Q 108 135 112 184" fill="none" stroke="#C8322B" stroke-width="3.2" marker-end="url(#arr-red)" />
+              <rect x="60" y="122" width="76" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="98" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">供给虹吸</text>
+            </g>
+            <g class="svg-edge" data-id="e2" data-type="price" tabindex="0">
+              <path d="M 332 76 Q 388 128 394 184" fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)" />
+              <rect x="356" y="114" width="76" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="394" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">价格错配</text>
+            </g>
+            <g class="svg-edge" data-id="e3" data-type="guilt" tabindex="0">
+              <path d="M 118 256 Q 130 315 156 350" fill="none" stroke="#6D28D9" stroke-width="3.2" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)" />
+              <rect x="54" y="295" width="84" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.2" />
+              <text x="96" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">孝道与备老</text>
+            </g>
+            <g class="svg-edge" data-id="e4" data-type="fiscal" tabindex="0">
+              <path d="M 416 256 Q 408 312 382 350" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)" />
+              <rect x="382" y="294" width="92" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="428" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">补贴续命线</text>
+            </g>
+            <g class="svg-edge" data-id="e5" data-type="fiscal" tabindex="0">
+              <path d="M 304 382 L 242 382" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arr-teal)" />
+              <rect x="234" y="352" width="76" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="272" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">筹资紧约束</text>
+            </g>
+            <g class="svg-edge" data-id="e6" data-type="price" tabindex="0">
+              <path d="M 335 344 Q 266 225 266 106" fill="none" stroke="#B45309" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arr-amber)" />
+              <rect x="218" y="218" width="98" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="267" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">交叉补贴平衡</text>
+            </g>
+
+            <g class="svg-node" data-node="g1" tabindex="0">
+              <rect x="158" y="24" width="218" height="72" rx="10" fill="#FFFFFF" stroke="#C8322B" stroke-width="2" />
+              <text x="267" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G1 城市低龄活力“新老人”</text>
+              <text x="267" y="70" text-anchor="middle" font-size="11.5" fill="#76726A">月均 3,500+ · 撑起银发消费</text>
+            </g>
+            <g class="svg-node" data-node="g2" tabindex="0">
+              <rect x="18" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" />
+              <text x="112" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G2 农村/高龄失能老人</text>
+              <text x="112" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">3,500 万失能 · 最低 163 元</text>
+            </g>
+            <g class="svg-node" data-node="g4" tabindex="0">
+              <rect x="334" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2" />
+              <text x="428" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G4 陪诊师与社区运营商</text>
+              <text x="428" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">日接 1–2 单 · 食堂微利亏损</text>
+            </g>
+            <g class="svg-node" data-node="g3" tabindex="0">
+              <rect x="34" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2" />
+              <text x="136" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G3 异地 80/90 后独生子女</text>
+              <text x="136" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">外包愧疚 · 提前备老储蓄</text>
+            </g>
+            <g class="svg-node" data-node="g5" tabindex="0">
+              <rect x="306" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+              <text x="408" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G5 医保、长护险与财政</text>
+              <text x="408" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">0.3% 费率 · 兜底与补贴池</text>
+            </g>
+          </svg>
+        </div>
+        <div class="detail-panel" id="detail-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="rel-cards-heading"><span>全部 6 组跨群体传导链条（点击快速切换）</span></div>
+      <div class="rel-cards" id="rel-cards"></div>
+    </div>
+  </section>
+
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · Epilogue</div>
+      <h2 class="chapter-title">尾声：当父母与自己同时变老</h2>
+
+      <p>全国老龄工作会议提出“分层分类”，其实已经点出了未来十年的分水岭：有退休金的城市低龄老人，完全可以交给市场去满足旅居、社交和品质消费；真正需要政府和制度死死托住的，是 3,500 万失能老人、站在自助机前发懵的独居老人，和靠一百多块钱基础养老金过日子的农村长辈。</p>
+
+      <p>接下来一年，有几件具体的事最值得盯着看。第一是陪诊新国标落地后，机构化带来的合规成本会不会把单价推高，让普通工薪家庭更用不起；如果各地医保或社区能把公益助医纳入政府购买清单，才能不让“临时家人”变成少数人的奢侈品。第二是社区长者食堂能不能彻底告别“靠情怀撑亏损”，靠免租、合理调整补贴门槛和全龄化经营，把这口热饭稳稳留住。</p>
+
+      <p>最重的担子落在长护险身上。它已经覆盖了 3.4 亿人，但当青壮年缴费人数慢慢变少、需要照护的高龄老人越来越多时，如何平稳补齐农村与灵活就业人群的保障，考验的是未来十年的财政定力。只有当制度把最沉的失能照护接过去一半，异地子女下单时才不必再叮嘱陪诊师“就说是朋友”，杨天们也才不必独自坐在停车场里，把一整个时代的照护缺口背成自己的愧疚。</p>
+
+      <details class="audit-drawer">
+        <summary>推断前提、边界与公开数据缺口说明</summary>
+        <div class="audit-body">
+          <div class="audit-item">
+            <div class="ai-title">1. 陪诊行业机构化后的双轨分化</div>
+            <strong>推断前提：</strong>基于 GB/T 47801—2026 明确要求服务主体为机构、叠加平台 20%–30% 抽佣与单日 1–2 单体力上限的现实结构。<br />
+            <strong class="bound">边界与反例：</strong>若医院本身大面积恢复人工导诊窗口并简化适老化挂号流程，城市基础陪诊需求可能出现阶段性分流。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">2. 社区长者食堂的持续运营与财政补贴依赖</div>
+            <strong>推断前提：</strong>假设社区老年餐售价继续受公益属性约束在 10–15 元区间，而核心城区房租与厨师人工成本无大幅回落。<br />
+            <strong class="bound">边界与反例：</strong>部分由国企央厨统一配餐、免收场地租金且紧邻写字楼的示范点已实现微利打平，不能一概视作全面亏损。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">3. 公开数据缺口标注</div>
+            截至 2026 年 12 月 13 日，以下公开统计仍存缺口：① 全国范围内陪诊师持证从业者精确总数与真实月均收入分布；② 全国 8 万个老年助餐点的统一盈亏率统计（目前仅依赖北京、苏州及中部局部调研样本）；③ 2026 年底全国长护险在农村居民中的实际享受待遇人数占比。
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 深度洞察编辑部 · 2026 年 12 月 13 日 · 离线自包含特稿</div>
+  <div>What Now · 深度特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  const relations = [
+    {
+      id: "e1", type: "siphon", typeLabel: "供给虹吸", color: "#C8322B", bg: "#FDF2F2",
+      title: "G1 城市活力“新老人” → G2 农村/高龄失能老人",
+      subtitle: "同在 3.23 亿人里，资本只往有退休金的地方流",
+      paragraphs: [
+        "同样被贴上“银发经济”的标签，60 到 70 岁、手握三四千元以上稳定退休金的城市低龄老人，成了旅居、康养和智能穿戴设备争抢的香饽饽。他们能走能玩，也愿意为体面生活花钱。",
+        "可另一头的 3,500 万失能老人和广大农村独居老人，月均养老金往往只有一两百元，最需要的是上门洗浴、防褥疮护理和基础医疗报销。市场资本天然追逐高客单价的城市“新老人”，结果把大量护理人手和优质资源吸走，反而让最需要照护的高龄与农村老人显得更隐形。"
+      ],
+      note: "<strong>证据边界：</strong>CHARLS 数据显示农村 60–69 岁继续务农比例约 60%，城乡支付差达十余倍；基层乡镇敬老院空置与失能照护短缺并存。"
+    },
+    {
+      id: "e2", type: "price", typeLabel: "价格错配", color: "#B45309", bg: "#FEF8EC",
+      title: "G1/G3 家庭消费端 ↔ G4 陪诊师与社区食堂运营商",
+      subtitle: "一头嫌贵不敢常买，一头薄利难以为继",
+      paragraphs: [
+        "陪诊超六成订单来自异地子女。对工薪阶层来说，每次掏两三百元请陌生人陪父母看病，心里已经要掂量再三；而在社区长者食堂，老人习惯了十来块钱解决一顿饭，甚至两人合点七块钱的素菜米饭。",
+        "可换到服务提供方这边，陪诊员一天最多跑两单、平台还要抽走 28%；社区食堂一份餐的成本就要 15 到 17 元，房租水电一分不能少。需求端对价格高度敏感，供给端又扛着刚性人工与合规成本，这就是为什么“看起来人人需要”的社区养老，做起来却处处亏损。"
+      ],
+      note: "<strong>证据边界：</strong>陪诊抽佣引自 36 氪对头部平台的实测，食堂成本引自北京、福州及苏州多地媒体实地核查。"
+    },
+    {
+      id: "e3", type: "guilt", typeLabel: "孝道与备老", color: "#6D28D9", bg: "#F5F2FF",
+      title: "G2 失能独居父母 ↔ G3 异地 80/90 后独生子女",
+      subtitle: "花钱买照护的愧疚，正悄悄变成年轻人的“备老账单”",
+      paragraphs: [
+        "当父母在老家摔倒或站在医院自助机前发懵，远在异地的独生子女请不到长假，只能上网请陪诊或联系养老院。为了不伤父母自尊，有人特意叮嘱陪诊师“就说是朋友”；把母亲送进养老院的杨天，在停车场里独自坐了很久。",
+        "这份切肤之痛很快传导到了年轻人对自身未来的想象上。亲眼见过照护有多难，80 后开始顶格存个人养老金，90 后三十岁前就在研究适老化和血氧仪。上一代的照护缺口，正在直接转化为下一代的预防性储蓄。"
+      ],
+      note: "<strong>证据边界：</strong>中青报调查显示 87.9%–89.3% 青年关注养老，但 90 后“高焦虑、低落地”比例较高，预防性储蓄对当期消费的精确挤出系数尚缺全国面板数据。"
+    },
+    {
+      id: "e4", type: "fiscal", typeLabel: "补贴续命线", color: "#0F766E", bg: "#EFFCF9",
+      title: "G5 地方财政与长护险 ↔ G4 社区嵌入式运营者",
+      subtitle: "没有免租和长护险买单，“15 分钟服务圈”很难独立运转",
+      paragraphs: [
+        "在商业逻辑走不通的地方，社区嵌入式养老能撑下来，靠的是两根拐杖：一是地方政府免去场地租金并按人次给助餐补贴（比如上海长宁、黄浦的 8.5 折与客单补贴）；二是把社区护理站接入长护险定点支付目录。",
+        "一旦财政补贴门槛设得太高（如满 10 元才补），或者地方财力吃紧拖延拨付，原本就靠微利撑着的社区食堂和日间照料中心就会迅速关门。"
+      ],
+      note: "<strong>证据边界：</strong>上海、杭州等财政充裕城市已形成较稳定的助餐补贴梯度，但中西部部分县市社区设施仍面临“建得起、养不起”难题。"
+    },
+    {
+      id: "e5", type: "fiscal", typeLabel: "筹资紧约束", color: "#0F766E", bg: "#EFFCF9",
+      title: "G5 医保与长护险池子 → G3 在职青壮年缴费群体",
+      subtitle: "一边是 3,500 万失能需求，一边是变窄的缴费底座",
+      paragraphs: [
+        "截至 2026 年底，长护险已经覆盖超过 3.4 亿人，累计支出超过 1,300 亿元，确立了单位与个人各约 0.15% 的筹资框架。过渡期里，不少地方仍依赖职工医保统筹基金划转来托底。",
+        "但往后看十年，65 岁以上老年抚养比已经升至 23.1%，在职缴费人口基数逐步收窄。要把长护险真正扩到农村和灵活就业人群，既不能把企业与年轻人的费率压得太重，又得保证失能老人用得起，这道精算题会越来越考验制度定力。"
+      ],
+      note: "<strong>证据边界：</strong>世界银行与 OECD 均在报告中提示，向低收入和灵活就业人群扩围需财政定向托底，具体费率调整需待各地后续细则。"
+    },
+    {
+      id: "e6", type: "price", typeLabel: "交叉补贴平衡", color: "#B45309", bg: "#FEF8EC",
+      title: "G4 社区运营者 ↔ G1/G3 周边全龄客群",
+      subtitle: "靠年轻人的一杯咖啡，托住老人那碗七块钱的红烧肉",
+      paragraphs: [
+        "既然单靠老人吃饭赚不到钱，上海和北京不少活下来的社区食堂摸出了一条土办法：摘掉“只限老人”的牌子，向周边上班族和年轻家庭开放，白天卖盖浇饭、下午卖咖啡和净菜。",
+        "一位经营者说得很实在：“就是用年轻人买咖啡、大荤的钱，去补贴老人那碗几块钱的红烧肉。”这种全龄混居、交叉补贴的模式，既救活了社区食堂的现金流，也让老人少了一点被贴上“弱势受助者”标签的局促感。"
+      ],
+      note: "<strong>证据边界：</strong>全龄化交叉补贴高度依赖选址人流，适合紧邻商圈或大型混合社区的网点，难以直接照搬至老龄化极高、年轻人口外流的老旧小区或乡镇。"
+    }
+  ];
+
+  const nodeToEdges = { g1: ["e1", "e2", "e6"], g2: ["e1", "e3"], g3: ["e3", "e5"], g4: ["e2", "e4", "e6"], g5: ["e4", "e5"] };
+  let currentIdx = 0;
+  let activeFilter = "all";
+  const detailPanel = document.getElementById("detail-panel");
+  const relCardsEl = document.getElementById("rel-cards");
+  const svgEdges = Array.from(document.querySelectorAll(".svg-edge"));
+  const svgNodes = Array.from(document.querySelectorAll(".svg-node"));
+  const filterBtns = Array.from(document.querySelectorAll("#legend-filters .legend-item"));
+
+  function renderCards() {
+    relCardsEl.innerHTML = relations.map((r, i) => `
+      <div class="rel-mini ${i === currentIdx ? "selected" : ""}" data-idx="${i}" style="border-left-color:${r.color}" tabindex="0" role="button">
+        <div class="rm-tag" style="color:${r.color}">${r.typeLabel} · ${i + 1}/${relations.length}</div>
+        <div class="rm-title">${r.title}</div>
+        <p class="rm-desc">${r.subtitle}</p>
+      </div>
+    `).join("");
+    relCardsEl.querySelectorAll(".rel-mini").forEach((el) => {
+      const select = () => { currentIdx = Number(el.dataset.idx); activeFilter = "all"; updateFilterButtons(); renderAll(); };
+      el.addEventListener("click", select);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+    });
+  }
+
+  function renderPanel() {
+    const r = relations[currentIdx];
+    detailPanel.innerHTML = `
+      <div class="dp-top">
+        <span class="dp-type" style="background:${r.bg};color:${r.color};">${r.typeLabel}</span>
+        <span class="dp-counter">第 ${currentIdx + 1} 组 / 共 ${relations.length} 组</span>
+      </div>
+      <h4>${r.title}</h4>
+      <div class="dp-subtitle">${r.subtitle}</div>
+      <div class="dp-body">${r.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
+      <div class="dp-note">${r.note}</div>
+      <div class="dp-pager">
+        <button type="button" class="pager-btn" id="btn-prev">← 上一组关系</button>
+        <button type="button" class="pager-btn" id="btn-next">下一组关系 →</button>
+      </div>
+    `;
+    document.getElementById("btn-prev").addEventListener("click", () => { currentIdx = (currentIdx - 1 + relations.length) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+    document.getElementById("btn-next").addEventListener("click", () => { currentIdx = (currentIdx + 1) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+  }
+
+  function updateGraphHighlight() {
+    const currentId = relations[currentIdx].id;
+    svgEdges.forEach((edge) => {
+      edge.classList.toggle("selected", edge.dataset.id === currentId);
+      edge.classList.toggle("dimmed", activeFilter === "all" ? edge.dataset.id !== currentId : edge.dataset.type !== activeFilter);
+    });
+    svgNodes.forEach((node) => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (activeFilter === "all") {
+        const isRel = connected.includes(currentId);
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      } else {
+        const matchingIds = relations.filter((r) => r.type === activeFilter).map((r) => r.id);
+        const isRel = connected.some((eid) => matchingIds.includes(eid));
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      }
+    });
+  }
+
+  function updateFilterButtons() { filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); }
+  function renderAll() { renderPanel(); renderCards(); updateGraphHighlight(); }
+
+  svgEdges.forEach((edge) => {
+    const activate = () => { const idx = relations.findIndex((r) => r.id === edge.dataset.id); if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); } };
+    edge.addEventListener("click", activate);
+    edge.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  svgNodes.forEach((node) => {
+    const activate = () => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (!connected.length) return;
+      const curId = relations[currentIdx].id;
+      const nextEdgeId = connected[(connected.indexOf(curId) + 1) % connected.length];
+      const idx = relations.findIndex((r) => r.id === nextEdgeId);
+      if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); }
+    };
+    node.addEventListener("click", activate);
+    node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter; updateFilterButtons();
+      if (activeFilter !== "all") { const idx = relations.findIndex((r) => r.type === activeFilter); if (idx >= 0) currentIdx = idx; }
+      renderAll();
+    });
+  });
+
+  renderAll();
+  const backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 420), { passive: true });
+  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+</script>
+
+<script>window.__READER_META__ = {"title": "请对父母说“我是朋友”：3.23 亿银发浪潮里的七元午饭与自助挂号机", "home_url": "../../index.html", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/04.html"};</script>
+<script src="../../assets/reader_inject.js?v=bc9470e127"></script>
+</body>
+</html>

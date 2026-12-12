@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>一万元的词元账单与一公里半外的零工驿站：当智能体走进写字楼｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    max-height: 700px;
+    height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; filter: contrast(1.04) brightness(0.92); }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(12,14,17,0.2) 0%, rgba(12,14,17,0.38) 40%, rgba(12,14,17,0.84) 76%, rgba(12,14,17,0.96) 100%); }
+  .hero-content { position: relative; z-index: 2; width: 100%; max-width: 796px; margin: 0 auto; padding: 40px 28px 36px; color: #FFFFFF; }
+  h1.hero-title { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(25px, 4.4vw, 43px); line-height: 1.25; font-weight: 700; margin: 0 0 16px; color: #FFFFFF; letter-spacing: -0.01em; max-width: 820px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+  p.hero-dek { font-size: clamp(15px, 2vw, 18px); line-height: 1.68; color: rgba(248, 247, 244, 0.88); margin: 0 0 22px; max-width: 720px; text-align: left; }
+  .hero-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 12.5px; color: rgba(240,238,233,0.78); }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-meta a { color: #FFFFFF; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+  .hero-credit { font-size: 11.5px; color: rgba(240,238,233,0.62); }
+
+  .toc-bar { position: sticky; top: 0; z-index: 30; background: rgba(249,248,245,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toc-inner { max-width: 796px; margin: 0 auto; padding: 9px 28px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 44px 28px 84px; }
+  .prose-col { max-width: 740px; margin-left: auto; margin-right: auto; }
+  section.chapter { margin-bottom: 72px; scroll-margin-top: 66px; }
+  .chapter-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .chapter-kicker::before { content: ""; width: 18px; height: 2px; background: var(--accent); display: inline-block; }
+  h2.chapter-title { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(23px, 3.6vw, 31px); line-height: 1.32; margin: 0 0 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  h3.subhead { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.45; color: var(--ink); margin: 34px 0 14px; }
+  p { margin: 0 0 18px; color: var(--ink); text-align: justify; }
+
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin: 22px 0 30px; }
+  .tl-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 6px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tl-date { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+  .tl-text { font-size: 13.8px; line-height: 1.62; color: var(--ink-soft); margin: 0; text-align: left; }
+
+  .stance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 16px 0 28px; }
+  .stance-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .stance-card h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .stance-card .who { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .stance-card p { font-size: 14px; line-height: 1.68; margin: 0; color: var(--ink-soft); text-align: left; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 16px 0 24px; }
+  table.fact-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.fact-table th { background: var(--surface-muted); color: var(--ink); font-weight: 700; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.fact-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.66; }
+  table.fact-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 4px; white-space: nowrap; }
+  .badge-err { background: var(--accent-soft); color: var(--accent); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 18px; margin: 28px 0 32px; box-shadow: var(--shadow); }
+  .chart-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .chart-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
+  .chart-tag { font-size: 11.5px; color: var(--ink); background: var(--surface-muted); padding: 3px 9px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+  .chart-sub { font-size: 13.2px; color: var(--ink-muted); margin: 0 0 16px; text-align: left; line-height: 1.55; }
+  .chart-source { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-muted); line-height: 1.62; }
+  .chart-source strong { color: var(--ink-soft); }
+
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .panel-box { min-width: 0; }
+  .panel-heading { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .bar-group { margin-bottom: 13px; }
+  .bar-group:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 5px; line-height: 1.4; }
+  .bar-label { color: var(--ink-soft); }
+  .bar-val { font-weight: 700; white-space: nowrap; }
+  .bar-track { width: 100%; height: 14px; background: var(--surface-muted); border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; line-height: 1.5; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .kpi-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi-num { font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 4px; }
+  .kpi-num.alert { color: var(--accent); }
+  .kpi-num.teal { color: var(--teal); }
+  .kpi-label { font-size: 12.5px; color: var(--ink-soft); line-height: 1.48; }
+
+  .explorer-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; margin: 26px 0 32px; box-shadow: var(--shadow); }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 34px; }
+  .legend-item.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .legend-line { width: 14px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; }
+
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .graph-stage { position: sticky; top: 68px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+  .graph-stage svg { width: 100%; height: auto; display: block; }
+  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
+  .svg-edge.dimmed { opacity: 0.16; }
+  .svg-edge.selected path { stroke-width: 4.4; }
+  .svg-node { cursor: pointer; transition: opacity 0.2s; }
+  .svg-node.dimmed { opacity: 0.35; }
+  .svg-node.selected rect { stroke-width: 3; filter: drop-shadow(0 3px 8px rgba(20,20,19,0.14)); }
+
+  .detail-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 16px; min-height: 390px; display: flex; flex-direction: column; }
+  .dp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dp-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+  .dp-counter { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+  .detail-panel h4 { margin: 0 0 4px; font-size: 18px; line-height: 1.38; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", Georgia, serif; }
+  .dp-subtitle { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+  .dp-body p { font-size: 14.5px; line-height: 1.78; margin: 0 0 12px; color: var(--ink-soft); text-align: left; }
+  .dp-note { margin-top: auto; padding: 10px 12px; background: var(--surface); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); }
+  .dp-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .pager-btn { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px; }
+  .pager-btn:hover { background: var(--surface-muted); }
+
+  .rel-cards-heading { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin: 20px 0 10px; }
+  .rel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+  .rel-mini { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 11px 13px; cursor: pointer; }
+  .rel-mini.selected { background: var(--surface); border-color: var(--ink); box-shadow: 0 2px 10px rgba(20,20,19,0.08); }
+  .rm-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .rm-title { font-size: 13.8px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .rm-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; line-height: 1.5; text-align: left; }
+
+  details.audit-drawer { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  details.audit-drawer summary { padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; background: var(--surface-muted); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.audit-drawer summary::after { content: "展开 ▾"; font-size: 12px; color: var(--accent); font-weight: 600; }
+  details.audit-drawer[open] summary::after { content: "收起 ▴"; }
+  .audit-body { padding: 16px 18px; font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+  .audit-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .audit-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .audit-item .ai-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .audit-item strong { color: var(--navy); }
+  .audit-item strong.bound { color: var(--amber); }
+
+  footer.report-footer { max-width: 960px; margin: 0 auto; padding: 22px 28px 72px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer.report-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(20, 20, 19, 0.3); }
+  .back-top { position: fixed; right: 16px; bottom: 20px; z-index: 40; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.95); color: var(--ink); font-size: 18px; font-weight: 700; box-shadow: 0 4px 14px rgba(20,20,19,0.14); cursor: pointer; display: none; align-items: center; justify-content: center; }
+  .back-top.show { display: inline-flex; }
+
+  @media (max-width: 860px) {
+    .dual-panel { grid-template-columns: 1fr; gap: 20px; }
+    .graph-layout { grid-template-columns: 1fr; }
+    .graph-stage { position: static; }
+    .detail-panel { min-height: auto; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; line-height: 1.82; }
+    header.hero { min-height: 440px; height: 62vh; }
+    .hero-content { padding: 24px 16px 24px; }
+    p.hero-dek { margin-bottom: 16px; }
+    .toc-inner { padding: 8px 14px; gap: 6px; }
+    .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
+    main { padding: 28px 16px 64px; }
+    section.chapter { margin-bottom: 48px; scroll-margin-top: 56px; }
+    p { text-align: left; }
+    .chart-card, .explorer-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
+    .chart-title { font-size: 15.5px; }
+    .detail-panel { padding: 16px 15px 14px; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bar-meta { flex-direction: column; gap: 2px; }
+    .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+    .legend-row::-webkit-scrollbar { display: none; }
+    .legend-item { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1; text-align: center; padding: 9px 10px; }
+    .rel-cards { grid-template-columns: 1fr; }
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table.fact-table, table.fact-table thead, table.fact-table tbody, table.fact-table tr, table.fact-table td { display: block; width: 100%; }
+    table.fact-table thead { display: none; }
+    table.fact-table tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    table.fact-table td { border: none; padding: 5px 0; font-size: 13.8px; }
+    table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    footer.report-footer { padding: 18px 16px 64px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F9F8F5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=bc9470e127" />
+
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_03.jpg" alt="深夜现代写字楼里一排排亮着冷蓝屏幕的空工位，窗边一名中年员工望向雨夜街对面的零工驿站" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">一万元的词元账单与一公里半外的零工驿站：当智能体走进写字楼</h1>
+    <p class="hero-dek">2026 年 12 月，16 部门启动服务业促就业行动，学界与社交平台热议“恩格斯停顿”与“中年韧性”。从大厂程序员按 15 分钟切片喂给智能体的 600 个任务，到凌晨四点马驹桥的日结队伍，技术红利正在改写普通人的饭碗与阶梯。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026 年 12 月 13 日</span>
+        <span>技术与劳动 · 就业保障 · 社会心态</span>
+        <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、工位上的新同事</a>
+    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch3">三、被同一套算力连起的五群人</a>
+    <a href="#ch4">四、尾声：学徒阶梯断掉之后</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">工位上的新同事</h2>
+
+      <p>2026 年春节过后的一个月里，大厂后端高级工程师刘昊（化名）每天在电脑前站满十六个小时。他的日程表被切成十五分钟一段，手里同时管着给人工智能智能体（AI Agents）派出去的六百多个并行任务，一个月光调用模型的词元（Token）账单就烧掉一万多元。他在接受<a class="ref" href="https://www.tmtpost.com/" target="_blank" rel="noopener">钛媒体</a>采访时苦笑：“以前能做什么，取决于你会什么；而现在，则取决于手里能买多少 token 的预算……AI 确实帮我两周的需求两天就能交付，但人却像被绑在了这台高速运转的机器上。”</p>
+
+      <p>写字楼里的空气正在悄悄变味。智联招聘与北京大学国家发展研究院联合发布的调查显示，59.7% 的中国职场人所在企业已经“录用”了数字员工，其中 13.4% 甚至给它们排了正式工号和考核指标。四成受访者用上工具后每周任务量少了，可 68% 的人工资一分没涨。另一位界面设计师对<a class="ref" href="https://www.36kr.com/" target="_blank" rel="noopener"> 36 氪</a>吐槽，自从教老板用绘图工具出初稿，老板的口头禅就变成了：“既然 AI 一秒钟能出图，为什么你改个尺寸要一天？”</p>
+
+      <p>这种压力很快传到了招聘门外。经济史学家罗伯特·艾伦（Robert Allen）研究过 1780 至 1840 年的英国工业革命，发现那六十年里<a class="ref" href="https://doi.org/10.1016/j.eeh.2009.04.004" target="_blank" rel="noopener">劳均产出涨了 46%，工人实际工资却只涨了 12%，资本利润率翻了一倍</a>——这就是今年频频登上财经热搜的“恩格斯停顿（Engels' Pause）”。不同的是，两百年前蒸汽机最先冲垮的是手工纺织工，今天智能体最先瞄准的，是写字楼里写基础代码、拟初稿、做客服的年轻人。<a class="ref" href="https://digitaleconomy.stanford.edu/" target="_blank" rel="noopener">斯坦福大学数字经济实验室</a>追踪全美薪酬数据后发现，22 到 25 岁高暴露岗位的青年相对就业下滑了 13% 到 19%，而同一岗位的资深老手几乎稳如泰山。招聘圈里的一句大实话点破了玄机：“我为什么要花高薪雇一个新人，再手把手教他？一个便宜的编码智能体不香吗？”</p>
+
+      <h3 class="subhead">企业缩编的算盘，和 3.98 倍的服务业薪资悬崖</h3>
+
+      <p>对资本市场和中小老板来说，用软件换人是一笔再清楚不过的买卖。2026 年 2 月，美国支付公司 Block 宣布裁员超 4,000 人、缩编四成，首席执行官杰克·多西（Jack Dorsey）在股东信里直说“一支小得多的团队用上智能工具能干得更好”，消息一出公司股价反涨超两成。在国内中小电商圈，一名熟练人工客服含社保工位每月要花 6,000 到 9,000 元，而一套智能客服月费只要几百到几千元。当然，这条路也有翻车的时候：瑞典金融科技公司 Klarna 曾高调宣称 AI 顶替了 700 名客服，结果一年后首席执行官不得不公开承认“过度追求省钱拉低了服务质量”，又把人工客服请了回来。</p>
+
+      <p>可即便企业缩编只是求生，宏观上的落差还是实实在在地压了下来。2026 年 12 月 8 日，<a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">人社部等 16 部门</a>印发《关于开展服务业发展促就业行动的通知》，希望借科技服务与养老、家政、文旅等生活性服务业接住就业。按<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局</a> 2025 年数据，第三产业确实占了全国 49.4% 的就业（约 3.58 亿人），但行业内部横着一道极陡的薪资悬崖：城镇非私营信息技术业年均工资接近 24.9 万元，住宿餐饮只有 6.2 万元，相差近四倍；私营信息技术业 12.8 万元，居民服务业只有 5.2 万元，几乎零增长。正如北京大学国家发展研究院院长<a class="ref" href="https://www.cf40.org.cn/" target="_blank" rel="noopener">黄益平</a>所警示的，如果技术红利向资本集中、劳动者收入滞后，“供强需弱”的矛盾只会更突出。</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">图 1｜恩格斯停顿历史对照、AI 就业实证与服务业薪资悬崖</h3>
+        <span class="chart-tag">Stanford · 国家统计局 · APA</span>
+      </div>
+      <p class="chart-sub">左侧为历史与当代 AI 冲击的关键实证指标；右侧为 2025 年中国服务业内部不同细分行业的平均年薪落差。</p>
+      <div class="dual-panel">
+        <div class="panel-box">
+          <div class="panel-heading">历史对照与当代 AI 职场实证</div>
+          <div class="kpi-strip" style="margin-top:0;">
+            <div class="kpi-box">
+              <div class="kpi-num">+46% vs +12%</div>
+              <div class="kpi-label">1780–1840 英国劳均产出增幅 vs 工人实际工资增幅（Allen, 2009）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num alert">-13% ~ -19%</div>
+              <div class="kpi-label">美国 22–25 岁高 AI 暴露岗位相对就业下滑（Stanford ADP 数据）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">48%</div>
+              <div class="kpi-label">APA 2026 调查担忧 AI 让自身职责过时的劳动者比例（去年 38%）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num teal">3,727 万人</div>
+              <div class="kpi-label">2026 年 9 月底新就业形态职业伤害保障累计参保人数（覆盖 31 省）</div>
+            </div>
+          </div>
+          <div class="bar-note">智联×北大国发院调研：59.7% 受访者所在企业已用数字员工；40.2% 任务减少，但 68% 薪酬未涨。</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">2025 年中国服务业内部平均年薪悬崖（元/年）</div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城镇非私营 · 信息传输与软件（IT）</span><span class="bar-val" style="color:var(--navy)">248,752 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城镇私营 · 信息传输与软件（IT）</span><span class="bar-val" style="color:var(--teal)">128,166 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:51.5%;background:var(--teal);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">城镇非私营 · 住宿和餐饮业</span><span class="bar-val" style="color:var(--amber)">62,461 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:25.1%;background:var(--amber);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label"><strong>城镇私营 · 居民服务与修理业</strong></span><span class="bar-val" style="color:var(--accent)">52,059 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:20.9%;background:var(--accent);"></div></div>
+          </div>
+          <div class="bar-note">非私营 IT 与住宿餐饮相差 3.98 倍，私营 IT 与居民服务相差 2.46 倍；白领若下沉进入生活服务业，面临陡峭的收入跌落。</div>
+        </div>
+      </div>
+      <div class="chart-source">
+        <strong>支持材料：</strong>Robert Allen (2009)；Stanford Digital Economy Lab (2025/2026)；APA《2026 Work in America Survey》；人社部 2026 年三季度通报；国家统计局《2025 年城镇单位就业人员平均工资情况》。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">“中年韧性”的另一面，与凌晨四点的马驹桥</h3>
+
+      <p>对三十五岁往上的职场人来说，技能折旧撞上房贷和育儿账单，容错空间小得可怜。2026 年 5 月，<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>报道过杭州一桩劳动官司：35 岁的金融科技公司大模型质检主管周先生，被公司以“工作可由 AI 替代”为由，要求把月薪从两万五砍到一万五，拒绝后遭到解雇。最终杭州中院二审判公司赔了 26 万余元。赢下官司的终究是少数，更多人默默转进了社交媒体今年流行的“中年韧性”——不聚餐、退掉无效微信群、朋友圈静音、用表格逐笔算买菜账。在<a class="ref" href="https://doi.org/10.1037/1089-2680.2.3.271" target="_blank" rel="noopener">心理学的情绪调节研究</a>里，适度砍掉虚耗能帮人稳住精力；可一旦把所有社交全切干净、只剩孤立硬扛，韧性就会滑向麻木。</p>
+
+      <p>而那些被写字楼挤出来的人，一部分顺着城市边缘流进了零工蓄水池。凌晨四五点，北京马驹桥依然挤满等活的人。物流分拣日结平时 150 到 200 元一天，大促时涨到 250 到 350 元。当地用停车场改建了规范化的新零工市场，装了暖气、还管免费早餐，可它离商业街旧市场隔着一公里半，往西走五百米才见得到第一家小餐馆和出租屋。<a class="ref" href="https://www.eeo.com.cn/" target="_blank" rel="noopener">《经济观察报》</a>记者在现场听见零工直截了当地说：“从吃饭到住宿，这里都没有旧零工市场方便。”另一位三十多岁、辗转京深两地的日结工说得更透：“身上没钱的时候，会觉得还是做日结好。”每天百八十块当晚到账，能顶住吃住，却也很容易把人锁死在没有晋升的日结循环里。</p>
+    </div>
+  </section>
+
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <p>从全球科技公司大规模裁员到国内 16 部门出台服务业稳就业方案，过去一年里，智能体对就业的冲击从概念讨论变成了实打实的劳动合同与账本调整。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-date">2025.05</div>
+        <p class="tl-text">瑞典 Klarna 首席执行官公开承认过度用 AI 替代 700 名客服导致服务质量滑坡，宣布重新招募人工客服。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.02–05</div>
+        <p class="tl-text">美国 Block 借智能工具缩编四成、股价大涨；杭州中院二审判决一企业以“AI 可替代”强降 35 岁主管薪资属违法解约。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.07–09</div>
+        <p class="tl-text">新就业形态职业伤害保障推开至全国 31 省份，至 9 月底累计参保 3,727 万人；《学习时报》撰文警示 AI 引发的分配失衡风险。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.12.08</div>
+        <p class="tl-text"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">人社部等 16 部门</a>启动服务业发展促就业行动，北京等多地同步规范建设零工驿站。</p>
+      </div>
+    </div>
+
+    <div class="stance-grid">
+      <div class="stance-card">
+        <h4>效率跃升派：小团队配工具是必然</h4>
+        <div class="who">科技投资人 · 降本承压的中小企业主</div>
+        <p>认为历史上的技术革命最终都会创造更多新岗位，当下利润微薄，谁不先用智能体降本谁就先出局。</p>
+      </div>
+      <div class="stance-card">
+        <h4>阶梯焦虑派：怕的不是工具，是没了退路</h4>
+        <div class="who">初级白领 · 应届生 · 35 岁职场中年</div>
+        <p>最直观的感受是“干活更快了，钱没多拿，新人坑位却没了”；靠收缩开支、考证和攒现金来对冲不确定性。</p>
+      </div>
+      <div class="stance-card">
+        <h4>制度缓冲派：用服务业与社保托住底线</h4>
+        <div class="who">劳动政策研究者 · 人社部门 · 经济学者</div>
+        <p>承认短期存在“恩格斯停顿”风险，主张一边借生活与科技服务业扩容，一边把两亿灵活就业人群逐步纳入社保与职业伤害网。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="fact-table">
+        <thead>
+          <tr>
+            <th style="width:27%">流传说法</th>
+            <th style="width:15%">核查结论</th>
+            <th>支持材料与事实校准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="流传说法">“只要熟练掌握 AI 工具，就不会被淘汰，反而能轻松加薪。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">过于理想</span></td>
+            <td data-label="支持材料与事实校准">APA《2026 职场调查》发现高频使用 AI 者反而焦虑更重；智联×北大国发院调研亦显示，40.2% 职场人用 AI 后任务减少，但 68% 薪酬持平，效率红利常被雇主折算为更高的交付速度要求。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“AI 未来十年会让全社会生产率暴涨，大家很快就能躺平领全民基本收入。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">夸大增速</span></td>
+            <td data-label="支持材料与事实校准">诺奖得主达龙·阿西莫格鲁（Daron Acemoglu）在<a class="ref" href="https://doi.org/10.3386/w32487" target="_blank" rel="noopener"> 2024 年论文</a>中测算，未来十年 AI 对全要素生产率（TFP）的累计拉动不超过 0.66%；真正棘手的是企业提前裁员快于新产业成熟。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“AI 正在大规模替代所有白领，40 岁老员工比应届生更危险。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">结构倒置</span></td>
+            <td data-label="支持材料与事实校准"><a class="ref" href="https://digitaleconomy.stanford.edu/" target="_blank" rel="noopener">斯坦福 ADP 实证</a>与 2026 年智能体招聘研究均显示，首当其冲被砍掉的是 22–25 岁初级学徒岗（相对就业降 13%–19%），资深员工短期凭隐性经验反而更稳，但 35+ 中年一旦离职再就业门槛陡增。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“公司只要说岗位能被 AI 替代，就能直接降薪或者辞退老员工。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">于法无据</span></td>
+            <td data-label="支持材料与事实校准">2026 年 5 月杭州中院二审判例明确，企业不能单凭“AI 可替代”单方大幅降薪或违法解除劳动合同，涉案公司最终被判支付 26 万余元赔偿金。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“全国 31 省都推开新就业职业伤害保障了，两亿灵活就业者已经全面兜底。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">覆盖尚浅</span></td>
+            <td data-label="支持材料与事实校准">截至 2026 年 9 月底累计参保 3,727 万人，占全国超 2 亿灵活就业人口仍不足两成，且主要针对外卖、网约车等头部平台，传统日结零工与跨界自由职业者覆盖仍有限。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">被同一套算力连起的五群人</h2>
+
+      <p>写字楼里写提示词的应届生、凌晨四点在马驹桥等日结的装卸工、给电商公司买智能客服的中小老板、大学里教传统课程的老师，还有手握算力与头部模型的资本方——这五群人平时各过各的，却被同一轮智能体渗透悄悄绑在了同一根传导链上。</p>
+
+      <p>看中文社交平台上的“中年韧性”和“AI 替代”热议时，同样要看清背后的三股推力：在议程设置上，中央理论媒体如《学习时报》严肃警示了分配失衡风险，而地方官媒如“浙江宣传”则着力反击宿命论、鼓励个人提升，结构性失业焦虑往往被顺势转译为“中年人自我修炼、不争不靠”的个体鸡汤；商业平台算法偏爱“35 岁被裁开网约车”“AI 一天顶十人”的强焦虑爆款；普通人则用记账、退群和买课来找回一点点失控前的安全感。</p>
+    </div>
+
+    <div class="explorer-card" id="resonance-explorer">
+      <div class="chart-header">
+        <h3 class="chart-title">跨群体隐性传导与命运共振图谱（可交互）</h3>
+        <span class="chart-tag">点击节点 / 连线或翻页阅读</span>
+      </div>
+      <p class="chart-sub">按传导机制筛选连线；右侧面板收录 6 组跨群体传导的完整拆解与证据边界。</p>
+
+      <div class="legend-row" id="legend-filters" role="group" aria-label="传导机制筛选">
+        <button type="button" class="legend-item active" data-filter="all">全部关系 (6)</button>
+        <button type="button" class="legend-item" data-filter="overflow"><span class="legend-line" style="border-color:#C8322B;"></span>蓄水池挤压</button>
+        <button type="button" class="legend-item" data-filter="fallacy"><span class="legend-line" style="border-color:#B45309;"></span>降本合成谬误</button>
+        <button type="button" class="legend-item" data-filter="scissor"><span class="legend-line" style="border-color:#6D28D9;"></span>红利剪刀差</button>
+        <button type="button" class="legend-item" data-filter="demand"><span class="legend-line" style="border-color:#0F766E;"></span>需求侧反噬</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-stage">
+          <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 渗透周期中五个群体的隐性传导图谱">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C8322B" /></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309" /></marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9" /></marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" /></marker>
+            </defs>
+
+            <g class="svg-edge selected" data-id="e1" data-type="overflow" tabindex="0">
+              <path d="M 162 84 Q 108 135 112 184" fill="none" stroke="#C8322B" stroke-width="3.2" marker-end="url(#arr-red)" />
+              <rect x="58" y="122" width="80" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="98" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">蓄水池挤压</text>
+            </g>
+            <g class="svg-edge" data-id="e2" data-type="fallacy" tabindex="0">
+              <path d="M 332 76 Q 388 128 394 184" fill="none" stroke="#B45309" stroke-width="3.2" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)" />
+              <rect x="352" y="114" width="84" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="394" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">降本合成谬误</text>
+            </g>
+            <g class="svg-edge" data-id="e3" data-type="demand" tabindex="0">
+              <path d="M 118 256 Q 130 315 156 350" fill="none" stroke="#0F766E" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)" />
+              <rect x="56" y="295" width="80" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="96" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">需求侧反噬</text>
+            </g>
+            <g class="svg-edge" data-id="e4" data-type="scissor" tabindex="0">
+              <path d="M 416 256 Q 408 312 382 350" fill="none" stroke="#6D28D9" stroke-width="3.2" marker-end="url(#arr-purple)" />
+              <rect x="378" y="294" width="96" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.2" />
+              <text x="426" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">算力税与抽成</text>
+            </g>
+            <g class="svg-edge" data-id="e5" data-type="scissor" tabindex="0">
+              <path d="M 304 382 L 242 382" fill="none" stroke="#6D28D9" stroke-width="3.2" marker-end="url(#arr-purple)" />
+              <rect x="232" y="352" width="80" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.2" />
+              <text x="272" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">技能折旧差</text>
+            </g>
+            <g class="svg-edge" data-id="e6" data-type="demand" tabindex="0">
+              <path d="M 335 344 Q 266 225 266 106" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arr-teal)" />
+              <rect x="218" y="218" width="98" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="267" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">学徒断层回旋镖</text>
+            </g>
+
+            <g class="svg-node" data-node="g1" tabindex="0">
+              <rect x="158" y="24" width="218" height="72" rx="10" fill="#FFFFFF" stroke="#C8322B" stroke-width="2" />
+              <text x="267" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G1 初级白领与 35+ 中年</text>
+              <text x="267" y="70" text-anchor="middle" font-size="11.5" fill="#76726A">学徒岗收缩 · 防御型减支</text>
+            </g>
+            <g class="svg-node" data-node="g2" tabindex="0">
+              <rect x="18" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+              <text x="112" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G2 零工驿站与生活服务者</text>
+              <text x="112" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">日结 150–200 元 · 配送家政</text>
+            </g>
+            <g class="svg-node" data-node="g3" tabindex="0">
+              <rect x="334" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2" />
+              <text x="428" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G3 中小企业主</text>
+              <text x="428" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">买 AI 客服降本 · 求生缩编</text>
+            </g>
+            <g class="svg-node" data-node="g4" tabindex="0">
+              <rect x="34" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2" />
+              <text x="136" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G4 高校传统专业师生</text>
+              <text x="136" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">四年培养周期慢于模型迭代</text>
+            </g>
+            <g class="svg-node" data-node="g5" tabindex="0">
+              <rect x="306" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" />
+              <text x="408" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G5 算力与头部模型资本</text>
+              <text x="408" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">收割词元账单与效率溢价</text>
+            </g>
+          </svg>
+        </div>
+        <div class="detail-panel" id="detail-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="rel-cards-heading"><span>全部 6 组跨群体传导链条（点击快速切换）</span></div>
+      <div class="rel-cards" id="rel-cards"></div>
+    </div>
+  </section>
+
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · Epilogue</div>
+      <h2 class="chapter-title">尾声：学徒阶梯断掉之后</h2>
+
+      <p>历史上英国的“恩格斯停顿”走了几十年，才靠工会谈判、普及教育和工时立法把增长重新分回普通家庭。今天的智能体比蒸汽机跑得快得多，留给社会和企业磨合的时间却短得多。16 部门把服务业促就业和零工驿站推上前台，是在给被挤出来的人铺一张救生网。但救生网只能保命，保不住原来的收入台阶。</p>
+
+      <p>真正决定未来三五年职场温度的，是两件没人能替企业做的事。第一，企业能不能在省下初级工工资的同时，留出哪怕一小块带薪见习或人机协同的培养梯子——如果今年谁都不招应届生，五年后谁来接班做那个能把关代码和业务的资深专家？第二，面对超过两亿的灵活就业者，职业伤害保障与医疗养老参保能不能彻底摆脱对单一雇主的绑定，让人哪怕暂时从写字楼滑进零工驿站，也不必一脚踩空失去基本保障。</p>
+
+      <p>深夜十点，刘昊合上站立办公桌前的笔记本，月账单上又多了一笔词元费用；几公里外的马驹桥，准备接早班分拣活的日结工已经定好凌晨四点的闹钟。技术总能算出最省钱的路径，但一个社会的韧性，从来要看它愿不愿意为那些被效率甩在身后的人，多留一截向上的台阶。</p>
+
+      <details class="audit-drawer">
+        <summary>推断前提、边界与公开数据缺口说明</summary>
+        <div class="audit-body">
+          <div class="audit-item">
+            <div class="ai-title">1. 初级白领学徒阶梯收缩与未来资深人才断层</div>
+            <strong>推断前提：</strong>基于斯坦福 ADP 青年就业下滑实证（-13% 至 -19%）及国内企业普遍采用“资深员工 + AI 智能体”缩减新人编制的现状。<br />
+            <strong class="bound">边界与反例：</strong>部分新兴岗位（如 AI 工作流编排、垂类数据治理）正在吸纳具备跨学科工具能力的应届生，且 Klarna 式的服务质量回调也可能促使部分企业恢复一定比例的人工一线岗。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">2. 白领防御型缩支对生活性服务业的反噬</div>
+            <strong>推断前提：</strong>建立在城镇居民就业预期偏弱、且居民服务业高度依赖城市工薪家庭弹性消费的传导逻辑之上。<br />
+            <strong class="bound">边界与反例：</strong>养老照护、医疗陪诊等刚需生活服务受消费收缩影响较小，有望成为服务业吸纳就业的相对稳定板块。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">3. 公开数据缺口标注</div>
+            截至 2026 年 12 月 13 日，以下数据尚未公开：① 中国本土按年龄与岗位细分、可与美国 ADP 面板对标的 AI 就业冲击高频微观统计；② 2026 年中国职场人“技术替代焦虑”全国大样本连续心理追踪量表；③ 写字楼裁员人群流入外卖、网约车与日结零工市场的精确跨界转化比例。
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 深度洞察编辑部 · 2026 年 12 月 13 日 · 离线自包含特稿</div>
+  <div>What Now · 深度特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  const relations = [
+    {
+      id: "e1", type: "overflow", typeLabel: "蓄水池挤压", color: "#C8322B", bg: "#FDF2F2",
+      title: "G1 初级白领与 35+ 中年 → G2 零工驿站与生活服务者",
+      subtitle: "写字楼挤出来的人，悄悄摊薄了马驹桥和外卖骑手的单价",
+      paragraphs: [
+        "表面上看，敲代码的白领和在马驹桥凌晨四点等活的日结工活在两个平行世界。可一旦智能体把写字楼里的基础文案、客服和运营岗压扁，被裁的 35 岁白领为了顶住房贷，只能顺着低门槛通道流进网约车、外卖和生活服务蓄水池。",
+        "有转型中年人直言：“面子不重要，房贷和家庭开支才是现实压力。”这股下沉人流帮白领渡过了断薪危机，却让原本就靠体力吃饭的传统蓝领和日结工面临更密的抢单与更低的单价。"
+      ],
+      note: "<strong>证据边界：</strong>目前公开统计尚缺白领向蓝领/零工市场跨界转移的全国精确人数，但多地网约车日均订单下滑与马驹桥日结竞争加剧已在媒体一线探访中反复印证。"
+    },
+    {
+      id: "e2", type: "fallacy", typeLabel: "降本合成谬误", color: "#B45309", bg: "#FEF8EC",
+      title: "G3 中小企业主 ↔ G1 初级白领与应届生",
+      subtitle: "每家老板都在理性自救，合起来却拆掉了行业的新人梯子",
+      paragraphs: [
+        "一家中小电商雇一名人工客服含社保工位每月要 6,000 到 9,000 元，换一套智能客服月费只需几百到几千元。在利润薄如刀片的当下，老板引入智能体绝不是出于恶意，而是不省这笔钱公司就活不下去。",
+        "可当所有企业都做出同样精明的选择，整个行业用来把应届生练成资深专家的“学徒阶梯”就被一齐削平了。短期省下了工资，长期却可能像 Klarna 那样撞上服务质量滑坡与资深人才断层。"
+      ],
+      note: "<strong>证据边界：</strong>斯坦福 2025/2026 研究证实美国 22–25 岁高暴露岗位就业调整主要通过缩减新人招聘而非降薪完成。"
+    },
+    {
+      id: "e3", type: "demand", typeLabel: "需求侧反噬", color: "#0F766E", bg: "#EFFCF9",
+      title: "G1 焦虑收缩的白领 ↔ G2 生活性服务业从业者",
+      subtitle: "指望生活服务业吸纳就业，可谁来买单？",
+      paragraphs: [
+        "16 部门服务业促就业行动把重要筹码押在餐饮、文旅、家政、康养等生活性服务业上。这些行业确实不容易被代码直接替代，能吸纳大量人力。",
+        "但生活性服务业的客源，高度依赖城市白领和中产的可支配收入与安全感。当职场人因为怕被替代而退群、停聚餐、转入“中年韧性”的极致省钱模式时，餐馆、旅游和家政的订单也会跟着变薄，反过来限制服务业扩招的上限。"
+      ],
+      note: "<strong>证据边界：</strong>国家统计局数据显示 2025 年城镇私营居民服务业年均工资 52,059 元，较上年几乎零增长，印证终端消费与提价能力承压。"
+    },
+    {
+      id: "e4", type: "scissor", typeLabel: "算力税与抽成", color: "#6D28D9", bg: "#F5F2FF",
+      title: "G3 中小企业主与大厂员工 → G5 算力与头部模型资本",
+      subtitle: "省下来的人工费，正变成每月雷打不动的词元账单",
+      paragraphs: [
+        "大厂工程师刘昊一个月烧掉一万多元词元费，中小公司省下两个客服工资后，转头要向云厂商和头部大模型按月交调用费。正如艾伦在“恩格斯停顿”里看到的，技术刚普及的头十年，生产率红利总是先流向掌握新机器和资本的一方。",
+        "普通劳动者虽然借助工具两周活两天干完，但 68% 的人薪水原地踏步，反倒多了一道按分钟计费的算力门槛。"
+      ],
+      note: "<strong>证据边界：</strong>随着开源小模型与推理成本持续下降，单位词元价格长期呈下行趋势，但头部企业对企业级智能体入口的议价权仍在强化。"
+    },
+    {
+      id: "e5", type: "scissor", typeLabel: "技能折旧差", color: "#6D28D9", bg: "#F5F2FF",
+      title: "G5 技术迭代周期 → G4 高校传统专业师生",
+      subtitle: "按四年前课本培养出来的学生，刚进场就遇上技能过期",
+      paragraphs: [
+        "世界经济论坛《2025 未来就业报告》预计，未来五年劳动者 39% 至 40% 的核心技能将被改写。高校专业设置、教材更新和四年培养周期，天然慢于几个月就大换代一次的大模型与智能体。",
+        "结果是大量传统文科、基础商科与常规编码专业的学生，刚拿到毕业证，就发现自己苦练四年的基础写作、制表和初级代码成了最先被免费工具覆盖的环节。"
+      ],
+      note: "<strong>证据边界：</strong>高校已开始大面积增设 AI 通识与交叉专业，但课程师资更新与就业市场需求之间仍存在 2–4 年结构性滞后。"
+    },
+    {
+      id: "e6", type: "demand", typeLabel: "学徒断层回旋镖", color: "#0F766E", bg: "#EFFCF9",
+      title: "G5 算力资本与头部企业 ↔ G1 资深工程师与未来接班人",
+      subtitle: "把代码交给“拼接怪”，谁来为五年后的系统兜底？",
+      paragraphs: [
+        "资深程序员现在还能靠多年踩坑攒下的判断力，去给智能体生成的“拼接怪”代码查漏补缺。所以短期内，老手比新手稳得多。",
+        "但资深专家不是凭空长出来的，他们全是从十年前写基础代码、改小 Bug 的初级岗位熬出来的。如果为了短期财报把初级岗砍光，几年后连能审核智能体、能兜底复杂系统事故的人都会变得极度稀缺。"
+      ],
+      note: "<strong>证据边界：</strong>这一长期人才断层效应目前处于早期预警阶段，尚未在宏观薪资曲线上完全兑现，但已成为硅谷与国内研发团队热议的隐忧。"
+    }
+  ];
+
+  const nodeToEdges = { g1: ["e1", "e2", "e3", "e6"], g2: ["e1", "e3"], g3: ["e2", "e4"], g4: ["e5"], g5: ["e4", "e5", "e6"] };
+  let currentIdx = 0;
+  let activeFilter = "all";
+  const detailPanel = document.getElementById("detail-panel");
+  const relCardsEl = document.getElementById("rel-cards");
+  const svgEdges = Array.from(document.querySelectorAll(".svg-edge"));
+  const svgNodes = Array.from(document.querySelectorAll(".svg-node"));
+  const filterBtns = Array.from(document.querySelectorAll("#legend-filters .legend-item"));
+
+  function renderCards() {
+    relCardsEl.innerHTML = relations.map((r, i) => `
+      <div class="rel-mini ${i === currentIdx ? "selected" : ""}" data-idx="${i}" style="border-left-color:${r.color}" tabindex="0" role="button">
+        <div class="rm-tag" style="color:${r.color}">${r.typeLabel} · ${i + 1}/${relations.length}</div>
+        <div class="rm-title">${r.title}</div>
+        <p class="rm-desc">${r.subtitle}</p>
+      </div>
+    `).join("");
+    relCardsEl.querySelectorAll(".rel-mini").forEach((el) => {
+      const select = () => { currentIdx = Number(el.dataset.idx); activeFilter = "all"; updateFilterButtons(); renderAll(); };
+      el.addEventListener("click", select);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+    });
+  }
+
+  function renderPanel() {
+    const r = relations[currentIdx];
+    detailPanel.innerHTML = `
+      <div class="dp-top">
+        <span class="dp-type" style="background:${r.bg};color:${r.color};">${r.typeLabel}</span>
+        <span class="dp-counter">第 ${currentIdx + 1} 组 / 共 ${relations.length} 组</span>
+      </div>
+      <h4>${r.title}</h4>
+      <div class="dp-subtitle">${r.subtitle}</div>
+      <div class="dp-body">${r.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
+      <div class="dp-note">${r.note}</div>
+      <div class="dp-pager">
+        <button type="button" class="pager-btn" id="btn-prev">← 上一组关系</button>
+        <button type="button" class="pager-btn" id="btn-next">下一组关系 →</button>
+      </div>
+    `;
+    document.getElementById("btn-prev").addEventListener("click", () => { currentIdx = (currentIdx - 1 + relations.length) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+    document.getElementById("btn-next").addEventListener("click", () => { currentIdx = (currentIdx + 1) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+  }
+
+  function updateGraphHighlight() {
+    const currentId = relations[currentIdx].id;
+    svgEdges.forEach((edge) => {
+      edge.classList.toggle("selected", edge.dataset.id === currentId);
+      edge.classList.toggle("dimmed", activeFilter === "all" ? edge.dataset.id !== currentId : edge.dataset.type !== activeFilter);
+    });
+    svgNodes.forEach((node) => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (activeFilter === "all") {
+        const isRel = connected.includes(currentId);
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      } else {
+        const matchingIds = relations.filter((r) => r.type === activeFilter).map((r) => r.id);
+        const isRel = connected.some((eid) => matchingIds.includes(eid));
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      }
+    });
+  }
+
+  function updateFilterButtons() { filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); }
+  function renderAll() { renderPanel(); renderCards(); updateGraphHighlight(); }
+
+  svgEdges.forEach((edge) => {
+    const activate = () => { const idx = relations.findIndex((r) => r.id === edge.dataset.id); if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); } };
+    edge.addEventListener("click", activate);
+    edge.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  svgNodes.forEach((node) => {
+    const activate = () => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (!connected.length) return;
+      const curId = relations[currentIdx].id;
+      const nextEdgeId = connected[(connected.indexOf(curId) + 1) % connected.length];
+      const idx = relations.findIndex((r) => r.id === nextEdgeId);
+      if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); }
+    };
+    node.addEventListener("click", activate);
+    node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter; updateFilterButtons();
+      if (activeFilter !== "all") { const idx = relations.findIndex((r) => r.type === activeFilter); if (idx >= 0) currentIdx = idx; }
+      renderAll();
+    });
+  });
+
+  renderAll();
+  const backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 420), { passive: true });
+  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+</script>
+
+<script>window.__READER_META__ = {"title": "一万元的词元账单与一公里半外的零工驿站：当智能体走进写字楼", "home_url": "../../index.html", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/03.html"};</script>
+<script src="../../assets/reader_inject.js?v=bc9470e127"></script>
+</body>
+</html>

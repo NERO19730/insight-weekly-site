@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>上午领奖，下午签 N+1：宜宾大会背后，光伏出清如何改写县城与大洋彼岸｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero { position: relative; width: 100%; min-height: 540px; max-height: 700px; height: 70vh; display: flex; align-items: flex-end; background: #111316; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; filter: contrast(1.04) brightness(0.92); }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(12,14,17,0.2) 0%, rgba(12,14,17,0.38) 40%, rgba(12,14,17,0.84) 76%, rgba(12,14,17,0.96) 100%); }
+  .hero-content { position: relative; z-index: 2; width: 100%; max-width: 796px; margin: 0 auto; padding: 40px 28px 36px; color: #FFFFFF; }
+  h1.hero-title { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(25px, 4.4vw, 43px); line-height: 1.25; font-weight: 700; margin: 0 0 16px; color: #FFFFFF; letter-spacing: -0.01em; max-width: 820px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+  p.hero-dek { font-size: clamp(15px, 2vw, 18px); line-height: 1.68; color: rgba(248, 247, 244, 0.88); margin: 0 0 22px; max-width: 720px; text-align: left; }
+  .hero-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 12.5px; color: rgba(240,238,233,0.78); }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-meta a { color: #FFFFFF; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+  .hero-credit { font-size: 11.5px; color: rgba(240,238,233,0.62); }
+
+  .toc-bar { position: sticky; top: 0; z-index: 30; background: rgba(249,248,245,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toc-inner { max-width: 796px; margin: 0 auto; padding: 9px 28px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 44px 28px 84px; }
+  .prose-col { max-width: 740px; margin-left: auto; margin-right: auto; }
+  section.chapter { margin-bottom: 72px; scroll-margin-top: 66px; }
+  .chapter-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .chapter-kicker::before { content: ""; width: 18px; height: 2px; background: var(--accent); display: inline-block; }
+  h2.chapter-title { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(23px, 3.6vw, 31px); line-height: 1.32; margin: 0 0 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  h3.subhead { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.45; color: var(--ink); margin: 34px 0 14px; }
+  p { margin: 0 0 18px; color: var(--ink); text-align: justify; }
+
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin: 22px 0 30px; }
+  .tl-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 6px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tl-date { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
+  .tl-text { font-size: 13.8px; line-height: 1.62; color: var(--ink-soft); margin: 0; text-align: left; }
+
+  .stance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 16px 0 28px; }
+  .stance-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .stance-card h4 { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+  .stance-card .who { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .stance-card p { font-size: 14px; line-height: 1.68; margin: 0; color: var(--ink-soft); text-align: left; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 16px 0 24px; }
+  table.fact-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.fact-table th { background: var(--surface-muted); color: var(--ink); font-weight: 700; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.fact-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.66; }
+  table.fact-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 4px; white-space: nowrap; }
+  .badge-err { background: var(--accent-soft); color: var(--accent); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 18px; margin: 28px 0 32px; box-shadow: var(--shadow); }
+  .chart-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .chart-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.4; }
+  .chart-tag { font-size: 11.5px; color: var(--ink); background: var(--surface-muted); padding: 3px 9px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+  .chart-sub { font-size: 13.2px; color: var(--ink-muted); margin: 0 0 16px; text-align: left; line-height: 1.55; }
+  .chart-source { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--ink-muted); line-height: 1.62; }
+  .chart-source strong { color: var(--ink-soft); }
+
+  .dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .panel-box { min-width: 0; }
+  .panel-heading { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .bar-group { margin-bottom: 13px; }
+  .bar-group:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 5px; line-height: 1.4; }
+  .bar-label { color: var(--ink-soft); }
+  .bar-val { font-weight: 700; white-space: nowrap; }
+  .bar-track { width: 100%; height: 14px; background: var(--surface-muted); border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; line-height: 1.5; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .kpi-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi-num { font-size: clamp(17px, 2.4vw, 21px); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 4px; }
+  .kpi-num.alert { color: var(--accent); }
+  .kpi-num.teal { color: var(--teal); }
+  .kpi-label { font-size: 12.5px; color: var(--ink-soft); line-height: 1.48; }
+
+  .explorer-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; margin: 26px 0 32px; box-shadow: var(--shadow); }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 34px; }
+  .legend-item.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .legend-line { width: 14px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; }
+
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .graph-stage { position: sticky; top: 68px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+  .graph-stage svg { width: 100%; height: auto; display: block; }
+  .svg-edge { cursor: pointer; transition: opacity 0.2s; }
+  .svg-edge.dimmed { opacity: 0.16; }
+  .svg-edge.selected path { stroke-width: 4.4; }
+  .svg-node { cursor: pointer; transition: opacity 0.2s; }
+  .svg-node.dimmed { opacity: 0.35; }
+  .svg-node.selected rect { stroke-width: 3; filter: drop-shadow(0 3px 8px rgba(20,20,19,0.14)); }
+
+  .detail-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 16px; min-height: 390px; display: flex; flex-direction: column; }
+  .dp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dp-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+  .dp-counter { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+  .detail-panel h4 { margin: 0 0 4px; font-size: 18px; line-height: 1.38; color: var(--ink); font-family: "Songti SC", "Noto Serif SC", Georgia, serif; }
+  .dp-subtitle { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+  .dp-body p { font-size: 14.5px; line-height: 1.78; margin: 0 0 12px; color: var(--ink-soft); text-align: left; }
+  .dp-note { margin-top: auto; padding: 10px 12px; background: var(--surface); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); }
+  .dp-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .pager-btn { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px; }
+  .pager-btn:hover { background: var(--surface-muted); }
+
+  .rel-cards-heading { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin: 20px 0 10px; }
+  .rel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+  .rel-mini { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 11px 13px; cursor: pointer; }
+  .rel-mini.selected { background: var(--surface); border-color: var(--ink); box-shadow: 0 2px 10px rgba(20,20,19,0.08); }
+  .rm-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .rm-title { font-size: 13.8px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .rm-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; line-height: 1.5; text-align: left; }
+
+  details.audit-drawer { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  details.audit-drawer summary { padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; background: var(--surface-muted); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.audit-drawer summary::after { content: "展开 ▾"; font-size: 12px; color: var(--accent); font-weight: 600; }
+  details.audit-drawer[open] summary::after { content: "收起 ▴"; }
+  .audit-body { padding: 16px 18px; font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+  .audit-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .audit-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .audit-item .ai-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .audit-item strong { color: var(--navy); }
+  .audit-item strong.bound { color: var(--amber); }
+
+  footer.report-footer { max-width: 960px; margin: 0 auto; padding: 22px 28px 72px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer.report-footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(20, 20, 19, 0.3); }
+  .back-top { position: fixed; right: 16px; bottom: 20px; z-index: 40; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.95); color: var(--ink); font-size: 18px; font-weight: 700; box-shadow: 0 4px 14px rgba(20,20,19,0.14); cursor: pointer; display: none; align-items: center; justify-content: center; }
+  .back-top.show { display: inline-flex; }
+
+  @media (max-width: 860px) {
+    .dual-panel { grid-template-columns: 1fr; gap: 20px; }
+    .graph-layout { grid-template-columns: 1fr; }
+    .graph-stage { position: static; }
+    .detail-panel { min-height: auto; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; line-height: 1.82; }
+    header.hero { min-height: 440px; height: 62vh; }
+    .hero-content { padding: 24px 16px 24px; }
+    p.hero-dek { margin-bottom: 16px; }
+    .toc-inner { padding: 8px 14px; gap: 6px; }
+    .toc-inner a { font-size: 12.5px; padding: 6px 10px; }
+    main { padding: 28px 16px 64px; }
+    section.chapter { margin-bottom: 48px; scroll-margin-top: 56px; }
+    p { text-align: left; }
+    .chart-card, .explorer-card { padding: 16px 14px 14px; margin: 20px 0 24px; }
+    .chart-title { font-size: 15.5px; }
+    .detail-panel { padding: 16px 15px 14px; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bar-meta { flex-direction: column; gap: 2px; }
+    .legend-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+    .legend-row::-webkit-scrollbar { display: none; }
+    .legend-item { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1; text-align: center; padding: 9px 10px; }
+    .rel-cards { grid-template-columns: 1fr; }
+    .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+    table.fact-table, table.fact-table thead, table.fact-table tbody, table.fact-table tr, table.fact-table td { display: block; width: 100%; }
+    table.fact-table thead { display: none; }
+    table.fact-table tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    table.fact-table td { border: none; padding: 5px 0; font-size: 13.8px; }
+    table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    footer.report-footer { padding: 18px 16px 64px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F9F8F5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=bc9470e127" />
+
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_05.jpg" alt="黄昏时分半停产的县城光伏园区堆满深蓝组件，一名穿反光背心的工人走出铁门" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">上午领奖，下午签 N+1：宜宾大会背后，光伏出清如何改写县城与大洋彼岸</h1>
+    <p class="hero-dek">2026 年 12 月的四川宜宾光伏年度大会上，没人再预测“明年反转”。当全行业产能利用率停在五成、两年裁员逾 22 万人，一块跌破完全成本的深蓝组件，正同时牵动着县城轮休工人的房贷、250 天账期的辅材商，和巴基斯坦五金店里抢购屋顶板的工厂主。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026 年 12 月 13 日</span>
+        <span>产业治理 · 产能周期 · 县域冲击</span>
+        <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、没人再猜拐点的宜宾大会</a>
+    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch3">三、被一块组件锁死的五群人</a>
+    <a href="#ch4">四、尾声：强制能耗红线亮起之后</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">没人再猜拐点的宜宾大会</h2>
+
+      <p>在一家头部光伏企业的研发实验室里，资深工程师老张和团队刚把新电池的光电转换效率往上推了 0.1 个百分点。当天上午，他刚上台领完技术创新奖；下午两点，人事推开会议室的门，递过来一份裁员通知书，附着一份 N+1 补偿协议。留守的同事后来在职场社区自嘲：“没有经历裁员降薪，那已经是光伏的顶配人生！”</p>
+
+      <p>2026 年 12 月 9 日至 10 日，四川宜宾召开了光伏行业年度大会。台上的气氛冷得像冬天的江风。中国光伏行业协会执行秘书长刘译阳对<a class="ref" href="https://www.caixin.com/" target="_blank" rel="noopener">财新网</a>直言，三季度以来行业竞争已经从“亏现金”转向“亏折旧”，可随着亏损越拖越长，“现金也会有耗尽的时候”。四川英发睿能董事长张发玉在<a class="ref" href="https://www.cb.com.cn/" target="_blank" rel="noopener">《中国经营报》</a>镜头前叹气：“经营这么多年，走过几个周期，大多都是‘熬’过来的。”阿特斯高级副总裁熊海波更是泼了盆冷水：“有人说 2026 年行情会好一些，后来又把预期放到 2027 年，事实上拐点没人说得准。”</p>
+
+      <p>这轮寒冬不是小打小闹。全球一年需要大约 700 吉瓦（GW）的光伏组件，中国一家的年产能就堆到了 1,100 到 1,400 吉瓦，全行业开工率长期趴在 50% 左右。2026 年前十个月，多晶硅、硅片、电池片和组件产量全线同比下跌，组件跌幅高达 31%。翻开财报，2025 年通威、TCL 中环、晶科、隆基四家巨头的年度净亏损就在 64 亿到 100 亿元之间，2026 年前三季度依然在失血。<a class="ref" href="https://www.reuters.com/" target="_blank" rel="noopener">路透社（Reuters）</a>核查五大龙头年报发现，2024 和 2025 两年它们合计减员近 13 万人，几乎裁掉一半员工；环保媒体 <a class="ref" href="https://dialogue.earth/" target="_blank" rel="noopener">Dialogue Earth</a> 统计前 110 家上市光伏企业，两年裁员更是超过 22.2 万人。</p>
+
+      <h3 class="subhead">收储平台被叫停之后，真刀子落在了哪里？</h3>
+
+      <p>过去两年，行业试过抱团限产，结果反复撞墙。经济学里熟悉的“囚徒困境”在这里演了一遍又一遍：嘴上签完自律公约，转身就有人为了保现金流偷产抢单。2025 年 12 月，六大硅料龙头甚至联合出资 30 亿元，成立了“北京光和谦成科技有限责任公司”想做硅料收储。可不到一个月，2026 年 1 月 6 日，<a class="ref" href="https://www.cls.cn/" target="_blank" rel="noopener">国家市场监管总局</a>紧急约谈叫停，明确划出《反垄断法》红线——不准靠垄断抱团涨价。</p>
+
+      <p>为什么产能这么难退？一是因为光伏设备更新极快，两年前花几十亿买的旧产线一旦停产，残值往往连十分之一都卖不到，老板们在<a class="ref" href="https://doi.org/10.1016/0749-5978(85)90049-4" target="_blank" rel="noopener">沉没成本</a>和<a class="ref" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">亏损赌一把的心理</a>驱使下宁可死扛；二是因为三四线地方政府当年在“招商锦标赛”里用代建厂房和产投股权把工厂请进门，真要停产，怕烂尾、更怕丢了县城就业。直到兜底能力触顶，地方国资才被迫转向司法重整：2026 年 11 月，无锡市属国资控股超六成的<a class="ref" href="https://pccz.court.gov.cn/" target="_blank" rel="noopener">江苏日托光伏</a>正式向无锡中院申请破产重整；安徽金寨嘉悦新能源停产近两年后才终结重整，不得不剥离单一光伏主业。</p>
+
+      <p>真正把刀子落下去的，是三项合规硬工具：2026 年 4 月 1 日，财政部与税务总局正式取消光伏出口退税，直接把组件出口成本顶高了每瓦六七分钱；2027 年 1 月 1 日，新版强制能耗国标（GB 29447—2026）生效，把高耗电老旧多晶硅产能直接卡死在门外；龙头也从全面扩张转向定向抄底——通威终止 50 亿元收购润阳后，转身在 2026 年 9 月获批拟以不超 48 亿元收购青海绿电硅料资产丽豪清能。</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">图 1｜光伏过剩的账本：产能错配、静默减员与电价反噬</h3>
+        <span class="chart-tag">InfoLink · Reuters · 山东省政府网</span>
+      </div>
+      <p class="chart-sub">左侧为 2024–2026 年光伏全产业链核心出清指标；右侧为山东新能源全面入市首次竞价机制电价对比。</p>
+      <div class="dual-panel">
+        <div class="panel-box">
+          <div class="panel-heading">产能过剩与产业链减员规模</div>
+          <div class="kpi-strip" style="margin-top:0;">
+            <div class="kpi-box">
+              <div class="kpi-num alert">约 50%</div>
+              <div class="kpi-label">全行业产能利用率（全球年需求 ~700 GW vs 中国年产能 1,100–1,400 GW）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num alert">超 22.2 万人</div>
+              <div class="kpi-label">前 110 家上市光伏企业两年累计减员（五大龙头减员近 13 万人）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">180–360 天</div>
+              <div class="kpi-label">中小辅材商普遍承受的下游账期（远高于汽车业 60 天承诺）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num teal">-31%</div>
+              <div class="kpi-label">2026 年 1–10 月全国组件产量同比降幅（终端减产最猛）</div>
+            </div>
+          </div>
+          <div class="bar-note">2025 全年归母净亏：通威 90–100 亿元、TCL 中环 82–96 亿元、晶科 68.9 亿元、隆基 64.2 亿元。</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">山东首次新能源入市竞价电价对比（元/千瓦时）</div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">传统燃煤发电标杆上网电价</span><span class="bar-val" style="color:var(--navy)">0.3949 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--navy);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label">风电机制电价出清价</span><span class="bar-val" style="color:var(--teal)">0.3190 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:80.8%;background:var(--teal);"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-meta"><span class="bar-label"><strong>光伏机制电价出清价（午间挤压）</strong></span><span class="bar-val" style="color:var(--accent)">0.2250 元</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:57.0%;background:var(--accent);"></div></div>
+          </div>
+          <div class="bar-note">光伏发电集中在午间，全面入市后频现低电价甚至负电价，拉低电站收益率，反过来压制国内组件需求回暖。</div>
+        </div>
+      </div>
+      <div class="chart-source">
+        <strong>支持材料：</strong>InfoLink Consulting、IEA、Reuters 财报核查、Dialogue Earth (2026-09)、财新网宜宾大会报道、山东省政府网新能源竞价公告。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">县城工人的轮休表，与巴基斯坦五金店的深蓝光伏板</h3>
+
+      <p>宏观报表上的“产能出清”，落到三四线县城，是工人们手里越来越薄的工资条。两年前，光伏大基地开着月薪七千到一万元的价码满街抢人，不少年轻人在县城买房按揭安了家。如今江浙、安徽、广东多家工厂轮番放起三到五个月长假，待岗工人只能领当地最低工资的八成或一千多元生活费。在岗的普工反映“五天八小时都经常上不满”，大批轮休工人涌去周边快递分拣场打日结，甚至把当地临时工的日薪都拉低了一截。在脉脉和贴吧里，疲惫写满了屏幕：“口号喊得震天响，降薪裁员照样爽。”</p>
+
+      <p>荒诞又真实的是，就在中国县城车间和辅材老板咬牙扛着 250 天账期和逾期商票的时候，大洋彼岸正掀起一场草根绿色能源狂欢。由于中国组件海外批发价跌到每瓦 0.08 至 0.12 美元，在<a class="ref" href="https://e360.yale.edu/" target="_blank" rel="noopener">巴基斯坦</a>的街头五金店里，花 60 到 80 美元就能抱走一块光伏板，当地纺织厂靠屋顶发电硬生生省下 40% 的电费；能源智库 <a class="ref" href="https://ember-energy.org/" target="_blank" rel="noopener">Ember</a> 估算，非洲 2026 年光伏装机将达 17 吉瓦，每天铺下近十万块组件。中国制造用全行业亏损和一线工人的加班缩水，悄悄补贴了全球最便宜的绿色电力。</p>
+    </div>
+  </section>
+
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <p>从政治局会议首提防“内卷式”恶性竞争，到反垄断叫停收储、取消出口退税与强制能耗国标落地，光伏出清在两年里走完了从“道德劝说”到“硬规则淘汰”的转折。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-date">2024.07</div>
+        <p class="tl-text">中央政治局会议首次提出防止“内卷式”恶性竞争；同年多家尾部跨界企业停产退市，五大龙头开启大幅减员。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2025.12 → 2026.01</div>
+        <p class="tl-text">六大龙头合资 30 亿成立硅料收储平台；2026 年 1 月 6 日遭市场监管总局反垄断约谈叫停，纯抱团涨价路断。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.04 → 11</div>
+        <p class="tl-text">4 月 1 日正式取消光伏出口退税；9 月通威获批收购青海丽豪清能；11 月国资控股的江苏日托光伏申请破产重整。</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-date">2026.12.09–10</div>
+        <p class="tl-text">宜宾年度大会确认行业从“亏现金”转向“亏折旧”，聚焦 2027 年 1 月 1 日强制能耗国标落地与打击功率虚标。</p>
+      </div>
+    </div>
+
+    <div class="stance-grid">
+      <div class="stance-card">
+        <h4>市场出清派：别救僵尸产能</h4>
+        <div class="who">经济学者 · 反垄断监管 · 现金充裕龙头</div>
+        <p>反对用行业卡特尔人为托价，主张严格执行能耗红线与破产重整，让技术落后、靠输血续命的产线尽快退场。</p>
+      </div>
+      <div class="stance-card">
+        <h4>疲惫一线派：只求工资与账期兑现</h4>
+        <div class="who">产线工人 · 研发工程师 · 辅材小老板</div>
+        <p>对宏大口号普遍麻木，最关心三个现实：放长假后生活费怎么发、N+1 赔偿别打白条、被拖大半年的货款什么时候到账。</p>
+      </div>
+      <div class="stance-card">
+        <h4>地方两难派：就业与债务的平衡木</h4>
+        <div class="who">三四线地方产投 · 工业园区管委会</div>
+        <p>当年押注光伏赌县域工业升级，如今在止损追债与保住本地几千户工人饭碗之间左右为难。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="fact-table">
+        <thead>
+          <tr>
+            <th style="width:27%">流传说法</th>
+            <th style="width:15%">核查结论</th>
+            <th>支持材料与事实校准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="流传说法">“只要几大光伏巨头联合成立收储平台限产保价，组件价格马上就能涨回来。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">已被叫停</span></td>
+            <td data-label="支持材料与事实校准">2025 年 12 月六大龙头合资 30 亿元设立的“北京光和谦成”收储平台，已于 2026 年 1 月 6 日遭<a class="ref" href="https://www.cls.cn/" target="_blank" rel="noopener">国家市场监管总局</a>反垄断约谈叫停并责令整改，行业出清只能走法治化能耗与质量红线。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“行业从‘亏现金’变成‘亏折旧’，说明光伏企业已经开始扭亏为盈了。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">概念混淆</span></td>
+            <td data-label="支持材料与事实校准">“亏折旧”意味着售价勉强盖住电费和原料等付现成本，却赚不回动辄数十亿设备产线的折旧摊销，企业财报依然大幅亏损，本质是从急性大出血转为慢性失血。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“光伏暴跌全是因为中国自己装得太少、海外不要了。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">归因片面</span></td>
+            <td data-label="支持材料与事实校准">全球光伏年需求已达约 700 GW 且巴基斯坦、非洲等地正爆发式增长；症结在于过去三年一哄而上把国内产能堆到 1,100–1,400 GW，同时国内电网消纳与储能配套滞后拉低了午间电价。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“有地方国资控股兜底的光伏厂，肯定不会破产。”</td>
+            <td data-label="核查结论"><span class="badge badge-err">打破刚兑</span></td>
+            <td data-label="支持材料与事实校准">2026 年 11 月，无锡市属国资持股超 62% 的<a class="ref" href="https://pccz.court.gov.cn/" target="_blank" rel="noopener">江苏日托光伏</a>已正式提交破产重整申请，内蒙古、安徽等多地城投亦起诉追讨厂房代建款，地方兜底已触顶。</td>
+          </tr>
+          <tr>
+            <td data-label="流传说法">“只要能熬到 2026 年底，光伏周期马上就会像前几轮那样 V 型反转。”</td>
+            <td data-label="核查结论"><span class="badge badge-warn">过于乐观</span></td>
+            <td data-label="支持材料与事实校准">2026 宜宾大会上阿特斯等龙头高管公开表示“拐点没人说得准”；高资产专用性与地方退出粘性决定了本轮出清是漫长的 L 型磨底。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">被一块组件锁死的五群人</h2>
+
+      <p>讨论光伏，很少出现站队互骂的撕裂，却藏着一条横跨半个地球的隐性传导链。在安徽或江苏县城领着轮休工资的产线工人、垫资被拖 250 天账期的铝边框小老板、对着破产重整卷宗发愁的地方产投干部、被午间负电价逼着频繁调峰的火电厂调度员，以及在巴基斯坦街头买下 70 美元光伏板的纺织厂主——他们素未谋面，却被同一块深蓝光伏板的价格曲线死死绑在了一起。</p>
+
+      <p>在中文舆论场里，围绕光伏“反内卷”的讨论同样受三股力量交织塑造：中央自 2024 年 7 月定调防止“内卷式”恶性竞争后，官媒与行业媒体高度聚焦“高质量出清”“反对低价倾销”，把政策合规与标准升级置于议程中心；商业平台算法偏爱放大“上午领奖下午 N+1”“光伏顶配人生”等职场反差梗；而基层从业者在长期过劳与减薪后，普遍生出对宏大叙事的心理疲劳，转向更务实的保饭碗与防欠薪心态。</p>
+    </div>
+
+    <div class="explorer-card" id="resonance-explorer">
+      <div class="chart-header">
+        <h3 class="chart-title">跨群体隐性传导与命运共振图谱（可交互）</h3>
+        <span class="chart-tag">点击节点 / 连线或翻页阅读</span>
+      </div>
+      <p class="chart-sub">按传导机制筛选连线；右侧面板收录 6 组跨群体传导的完整拆解与证据边界。</p>
+
+      <div class="legend-row" id="legend-filters" role="group" aria-label="传导机制筛选">
+        <button type="button" class="legend-item active" data-filter="all">全部关系 (6)</button>
+        <button type="button" class="legend-item" data-filter="global"><span class="legend-line" style="border-color:#0F766E;"></span>跨国外部性</button>
+        <button type="button" class="legend-item" data-filter="debt"><span class="legend-line" style="border-color:#B45309;"></span>账期与债务转嫁</button>
+        <button type="button" class="legend-item" data-filter="county"><span class="legend-line" style="border-color:#C8322B;"></span>单产业县域共振</button>
+        <button type="button" class="legend-item" data-filter="grid"><span class="legend-line" style="border-color:#6D28D9;"></span>电网消纳反噬</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-stage">
+          <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="光伏出清周期中五个跨地域群体的隐性传导关系图">
+            <defs>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" /></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309" /></marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C8322B" /></marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9" /></marker>
+            </defs>
+
+            <g class="svg-edge selected" data-id="e1" data-type="global" tabindex="0">
+              <path d="M 162 84 Q 108 135 112 184" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arr-teal)" />
+              <rect x="54" y="122" width="88" height="22" rx="11" fill="#EFFCF9" stroke="#0F766E" stroke-width="1.2" />
+              <text x="98" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">跨国低价补贴</text>
+            </g>
+            <g class="svg-edge" data-id="e2" data-type="county" tabindex="0">
+              <path d="M 332 76 Q 388 128 394 184" fill="none" stroke="#C8322B" stroke-width="3.2" marker-end="url(#arr-red)" marker-start="url(#arr-red)" />
+              <rect x="352" y="114" width="84" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="394" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">县域就业绑定</text>
+            </g>
+            <g class="svg-edge" data-id="e3" data-type="debt" tabindex="0">
+              <path d="M 118 256 Q 130 315 156 350" fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arr-amber)" />
+              <rect x="54" y="295" width="84" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="96" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">出口退税传导</text>
+            </g>
+            <g class="svg-edge" data-id="e4" data-type="debt" tabindex="0">
+              <path d="M 416 256 Q 408 312 382 350" fill="none" stroke="#B45309" stroke-width="3.2" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)" />
+              <rect x="378" y="294" width="96" height="22" rx="11" fill="#FEF8EC" stroke="#B45309" stroke-width="1.2" />
+              <text x="426" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">退出粘性与账期</text>
+            </g>
+            <g class="svg-edge" data-id="e5" data-type="grid" tabindex="0">
+              <path d="M 304 382 L 242 382" fill="none" stroke="#6D28D9" stroke-width="3.2" marker-end="url(#arr-purple)" />
+              <rect x="232" y="352" width="80" height="22" rx="11" fill="#F5F2FF" stroke="#6D28D9" stroke-width="1.2" />
+              <text x="272" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">负电价反噬</text>
+            </g>
+            <g class="svg-edge" data-id="e6" data-type="county" tabindex="0">
+              <path d="M 335 344 Q 266 225 266 106" fill="none" stroke="#C8322B" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arr-red)" />
+              <rect x="218" y="218" width="98" height="22" rx="11" fill="#FDF2F2" stroke="#C8322B" stroke-width="1.2" />
+              <text x="267" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#C8322B">零工单价溢出</text>
+            </g>
+
+            <g class="svg-node" data-node="g1" tabindex="0">
+              <rect x="158" y="24" width="218" height="72" rx="10" fill="#FFFFFF" stroke="#C8322B" stroke-width="2" />
+              <text x="267" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G1 三四线光伏产线工人</text>
+              <text x="267" y="70" text-anchor="middle" font-size="11.5" fill="#76726A">减员超 22 万 · 轮休打零工</text>
+            </g>
+            <g class="svg-node" data-node="g2" tabindex="0">
+              <rect x="18" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+              <text x="112" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G2 海外屋顶与装机商</text>
+              <text x="112" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">巴基斯坦/非洲 · 60 美元购板</text>
+            </g>
+            <g class="svg-node" data-node="g4" tabindex="0">
+              <rect x="334" y="186" width="188" height="68" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2" />
+              <text x="428" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G4 地方产投与国资平台</text>
+              <text x="428" y="232" text-anchor="middle" font-size="11.5" fill="#76726A">招商对赌 · 转向司法重整</text>
+            </g>
+            <g class="svg-node" data-node="g5" tabindex="0">
+              <rect x="34" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" />
+              <text x="136" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G5 电网调度与火电调峰</text>
+              <text x="136" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">山东 0.225 元 · 午间负电价</text>
+            </g>
+            <g class="svg-node" data-node="g3" tabindex="0">
+              <rect x="306" y="346" width="204" height="68" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2" />
+              <text x="408" y="372" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141413">G3 中小辅材与设备商</text>
+              <text x="408" y="392" text-anchor="middle" font-size="11.5" fill="#76726A">现款买料 · 250 天商票账期</text>
+            </g>
+          </svg>
+        </div>
+        <div class="detail-panel" id="detail-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="rel-cards-heading"><span>全部 6 组跨群体传导链条（点击快速切换）</span></div>
+      <div class="rel-cards" id="rel-cards"></div>
+    </div>
+  </section>
+
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · Epilogue</div>
+      <h2 class="chapter-title">尾声：强制能耗红线亮起之后</h2>
+
+      <p>再过不到二十天，2027 年 1 月 1 日，新版多晶硅强制能耗国家标准就要正式生效。这一轮光伏洗牌，大概不会像十年前那样靠一纸行政限产令突然翻身，也不会因为几家龙头坐在一起签自律协议就立刻涨价。市场监管总局叫停收储平台之后，剩下的路只有一条：用能耗标准、质量抽检、取消出口退税和破产重整，把高耗电、低效率的旧产线一条条请出局。</p>
+
+      <p>但产能退场从来不只是财报上的资产减值。当江苏日托、安徽金寨这样的基地进入重整或转产，真正需要被稳稳接住的，是当年冲着月薪八千在县城买房的产线工人，和被 250 天账期压得喘不过气的铝边框、焊带小老板。如果企业破产时能像金寨嘉悦重整那样守住职工工资与社保优先清偿的底线，如果大型组件厂的应付账款治理能真正向汽车业的 60 天账期看齐，这场漫长的出清阵痛才不至于全数转嫁给最没抗风险能力的底层链条。</p>
+
+      <p>黄昏时分，县城工业园区的铁门缓缓拉上，堆在院子里的深蓝组件迟早会运往国内的戈壁电站或南亚的工厂屋顶。中国光伏依然掌握着全球最领先的制造效率，只是下一次风口吹来时，地方政府、银行和企业或许都要记住宜宾这个冷清的冬天——不是每一场冲锋，都该用整座县城的烟火气和几十万工人的青春去兜底。</p>
+
+      <details class="audit-drawer">
+        <summary>推断前提、边界与公开数据缺口说明</summary>
+        <div class="audit-body">
+          <div class="audit-item">
+            <div class="ai-title">1. 强制能耗国标与出口退税取消推动 L 型出清</div>
+            <strong>推断前提：</strong>建立在 GB 29447—2026 于 2027 年 1 月 1 日严格执法、且地方政府不再违规以财政返还变相补贴落后产能的条件之上。<br />
+            <strong class="bound">边界与反例：</strong>若 2027 年欧美或新兴市场电网改造带动全球装机需求超预期暴增，或储能成本骤降缓解午间负电价，行业开工率修复可能快于当前基准判断。
+          </div>
+          <div class="audit-item">
+            <div class="ai-title">2. 县域单产业园区周边外溢与工人转岗</div>
+            <strong>推断前提：</strong>基于盐城建湖、安徽金寨、湖州等地光伏基地轮休与停产的公开案例，及工人涌入周边日结快递分拣的一线媒体报道。<br />
+            <strong class="bound">数据缺口：</strong>目前尚无针对全国主要光伏县域园区周边餐饮营收跌幅、民房空置率及租金回调幅度的官方连续统计面板，相关外溢判断限于个案观察。
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 深度洞察编辑部 · 2026 年 12 月 13 日 · 离线自包含特稿</div>
+  <div>What Now · 深度特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  const relations = [
+    {
+      id: "e1", type: "global", typeLabel: "跨国低价补贴", color: "#0F766E", bg: "#EFFCF9",
+      title: "G1 三四线光伏产线工人 → G2 海外屋顶与装机商",
+      subtitle: "县城车间的轮休降薪，托起了巴基斯坦与非洲的绿色能源狂欢",
+      paragraphs: [
+        "两个隔着半个地球、语言不通的群体，被光伏价格战反向连在了一起。中国组件厂为了保现金流把海外批发价杀到每瓦 0.08 至 0.12 美元，欧洲局部甚至出现 0.05 欧元的低价。",
+        "代价落在中国上市公司百亿级的亏损和 22 万名减员工人的头上；红利却实打实流进了发展中国家的街头——巴基斯坦纺织厂在五金店花 60 到 80 美元买板铺屋顶，电费直接砍掉四成；非洲 2026 年每天铺下近十万块组件。"
+      ],
+      note: "<strong>证据边界：</strong>海外装机与价格数据引自 Ember 与 Yale E360 2026 年监测；2026 年 4 月 1 日中国取消出口退税后，海外低价红利幅度正逐步收敛。"
+    },
+    {
+      id: "e2", type: "county", typeLabel: "县域就业绑定", color: "#C8322B", bg: "#FDF2F2",
+      title: "G4 地方产投与国资平台 ↔ G1 三四线光伏产线工人",
+      subtitle: "繁荣期一起押注，寒冬里一起被锁在单产业县城",
+      paragraphs: [
+        "2021 至 2023 年地方招商锦标赛最热时，不少县城用代建厂房、土地让利和产投股权请来光伏大基地。两年前高薪抢人，工人把积蓄投进县城按揭房，园区外开满餐馆与出租屋。",
+        "周期一反转，地方国资陷入两难：不救，几千户工人立刻断薪、园区变空城；继续输血，本就吃紧的财政变成无底洞。直到江苏日托破产重整、金寨嘉悦剥离转产，这层绑定才被迫以最痛的方式解开。"
+      ],
+      note: "<strong>证据边界：</strong>各地国资退出节奏不一，财力雄厚地区倾向并购重组，财政紧平衡县市则更多走向司法追债与土地收回。"
+    },
+    {
+      id: "e3", type: "debt", typeLabel: "出口退税传导", color: "#B45309", bg: "#FEF8EC",
+      title: "G2 海外买方 ↔ G3 中国中小辅材与制造链",
+      subtitle: "取消出口退税后，每瓦六七分钱的新增成本谁来扛？",
+      paragraphs: [
+        "2026 年 4 月 1 日，中国正式取消光伏出口增值税退税，组件出口成本立刻抬升每瓦 0.06 至 0.07 元。政策的初衷很明确：不再拿国内财政补贴去帮海外压低组件价格，倒逼企业停止恶性低价竞标。",
+        "但在海外买方已经习惯超低价的格局下，头部组件厂很难立刻把全部涨价转嫁出去，一部分压力顺着采购合同继续压向国内缺乏议价权的铝边框、胶膜和玻璃辅材商。"
+      ],
+      note: "<strong>证据边界：</strong>财政部/税务总局 2026 年第 2 号公告已落地，具体成本分摊比例因各海外市场关税壁垒与长协条款而异。"
+    },
+    {
+      id: "e4", type: "debt", typeLabel: "退出粘性与账期", color: "#B45309", bg: "#FEF8EC",
+      title: "G4 地方续贷兜底 ↔ G3 中小辅材与设备商",
+      subtitle: "巨头靠续贷扛住现金流，把 250 天账期压在中小供应商肩上",
+      paragraphs: [
+        "组件厂在“亏现金”转向“亏折旧”的拉锯里，靠地方产投续贷和银行展期维持着不倒闭。可制造端的资金缺口不会凭空消失，而是沿着供应链变成了“自金融”。",
+        "中小辅材老板买铝锭、化工原料必须付现款，交货给下游组件厂却被迫接受 180 天甚至 250 到 360 天的账期，手里攒满难以贴现的商票。行业越是拖着不出清，链条上最弱的民营小厂越先被耗干。"
+      ],
+      note: "<strong>证据边界：</strong>光伏板块 2026H1 整体应收账款周转天数约 105.5 天，头部设备商可凭“3421”条款保底，极端长账期主要集中在高度同质化的中小辅材环节。"
+    },
+    {
+      id: "e5", type: "grid", typeLabel: "负电价反噬", color: "#6D28D9", bg: "#F5F2FF",
+      title: "G5 电网调度与火电调峰 → G3/G1 光伏制造产业链",
+      subtitle: "中午光伏电多到卖不出价，反过来堵死了组件涨价的门",
+      paragraphs: [
+        "光伏装机冲得太快，电网送出通道和储能配套没跟上。新能源全面入市后，光照最足的中午反而成了电力过剩时段，山东首次机制电价竞价里光伏出清价跌到 0.225 元/千瓦时，远低于风电的 0.319 元和燃煤标杆 0.3949 元。",
+        "传统火电被迫频繁启停承担高成本调峰，新建光伏电站的预期收益则被午间低电价压薄。下游电站投资商不敢盲目加码，上游组件厂的订单自然迟迟暖不起来。"
+      ],
+      note: "<strong>证据边界：</strong>随着构网型储能成本继续下探与特高压外送通道投运，局部弃光与午间低电价有望在中长期逐步缓解。"
+    },
+    {
+      id: "e6", type: "county", typeLabel: "零工单价溢出", color: "#C8322B", bg: "#FDF2F2",
+      title: "G1 轮休光伏工人 → 县域周边快递与日结市场",
+      subtitle: "一个大厂停班，整条县城零工街的日薪都跟着往下掉",
+      paragraphs: [
+        "光伏工人并非原地坐等发生活费。媒体一线探访发现，当厂里“五天八小时都上不满”、动辄放起几个月长假时，为了不断供县城房贷，大批年轻产线工人白天或夜间直接涌进周边的快递分拣、物流装卸日结市场。",
+        "原本就靠县域零工吃饭的本地临时工，突然多出一批能熬夜、守纪律的工厂熟手抢活，直接拉低了当地日结工价。一座光伏园区的寒意，就这么顺着马路传到了毫无关系的物流仓库里。"
+      ],
+      note: "<strong>证据边界：</strong>上述传导来自 2025–2026 年媒体对江浙与中部光伏基地周边零工市场的实地走访，尚缺全国县域日结工资追踪指数。"
+    }
+  ];
+
+  const nodeToEdges = { g1: ["e1", "e2", "e6"], g2: ["e1", "e3"], g3: ["e3", "e4", "e5"], g4: ["e2", "e4"], g5: ["e5"] };
+  let currentIdx = 0;
+  let activeFilter = "all";
+  const detailPanel = document.getElementById("detail-panel");
+  const relCardsEl = document.getElementById("rel-cards");
+  const svgEdges = Array.from(document.querySelectorAll(".svg-edge"));
+  const svgNodes = Array.from(document.querySelectorAll(".svg-node"));
+  const filterBtns = Array.from(document.querySelectorAll("#legend-filters .legend-item"));
+
+  function renderCards() {
+    relCardsEl.innerHTML = relations.map((r, i) => `
+      <div class="rel-mini ${i === currentIdx ? "selected" : ""}" data-idx="${i}" style="border-left-color:${r.color}" tabindex="0" role="button">
+        <div class="rm-tag" style="color:${r.color}">${r.typeLabel} · ${i + 1}/${relations.length}</div>
+        <div class="rm-title">${r.title}</div>
+        <p class="rm-desc">${r.subtitle}</p>
+      </div>
+    `).join("");
+    relCardsEl.querySelectorAll(".rel-mini").forEach((el) => {
+      const select = () => { currentIdx = Number(el.dataset.idx); activeFilter = "all"; updateFilterButtons(); renderAll(); };
+      el.addEventListener("click", select);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+    });
+  }
+
+  function renderPanel() {
+    const r = relations[currentIdx];
+    detailPanel.innerHTML = `
+      <div class="dp-top">
+        <span class="dp-type" style="background:${r.bg};color:${r.color};">${r.typeLabel}</span>
+        <span class="dp-counter">第 ${currentIdx + 1} 组 / 共 ${relations.length} 组</span>
+      </div>
+      <h4>${r.title}</h4>
+      <div class="dp-subtitle">${r.subtitle}</div>
+      <div class="dp-body">${r.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>
+      <div class="dp-note">${r.note}</div>
+      <div class="dp-pager">
+        <button type="button" class="pager-btn" id="btn-prev">← 上一组关系</button>
+        <button type="button" class="pager-btn" id="btn-next">下一组关系 →</button>
+      </div>
+    `;
+    document.getElementById("btn-prev").addEventListener("click", () => { currentIdx = (currentIdx - 1 + relations.length) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+    document.getElementById("btn-next").addEventListener("click", () => { currentIdx = (currentIdx + 1) % relations.length; activeFilter = "all"; updateFilterButtons(); renderAll(); });
+  }
+
+  function updateGraphHighlight() {
+    const currentId = relations[currentIdx].id;
+    svgEdges.forEach((edge) => {
+      edge.classList.toggle("selected", edge.dataset.id === currentId);
+      edge.classList.toggle("dimmed", activeFilter === "all" ? edge.dataset.id !== currentId : edge.dataset.type !== activeFilter);
+    });
+    svgNodes.forEach((node) => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (activeFilter === "all") {
+        const isRel = connected.includes(currentId);
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      } else {
+        const matchingIds = relations.filter((r) => r.type === activeFilter).map((r) => r.id);
+        const isRel = connected.some((eid) => matchingIds.includes(eid));
+        node.classList.toggle("selected", isRel);
+        node.classList.toggle("dimmed", !isRel);
+      }
+    });
+  }
+
+  function updateFilterButtons() { filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === activeFilter)); }
+  function renderAll() { renderPanel(); renderCards(); updateGraphHighlight(); }
+
+  svgEdges.forEach((edge) => {
+    const activate = () => { const idx = relations.findIndex((r) => r.id === edge.dataset.id); if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); } };
+    edge.addEventListener("click", activate);
+    edge.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  svgNodes.forEach((node) => {
+    const activate = () => {
+      const connected = nodeToEdges[node.dataset.node] || [];
+      if (!connected.length) return;
+      const curId = relations[currentIdx].id;
+      const nextEdgeId = connected[(connected.indexOf(curId) + 1) % connected.length];
+      const idx = relations.findIndex((r) => r.id === nextEdgeId);
+      if (idx >= 0) { currentIdx = idx; activeFilter = "all"; updateFilterButtons(); renderAll(); }
+    };
+    node.addEventListener("click", activate);
+    node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter; updateFilterButtons();
+      if (activeFilter !== "all") { const idx = relations.findIndex((r) => r.type === activeFilter); if (idx >= 0) currentIdx = idx; }
+      renderAll();
+    });
+  });
+
+  renderAll();
+  const backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 420), { passive: true });
+  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+</script>
+
+<script>window.__READER_META__ = {"title": "上午领奖，下午签 N+1：宜宾大会背后，光伏出清如何改写县城与大洋彼岸", "home_url": "../../index.html", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/05.html"};</script>
+<script src="../../assets/reader_inject.js?v=bc9470e127"></script>
+</body>
+</html>
