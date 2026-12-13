@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-7dd2f22271";
+const CACHE_NAME = "insight-weekly-3c3b1039b6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,8 +11,9 @@ const CORE_ASSETS = [
   "./assets/reader_inject.js",
   "./assets/favicon.svg",
   "./assets/logo-mark.svg",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/apple-touch-icon-v2.png",
+  "./assets/icon-192-v2.png",
+  "./assets/icon-512-v2.png"
 ];
 
 self.addEventListener("install", (event) => {
