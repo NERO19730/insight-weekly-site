@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>What Now</title>
-<meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度特稿。" />
+<meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度特稿与 TL;DR 交互式周报。" />
 <meta name="theme-color" content="#F9F8F5" id="metaThemeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -27,13 +27,13 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/portal.css?v=bc9470e127" />
+<link rel="stylesheet" href="assets/portal.css" />
 </head>
 <body>
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到首页">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到特稿首页">
       <span class="brand-mark" aria-hidden="true">?</span>
       <div class="brand-text">
         <div class="brand-title">What Now</div>
@@ -42,8 +42,8 @@
     </div>
 
     <nav class="desktop-nav" aria-label="主导航">
-      <button class="nav-tab active" type="button" data-tab="latest" aria-current="page">最新特稿</button>
-      <button class="nav-tab" type="button" data-tab="archive">全部归档</button>
+      <button class="nav-tab active" type="button" data-tab="features" aria-current="page">深度特稿</button>
+      <button class="nav-tab" type="button" data-tab="weekly">周报速览</button>
     </nav>
 
     <div class="header-actions">
@@ -59,7 +59,7 @@
   <div class="search-bar-wrap" id="searchBarWrap" hidden>
     <div class="search-input-box">
       <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="searchInput" placeholder="搜索事件标题、领域标签或正文关键词…" autocomplete="off" enterkeyhint="search" />
+      <input type="search" id="searchInput" placeholder="搜索特稿或周报标题、标签、关键词…" autocomplete="off" enterkeyhint="search" />
       <button class="search-clear" id="searchClearBtn" type="button" aria-label="清空搜索" hidden>&times;</button>
     </div>
   </div>
@@ -75,44 +75,61 @@
     <div class="card-list mag-grid" id="searchResults"></div>
   </section>
 
-  <!-- TAB 1: Latest -->
-  <section class="view-section" id="viewLatest">
+  <!-- TAB 1: Features (Single-Event Reports + Inline Week/Tag Filters) -->
+  <section class="view-section" id="viewFeatures">
     <div class="issue-banner" id="issueBanner"></div>
-    <div id="weeklyHeroSlot"></div>
-    <div class="section-head">
-      <h2 class="section-title">最新深度特稿</h2>
-      <span class="section-meta" id="latestCount"></span>
+
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <h2 class="section-title">深度特稿</h2>
+        <span class="section-meta" id="featuresCount"></span>
+      </div>
+      <div class="toolbar-right">
+        <button class="filter-toggle-btn" id="filterToggleBtn" type="button" aria-expanded="false" aria-controls="filterPanel">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>筛选</span>
+          <span class="filter-badge" id="filterBadge" hidden>0</span>
+        </button>
+      </div>
     </div>
-    <div class="card-list mag-grid" id="latestList"></div>
+
+    <div class="active-filter-bar" id="activeFilterBar" hidden></div>
+
+    <div class="filter-panel" id="filterPanel" hidden>
+      <div class="filter-block">
+        <div class="filter-label">按周次筛选</div>
+        <div class="chip-row" id="weekFilterRow"></div>
+      </div>
+      <div class="filter-block">
+        <div class="filter-label">按议题领域筛选</div>
+        <div class="chip-row" id="tagFilterRow"></div>
+      </div>
+    </div>
+
+    <div class="card-list mag-grid" id="featuresList"></div>
   </section>
 
-  <!-- TAB 2: Archive -->
-  <section class="view-section" id="viewArchive" hidden>
-    <div class="filter-block">
-      <div class="filter-label">按周次筛选</div>
-      <div class="chip-row" id="weekFilterRow"></div>
-    </div>
-    <div class="filter-block">
-      <div class="filter-label">按议题领域筛选</div>
-      <div class="chip-row" id="tagFilterRow"></div>
-    </div>
+  <!-- TAB 2: Weekly TL;DR Briefings -->
+  <section class="view-section" id="viewWeekly" hidden>
+    <div class="issue-banner" id="weeklyBanner"></div>
     <div class="section-head">
-      <h2 class="section-title">特稿归档</h2>
-      <span class="section-meta" id="archiveCount"></span>
+      <h2 class="section-title">周报速览 · TL;DR</h2>
+      <span class="section-meta" id="weeklyCount"></span>
     </div>
-    <div class="card-list mag-grid" id="archiveList"></div>
+    <p class="tab-intro">两分钟速览一周关键事件：剥离冗余数字，用可交互图谱拆解大众情绪与核心证据之间的真实联系。</p>
+    <div class="card-list mag-grid" id="weeklyList"></div>
   </section>
 </main>
 
 <!-- Mobile Bottom 2-Tab Navigation -->
 <nav class="bottom-nav" aria-label="移动端主导航">
-  <button class="nav-tab active" type="button" data-tab="latest" aria-current="page">
+  <button class="nav-tab active" type="button" data-tab="features" aria-current="page">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-    <span>最新</span>
+    <span>特稿</span>
   </button>
-  <button class="nav-tab" type="button" data-tab="archive">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
-    <span>归档</span>
+  <button class="nav-tab" type="button" data-tab="weekly">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.2"/><path d="M15.4 7.5 13 15.2"/><path d="M9 6h6"/></svg>
+    <span>周报</span>
   </button>
 </nav>
 
@@ -164,6 +181,6 @@
 <script>
 window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F9F8F5", "theme_color_dark": "#141311", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
 </script>
-<script src="assets/portal.js?v=bc9470e127"></script>
+<script src="assets/portal.js"></script>
 </body>
 </html>
