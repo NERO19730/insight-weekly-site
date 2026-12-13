@@ -731,6 +731,50 @@ footer.report-footer {
   margin-bottom: 8px;
 }
 
+.r-setting-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.r-setting-label-row .r-setting-label {
+  margin-bottom: 0;
+}
+
+.r-setting-scope {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.r-font-preview {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.r-fp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.r-fp-body {
+  font-size: calc(15px * var(--reader-scale));
+  line-height: 1.68;
+  color: var(--ink-soft);
+  margin: 0;
+  transition: font-size 0.14s ease;
+}
+
 .r-seg {
   display: grid;
   grid-auto-flow: column;

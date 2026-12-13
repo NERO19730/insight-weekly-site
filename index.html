@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="What Now" />
-<link rel="manifest" href="manifest.json?v=0a559eab3b" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=0a559eab3b" />
+<link rel="manifest" href="manifest.json?v=85eb90abd7" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=85eb90abd7" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192-v2.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png" />
@@ -29,8 +29,8 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/portal.css?v=0a559eab3b" />
-<script src="assets/analytics.js?v=0a559eab3b"></script>
+<link rel="stylesheet" href="assets/portal.css?v=85eb90abd7" />
+<script src="assets/analytics.js?v=85eb90abd7"></script>
 </head>
 <body>
 
@@ -178,12 +178,23 @@
     </div>
 
     <div class="setting-group">
-      <div class="setting-label">正文默认字号</div>
+      <div class="setting-label-row">
+        <div class="setting-label">全局阅读字号</div>
+        <span class="setting-scope">同步应用于主页卡片与特稿/周报正文</span>
+      </div>
       <div class="seg-control" id="fontSeg">
         <button type="button" data-scale-val="0.94">偏小</button>
         <button type="button" data-scale-val="1">标准</button>
         <button type="button" data-scale-val="1.1">偏大</button>
         <button type="button" data-scale-val="1.22">超大</button>
+      </div>
+      <div class="font-preview-box" aria-live="polite">
+        <div class="fp-meta">
+          <span>实时预览</span>
+          <span id="fontScalePct">100%</span>
+        </div>
+        <div class="fp-title">天天大事看累了，挑几件拆开细看</div>
+        <p class="fp-body">调整后，主页看点、特稿卡片与文章正文都会按比例同步缩放。</p>
       </div>
     </div>
 
@@ -201,6 +212,6 @@
 <script>
 window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F7F6F2", "theme_color_dark": "#121211", "canonical_base_url": "https://watnow.pages.dev/"};
 </script>
-<script src="assets/portal.js?v=0a559eab3b"></script>
+<script src="assets/portal.js?v=85eb90abd7"></script>
 </body>
 </html>

@@ -341,7 +341,7 @@ html, body {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: calc(19px * var(--reader-scale));
   font-weight: 700;
   margin: 0;
   color: var(--ink);
@@ -388,7 +388,7 @@ html, body {
 
 .weekly-hero h2 {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.5vw, 24px);
+  font-size: calc(22px * var(--reader-scale));
   line-height: 1.35;
   margin: 0 0 8px;
   color: var(--bg);
@@ -396,7 +396,7 @@ html, body {
 }
 
 .weekly-hero p {
-  font-size: 14px;
+  font-size: calc(14px * var(--reader-scale));
   line-height: 1.65;
   opacity: 0.8;
   margin: 0 0 14px;
@@ -455,7 +455,7 @@ html, body {
 }
 
 .sp-range {
-  font-size: 13px;
+  font-size: calc(13px * var(--reader-scale));
   font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -547,7 +547,7 @@ html, body {
 }
 
 .sp-topic {
-  font-size: 13.8px;
+  font-size: calc(13.8px * var(--reader-scale));
   font-weight: 600;
   color: var(--ink);
   line-height: 1.44;
@@ -856,7 +856,7 @@ html, body {
 }
 
 .tab-intro {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--reader-scale));
   line-height: 1.65;
   color: var(--ink-muted);
   margin: -6px 0 20px;
@@ -870,7 +870,7 @@ html, body {
 
 .ac-title {
   font-family: var(--font-display);
-  font-size: 18.5px;
+  font-size: calc(18.5px * var(--reader-scale));
   font-weight: 700;
   line-height: 1.38;
   letter-spacing: -0.02em;
@@ -886,7 +886,7 @@ html, body {
 }
 
 .ac-dek {
-  font-size: 13.6px;
+  font-size: calc(13.6px * var(--reader-scale));
   line-height: 1.68;
   color: var(--ink-soft);
   margin: 0 0 14px;
@@ -948,7 +948,7 @@ mark.hl {
 }
 
 .ac-snippet {
-  font-size: 12.6px;
+  font-size: calc(12.6px * var(--reader-scale));
   line-height: 1.55;
   color: var(--ink-soft);
   background: var(--bg);
@@ -967,7 +967,7 @@ mark.hl {
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   color: var(--ink-muted);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--reader-scale));
 }
 
 /* Minimal Editorial Colophon Footer */
@@ -1123,6 +1123,60 @@ mark.hl {
   letter-spacing: 0.03em;
 }
 
+.setting-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.setting-label-row .setting-label {
+  margin-bottom: 0;
+}
+
+.setting-scope {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.font-preview-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.fp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.fp-title {
+  font-family: var(--font-display);
+  font-size: calc(16px * var(--reader-scale));
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  margin: 0 0 4px;
+  transition: font-size 0.14s ease;
+}
+
+.fp-body {
+  font-size: calc(13.6px * var(--reader-scale));
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0;
+  transition: font-size 0.14s ease;
+}
+
 .seg-control {
   display: grid;
   grid-auto-flow: column;
@@ -1259,12 +1313,12 @@ mark.hl {
     padding: 26px 28px 22px;
   }
   .article-card.lead-card .ac-title {
-    font-size: 22.5px;
+    font-size: calc(22.5px * var(--reader-scale));
     line-height: 1.35;
     margin-bottom: 12px;
   }
   .article-card.lead-card .ac-dek {
-    font-size: 14.2px;
+    font-size: calc(14.2px * var(--reader-scale));
     -webkit-line-clamp: 4;
   }
   .toast {
@@ -1323,7 +1377,7 @@ mark.hl {
   }
   .sp-topic {
     grid-column: 1 / -1;
-    font-size: 13.6px;
+    font-size: calc(13.6px * var(--reader-scale));
   }
   .portal-colophon {
     flex-direction: column;

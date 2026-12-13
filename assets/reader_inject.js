@@ -49,6 +49,11 @@
   function applyScale(val) {
     try { localStorage.setItem("insight_font_scale", val); } catch (e) {}
     document.documentElement.style.setProperty("--reader-scale", val);
+    var pctEl = document.getElementById("rFontScalePct");
+    if (pctEl) {
+      var num = parseFloat(val);
+      pctEl.textContent = (isFinite(num) ? Math.round(num * 100) : 100) + "%";
+    }
     document.querySelectorAll("#rFontSeg button").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-val") === val);
     });
@@ -188,12 +193,19 @@
         "</div>" +
       "</div>" +
       '<div class="r-setting-group">' +
-        '<div class="r-setting-label">正文字号</div>' +
+        '<div class="r-setting-label-row">' +
+          '<div class="r-setting-label">全局阅读字号</div>' +
+          '<span class="r-setting-scope">同步应用于主页与正文</span>' +
+        "</div>" +
         '<div class="r-seg" id="rFontSeg">' +
           '<button type="button" data-val="0.94">偏小</button>' +
           '<button type="button" data-val="1">标准</button>' +
           '<button type="button" data-val="1.1">偏大</button>' +
           '<button type="button" data-val="1.22">超大</button>' +
+        "</div>" +
+        '<div class="r-font-preview" aria-live="polite">' +
+          '<div class="r-fp-meta"><span>实时预览</span><span id="rFontScalePct">100%</span></div>' +
+          '<p class="r-fp-body">天天大事看累了，挑几件拆开细看。主页卡片与文章正文将按此比例同步缩放。</p>' +
         "</div>" +
       "</div>";
 

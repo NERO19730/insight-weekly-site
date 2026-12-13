@@ -94,6 +94,11 @@
   function applyScale(val) {
     try { localStorage.setItem("insight_font_scale", val); } catch (e) {}
     document.documentElement.style.setProperty("--reader-scale", val);
+    var pctEl = document.getElementById("fontScalePct");
+    if (pctEl) {
+      var num = parseFloat(val);
+      pctEl.textContent = (isFinite(num) ? Math.round(num * 100) : 100) + "%";
+    }
     document.querySelectorAll("#fontSeg button").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-scale-val") === val);
     });
