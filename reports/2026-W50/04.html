@@ -318,6 +318,244 @@
     table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
     footer.report-footer { padding: 18px 16px 64px; }
   }
+
+  /* Chapter 2 Upgraded: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 30px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel {
+    grid-template-rows: 1fr;
+  }
+  .myth-panel-inner {
+    overflow: hidden;
+  }
+  .myth-panel-pad {
+    padding: 2px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+  }
+
 </style>
 
 <meta name="theme-color" content="#F9F8F5" />
@@ -328,7 +566,7 @@
 <script>
 (function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="../../assets/reader_inject.css?v=605f08064e" />
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=478c8e1fcb" />
 
 </head>
 <body>
@@ -353,7 +591,7 @@
 <nav class="toc-bar" aria-label="章节导航">
   <div class="toc-inner">
     <a href="#ch1">一、挂号机前的十分钟</a>
-    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch2">二、事件脉络与五则误读</a>
     <a href="#ch3">三、照护账本里的五群人</a>
     <a href="#ch4">四、尾声：当父母与自己同时变老</a>
   </div>
@@ -457,84 +695,169 @@
   <section id="ch2" class="chapter">
     <div class="prose-col">
       <div class="chapter-kicker">Chapter 02</div>
-      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <h2 class="chapter-title">事件脉络与五则误读</h2>
       <p>2026 年末的养老转型，不是单靠一场会议推出来的，而是人口红线、基层试错与国家标准一步步叠在一起的结果。</p>
     </div>
 
-    <div class="timeline">
-      <div class="tl-card">
-        <div class="tl-date">2025 年末</div>
-        <p class="tl-text">全国 60 岁以上人口达 3.23 亿（23.0%），全国养老服务机构与设施 39.5 万个、老年助餐点 8 万个，但多地社区食堂亏损面显现。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.01–10</div>
-        <p class="tl-text">城乡居民基础养老金最低标准连续第三年上调 20 元至 163 元/月；长护险制度向 27 省及兵团铺开，覆盖超 3.4 亿人。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.11.01</div>
-        <p class="tl-text">首个陪诊国标<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 正式实施，强制要求机构化运营，划出 12 项服务清单与 6 项医疗红线。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.11.18–19</div>
-        <p class="tl-text"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">全国老龄工作会议</a>在京召开，明确分层分类推进居家、社区、机构贯通协调，并大力发展银发经济。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">01 · 事件时间线</span>
+      <h3>从 3.23 亿人口红线到首个陪诊国标</h3>
+    </div>
+    <div class="v-timeline prose-col" data-v-timeline>
+      <div class="v-tl-track" aria-hidden="true"><div class="v-tl-progress"></div></div>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2025 年末</div>
+        <p class="v-tl-body">全国 60 岁以上人口达 3.23 亿（23.0%），全国养老服务机构与设施 39.5 万个、老年助餐点 8 万个，但多地社区食堂亏损面显现。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.01–10</div>
+        <p class="v-tl-body">城乡居民基础养老金最低标准连续第三年上调 20 元至 163 元/月；长护险制度向 27 省及兵团铺开，覆盖超 3.4 亿人。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.11.01</div>
+        <p class="v-tl-body">首个陪诊国标<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 正式实施，强制要求机构化运营，划出 12 项服务清单与 6 项医疗红线。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.11.18–19</div>
+        <p class="v-tl-body"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">全国老龄工作会议</a>在京召开，明确分层分类推进居家、社区、机构贯通协调，并大力发展银发经济。</p>
+      </article>
     </div>
 
-    <div class="stance-grid">
-      <div class="stance-card">
-        <h4>商业乐观派：押注“新老人”蓝海</h4>
-        <div class="who">创投机构 · 康养地产 · 旅居与智能硬件商</div>
-        <p>盯紧 60 后这批有退休金、有积蓄的城里“活力老人”，热推旅居康养、老年大学和适老化改造，视“30 万亿银发经济”为少有的确定性增量赛道。</p>
-      </div>
-      <div class="stance-card">
-        <h4>照护刚需派：卡在时间与价格之间</h4>
-        <div class="who">80/90 后独生子女 · 独居空巢家庭</div>
-        <p>不在乎宏大产值，只盼三件事：医院挂号有人帮、社区食堂别关门、爸妈真失能时长护险能把每月几千块护理费扛走大半。</p>
-      </div>
-      <div class="stance-card">
-        <h4>财政与运营务实派：算不平的微利账</h4>
-        <div class="who">社区养老运营商 · 基层民政与医保部门</div>
-        <p>公益定价锁死了收入上限，房租人工却刚性上涨；没有长期免租、交叉补贴和独立长护险筹资池，社区“15 分钟服务圈”很难自己站稳。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">02 · 不实舆论核查</span>
+      <h3>点开五则流传最广的误读</h3>
+      <p class="sub-hint">点击任意论点查看它为什么不对与支持证据；再次点击或切换另一条自动收起。</p>
     </div>
-
-    <div class="table-wrap">
-      <table class="fact-table">
-        <thead>
-          <tr>
-            <th style="width:27%">流传说法</th>
-            <th style="width:15%">核查结论</th>
-            <th>支持材料与事实校准</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="流传说法">“2035 年银发经济规模 30 万亿元，说明老年人消费潜力巨大、随便做都能赚。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">口径误读</span></td>
-            <td data-label="支持材料与事实校准">30 万亿元是广义全产业链测算，囊括了公立医疗、养老金融与基础设施投资。现实中城乡老人月均养老金相差十余倍，近八成农村老人月领不足 200 元，商业消费高度集中在少数城市高退休金群体。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“陪诊师是蓝海暴利新职业，拿个证轻松月入两三万。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">夸大宣传</span></td>
-            <td data-label="支持材料与事实校准">据<a class="ref" href="https://www.jiemian.com/" target="_blank" rel="noopener">界面新闻</a>与<a class="ref" href="https://www.36kr.com/" target="_blank" rel="noopener"> 36 氪</a>实测，陪诊受体力与医院门诊时段限制，每天最多接 1–2 单；一线全职月收多在 5,000–8,000 元，平台抽佣可达 28%，且新国标已禁止个人单干。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“社区长者食堂是政府开的公益食堂，永远不会倒闭。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">与事实不符</span></td>
-            <td data-label="支持材料与事实校准">多数长者食堂由社会企业承接运营。国家统计局北京总队调研显示 55% 难同步成本，苏州建成 2,059 家仅 913 家在营且半数亏损，需靠减租、财政补贴或向年轻人开放交叉补贴才能存续。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“长护险已经全国铺开，以后老人失能全都由国家免费包养。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">过度乐观</span></td>
-            <td data-label="支持材料与事实校准">截至 2026 年底长护险已覆盖超 3.4 亿人，但目前主要聚焦重度失能人群的基础生活照料，实行个人与单位共担缴费（约 0.3% 费率），向农村与灵活就业人群全面扩围仍面临筹资紧约束。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“陪诊师只要签了协议，就可以帮老人看检查报告、代签手术同意书。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">明确违规</span></td>
-            <td data-label="支持材料与事实校准">2026 年 11 月 1 日实施的<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 明确划出六条红线：严禁判读报告、提供诊疗建议、参与医疗操作或代签任何医疗知情同意文书。</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="myth-accordion prose-col" data-myth-accordion>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-1">
+          <span class="myth-claim">“2035 年银发经济规模 30 万亿元，说明老年人消费潜力巨大、随便做都能赚。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-1" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">口径误读</span>
+                </div>
+                <p class="myth-why">“30 万亿”把公立医疗、金融和适老化基建全都算了进去，并不等于老人兜里能拿出来买服务的可支配现金。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">现实中城乡老人月均养老金相差十余倍：城镇职工月均 3,500–3,800 元，而 1.88 亿城乡居民最低标准仅 163 元，商业消费高度集中在少数城市高退休金群体。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-2">
+          <span class="myth-claim">“陪诊师是蓝海暴利新职业，拿个证轻松月入两三万。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-2" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">夸大宣传</span>
+                </div>
+                <p class="myth-why">陪诊受医院门诊时间和体力天花板限制，根本接不了多少单，还要被平台抽走近三成佣金，真实收入远没短视频吹得那么高。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">据<a class="ref" href="https://www.jiemian.com/" target="_blank" rel="noopener">界面新闻</a>与<a class="ref" href="https://www.36kr.com/" target="_blank" rel="noopener"> 36 氪</a>实测，陪诊师每天最多接 1–2 单，一线全职月收多在 5,000–8,000 元，某头部平台抽佣高达 28%，且新国标已禁止个人单干。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-3">
+          <span class="myth-claim">“社区长者食堂是政府开的公益食堂，永远不会倒闭。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-3" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">与事实不符</span>
+                </div>
+                <p class="myth-why">绝大多数社区食堂其实由社会企业自负盈亏承接运营，公益低价撞上刚性房租人工，过半数都在亏钱甚至停业。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">国家统计局北京调查总队调研 40 家样本显示 55% 难同步成本；苏州建成 2,059 家助餐点仅 913 家在营且半数亏损，须靠减租、补贴或向年轻人开放交叉补贴才能活下来。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-4">
+          <span class="myth-claim">“长护险已经全国铺开，以后老人失能全都由国家免费包养。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-4" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">过度乐观</span>
+                </div>
+                <p class="myth-why">长护险不是免费包养，而是个人与单位共同缴费的社会保险，目前主要兜底重度失能者的基础生活照料。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">截至 2026 年底长护险覆盖超 3.4 亿人，总体费率约 0.3%（单位与个人各约 0.15%），向农村与灵活就业人群全面扩围仍面临筹资紧约束。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-5">
+          <span class="myth-claim">“陪诊师只要签了协议，就可以帮老人看检查报告、代签手术同意书。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-5" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">明确违规</span>
+                </div>
+                <p class="myth-why">陪诊员不是医护也不是法定监护人，哪怕私下签了协议，新国标也明令禁止其越界触碰任何医疗决策和文书签字。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2026 年 11 月 1 日实施的<a class="ref" href="https://std.samr.gov.cn/" target="_blank" rel="noopener"> GB/T 47801—2026</a> 明确划出六条医疗红线：严禁判读检查报告、提供诊疗建议、参与医疗操作或代签医疗知情同意文书。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -846,7 +1169,87 @@
 })();
 </script>
 
+<script>
+(function () {
+  /* Chapter 2: Vertical Scroll-Reveal Timeline */
+  var timelines = document.querySelectorAll("[data-v-timeline]");
+  timelines.forEach(function (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var prog = tl.querySelector(".v-tl-progress");
+    if (!items.length) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      if (prog) prog.style.height = "100%";
+      return;
+    }
+
+    tl.classList.add("has-js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+
+    function syncProgress() {
+      var vh = window.innerHeight || 700;
+      var tlRect = tl.getBoundingClientRect();
+      var anchor = vh * 0.72;
+      var activeIdx = -1;
+      items.forEach(function (el, idx) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= vh * 0.85) el.classList.add("is-visible");
+        if (r.top <= anchor) activeIdx = idx;
+      });
+      items.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === activeIdx);
+      });
+      if (prog && tlRect.height > 0) {
+        var ratio = (anchor - tlRect.top) / tlRect.height;
+        ratio = Math.max(0, Math.min(1, ratio));
+        prog.style.height = Math.round(ratio * 100) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  });
+
+  /* Chapter 2: Single-Open Interactive Myth Accordion */
+  var accordions = document.querySelectorAll("[data-myth-accordion]");
+  accordions.forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    function setOpen(targetItem, shouldOpen) {
+      items.forEach(function (it) {
+        var open = (it === targetItem) && shouldOpen;
+        it.classList.toggle("is-open", open);
+        var btn = it.querySelector(".myth-trigger");
+        var panel = it.querySelector(".myth-panel");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isCurrentlyOpen = it.classList.contains("is-open");
+        setOpen(it, !isCurrentlyOpen);
+      });
+    });
+  });
+})();
+</script>
+
+
 <script>window.__READER_META__ = {"title": "请对父母说“我是朋友”：异地子女藏在陪诊单里的愧疚", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/04.html"};</script>
-<script src="../../assets/reader_inject.js?v=605f08064e"></script>
+<script src="../../assets/reader_inject.js?v=478c8e1fcb"></script>
 </body>
 </html>

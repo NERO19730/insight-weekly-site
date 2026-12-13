@@ -776,6 +776,244 @@
       border-top: 1px dashed var(--line);
     }
   }
+
+  /* Chapter 2 Upgraded: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 30px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel {
+    grid-template-rows: 1fr;
+  }
+  .myth-panel-inner {
+    overflow: hidden;
+  }
+  .myth-panel-pad {
+    padding: 2px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+  }
+
 </style>
 
 <meta name="theme-color" content="#F9F8F5" />
@@ -786,7 +1024,7 @@
 <script>
 (function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="../../assets/reader_inject.css?v=605f08064e" />
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=478c8e1fcb" />
 
 </head>
 <body>
@@ -999,103 +1237,197 @@
   </section>
 
   <!-- CHAPTER 2 -->
-  <section class="chapter" id="ch2">
+  <section id="ch2" class="chapter">
     <div class="prose-col">
       <div class="chapter-kicker">Chapter 02</div>
       <h2 class="chapter-title">布鲁克林之夜：发生了什么，又被传成了什么</h2>
-      <p>把镜头拉回时间线。案发不到两周，这桩凶案很快被拉进美国两党攻防、族裔争论和跨国情绪里，关于美国法律的误传和旧案假视频也跟着漫天飞。对照英文一手报道、布鲁克林检方与家属律师的公开声明，以及纽约州与联邦法条，这里先把脉络、各方立场和六条最常见的误传捋清。</p>
+      <p>案发不到两周，这桩凶案很快被拉进美国两党攻防、族裔争论和跨国情绪里，关于美国法律的误传和旧案假视频也跟着漫天飞。对照英文一手报道、布鲁克林检方与家属律师的公开声明，以及纽约州与联邦法条，这里先把事件时间线捋直，再逐条拆解流传最广的六则误读。</p>
     </div>
 
-    <div class="timeline">
-      <div class="tl-card">
-        <div class="tl-date">2026-11-25 晚约 21:20</div>
-        <p class="tl-text">42 岁广东恩平籍厨师梁杰财（Jacky Jie Cai Liang）下班乘 D 线遭多名青少年滋扰打落帽子，在汉密尔顿堡公园道车站（Fort Hamilton Parkway station）月台遭尾随围殴并踩踏头部（早期部分中文报道因时差写作 11 月 24 日深夜）。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026-12-03 → 12-04</div>
-        <p class="tl-text">12 月 3 日原本是他飞回广东恩平探亲的日子。在迈蒙尼德医疗中心（Maimonides Medical Center）开颅抢救、靠呼吸机撑了 9 天后，梁杰财于 12 月 4 日离世；家属随后决定捐出他的器官。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">司法分轨起诉</div>
-        <p class="tl-text">法医认定死于头部钝力创伤后，大陪审团于 12 月 7 日追加起诉（superseding indictment） 17 岁主犯二级谋杀，12 月 14 日再次出庭；12 岁男童（此前涉多起暴力前科）在家庭法院被控二级谋杀；15 岁少女降级为轻罪。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026-12-05 → 12-12</div>
-        <p class="tl-text">约万人跨布鲁克林大桥（Brooklyn Bridge）游行后，全美 70 余城在 12 月 12 日发起“全国梁杰财日”（National Jacky Liang Day）默哀 42 秒；GoFundMe 破千万美元，市长致歉并每日增警 100 人，州议员拟推“杰基法案”（Jacky's Law）。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">01 · 事件时间线</span>
+      <h3>从 D 线站台到全美七十城默哀</h3>
+    </div>
+    <div class="v-timeline prose-col" data-v-timeline>
+      <div class="v-tl-track" aria-hidden="true"><div class="v-tl-progress"></div></div>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026-11-25 晚约 21:20</div>
+        <p class="v-tl-body">42 岁广东恩平籍厨师梁杰财（Jacky Jie Cai Liang）下班乘 D 线遭多名青少年滋扰打落帽子，在汉密尔顿堡公园道车站（Fort Hamilton Parkway station）月台遭尾随围殴并踩踏头部（早期部分中文报道因时差写作 11 月 24 日深夜）。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026-12-03 → 12-04</div>
+        <p class="v-tl-body">12 月 3 日原本是他飞回广东恩平探亲的日子。在迈蒙尼德医疗中心（Maimonides Medical Center）开颅抢救、靠呼吸机撑了 9 天后，梁杰财于 12 月 4 日离世；家属随后决定捐出他的器官。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026-12-07 司法分轨</div>
+        <p class="v-tl-body">法医认定死于头部钝力创伤后，大陪审团于 12 月 7 日追加起诉（superseding indictment） 17 岁主犯二级谋杀，12 月 14 日再次出庭；12 岁男童（此前涉多起暴力前科）在家庭法院被控二级谋杀；15 岁少女降级为轻罪。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026-12-05 → 12-12</div>
+        <p class="v-tl-body">约万人跨布鲁克林大桥（Brooklyn Bridge）游行后，全美 70 余城在 12 月 12 日发起“全国梁杰财日”（National Jacky Liang Day）默哀 42 秒；GoFundMe 破千万美元，市长致歉并每日增警 100 人，州议员拟推“杰基法案”（Jacky's Law）。</p>
+      </article>
     </div>
 
-    <div class="prose-col">
-      <h3 class="subhead">舆论场的四重声音</h3>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">02 · 不实舆论核查</span>
+      <h3>点开六则流传最广的不实说法</h3>
+      <p class="sub-hint">点击任意论点查看它为什么不对与支持证据；再次点击或切换另一条自动收起。</p>
     </div>
-    <div class="stance-grid">
-      <div class="stance-card">
-        <h4>治安失灵与重惩诉求</h4>
-        <div class="who">纽约第一代华人社群、受害者亲属、美国保守派</div>
-        <p>认为外围地铁长期失管、少年司法纵容累犯，呼吁将本案定性为仇恨犯罪（Hate Crime）、常驻站台警力并收紧青少年重罪量刑。</p>
+    <div class="myth-accordion prose-col" data-myth-accordion>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-1">
+          <span class="myth-claim">“12 岁男童免于成人起诉，是因为 2017 年通过了提高刑事责任年龄法案（Raise the Age）。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-1" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">归因错位</span>
+                </div>
+                <p class="myth-why">把锅扣在了 2017 年的修法上。那次改革只调整了 16–17 岁青少年的司法起点，12 岁无法按成人起诉其实源自近半个世纪前立下的旧法。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof"><em>Raise the Age</em> 调整的是 16–17 岁管辖起点。纽约州 13 岁方对谋杀负成人刑责的红线写于 1978 年<a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/30.00" target="_blank" rel="noopener noreferrer">《纽约州刑法》§ 30.00</a>，与 2017 年修法无关。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stance-card">
-        <h4>严惩个案，但反对司法改革倒退</h4>
-        <div class="who">亚美法律援助处（AALDEF）、亚美公义促进中心（AAJC）、1.5/2 代与进步派团体</div>
-        <p>哀悼受害者并支持社区安全，但反对借个案全面推翻提高刑事责任年龄法案（<em>Raise the Age</em>），警惕右翼将悲剧工具化以挑拨亚裔与非裔对立。</p>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-2">
+          <span class="myth-claim">“17 岁主犯也会借 Raise the Age 被转回家庭法院轻判。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-2" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">事实错误</span>
+                </div>
+                <p class="myth-why">谋杀这类最严重的暴力重罪原本就被明确排除在“转回家庭法院”的范围之外，17 岁主犯目前正按成年人标准受审。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof"><a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/722.23" target="_blank" rel="noopener noreferrer">纽约州《刑事诉讼法》CPL § 722.23(1)(a)</a> 明确将非毒品 Class A 重罪（含二级谋杀）排除在移送之外，<a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/720.10" target="_blank" rel="noopener noreferrer">CPL § 720.10(2)(a)</a> 亦排除青年保密减刑待遇；该嫌犯正面临 15–25 年至终身监禁。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stance-card">
-        <h4>增警稳态、修法审慎</h4>
-        <div class="who">纽约市长佐赫兰·马姆达尼（Zohran Mamdani）、州长凯西·霍楚尔（Kathy Hochul）及民主党主流建制</div>
-        <p>以增警、扩派国民警卫队和协助签证回应街头焦虑，同时避免在州议会背书下调刑责年龄，防止党团内部撕裂。</p>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-3">
+          <span class="myth-claim">“12 岁男童在家庭法院最多关 18 个月就会放出来。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-3" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">表述片面</span>
+                </div>
+                <p class="myth-why">18 个月只是首期安置上限，并非关满就必须放人；收容机构可以逐年申请延长羁押至其满 18 周岁，但确实不会留下成人犯罪案底。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">12 岁依<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/301.2" target="_blank" rel="noopener noreferrer">《家庭法院法》FCA § 301.2(8)</a> 不构成指定重罪（Designated Felony Act），初始安置上限确为 18 个月（<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/353.3" target="_blank" rel="noopener noreferrer">FCA § 353.3</a>）；但收容机构可逐年申请延期至 18 岁（约 5–6 年，<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/355.3" target="_blank" rel="noopener noreferrer">FCA § 355.3(6)</a>），满 18 岁后须本人同意方可延至 21 岁。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stance-card">
-        <h4>体制批评与名人表态风波</h4>
-        <div class="who">中国国内社交平台（微博、抖音、小红书）</div>
-        <p>在涉外议程引导和平台流量助推下，事件很快变成“美国治安失控、政治正确双标”的典型案例，还衍生出围攻未发声亚裔名人的风波。</p>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-4">
+          <span class="myth-claim">“只要联邦检方介入，就能把 12 岁男童按成人起诉。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-4" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">于法无据</span>
+                </div>
+                <p class="myth-why">联邦法律的最低成人追责年龄门槛与纽约州完全一样，就算联邦检方接手，也无法突破 12 岁这条法定红线。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof"><a class="ref" href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section5032&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">美国《联邦少年犯罪法》（18 U.S.C. § 5032）</a>规定的联邦成人转移最低年龄同样是 13 岁。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <div class="prose-col">
-      <h3 class="subhead">六则高频误读与谣言核查</h3>
-    </div>
-    <div class="table-wrap">
-      <table class="fact-table">
-        <thead>
-          <tr>
-            <th style="width: 30%;">流传说法</th>
-            <th style="width: 15%;">核查结论</th>
-            <th>支持材料</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-claim">12 岁男童免于成人起诉，是因为 2017 年通过了提高刑事责任年龄法案（<em>Raise the Age</em>）。</td>
-            <td class="col-verdict"><span class="badge badge-err">归因错位</span></td>
-            <td class="col-evidence"><em>Raise the Age</em> 调整的是 16–17 岁管辖起点。纽约州 13 岁方对谋杀负成人刑责的红线写于 1978 年<a class="ref" href="https://www.nysenate.gov/legislation/laws/PEN/30.00" target="_blank" rel="noopener noreferrer">《纽约州刑法》§ 30.00</a>，与 2017 年修法无关。</td>
-          </tr>
-          <tr>
-            <td class="col-claim">17 岁主犯也会借 <em>Raise the Age</em> 被转回家庭法院轻判。</td>
-            <td class="col-verdict"><span class="badge badge-err">事实错误</span></td>
-            <td class="col-evidence"><a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/722.23" target="_blank" rel="noopener noreferrer">纽约州《刑事诉讼法》CPL § 722.23(1)(a)</a> 明确将非毒品 Class A 重罪（含二级谋杀）排除在移送之外，<a class="ref" href="https://www.nysenate.gov/legislation/laws/CPL/720.10" target="_blank" rel="noopener noreferrer">CPL § 720.10(2)(a)</a> 亦排除青年保密减刑待遇；该嫌犯正按成人受审，面临 15–25 年至终身监禁。</td>
-          </tr>
-          <tr>
-            <td class="col-claim">12 岁男童在家庭法院“最多关 18 个月就会放出来”。</td>
-            <td class="col-verdict"><span class="badge badge-warn">表述片面</span></td>
-            <td class="col-evidence">12 岁依<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/301.2" target="_blank" rel="noopener noreferrer">《家庭法院法》FCA § 301.2(8)</a> 不构成指定重罪（Designated Felony Act），初始安置上限确为 18 个月（<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/353.3" target="_blank" rel="noopener noreferrer">FCA § 353.3</a>）；但收容机构可逐年申请延期至其 18 周岁（约 5–6 年，<a class="ref" href="https://www.nysenate.gov/legislation/laws/FCT/355.3" target="_blank" rel="noopener noreferrer">FCA § 355.3(6)</a>），满 18 岁后须本人同意方可延至 21 岁，且无成人案底。</td>
-          </tr>
-          <tr>
-            <td class="col-claim">只要联邦检方介入，就能把 12 岁男童按成人起诉。</td>
-            <td class="col-verdict"><span class="badge badge-err">于法无据</span></td>
-            <td class="col-evidence"><a class="ref" href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section5032&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">美国《联邦少年犯罪法》（18 U.S.C. § 5032）</a>规定的联邦成人转移最低年龄同样是 13 岁；联邦介入无法突破 12 岁红线。</td>
-          </tr>
-          <tr>
-            <td class="col-claim">15 岁少女同样深度参与站台围殴致死，却被司法放纵。</td>
-            <td class="col-verdict"><span class="badge badge-warn">与核查不符</span></td>
-            <td class="col-evidence">检控机关复核监控确认其主要停留在车厢内、属次要或旁观角色，指控已降级为企图攻击、威胁与逃票等轻罪，保释申请被法官驳回。</td>
-          </tr>
-          <tr>
-            <td class="col-claim">网传“涉案嫌犯家属出面哭诉狡辩”视频引发公愤。</td>
-            <td class="col-verdict"><span class="badge badge-err">明确谣言</span></td>
-            <td class="col-evidence">澎湃新闻“明查”核实该视频系美国其他旧案画面被恶意嫁接；微博 <code>@围脖侠</code> 已清理一批借此编造谣言与煽动极端种族对立的账号。</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-5">
+          <span class="myth-claim">“15 岁少女同样深度参与站台围殴致死，却被司法放纵。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-5" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">与核查不符</span>
+                </div>
+                <p class="myth-why">监控复核显示她并非站台上的直接施暴者，检方系按实际参与程度调整指控，且法官并未同意其保释。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">检控机关复核监控确认其主要停留在车厢内、属次要或旁观角色，指控已降级为企图攻击、威胁与逃票等轻罪，保释申请已被法官驳回。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-6">
+          <span class="myth-claim">“网传涉案嫌犯家属出面哭诉狡辩的视频引发公愤。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-6" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">明确谣言</span>
+                </div>
+                <p class="myth-why">这段流传甚广的视频根本不是本案当事人家属，而是把美国其他旧案片段恶意拼接到一起博取流量。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">澎湃新闻“明查”核实该视频系美国其他旧案画面嫁接；微博 <code>@围脖侠</code> 也已清理一批借此编造谣言与煽动极端对立的账号。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1519,7 +1851,87 @@
 })();
 </script>
 
+<script>
+(function () {
+  /* Chapter 2: Vertical Scroll-Reveal Timeline */
+  var timelines = document.querySelectorAll("[data-v-timeline]");
+  timelines.forEach(function (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var prog = tl.querySelector(".v-tl-progress");
+    if (!items.length) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      if (prog) prog.style.height = "100%";
+      return;
+    }
+
+    tl.classList.add("has-js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+
+    function syncProgress() {
+      var vh = window.innerHeight || 700;
+      var tlRect = tl.getBoundingClientRect();
+      var anchor = vh * 0.72;
+      var activeIdx = -1;
+      items.forEach(function (el, idx) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= vh * 0.85) el.classList.add("is-visible");
+        if (r.top <= anchor) activeIdx = idx;
+      });
+      items.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === activeIdx);
+      });
+      if (prog && tlRect.height > 0) {
+        var ratio = (anchor - tlRect.top) / tlRect.height;
+        ratio = Math.max(0, Math.min(1, ratio));
+        prog.style.height = Math.round(ratio * 100) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  });
+
+  /* Chapter 2: Single-Open Interactive Myth Accordion */
+  var accordions = document.querySelectorAll("[data-myth-accordion]");
+  accordions.forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    function setOpen(targetItem, shouldOpen) {
+      items.forEach(function (it) {
+        var open = (it === targetItem) && shouldOpen;
+        it.classList.toggle("is-open", open);
+        var btn = it.querySelector(".myth-trigger");
+        var panel = it.querySelector(".myth-panel");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isCurrentlyOpen = it.classList.contains("is-open");
+        setOpen(it, !isCurrentlyOpen);
+      });
+    });
+  });
+})();
+</script>
+
+
 <script>window.__READER_META__ = {"title": "老实干活为何回不了家？纽约夜班华工的地铁恐惧", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/01.html"};</script>
-<script src="../../assets/reader_inject.js?v=605f08064e"></script>
+<script src="../../assets/reader_inject.js?v=478c8e1fcb"></script>
 </body>
 </html>

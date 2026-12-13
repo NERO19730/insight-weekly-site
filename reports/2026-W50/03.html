@@ -219,6 +219,244 @@
     table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
     footer.report-footer { padding: 18px 16px 64px; }
   }
+
+  /* Chapter 2 Upgraded: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 30px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel {
+    grid-template-rows: 1fr;
+  }
+  .myth-panel-inner {
+    overflow: hidden;
+  }
+  .myth-panel-pad {
+    padding: 2px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+  }
+
 </style>
 
 <meta name="theme-color" content="#F9F8F5" />
@@ -229,7 +467,7 @@
 <script>
 (function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="../../assets/reader_inject.css?v=605f08064e" />
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=478c8e1fcb" />
 
 </head>
 <body>
@@ -254,7 +492,7 @@
 <nav class="toc-bar" aria-label="章节导航">
   <div class="toc-inner">
     <a href="#ch1">一、工位上的新同事</a>
-    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch2">二、事件脉络与五则误读</a>
     <a href="#ch3">三、被同一套算力连起的五群人</a>
     <a href="#ch4">四、尾声：学徒阶梯断掉之后</a>
   </div>
@@ -348,84 +586,169 @@
   <section id="ch2" class="chapter">
     <div class="prose-col">
       <div class="chapter-kicker">Chapter 02</div>
-      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <h2 class="chapter-title">事件脉络与五则误读</h2>
       <p>从全球科技公司大规模裁员到国内 16 部门出台服务业稳就业方案，过去一年里，智能体对就业的冲击从概念讨论变成了实打实的劳动合同与账本调整。</p>
     </div>
 
-    <div class="timeline">
-      <div class="tl-card">
-        <div class="tl-date">2025.05</div>
-        <p class="tl-text">瑞典 Klarna 首席执行官公开承认过度用 AI 替代 700 名客服导致服务质量滑坡，宣布重新招募人工客服。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.02–05</div>
-        <p class="tl-text">美国 Block 借智能工具缩编四成、股价大涨；杭州中院二审判决一企业以“AI 可替代”强降 35 岁主管薪资属违法解约。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.07–09</div>
-        <p class="tl-text">新就业形态职业伤害保障推开至全国 31 省份，至 9 月底累计参保 3,727 万人；《学习时报》撰文警示 AI 引发的分配失衡风险。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.12.08</div>
-        <p class="tl-text"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">人社部等 16 部门</a>启动服务业发展促就业行动，北京等多地同步规范建设零工驿站。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">01 · 事件时间线</span>
+      <h3>从硅谷缩编到国内 16 部门促就业</h3>
+    </div>
+    <div class="v-timeline prose-col" data-v-timeline>
+      <div class="v-tl-track" aria-hidden="true"><div class="v-tl-progress"></div></div>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2025.05</div>
+        <p class="v-tl-body">瑞典 Klarna 首席执行官公开承认过度用 AI 替代 700 名客服导致服务质量滑坡，宣布重新招募人工客服。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.02–05</div>
+        <p class="v-tl-body">美国 Block 借智能工具缩编四成、股价大涨；杭州中院二审判决一企业以“AI 可替代”强降 35 岁主管薪资属违法解约。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.07–09</div>
+        <p class="v-tl-body">新就业形态职业伤害保障推开至全国 31 省份，至 9 月底累计参保 3,727 万人；《学习时报》撰文警示 AI 引发的分配失衡风险。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.12.08</div>
+        <p class="v-tl-body"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">人社部等 16 部门</a>启动服务业发展促就业行动，北京等多地同步规范建设零工驿站。</p>
+      </article>
     </div>
 
-    <div class="stance-grid">
-      <div class="stance-card">
-        <h4>效率跃升派：小团队配工具是必然</h4>
-        <div class="who">科技投资人 · 降本承压的中小企业主</div>
-        <p>认为历史上的技术革命最终都会创造更多新岗位，当下利润微薄，谁不先用智能体降本谁就先出局。</p>
-      </div>
-      <div class="stance-card">
-        <h4>阶梯焦虑派：怕的不是工具，是没了退路</h4>
-        <div class="who">初级白领 · 应届生 · 35 岁职场中年</div>
-        <p>最直观的感受是“干活更快了，钱没多拿，新人坑位却没了”；靠收缩开支、考证和攒现金来对冲不确定性。</p>
-      </div>
-      <div class="stance-card">
-        <h4>制度缓冲派：用服务业与社保托住底线</h4>
-        <div class="who">劳动政策研究者 · 人社部门 · 经济学者</div>
-        <p>承认短期存在“恩格斯停顿”风险，主张一边借生活与科技服务业扩容，一边把两亿灵活就业人群逐步纳入社保与职业伤害网。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">02 · 不实舆论核查</span>
+      <h3>点开五则流传最广的误读</h3>
+      <p class="sub-hint">点击任意论点查看它为什么不对与支持证据；再次点击或切换另一条自动收起。</p>
     </div>
-
-    <div class="table-wrap">
-      <table class="fact-table">
-        <thead>
-          <tr>
-            <th style="width:27%">流传说法</th>
-            <th style="width:15%">核查结论</th>
-            <th>支持材料与事实校准</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="流传说法">“只要熟练掌握 AI 工具，就不会被淘汰，反而能轻松加薪。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">过于理想</span></td>
-            <td data-label="支持材料与事实校准">APA《2026 职场调查》发现高频使用 AI 者反而焦虑更重；智联×北大国发院调研亦显示，40.2% 职场人用 AI 后任务减少，但 68% 薪酬持平，效率红利常被雇主折算为更高的交付速度要求。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“AI 未来十年会让全社会生产率暴涨，大家很快就能躺平领全民基本收入。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">夸大增速</span></td>
-            <td data-label="支持材料与事实校准">诺奖得主达龙·阿西莫格鲁（Daron Acemoglu）在<a class="ref" href="https://doi.org/10.3386/w32487" target="_blank" rel="noopener"> 2024 年论文</a>中测算，未来十年 AI 对全要素生产率（TFP）的累计拉动不超过 0.66%；真正棘手的是企业提前裁员快于新产业成熟。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“AI 正在大规模替代所有白领，40 岁老员工比应届生更危险。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">结构倒置</span></td>
-            <td data-label="支持材料与事实校准"><a class="ref" href="https://digitaleconomy.stanford.edu/" target="_blank" rel="noopener">斯坦福 ADP 实证</a>与 2026 年智能体招聘研究均显示，首当其冲被砍掉的是 22–25 岁初级学徒岗（相对就业降 13%–19%），资深员工短期凭隐性经验反而更稳，但 35+ 中年一旦离职再就业门槛陡增。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“公司只要说岗位能被 AI 替代，就能直接降薪或者辞退老员工。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">于法无据</span></td>
-            <td data-label="支持材料与事实校准">2026 年 5 月杭州中院二审判例明确，企业不能单凭“AI 可替代”单方大幅降薪或违法解除劳动合同，涉案公司最终被判支付 26 万余元赔偿金。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“全国 31 省都推开新就业职业伤害保障了，两亿灵活就业者已经全面兜底。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">覆盖尚浅</span></td>
-            <td data-label="支持材料与事实校准">截至 2026 年 9 月底累计参保 3,727 万人，占全国超 2 亿灵活就业人口仍不足两成，且主要针对外卖、网约车等头部平台，传统日结零工与跨界自由职业者覆盖仍有限。</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="myth-accordion prose-col" data-myth-accordion>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-1">
+          <span class="myth-claim">“只要熟练掌握 AI 工具，就不会被淘汰，反而能轻松加薪。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-1" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">过于理想</span>
+                </div>
+                <p class="myth-why">工具提效并不自动转化为员工涨薪，反而常常被雇主折算成更紧的工期和更高的交付标准，熟练使用者焦虑感往往更重。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">APA《2026 职场调查》发现高频使用 AI 者反而焦虑更重；智联招聘×北大国发院调研显示，40.2% 职场人用 AI 后任务减少，但 68% 的人薪酬原地踏步。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-2">
+          <span class="myth-claim">“AI 未来十年会让全社会生产率暴涨，大家很快就能躺平领全民基本收入。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-2" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">夸大增速</span>
+                </div>
+                <p class="myth-why">宏观生产率的实际爬坡远比科技发布会缓慢，真正的阵痛恰恰在于企业提前裁员的速度快过了新产业长出来的速度。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">诺奖得主达龙·阿西莫格鲁（Daron Acemoglu）在<a class="ref" href="https://doi.org/10.3386/w32487" target="_blank" rel="noopener"> 2024 年论文</a>中测算，未来十年 AI 对全要素生产率（TFP）的累计拉动不超过 0.66%。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-3">
+          <span class="myth-claim">“AI 正在大规模替代所有白领，40 岁老员工比应届生更危险。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-3" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">结构倒置</span>
+                </div>
+                <p class="myth-why">最先被智能体大面积削平的其实是 22–25 岁的初级学徒岗；资深员工短期更稳，只是 35 岁以上一旦离职再就业门槛陡增。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof"><a class="ref" href="https://digitaleconomy.stanford.edu/" target="_blank" rel="noopener">斯坦福数字经济实验室 ADP 实证</a>与 2026 年智能体招聘研究均显示，22–25 岁高暴露岗位青年相对就业下滑 13%–19%，而资深老手短期受隐性经验保护更稳。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-4">
+          <span class="myth-claim">“公司只要说岗位能被 AI 替代，就能直接降薪或者辞退老员工。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-4" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">于法无据</span>
+                </div>
+                <p class="myth-why">司法实践并不认可企业把“AI 可替代”当作单方大幅降薪或违法解雇的合法理由。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2026 年 5 月杭州中院二审判例明确，金融科技公司以“工作可由 AI 替代”强行把 35 岁主管月薪从两万五砍到一万五并解雇属违法解除，终审判赔 26 万余元。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-5">
+          <span class="myth-claim">“全国 31 省都推开新就业职业伤害保障了，两亿灵活就业者已经全面兜底。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-5" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">覆盖尚浅</span>
+                </div>
+                <p class="myth-why">制度确实已经跨出关键一步，但目前主要覆盖头部平台骑手与司机，占全部灵活就业人口比例还不到两成。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">人社部通报截至 2026 年 9 月底累计参保 3,727 万人，对照全国超 2 亿灵活就业人口仍不足 20%，传统日结零工与跨界自由职业者覆盖仍有限。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -737,7 +1060,87 @@
 })();
 </script>
 
+<script>
+(function () {
+  /* Chapter 2: Vertical Scroll-Reveal Timeline */
+  var timelines = document.querySelectorAll("[data-v-timeline]");
+  timelines.forEach(function (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var prog = tl.querySelector(".v-tl-progress");
+    if (!items.length) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      if (prog) prog.style.height = "100%";
+      return;
+    }
+
+    tl.classList.add("has-js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+
+    function syncProgress() {
+      var vh = window.innerHeight || 700;
+      var tlRect = tl.getBoundingClientRect();
+      var anchor = vh * 0.72;
+      var activeIdx = -1;
+      items.forEach(function (el, idx) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= vh * 0.85) el.classList.add("is-visible");
+        if (r.top <= anchor) activeIdx = idx;
+      });
+      items.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === activeIdx);
+      });
+      if (prog && tlRect.height > 0) {
+        var ratio = (anchor - tlRect.top) / tlRect.height;
+        ratio = Math.max(0, Math.min(1, ratio));
+        prog.style.height = Math.round(ratio * 100) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  });
+
+  /* Chapter 2: Single-Open Interactive Myth Accordion */
+  var accordions = document.querySelectorAll("[data-myth-accordion]");
+  accordions.forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    function setOpen(targetItem, shouldOpen) {
+      items.forEach(function (it) {
+        var open = (it === targetItem) && shouldOpen;
+        it.classList.toggle("is-open", open);
+        var btn = it.querySelector(".myth-trigger");
+        var panel = it.querySelector(".myth-panel");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isCurrentlyOpen = it.classList.contains("is-open");
+        setOpen(it, !isCurrentlyOpen);
+      });
+    });
+  });
+})();
+</script>
+
+
 <script>window.__READER_META__ = {"title": "AI 干得越快，人越不敢停：写字楼里的替代焦虑", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/03.html"};</script>
-<script src="../../assets/reader_inject.js?v=605f08064e"></script>
+<script src="../../assets/reader_inject.js?v=478c8e1fcb"></script>
 </body>
 </html>

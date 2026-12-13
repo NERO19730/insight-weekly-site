@@ -777,6 +777,244 @@
     }
     footer.report-footer { padding: 18px 16px 64px; }
   }
+
+  /* Chapter 2 Upgraded: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 30px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel {
+    grid-template-rows: 1fr;
+  }
+  .myth-panel-inner {
+    overflow: hidden;
+  }
+  .myth-panel-pad {
+    padding: 2px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+  }
+
 </style>
 
 <meta name="theme-color" content="#F9F8F5" />
@@ -787,7 +1025,7 @@
 <script>
 (function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="../../assets/reader_inject.css?v=605f08064e" />
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=478c8e1fcb" />
 
 </head>
 <body>
@@ -812,7 +1050,7 @@
 <nav class="toc-bar" aria-label="章节导航">
   <div class="toc-inner">
     <a href="#ch1">一、年末账本里的温差</a>
-    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch2">二、事件脉络与五则误读</a>
     <a href="#ch3">三、跨群体隐性传导图谱</a>
     <a href="#ch4">四、尾声：明年开春的几张账单</a>
   </div>
@@ -1010,93 +1248,169 @@
   <section id="ch2" class="chapter">
     <div class="prose-col">
       <div class="chapter-kicker">Chapter 02</div>
-      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
-
-      <p>这次会议并非凭空转向，而是过去两年多里，一系列宏观数据与微观司法、财政节点撞在一起后的结果。把时间线拉直，能看清政策转向的真实来路。</p>
+      <h2 class="chapter-title">事件脉络与五则误读</h2>
+      <p>这次会议并非凭空转向，而是过去两年多里，一系列宏观数据与微观司法、财政节点撞在一起后的结果。把时间线拉直，再逐一拆开公报落地后流传最广的五则误读，真相会清晰得多。</p>
     </div>
 
-    <div class="timeline">
-      <div class="tl-card">
-        <div class="tl-date">2024.09</div>
-        <p class="tl-text">民政部、财政部在国庆前向 1,100 多万困难群众发放一次性生活补助，中央未设全国统一金额，由地方按财力执行。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2025.09</div>
-        <p class="tl-text"><a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>施行，明确“自愿放弃社保”一律无效，街头小微商户用工合规摩擦浮出水面。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.01–06</div>
-        <p class="tl-text">城乡居民基础养老金最低标准连续第三年涨 20 元至 163 元/月；广州、南京等百城扩围国企“卖旧买新”收购；最高法建工解释支持农民工绕过工程款诉讼主张垫付。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.12.09–10</div>
-        <p class="tl-text"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">中央经济工作会议</a>定调提高“两个比重”、加强外包治理、续提养老金与年底困难补助，并将房地产移入“推动经济转型发展”板块。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">01 · 事件时间线</span>
+      <h3>从岁末补助到“两个比重”定调</h3>
+    </div>
+    <div class="v-timeline prose-col" data-v-timeline>
+      <div class="v-tl-track" aria-hidden="true"><div class="v-tl-progress"></div></div>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2024.09</div>
+        <p class="v-tl-body">民政部、财政部在国庆前向 1,100 多万困难群众发放一次性生活补助，中央未设全国统一金额，由地方按财力执行。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2025.09</div>
+        <p class="v-tl-body"><a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>施行，明确“自愿放弃社保”一律无效，街头小微商户用工合规摩擦浮出水面。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.01–06</div>
+        <p class="v-tl-body">城乡居民基础养老金最低标准连续第三年涨 20 元至 163 元/月；广州、南京等百城扩围国企“卖旧买新”收购；最高法建工解释支持农民工绕过工程款诉讼主张垫付。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.12.09–10</div>
+        <p class="v-tl-body"><a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">中央经济工作会议</a>定调提高“两个比重”、加强外包治理、续提养老金与年底困难补助，并将房地产移入“推动经济转型发展”板块。</p>
+      </article>
     </div>
 
-    <div class="prose-col">
-      <p>公报落地 48 小时内，社交平台与财经圈里很快分出三种声音。可要读懂这些声音，得先记住一点：我们在微博热搜和小红书上刷到的，从来不是中国社会的完整切片。</p>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">02 · 不实舆论核查</span>
+      <h3>点开五则流传最广的误读</h3>
+      <p class="sub-hint">点击任意论点查看它为什么不对与支持证据；再次点击或切换另一条自动收起。</p>
     </div>
-
-    <div class="stance-grid">
-      <div class="stance-card">
-        <h4>温和期待派：盯住养老金与外包纠偏</h4>
-        <div class="who">官媒评论区 · 职场外包群体 · 县域家庭</div>
-        <p>公报里“加强外包领域治理”和“提高基础养老金”呼声最高。不少平台和外包员工把这视作迟来的纠偏，县域网友则关心明年基础养老金能否跳出“每年只涨 20 元”的台阶。</p>
+    <div class="myth-accordion prose-col" data-myth-accordion>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-1">
+          <span class="myth-claim">“有人说中国居民收入占 GDP 43%，官方又说 62%，肯定有一边造假。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-1" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">口径混用</span>
+                </div>
+                <p class="myth-why">两个数字都没有造假，只是统计口径的覆盖范围不同；但无论按哪个口径算，中国居民消费占比依然明显偏低。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">43%–44% 是用<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">住户抽样调查</a>人均可支配收入推算，不含政府提供的医疗教育等实物社会转移且易低估高收入财产收益；62.0%（2024）是资金流量表宽口径。按国际可比支出法算，中国居民消费率约 40%，仍低于 OECD 均值（55%–58%）。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stance-card">
-        <h4>细账观望派：追问怎么落到工资条</h4>
-        <div class="who">知乎职场问答 · 小红书理财与置换业主</div>
-        <p>不再满足于宏观口号，直接拿自家账本对照：中小企业订单没涨，工资怎么涨？老破小找国企收购要打几折？年底困难补助在财政吃紧的县里能发多少？</p>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-2">
+          <span class="myth-claim">“农村老人有 1.88 亿，基础养老金要是每月涨 100 元，国家财政肯定扛不住。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-2" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">夸大负担</span>
+                </div>
+                <p class="myth-why">放在全国一般公共预算总盘子里，这笔增量占比不到 1%；真正卡住步长的不是国家掏不起，而是央地分担机制下部分县市的配套压力。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">按<a class="ref" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">人社部 2025 年公报</a> 18,820 万领取人数静态测算，每人每月多发 100 元，全年新增财政支出约 2,258.4 亿元，占全国一般公共预算支出不到 0.8%；难点在于东部部分财政偏紧县市须承担 50% 地方配套。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stance-card">
-        <h4>防御避险派：继续锁死低息定存</h4>
-        <div class="who">一二线工薪中产 · 提前还贷与定存储户</div>
-        <p>在就业预期偏弱与二手房阴跌的夹击下，以“1.8% 也要抢五年定存”“低欲过冬”自嘲，本质是主动压缩弹性消费，守住手里的现金防线。</p>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-3">
+          <span class="myth-claim">“餐馆员工自己签了‘自愿放弃社保、折发现金’的协议，老板就不用担责。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-3" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">明显违法</span>
+                </div>
+                <p class="myth-why">社保属于强制法定义务，劳资双方私下签的任何“自愿放弃”协议在法律上都直接无效，反而会让老板承担赔偿责任。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2025 年 9 月 1 日施行的<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>第十九条明确规定，任何“自愿放弃社保”约定或承诺一律无效，劳动者可据此解除合同并主张经济补偿金。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <div class="prose-col">
-      <p>讨论热火朝天，几条流传甚广的误解也跟着跑了出来。把口径、法条和财政底数摊开核对，真相其实很清楚。</p>
-    </div>
-
-    <div class="table-wrap">
-      <table class="fact-table">
-        <thead>
-          <tr>
-            <th style="width:27%">流传说法</th>
-            <th style="width:15%">核查结论</th>
-            <th>支持材料与事实校准</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="流传说法">“有人说中国居民收入占 GDP 43%，官方又说 62%，肯定有一边造假。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">口径混用</span></td>
-            <td data-label="支持材料与事实校准">两者统计边界不同。43%–44% 是用<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">住户抽样调查</a>人均可支配收入推算，不含政府提供的医疗教育等实物社会转移，且易低估高收入财产收益；62.0%（2024）是国民经济核算资金流量表宽口径。无论哪种口径，按国际可比支出法算，中国居民消费率约 40%，仍明显低于 OECD 均值（55%–58%）。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“农村老人有 1.88 亿，基础养老金要是每月涨 100 元，国家财政肯定扛不住。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">夸大负担</span></td>
-            <td data-label="支持材料与事实校准">按<a class="ref" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">人社部 2025 年公报</a> 18,820 万领取人数静态测算，每人每月多发 100 元，全年新增财政总支出约 2,258.4 亿元，占全国一般公共预算支出不到 0.8%。真正卡脖子的不是国家总盘子，而是现行分担机制下东部部分财政偏紧县市的 50% 地方配套压力。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“餐馆员工自己签了‘自愿放弃社保、折发现金’的协议，老板就不用担责。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">明显违法</span></td>
-            <td data-label="支持材料与事实校准">2025 年 9 月 1 日施行的<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">最高法劳动争议司法解释（二）</a>第十九条明确规定，任何“自愿放弃社保”约定或承诺一律无效，劳动者可据此解除合同并主张经济补偿金。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“会议不再把房地产放进‘防风险’，说明楼市要重启大涨了。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">过度解读</span></td>
-            <td data-label="支持材料与事实校准">公报虽将房地产移至“推动经济转型发展”板块，但总体定调反而从过往“着力稳定”微调为“努力稳住”，并强调“坚定不移控增量、分类施策去库存”。重心在打通二手房流动性和“好房子”更新，而非重回高杠杆扩张。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“热搜上对会议一片叫好，说明居民消费信心很快就会掉头向上。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">以偏概全</span></td>
-            <td data-label="支持材料与事实校准">公开社交平台存在议程分发倾斜与城市白领发声偏差；行为经济学与<a class="ref" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">央行储户问卷</a>均显示，居民需在工资条真实上涨、就业预期企稳后才会放松预防性储蓄，政策表态到实际花钱存在显著滞后期。</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-4">
+          <span class="myth-claim">“会议不再把房地产放进‘防风险’，说明楼市要重启大涨了。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-4" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">过度解读</span>
+                </div>
+                <p class="myth-why">位置调整意味着楼市进入存量消化与更新阶段，并不是要重回高杠杆大水漫灌的旧路。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">公报虽将房地产移至“推动经济转型发展”板块，但总体定调从过往“着力稳定”微调为“努力稳住”，并明确“坚定不移控增量、分类施策去库存”，重心在打通二手房流动性与“好房子”更新。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-5">
+          <span class="myth-claim">“热搜上对会议一片叫好，说明居民消费信心很快就会掉头向上。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-5" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">以偏概全</span>
+                </div>
+                <p class="myth-why">社交平台的热度不能等同于真实花钱意愿，老百姓要看到工资条上涨、就业稳住，才会真正放松预防性储蓄。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">公开平台存在议程分发倾斜与城市白领发声偏差；行为经济学与<a class="ref" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">央行储户问卷</a>均显示，超六成城镇储户仍倾向“更多储蓄”，政策定调到消费回暖存在显著滞后期。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1559,7 +1873,87 @@
 })();
 </script>
 
+<script>
+(function () {
+  /* Chapter 2: Vertical Scroll-Reveal Timeline */
+  var timelines = document.querySelectorAll("[data-v-timeline]");
+  timelines.forEach(function (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var prog = tl.querySelector(".v-tl-progress");
+    if (!items.length) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      if (prog) prog.style.height = "100%";
+      return;
+    }
+
+    tl.classList.add("has-js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+
+    function syncProgress() {
+      var vh = window.innerHeight || 700;
+      var tlRect = tl.getBoundingClientRect();
+      var anchor = vh * 0.72;
+      var activeIdx = -1;
+      items.forEach(function (el, idx) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= vh * 0.85) el.classList.add("is-visible");
+        if (r.top <= anchor) activeIdx = idx;
+      });
+      items.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === activeIdx);
+      });
+      if (prog && tlRect.height > 0) {
+        var ratio = (anchor - tlRect.top) / tlRect.height;
+        ratio = Math.max(0, Math.min(1, ratio));
+        prog.style.height = Math.round(ratio * 100) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  });
+
+  /* Chapter 2: Single-Open Interactive Myth Accordion */
+  var accordions = document.querySelectorAll("[data-myth-accordion]");
+  accordions.forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    function setOpen(targetItem, shouldOpen) {
+      items.forEach(function (it) {
+        var open = (it === targetItem) && shouldOpen;
+        it.classList.toggle("is-open", open);
+        var btn = it.querySelector(".myth-trigger");
+        var panel = it.querySelector(".myth-panel");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isCurrentlyOpen = it.classList.contains("is-open");
+        setOpen(it, !isCurrentlyOpen);
+      });
+    });
+  });
+})();
+</script>
+
+
 <script>window.__READER_META__ = {"title": "利率越降越抢定存：普通家庭为何攥紧钱袋不敢花？", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/02.html"};</script>
-<script src="../../assets/reader_inject.js?v=605f08064e"></script>
+<script src="../../assets/reader_inject.js?v=478c8e1fcb"></script>
 </body>
 </html>

@@ -209,6 +209,244 @@
     table.fact-table td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
     footer.report-footer { padding: 18px 16px 64px; }
   }
+
+  /* Chapter 2 Upgraded: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 30px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s ease;
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel {
+    grid-template-rows: 1fr;
+  }
+  .myth-panel-inner {
+    overflow: hidden;
+  }
+  .myth-panel-pad {
+    padding: 2px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+  }
+
 </style>
 
 <meta name="theme-color" content="#F9F8F5" />
@@ -219,7 +457,7 @@
 <script>
 (function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#141311");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="../../assets/reader_inject.css?v=605f08064e" />
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=478c8e1fcb" />
 
 </head>
 <body>
@@ -244,7 +482,7 @@
 <nav class="toc-bar" aria-label="章节导航">
   <div class="toc-inner">
     <a href="#ch1">一、没人再猜拐点的宜宾大会</a>
-    <a href="#ch2">二、脉络、分歧与五则误读</a>
+    <a href="#ch2">二、事件脉络与五则误读</a>
     <a href="#ch3">三、被一块组件锁死的五群人</a>
     <a href="#ch4">四、尾声：强制能耗红线亮起之后</a>
   </div>
@@ -336,84 +574,169 @@
   <section id="ch2" class="chapter">
     <div class="prose-col">
       <div class="chapter-kicker">Chapter 02</div>
-      <h2 class="chapter-title">脉络、分歧与五则误读</h2>
+      <h2 class="chapter-title">事件脉络与五则误读</h2>
       <p>从政治局会议首提防“内卷式”恶性竞争，到反垄断叫停收储、取消出口退税与强制能耗国标落地，光伏出清在两年里走完了从“道德劝说”到“硬规则淘汰”的转折。</p>
     </div>
 
-    <div class="timeline">
-      <div class="tl-card">
-        <div class="tl-date">2024.07</div>
-        <p class="tl-text">中央政治局会议首次提出防止“内卷式”恶性竞争；同年多家尾部跨界企业停产退市，五大龙头开启大幅减员。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2025.12 → 2026.01</div>
-        <p class="tl-text">六大龙头合资 30 亿成立硅料收储平台；2026 年 1 月 6 日遭市场监管总局反垄断约谈叫停，纯抱团涨价路断。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.04 → 11</div>
-        <p class="tl-text">4 月 1 日正式取消光伏出口退税；9 月通威获批收购青海丽豪清能；11 月国资控股的江苏日托光伏申请破产重整。</p>
-      </div>
-      <div class="tl-card">
-        <div class="tl-date">2026.12.09–10</div>
-        <p class="tl-text">宜宾年度大会确认行业从“亏现金”转向“亏折旧”，聚焦 2027 年 1 月 1 日强制能耗国标落地与打击功率虚标。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">01 · 事件时间线</span>
+      <h3>从“反内卷”定调到宜宾大会共识</h3>
+    </div>
+    <div class="v-timeline prose-col" data-v-timeline>
+      <div class="v-tl-track" aria-hidden="true"><div class="v-tl-progress"></div></div>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2024.07</div>
+        <p class="v-tl-body">中央政治局会议首次提出防止“内卷式”恶性竞争；同年多家尾部跨界企业停产退市，五大龙头开启大幅减员。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2025.12 → 2026.01</div>
+        <p class="v-tl-body">六大龙头合资 30 亿成立硅料收储平台；2026 年 1 月 6 日遭市场监管总局反垄断约谈叫停，纯抱团涨价路断。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.04 → 11</div>
+        <p class="v-tl-body">4 月 1 日正式取消光伏出口退税；9 月通威获批收购青海丽豪清能；11 月国资控股的江苏日托光伏申请破产重整。</p>
+      </article>
+      <article class="v-tl-item">
+        <span class="v-tl-dot" aria-hidden="true"></span>
+        <div class="v-tl-date">2026.12.09–10</div>
+        <p class="v-tl-body">宜宾年度大会确认行业从“亏现金”转向“亏折旧”，聚焦 2027 年 1 月 1 日强制能耗国标落地与打击功率虚标。</p>
+      </article>
     </div>
 
-    <div class="stance-grid">
-      <div class="stance-card">
-        <h4>市场出清派：别救僵尸产能</h4>
-        <div class="who">经济学者 · 反垄断监管 · 现金充裕龙头</div>
-        <p>反对用行业卡特尔人为托价，主张严格执行能耗红线与破产重整，让技术落后、靠输血续命的产线尽快退场。</p>
-      </div>
-      <div class="stance-card">
-        <h4>疲惫一线派：只求工资与账期兑现</h4>
-        <div class="who">产线工人 · 研发工程师 · 辅材小老板</div>
-        <p>对宏大口号普遍麻木，最关心三个现实：放长假后生活费怎么发、N+1 赔偿别打白条、被拖大半年的货款什么时候到账。</p>
-      </div>
-      <div class="stance-card">
-        <h4>地方两难派：就业与债务的平衡木</h4>
-        <div class="who">三四线地方产投 · 工业园区管委会</div>
-        <p>当年押注光伏赌县域工业升级，如今在止损追债与保住本地几千户工人饭碗之间左右为难。</p>
-      </div>
+    <div class="ch2-subhead prose-col">
+      <span class="sub-kicker">02 · 不实舆论核查</span>
+      <h3>点开五则流传最广的误读</h3>
+      <p class="sub-hint">点击任意论点查看它为什么不对与支持证据；再次点击或切换另一条自动收起。</p>
     </div>
-
-    <div class="table-wrap">
-      <table class="fact-table">
-        <thead>
-          <tr>
-            <th style="width:27%">流传说法</th>
-            <th style="width:15%">核查结论</th>
-            <th>支持材料与事实校准</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="流传说法">“只要几大光伏巨头联合成立收储平台限产保价，组件价格马上就能涨回来。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">已被叫停</span></td>
-            <td data-label="支持材料与事实校准">2025 年 12 月六大龙头合资 30 亿元设立的“北京光和谦成”收储平台，已于 2026 年 1 月 6 日遭<a class="ref" href="https://www.cls.cn/" target="_blank" rel="noopener">国家市场监管总局</a>反垄断约谈叫停并责令整改，行业出清只能走法治化能耗与质量红线。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“行业从‘亏现金’变成‘亏折旧’，说明光伏企业已经开始扭亏为盈了。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">概念混淆</span></td>
-            <td data-label="支持材料与事实校准">“亏折旧”意味着售价勉强盖住电费和原料等付现成本，却赚不回动辄数十亿设备产线的折旧摊销，企业财报依然大幅亏损，本质是从急性大出血转为慢性失血。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“光伏暴跌全是因为中国自己装得太少、海外不要了。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">归因片面</span></td>
-            <td data-label="支持材料与事实校准">全球光伏年需求已达约 700 GW 且巴基斯坦、非洲等地正爆发式增长；症结在于过去三年一哄而上把国内产能堆到 1,100–1,400 GW，同时国内电网消纳与储能配套滞后拉低了午间电价。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“有地方国资控股兜底的光伏厂，肯定不会破产。”</td>
-            <td data-label="核查结论"><span class="badge badge-err">打破刚兑</span></td>
-            <td data-label="支持材料与事实校准">2026 年 11 月，无锡市属国资持股超 62% 的<a class="ref" href="https://pccz.court.gov.cn/" target="_blank" rel="noopener">江苏日托光伏</a>已正式提交破产重整申请，内蒙古、安徽等多地城投亦起诉追讨厂房代建款，地方兜底已触顶。</td>
-          </tr>
-          <tr>
-            <td data-label="流传说法">“只要能熬到 2026 年底，光伏周期马上就会像前几轮那样 V 型反转。”</td>
-            <td data-label="核查结论"><span class="badge badge-warn">过于乐观</span></td>
-            <td data-label="支持材料与事实校准">2026 宜宾大会上阿特斯等龙头高管公开表示“拐点没人说得准”；高资产专用性与地方退出粘性决定了本轮出清是漫长的 L 型磨底。</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="myth-accordion prose-col" data-myth-accordion>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-1">
+          <span class="myth-claim">“只要几大光伏巨头联合成立收储平台限产保价，组件价格马上就能涨回来。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-1" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">已被叫停</span>
+                </div>
+                <p class="myth-why">龙头抱团收储直接踩中了反垄断红线，早在今年年初就被监管紧急叫停，行业不可能靠卡特尔人为抬价。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2025 年 12 月六大龙头合资 30 亿元设立的“北京光和谦成”收储平台，已于 2026 年 1 月 6 日遭<a class="ref" href="https://www.cls.cn/" target="_blank" rel="noopener">国家市场监管总局</a>反垄断约谈叫停并责令整改，出清只能走强制能耗与质量红线。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-2">
+          <span class="myth-claim">“行业从‘亏现金’变成‘亏折旧’，说明光伏企业已经开始扭亏为盈了。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-2" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">概念混淆</span>
+                </div>
+                <p class="myth-why">“亏折旧”根本不是盈利，只是卖价勉强盖住了电费和原料，却赚不回几十亿产线的设备折旧，本质是从急性大出血变成慢性失血。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">通威、TCL 中环、晶科、隆基 2025 年归母净亏均在 64 亿至 100 亿元之间，2026 年前三季度全行业财报仍处于失血状态。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-3">
+          <span class="myth-claim">“光伏暴跌全是因为中国自己装得太少、海外不要了。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-3" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">归因片面</span>
+                </div>
+                <p class="myth-why">全球和海外需求其实仍在增长，价格崩塌的真正症结是国内产能一哄而上堆到全球需求的两倍，同时国内午间电网消纳不足拉低了电价。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">全球光伏年需求约 700 GW 且巴基斯坦、非洲屋顶光伏正爆发式增长，但中国年产能高达 1,100–1,400 GW，叠加山东新能源竞价光伏低至 0.225 元/度反噬国内收益。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-4">
+          <span class="myth-claim">“有地方国资控股兜底的光伏厂，肯定不会破产。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-4" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-err">打破刚兑</span>
+                </div>
+                <p class="myth-why">地方财政兜底能力已经触顶，哪怕是市属国资绝对控股的光伏企业，如今也开始走司法破产重整止损。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2026 年 11 月，无锡市属国资持股超 62% 的<a class="ref" href="https://pccz.court.gov.cn/" target="_blank" rel="noopener">江苏日托光伏</a>已正式提交破产重整申请，内蒙古、安徽等多地城投亦起诉追讨厂房代建款。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="myth-item">
+        <button type="button" class="myth-trigger" aria-expanded="false" aria-controls="myth-panel-5">
+          <span class="myth-claim">“只要能熬到 2026 年底，光伏周期马上就会像前几轮那样 V 型反转。”</span>
+          <span class="myth-icon" aria-hidden="true"></span>
+        </button>
+        <div class="myth-panel" id="myth-panel-5" aria-hidden="true">
+          <div class="myth-panel-inner">
+            <div class="myth-panel-pad">
+              <div class="myth-block">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">为什么不对</span>
+                  <span class="badge badge-warn">过于乐观</span>
+                </div>
+                <p class="myth-why">旧产线残值极低、地方又怕丢就业，导致产能退出异常缓慢，业内龙头自己都已放弃预测明年的“反转拐点”。</p>
+              </div>
+              <div class="myth-block proof">
+                <div class="myth-block-head">
+                  <span class="myth-block-label">支持证据</span>
+                </div>
+                <p class="myth-proof">2026 年 12 月宜宾年度大会上，阿特斯等龙头高管公开表示“拐点没人说得准”；高资产专用性与退出粘性决定了本轮出清是漫长的 L 型磨底。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -721,7 +1044,87 @@
 })();
 </script>
 
+<script>
+(function () {
+  /* Chapter 2: Vertical Scroll-Reveal Timeline */
+  var timelines = document.querySelectorAll("[data-v-timeline]");
+  timelines.forEach(function (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var prog = tl.querySelector(".v-tl-progress");
+    if (!items.length) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      if (prog) prog.style.height = "100%";
+      return;
+    }
+
+    tl.classList.add("has-js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+
+    function syncProgress() {
+      var vh = window.innerHeight || 700;
+      var tlRect = tl.getBoundingClientRect();
+      var anchor = vh * 0.72;
+      var activeIdx = -1;
+      items.forEach(function (el, idx) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= vh * 0.85) el.classList.add("is-visible");
+        if (r.top <= anchor) activeIdx = idx;
+      });
+      items.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === activeIdx);
+      });
+      if (prog && tlRect.height > 0) {
+        var ratio = (anchor - tlRect.top) / tlRect.height;
+        ratio = Math.max(0, Math.min(1, ratio));
+        prog.style.height = Math.round(ratio * 100) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+    syncProgress();
+  });
+
+  /* Chapter 2: Single-Open Interactive Myth Accordion */
+  var accordions = document.querySelectorAll("[data-myth-accordion]");
+  accordions.forEach(function (acc) {
+    var items = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    function setOpen(targetItem, shouldOpen) {
+      items.forEach(function (it) {
+        var open = (it === targetItem) && shouldOpen;
+        it.classList.toggle("is-open", open);
+        var btn = it.querySelector(".myth-trigger");
+        var panel = it.querySelector(".myth-panel");
+        if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isCurrentlyOpen = it.classList.contains("is-open");
+        setOpen(it, !isCurrentlyOpen);
+      });
+    });
+  });
+})();
+</script>
+
+
 <script>window.__READER_META__ = {"title": "上午领奖，下午签 N+1：熬不到拐点的光伏人与县城", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://nero19730.github.io/insight-weekly-site/reports/2026-W50/05.html"};</script>
-<script src="../../assets/reader_inject.js?v=605f08064e"></script>
+<script src="../../assets/reader_inject.js?v=478c8e1fcb"></script>
 </body>
 </html>
