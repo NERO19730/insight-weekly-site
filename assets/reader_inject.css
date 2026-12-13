@@ -211,10 +211,14 @@
   background: var(--surface);
   border-color: var(--line);
 }
-:root[data-theme="dark"] .wk-ev-card,
-:root[data-theme="dark"] .wk-flow-box.emo-box {
+:root[data-theme="dark"] .wk-ev-card {
   background: #23201C;
   border-color: var(--line);
+}
+:root[data-theme="dark"] .wk-flow-box.emo-box {
+  background: rgba(224, 90, 79, 0.11);
+  border-color: rgba(224, 90, 79, 0.36);
+  border-left: 3px solid var(--accent);
 }
 :root[data-theme="dark"] .wk-tab {
   background: var(--surface);
