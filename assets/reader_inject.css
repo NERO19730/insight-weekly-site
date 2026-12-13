@@ -181,6 +181,29 @@
   filter: brightness(1.25);
 }
 
+/* Dark Mode for Chapter 2 Vertical Scroll Timeline & Myth Accordion */
+:root[data-theme="dark"] .v-tl-dot {
+  background: var(--bg);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .v-tl-item.is-visible .v-tl-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+:root[data-theme="dark"] .myth-item {
+  background: var(--surface);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .myth-item.is-open {
+  background: #221F1B;
+  border-color: var(--line);
+  border-left-color: var(--accent);
+}
+:root[data-theme="dark"] .myth-block.proof {
+  background: #1A1815;
+  border-color: var(--line);
+}
+
 :root[data-theme="dark"] .detail-panel .dp-type.tone-ally { background: var(--teal-soft) !important; color: var(--teal) !important; border-color: transparent; filter: none; }
 :root[data-theme="dark"] .detail-panel .dp-type.tone-tactical { background: var(--amber-soft) !important; color: var(--amber) !important; border-color: transparent; filter: none; }
 :root[data-theme="dark"] .detail-panel .dp-type.tone-rift { background: var(--purple-soft) !important; color: var(--purple) !important; border-color: transparent; filter: none; }
@@ -231,6 +254,16 @@ table.fact-table td {
 }
 .graph-hint {
   font-size: calc(11.8px * var(--reader-scale));
+}
+.v-tl-body {
+  font-size: calc(15px * var(--reader-scale));
+}
+.myth-claim {
+  font-size: calc(15.2px * var(--reader-scale));
+}
+.myth-why,
+.myth-proof {
+  font-size: calc(14.2px * var(--reader-scale));
 }
 
 @media (max-width: 640px) {
