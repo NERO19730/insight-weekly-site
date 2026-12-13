@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>What Now</title>
 <meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度特稿与 TL;DR 交互式周报。" />
-<meta name="theme-color" content="#F9F8F5" id="metaThemeColor" />
+<meta name="theme-color" content="#F7F6F2" id="metaThemeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="What Now" />
 <link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 <script>
@@ -20,21 +21,27 @@
     if (isDark) {
       document.documentElement.setAttribute("data-theme", "dark");
       var m = document.getElementById("metaThemeColor");
-      if (m) m.setAttribute("content", "#141311");
+      if (m) m.setAttribute("content", "#121211");
     }
     var scale = localStorage.getItem("insight_font_scale") || "1";
     document.documentElement.style.setProperty("--reader-scale", scale);
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/portal.css?v=3552957120" />
+<link rel="stylesheet" href="assets/portal.css?v=5e24d87d30" />
 </head>
 <body>
 
 <header class="app-header">
   <div class="header-inner">
     <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到特稿首页">
-      <span class="brand-mark" aria-hidden="true">?</span>
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 492 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor" d="M410.2 224.5 L368.5 224.7 C367.5 208.1 369.6 190.8 377.5 176.0 L390.7 158.2 C408.0 139.7 433.5 127.2 436.7 99.4 L435.6 82.9 L428.9 68.6 C409.7 43.0 367.6 47.6 350.7 73.2 C344.6 82.4 341.3 92.9 337.7 103.2 L328.1 130.6 L271.7 288.2 C266.2 298.5 256.0 299.5 245.5 299.6 C238.1 299.7 230.6 298.9 225.0 293.5 C217.7 286.2 215.2 274.0 212.0 264.5 L197.2 222.3 L175.5 159.9 L174.3 160.8 L161.7 196.3 L140.1 257.6 L132.3 279.8 C130.3 285.4 128.3 291.1 123.3 294.8 C117.6 299.1 111.5 299.6 104.5 299.7 C93.1 299.7 82.4 297.8 77.0 286.5 L9.8 96.5 L55.5 95.8 L104.5 239.3 L141.0 134.5 L146.7 118.3 C149.7 109.8 152.5 100.7 161.7 97.2 L174.5 95.9 C183.8 95.8 192.2 96.4 197.9 104.6 L213.3 146.2 L245.5 238.9 L292.7 101.2 C301.4 76.2 309.0 51.2 329.6 33.1 C368.0 -0.6 437.6 2.3 467.8 45.7 C472.6 52.5 476.2 59.9 478.6 67.8 C481.5 77.1 482.6 86.8 482.3 96.5 C481.3 121.0 470.1 141.4 452.4 157.9 C440.3 169.2 424.4 179.0 416.3 193.7 C410.9 203.4 411.0 213.8 410.2 224.5 Z"/>
+          <circle fill="currentColor" cx="389.4" cy="273.9" r="26.0"/>
+        </svg>
+      </span>
+      <span class="brand-divider" aria-hidden="true"></span>
       <div class="brand-text">
         <div class="brand-title">What Now</div>
         <div class="brand-sub">天天大事看累了，挑几件拆开细看</div>
@@ -48,17 +55,17 @@
 
     <div class="header-actions">
       <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="全站搜索" title="全站搜索">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
       </button>
       <button class="icon-btn" id="settingsToggleBtn" type="button" aria-label="阅读与外观设置" title="阅读设置">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
     </div>
   </div>
 
   <div class="search-bar-wrap" id="searchBarWrap" hidden>
     <div class="search-input-box">
-      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
       <input type="search" id="searchInput" placeholder="搜索特稿或周报标题、标签、关键词…" autocomplete="off" enterkeyhint="search" />
       <button class="search-clear" id="searchClearBtn" type="button" aria-label="清空搜索" hidden>&times;</button>
     </div>
@@ -87,7 +94,7 @@
       </div>
       <div class="toolbar-right">
         <button class="filter-toggle-btn" id="filterToggleBtn" type="button" aria-expanded="false" aria-controls="filterPanel">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           <span>筛选</span>
           <span class="filter-badge" id="filterBadge" hidden>0</span>
         </button>
@@ -120,16 +127,26 @@
     <p class="tab-intro">两分钟补齐本周热点：先看大家为什么关注，再看最关键的两条证据。</p>
     <div class="card-list mag-grid" id="weeklyList"></div>
   </section>
+
+  <footer class="portal-colophon" aria-label="网站信息">
+    <span class="colophon-logo" aria-hidden="true">
+      <svg viewBox="0 0 492 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M410.2 224.5 L368.5 224.7 C367.5 208.1 369.6 190.8 377.5 176.0 L390.7 158.2 C408.0 139.7 433.5 127.2 436.7 99.4 L435.6 82.9 L428.9 68.6 C409.7 43.0 367.6 47.6 350.7 73.2 C344.6 82.4 341.3 92.9 337.7 103.2 L328.1 130.6 L271.7 288.2 C266.2 298.5 256.0 299.5 245.5 299.6 C238.1 299.7 230.6 298.9 225.0 293.5 C217.7 286.2 215.2 274.0 212.0 264.5 L197.2 222.3 L175.5 159.9 L174.3 160.8 L161.7 196.3 L140.1 257.6 L132.3 279.8 C130.3 285.4 128.3 291.1 123.3 294.8 C117.6 299.1 111.5 299.6 104.5 299.7 C93.1 299.7 82.4 297.8 77.0 286.5 L9.8 96.5 L55.5 95.8 L104.5 239.3 L141.0 134.5 L146.7 118.3 C149.7 109.8 152.5 100.7 161.7 97.2 L174.5 95.9 C183.8 95.8 192.2 96.4 197.9 104.6 L213.3 146.2 L245.5 238.9 L292.7 101.2 C301.4 76.2 309.0 51.2 329.6 33.1 C368.0 -0.6 437.6 2.3 467.8 45.7 C472.6 52.5 476.2 59.9 478.6 67.8 C481.5 77.1 482.6 86.8 482.3 96.5 C481.3 121.0 470.1 141.4 452.4 157.9 C440.3 169.2 424.4 179.0 416.3 193.7 C410.9 203.4 411.0 213.8 410.2 224.5 Z"/>
+        <circle fill="currentColor" cx="389.4" cy="273.9" r="26.0"/>
+      </svg>
+    </span>
+    <span class="colophon-text">What Now · 天天大事看累了，挑几件拆开细看</span>
+  </footer>
 </main>
 
 <!-- Mobile Bottom 2-Tab Navigation -->
 <nav class="bottom-nav" aria-label="移动端主导航">
   <button class="nav-tab active" type="button" data-tab="features" aria-current="page">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
     <span>特稿</span>
   </button>
   <button class="nav-tab" type="button" data-tab="weekly">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.2"/><path d="M15.4 7.5 13 15.2"/><path d="M9 6h6"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.2"/><path d="M15.4 7.5 13 15.2"/><path d="M9 6h6"/></svg>
     <span>周报</span>
   </button>
 </nav>
@@ -152,8 +169,8 @@
     <div class="setting-group">
       <div class="setting-label">外观主题</div>
       <div class="seg-control" id="themeSeg">
-        <button type="button" data-theme-val="light">暖白纸媒</button>
-        <button type="button" data-theme-val="dark">护眼夜间</button>
+        <button type="button" data-theme-val="light">素纸浅色</button>
+        <button type="button" data-theme-val="dark">墨色夜间</button>
         <button type="button" data-theme-val="system">跟随系统</button>
       </div>
     </div>
@@ -180,8 +197,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F9F8F5", "theme_color_dark": "#141311", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
+window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F7F6F2", "theme_color_dark": "#121211", "canonical_base_url": "https://nero19730.github.io/insight-weekly-site/"};
 </script>
-<script src="assets/portal.js?v=3552957120"></script>
+<script src="assets/portal.js?v=5e24d87d30"></script>
 </body>
 </html>

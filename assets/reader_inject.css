@@ -1,20 +1,27 @@
-/* What Now — Editorial Reader Enhancement & Theme Kit */
+/* What Now — Ink & Alabaster Editorial Reader Enhancement & Theme Kit */
 [hidden] { display: none !important; }
 :root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-muted: #EEEDE7;
+  --ink: #111110;
+  --ink-soft: #3B3A36;
+  --ink-muted: #727069;
+  --line: #E3E1D8;
   --reader-scale: 1;
-  --dock-bg: rgba(255, 255, 255, 0.95);
-  --dock-shadow: 0 8px 26px rgba(20, 20, 19, 0.14);
+  --dock-bg: rgba(247, 246, 242, 0.94);
+  --dock-shadow: 0 8px 26px rgba(17, 17, 16, 0.14);
 }
 
 :root[data-theme="dark"] {
-  --bg: #141311;
-  --surface: #1D1B18;
-  --surface-muted: #272420;
-  --ink: #F2EFE9;
-  --ink-soft: #D6D0C5;
-  --ink-muted: #9E978C;
-  --line: #322E29;
-  --accent: #E05A4F;       /* Restrained warm vermilion */
+  --bg: #121211;
+  --surface: #1A1A18;
+  --surface-muted: #242421;
+  --ink: #F4F3EE;
+  --ink-soft: #CECCC5;
+  --ink-muted: #8E8C84;
+  --line: #2C2B27;
+  --accent: #E05A4F;       /* Restrained warm vermilion for chart semantics */
   --accent-soft: rgba(224, 90, 79, 0.16);
   --navy: #93C5FD;
   --navy-soft: rgba(147, 197, 253, 0.15);
@@ -26,13 +33,13 @@
   --purple-soft: rgba(196, 181, 253, 0.16);
   --slate: #94A3B8;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
-  --dock-bg: rgba(29, 27, 24, 0.95);
+  --dock-bg: rgba(26, 26, 24, 0.95);
   --dock-shadow: 0 8px 28px rgba(0, 0, 0, 0.52);
 }
 
 /* Dark Mode Surface & Contrast Harmony */
 :root[data-theme="dark"] .toc-bar {
-  background: rgba(20, 19, 17, 0.94);
+  background: rgba(18, 18, 17, 0.94);
 }
 
 :root[data-theme="dark"] .cliff-box,
@@ -320,7 +327,7 @@ table.fact-table td {
   }
 }
 
-/* Top Reading Progress Bar (2px editorial vermilion) */
+/* Top Reading Progress Bar (2px monochrome ink) */
 .r-progress-track {
   position: fixed;
   top: 0;
@@ -335,11 +342,11 @@ table.fact-table td {
 .r-progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--accent);
+  background: var(--ink);
   transition: width 0.08s linear;
 }
 
-/* Back-to-portal breadcrumb in masthead/hero */
+/* Back-to-portal breadcrumb with w? brand mark */
 .r-crumb-bar {
   display: flex;
   align-items: center;
@@ -351,18 +358,42 @@ table.fact-table td {
 .r-crumb-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--surface-muted);
+  border: 1px solid var(--line);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.r-crumb-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.r-crumb-logo svg {
+  height: 12.5px;
+  width: auto;
+  display: block;
+}
+
+.r-crumb-arrow {
+  opacity: 0.72;
+  transition: transform 0.15s;
 }
 
 .r-crumb-link:hover {
-  color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.r-crumb-link:hover .r-crumb-arrow {
+  transform: translateX(-2px);
 }
 
 .hero-content .r-crumb-bar {
@@ -370,18 +401,19 @@ table.fact-table td {
 }
 
 .hero-content .r-crumb-link {
-  color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #F7F6F2 !important;
+  background: rgba(17, 17, 16, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(247, 246, 242, 0.24);
   border-radius: 999px;
-  padding: 5px 13px;
+  padding: 6px 14px;
   text-decoration: none;
 }
 
 .hero-content .r-crumb-link:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(17, 17, 16, 0.72);
+  border-color: rgba(247, 246, 242, 0.46);
   color: #FFFFFF !important;
 }
 
@@ -391,14 +423,14 @@ table.fact-table td {
 }
 
 .toc-inner a.r-toc-active {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--bg) !important;
+  background: var(--ink) !important;
 }
 
 .r-toc-tools {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   margin-left: auto;
   padding-left: 12px;
   flex-shrink: 0;
@@ -411,7 +443,7 @@ table.fact-table td {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-soft);
-  border-radius: 6px;
+  border-radius: 5px;
   padding: 4px 10px;
   min-height: 30px;
   font-size: 12px;
@@ -422,9 +454,9 @@ table.fact-table td {
 }
 
 .r-toc-tool-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--ink);
+  color: var(--bg);
+  background: var(--ink);
 }
 
 /* Chart Header Zoom Button (Zero SVG Overlap!) */
@@ -453,9 +485,9 @@ table.fact-table td {
 }
 
 .r-zoom-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--ink);
+  color: var(--bg);
+  background: var(--ink);
 }
 
 .r-graph-hint {
@@ -590,7 +622,7 @@ footer.report-footer {
 .r-dock-btn:hover,
 .r-dock-btn:active {
   background: var(--surface-muted);
-  color: var(--accent);
+  color: var(--ink);
 }
 
 /* Bottom Sheets */
@@ -683,9 +715,9 @@ footer.report-footer {
 }
 
 .r-toc-list a.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--ink);
+  color: var(--bg);
+  background: var(--ink);
 }
 
 .r-setting-group {
@@ -721,9 +753,9 @@ footer.report-footer {
 }
 
 .r-seg button.active {
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 /* SVG Lightbox */
@@ -872,7 +904,7 @@ footer.report-footer {
 }
 
 .r-share-head svg {
-  color: var(--accent);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -905,7 +937,7 @@ footer.report-footer {
 }
 
 .r-share-input:focus {
-  border-color: var(--accent);
+  border-color: var(--ink);
 }
 
 .r-share-actions {
@@ -940,13 +972,13 @@ footer.report-footer {
 }
 
 .r-share-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .r-share-btn.primary:hover {
-  filter: brightness(0.94);
+  opacity: 0.88;
 }
 
 .r-share-btn.copied {

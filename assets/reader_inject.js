@@ -18,7 +18,7 @@
     if (isDark) document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", isDark ? "#141311" : "#F9F8F5");
+    if (m) m.setAttribute("content", isDark ? "#121211" : "#F7F6F2");
     document.querySelectorAll("#rThemeSeg button").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-val") === pref);
     });
@@ -52,13 +52,23 @@
   document.body.appendChild(progTrack);
   var progFill = document.getElementById("rProgFill");
 
-  /* Inject breadcrumb bar into masthead or WhyNot hero */
+  /* Inject breadcrumb bar with w? brand mark into masthead or hero */
+  var LOGO_SVG =
+    '<svg viewBox="0 0 492 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path fill="currentColor" d="M410.2 224.5 L368.5 224.7 C367.5 208.1 369.6 190.8 377.5 176.0 L390.7 158.2 C408.0 139.7 433.5 127.2 436.7 99.4 L435.6 82.9 L428.9 68.6 C409.7 43.0 367.6 47.6 350.7 73.2 C344.6 82.4 341.3 92.9 337.7 103.2 L328.1 130.6 L271.7 288.2 C266.2 298.5 256.0 299.5 245.5 299.6 C238.1 299.7 230.6 298.9 225.0 293.5 C217.7 286.2 215.2 274.0 212.0 264.5 L197.2 222.3 L175.5 159.9 L174.3 160.8 L161.7 196.3 L140.1 257.6 L132.3 279.8 C130.3 285.4 128.3 291.1 123.3 294.8 C117.6 299.1 111.5 299.6 104.5 299.7 C93.1 299.7 82.4 297.8 77.0 286.5 L9.8 96.5 L55.5 95.8 L104.5 239.3 L141.0 134.5 L146.7 118.3 C149.7 109.8 152.5 100.7 161.7 97.2 L174.5 95.9 C183.8 95.8 192.2 96.4 197.9 104.6 L213.3 146.2 L245.5 238.9 L292.7 101.2 C301.4 76.2 309.0 51.2 329.6 33.1 C368.0 -0.6 437.6 2.3 467.8 45.7 C472.6 52.5 476.2 59.9 478.6 67.8 C481.5 77.1 482.6 86.8 482.3 96.5 C481.3 121.0 470.1 141.4 452.4 157.9 C440.3 169.2 424.4 179.0 416.3 193.7 C410.9 203.4 411.0 213.8 410.2 224.5 Z"/>' +
+      '<circle fill="currentColor" cx="389.4" cy="273.9" r="26.0"/>' +
+    '</svg>';
+
   var mastheadInner = document.querySelector(".masthead-inner, .hero-content");
   if (mastheadInner) {
     var crumb = document.createElement("div");
     crumb.className = "r-crumb-bar";
     crumb.innerHTML =
-      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">← 返回 ' + esc(meta.site_short_name || "What Now") + "</a>";
+      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">' +
+        '<span class="r-crumb-arrow" aria-hidden="true">←</span>' +
+        '<span class="r-crumb-logo">' + LOGO_SVG + "</span>" +
+        '<span>' + esc(meta.site_short_name || "What Now") + "</span>" +
+      "</a>";
     mastheadInner.insertBefore(crumb, mastheadInner.firstChild);
   }
 
@@ -149,8 +159,8 @@
       '<div class="r-setting-group">' +
         '<div class="r-setting-label">外观主题</div>' +
         '<div class="r-seg" id="rThemeSeg">' +
-          '<button type="button" data-val="light">暖白纸媒</button>' +
-          '<button type="button" data-val="dark">护眼夜间</button>' +
+          '<button type="button" data-val="light">素纸浅色</button>' +
+          '<button type="button" data-val="dark">墨色夜间</button>' +
           '<button type="button" data-val="system">跟随系统</button>' +
         "</div>" +
       "</div>" +

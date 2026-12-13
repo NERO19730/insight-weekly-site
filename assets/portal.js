@@ -69,7 +69,7 @@
     }
     var meta = document.getElementById("metaThemeColor");
     if (meta) {
-      meta.setAttribute("content", isDark ? (cfg.theme_color_dark || "#141311") : (cfg.theme_color_light || "#F9F8F5"));
+      meta.setAttribute("content", isDark ? (cfg.theme_color_dark || "#121211") : (cfg.theme_color_light || "#F7F6F2"));
     }
     document.querySelectorAll("#themeSeg button").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-theme-val") === pref);
@@ -340,7 +340,8 @@
       els.featuresList.innerHTML = '<div class="empty-state">当前筛选条件下暂无已成稿特稿，试试切换周次或领域。</div>';
     } else {
       els.featuresList.innerHTML = list.map(function (a, idx) {
-        return renderArticleCard(a, "", list.length === 1 && idx === 0, false);
+        var useLead = idx === 0 && (list.length % 2 === 1);
+        return renderArticleCard(a, "", useLead, false);
       }).join("");
     }
   }
@@ -392,12 +393,19 @@
 
   /* Event Bindings */
   function bindEvents() {
-    els.brandHome.addEventListener("click", function () {
+    function goHome() {
       els.searchInput.value = "";
       els.searchClearBtn.hidden = true;
       els.searchBarWrap.hidden = true;
       els.searchToggleBtn.classList.remove("active");
       setTab("features", true);
+    }
+    els.brandHome.addEventListener("click", goHome);
+    els.brandHome.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        goHome();
+      }
     });
 
     els.searchToggleBtn.addEventListener("click", function () {
