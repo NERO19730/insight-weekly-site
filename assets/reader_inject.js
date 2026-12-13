@@ -3,6 +3,28 @@
 
   var meta = window.__READER_META__ || {};
 
+  function trackEvent(name, props) {
+    if (typeof window.__WHATNOW_TRACK__ === "function") {
+      window.__WHATNOW_TRACK__(name, props);
+    }
+  }
+
+  function tagClarity(key, val) {
+    if (typeof window.__WHATNOW_CLARITY_TAG__ === "function") {
+      window.__WHATNOW_CLARITY_TAG__(key, val);
+    }
+  }
+
+  var articleId = meta.id || window.location.pathname;
+  var articleKind = meta.kind || "event";
+  var articleWeek = meta.week || "";
+  var articleTitle = meta.title || document.title || "";
+
+  tagClarity("page_type", articleKind);
+  tagClarity("article_id", articleId);
+  if (articleWeek) tagClarity("week", articleWeek);
+  if (articleTitle) tagClarity("article_title", articleTitle);
+
   function esc(s) {
     return String(s || "")
       .replace(/&/g, "&amp;")
@@ -127,6 +149,7 @@
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
         var target = document.getElementById(a.getAttribute("data-toc-jump"));
+        trackEvent("toc_jump", { id: articleId, section: a.textContent.trim(), device: "mobile" });
         closeSheet();
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -311,6 +334,7 @@
     }
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "copy_link" });
         copyTextReliable(url, urlInput, function () {
           copyBtn.classList.add("copied");
           copyBtn.textContent = "✓ 已复制链接";
@@ -324,6 +348,7 @@
     }
     if (nativeBtn) {
       nativeBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "native_share" });
         navigator.share({ title: title, url: url }).catch(function (err) {
           if (err && err.name === "AbortError") return;
           copyTextReliable(url, urlInput, function () {
@@ -333,7 +358,10 @@
       });
     }
     if (pdfBtn) {
-      pdfBtn.addEventListener("click", triggerPdfExport);
+      pdfBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "export_pdf" });
+        triggerPdfExport();
+      });
     }
   }
 
@@ -399,6 +427,10 @@
   if (detailPanel) {
     document.querySelectorAll(".svg-node, .svg-edge").forEach(function (el) {
       el.addEventListener("click", function () {
+        var nodeLabel = el.getAttribute("data-label") || el.getAttribute("data-id") || (el.textContent || "").trim().slice(0, 40);
+        if (nodeLabel) {
+          trackEvent("graph_interact", { id: articleId, node: nodeLabel });
+        }
         if (window.innerWidth <= 860) {
           detailPanel.classList.remove("r-detail-flash");
           void detailPanel.offsetWidth;
@@ -439,6 +471,7 @@
   }
 
   function openLightbox(svgEl, title) {
+    trackEvent("chart_zoom", { id: articleId, chart: title || "图表放大检视" });
     var clone = svgEl.cloneNode(true);
     clone.removeAttribute("id");
     lbCanvas.innerHTML = "";
@@ -508,6 +541,72 @@
   var chapters = Array.prototype.slice.call(document.querySelectorAll("section.chapter"));
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-bar .toc-inner a[href^='#']"));
 
+  tocLinks.forEach(function (a) {
+    a.addEventListener("click", function () {
+      trackEvent("toc_jump", { id: articleId, section: a.textContent.trim(), device: "desktop" });
+    });
+  });
+
+  /* Scroll Depth Milestones (25% / 50% / 75% / 90%) */
+  var depthMilestones = [25, 50, 75, 90];
+  var depthFired = {};
+
+  function checkDepthMilestones(pct) {
+    for (var i = 0; i < depthMilestones.length; i++) {
+      var m = depthMilestones[i];
+      if (!depthFired[m] && pct >= m) {
+        depthFired[m] = true;
+        trackEvent("read_progress", {
+          id: articleId,
+          title: articleTitle,
+          kind: articleKind,
+          week: articleWeek,
+          depth: m
+        });
+      }
+    }
+  }
+
+  /* Active Reading Time Milestones (30s / 60s / 180s, pauses in background tabs) */
+  var engagedMilestones = [30, 60, 180];
+  var engagedFired = {};
+  var engagedSec = 0;
+  var engagedTimer = setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    engagedSec++;
+    for (var i = 0; i < engagedMilestones.length; i++) {
+      var sec = engagedMilestones[i];
+      if (!engagedFired[sec] && engagedSec >= sec) {
+        engagedFired[sec] = true;
+        trackEvent("read_engaged", {
+          id: articleId,
+          title: articleTitle,
+          kind: articleKind,
+          week: articleWeek,
+          seconds: sec
+        });
+      }
+    }
+    if (engagedSec >= 180) clearInterval(engagedTimer);
+  }, 1000);
+
+  /* Outbound External Reference Link Clicks */
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (!/^https?:\/\//i.test(href)) return;
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.hostname === window.location.hostname) return;
+      trackEvent("outbound_click", {
+        id: articleId,
+        host: u.hostname,
+        label: (link.textContent || "").trim().slice(0, 60) || u.hostname
+      });
+    } catch (e) {}
+  });
+
   function updateTocActive() {
     if (!chapters.length || !tocLinks.length) return;
     var pos = window.scrollY + 120;
@@ -525,6 +624,7 @@
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
     progFill.style.width = pct.toFixed(1) + "%";
+    checkDepthMilestones(pct);
     updateTocActive();
 
     var curY = window.scrollY;

@@ -51,6 +51,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function trackEvent(name, props) {
+    if (typeof window.__WHATNOW_TRACK__ === "function") {
+      window.__WHATNOW_TRACK__(name, props);
+    }
+  }
+
+  function tagClarity(key, val) {
+    if (typeof window.__WHATNOW_CLARITY_TAG__ === "function") {
+      window.__WHATNOW_CLARITY_TAG__(key, val);
+    }
+  }
+
+  var searchTrackTimer = null;
+  var lastTrackedQuery = "";
+
   function highlight(text, query) {
     var safe = esc(text);
     if (!query) return safe;
@@ -133,7 +148,7 @@
   }
 
   /* Article Card Renderer */
-  function renderArticleCard(item, query, isLead, showKindPill) {
+  function renderArticleCard(item, query, isLead, showKindPill, source, pos) {
     var isWeekly = item.kind === "weekly";
     var kindBadge = "";
     if (showKindPill) {
@@ -173,7 +188,13 @@
       + (isWeekly ? " weekly-card" : "");
 
     return (
-      '<article class="' + cls + '">' +
+      '<article class="' + cls + '"' +
+        ' data-article-id="' + esc(item.id || "") + '"' +
+        ' data-article-title="' + esc(item.short_title || item.title || "") + '"' +
+        ' data-article-kind="' + esc(item.kind || "event") + '"' +
+        ' data-article-week="' + esc(item.week || "") + '"' +
+        ' data-source="' + esc(source || activeTab) + '"' +
+        ' data-pos="' + esc(pos || "") + '">' +
         coverHtml +
         '<div class="ac-body">' +
         '<div class="ac-top">' +
@@ -222,7 +243,7 @@
         statusHtml;
 
       if (isLive) {
-        return '<a class="sp-row is-live" href="' + esc(it.url) + '">' + inner + "</a>";
+        return '<a class="sp-row is-live" href="' + esc(it.url) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="' + esc(it.kind || "event") + '" data-sp-no="' + esc(it.event_no || "") + '" data-sp-topic="' + esc(displayTopic) + '">' + inner + "</a>";
       }
       return '<div class="sp-row is-planned">' + inner + "</div>";
     }).join("");
@@ -239,7 +260,7 @@
         '<span class="sp-topic">' + esc(wi.topic) + "</span>" +
         wiStatus;
       wkRowHtml = wiLive
-        ? '<a class="sp-row sp-row-weekly is-live" href="' + esc(wi.url) + '">' + wiInner + "</a>"
+        ? '<a class="sp-row sp-row-weekly is-live" href="' + esc(wi.url) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="weekly" data-sp-no="weekly" data-sp-topic="' + esc(wi.topic) + '">' + wiInner + "</a>"
         : '<div class="sp-row sp-row-weekly is-planned">' + wiInner + "</div>";
     }
 
@@ -341,7 +362,7 @@
     } else {
       els.featuresList.innerHTML = list.map(function (a, idx) {
         var useLead = idx === 0 && (list.length % 2 === 1);
-        return renderArticleCard(a, "", useLead, false);
+        return renderArticleCard(a, "", useLead, false, "features", idx + 1);
       }).join("");
     }
   }
@@ -360,7 +381,7 @@
       els.weeklyList.innerHTML = '<div class="empty-state">本周 TL;DR 周报将于周日 09:00 生成上线，敬请稍候。</div>';
     } else {
       els.weeklyList.innerHTML = weeklyReports.map(function (a, idx) {
-        return renderArticleCard(a, "", idx === 0, false);
+        return renderArticleCard(a, "", idx === 0, false, "weekly", idx + 1);
       }).join("");
     }
   }
@@ -385,10 +406,18 @@
     if (hits.length === 0) {
       els.searchResults.innerHTML = '<div class="empty-state">未找到包含「' + esc(q) + '」的内容，试试换个关键词。</div>';
     } else {
-      els.searchResults.innerHTML = hits.map(function (a) {
-        return renderArticleCard(a, q, false, true);
+      els.searchResults.innerHTML = hits.map(function (a, idx) {
+        return renderArticleCard(a, q, false, true, "search", idx + 1);
       }).join("");
     }
+
+    clearTimeout(searchTrackTimer);
+    searchTrackTimer = setTimeout(function () {
+      if (q && q !== lastTrackedQuery) {
+        lastTrackedQuery = q;
+        trackEvent("site_search", { query: q, hits: hits.length });
+      }
+    }, 800);
   }
 
   /* Event Bindings */
@@ -457,30 +486,65 @@
 
     document.querySelectorAll(".nav-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        var nextTab = btn.getAttribute("data-tab");
+        var changed = nextTab !== activeTab;
         els.searchInput.value = "";
         els.searchClearBtn.hidden = true;
-        setTab(btn.getAttribute("data-tab"), true);
+        setTab(nextTab, true);
+        if (changed) {
+          trackEvent("tab_switch", { tab: nextTab });
+        }
       });
     });
 
     document.querySelectorAll("#themeSeg button").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyTheme(btn.getAttribute("data-theme-val"));
+        var val = btn.getAttribute("data-theme-val");
+        applyTheme(val);
+        trackEvent("settings_change", { setting: "theme", value: val });
       });
     });
 
     document.querySelectorAll("#fontSeg button").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyScale(btn.getAttribute("data-scale-val"));
+        var val = btn.getAttribute("data-scale-val");
+        applyScale(val);
+        trackEvent("settings_change", { setting: "font_scale", value: val });
       });
     });
 
     document.addEventListener("click", function (ev) {
+      var cardLink = ev.target.closest(".article-card a.ac-cover-wrap, .article-card a.ac-link, .article-card a.ac-cta");
+      if (cardLink) {
+        var cardEl = cardLink.closest(".article-card");
+        if (cardEl) {
+          trackEvent("card_click", {
+            id: cardEl.getAttribute("data-article-id") || "",
+            title: cardEl.getAttribute("data-article-title") || "",
+            kind: cardEl.getAttribute("data-article-kind") || "",
+            week: cardEl.getAttribute("data-article-week") || "",
+            source: cardEl.getAttribute("data-source") || "",
+            pos: Number(cardEl.getAttribute("data-pos") || 0)
+          });
+        }
+        return;
+      }
+      var spLink = ev.target.closest("a.sp-row.is-live");
+      if (spLink) {
+        trackEvent("spotlight_click", {
+          week: spLink.getAttribute("data-sp-week") || "",
+          kind: spLink.getAttribute("data-sp-kind") || "",
+          event_no: spLink.getAttribute("data-sp-no") || "",
+          topic: spLink.getAttribute("data-sp-topic") || ""
+        });
+        return;
+      }
       var wf = ev.target.closest("[data-filter-week]");
       if (wf) {
         filterWeek = wf.getAttribute("data-filter-week");
         renderFeatureFilters();
         renderFeatures();
+        trackEvent("filter_change", { type: "week", value: filterWeek });
         return;
       }
       var tf = ev.target.closest("[data-filter-tag]");
@@ -488,6 +552,7 @@
         filterTag = tf.getAttribute("data-filter-tag");
         renderFeatureFilters();
         renderFeatures();
+        trackEvent("filter_change", { type: "tag", value: filterTag });
         return;
       }
       if (ev.target.closest("[data-clear-week]")) {
@@ -574,6 +639,7 @@
 
     applyTheme(savedTheme);
     applyScale(savedScale);
+    tagClarity("page_type", "portal");
     bindEvents();
 
     fetch("data/catalog.json", { cache: "no-cache" })

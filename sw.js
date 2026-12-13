@@ -1,11 +1,12 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-0c6df14f87";
+const CACHE_NAME = "insight-weekly-7dd2f22271";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/portal.css",
   "./assets/portal.js",
+  "./assets/analytics.js",
   "./assets/reader_inject.css",
   "./assets/reader_inject.js",
   "./assets/favicon.svg",
