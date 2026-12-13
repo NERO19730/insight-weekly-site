@@ -21,6 +21,7 @@
     viewFeatures: document.getElementById("viewFeatures"),
     viewWeekly: document.getElementById("viewWeekly"),
     issueBanner: document.getElementById("issueBanner"),
+    weeklySpotlightSlot: document.getElementById("weeklySpotlightSlot"),
     featuresCount: document.getElementById("featuresCount"),
     filterToggleBtn: document.getElementById("filterToggleBtn"),
     filterBadge: document.getElementById("filterBadge"),
@@ -140,7 +141,7 @@
         ? '<span class="kind-pill weekly">周报速览</span>'
         : '<span class="kind-pill">深度特稿</span>';
     } else if (isWeekly) {
-      kindBadge = '<span class="kind-pill weekly">TL;DR 交互图谱</span>';
+      kindBadge = '<span class="kind-pill weekly">周报速览</span>';
     }
 
     var tagsHtml = (item.tags || []).map(function (t) {
@@ -192,6 +193,93 @@
         "</div>" +
       "</article>"
     );
+  }
+
+  /* Render Current-Week Spotlight (Strictly Current Week Only, Never Next Week) */
+  function renderSpotlight() {
+    var sp = catalog && catalog.spotlight;
+    if (!els.weeklySpotlightSlot) return;
+    if (!sp || !Array.isArray(sp.items) || sp.items.length === 0) {
+      els.weeklySpotlightSlot.innerHTML = "";
+      return;
+    }
+
+    var collapsed = false;
+    try {
+      collapsed = sessionStorage.getItem("insight_spotlight_collapsed") === "1";
+    } catch (e) {}
+
+    var rowsHtml = sp.items.map(function (it) {
+      var isLive = it.status === "published" && it.url;
+      var statusHtml = isLive
+        ? '<span class="sp-status live">已上线 →</span>'
+        : '<span class="sp-status planned">预计放出</span>';
+      var dateText = isLive ? it.date_label : ("预计 " + it.date_label);
+      var displayTopic = it.topic || it.title;
+      var inner =
+        '<span class="sp-date">' + esc(dateText) + "</span>" +
+        '<span class="sp-topic">' + esc(displayTopic) + "</span>" +
+        statusHtml;
+
+      if (isLive) {
+        return '<a class="sp-row is-live" href="' + esc(it.url) + '">' + inner + "</a>";
+      }
+      return '<div class="sp-row is-planned">' + inner + "</div>";
+    }).join("");
+
+    var wkRowHtml = "";
+    if (sp.weekly_item) {
+      var wi = sp.weekly_item;
+      var wiLive = wi.status === "published" && wi.url;
+      var wiStatus = wiLive
+        ? '<span class="sp-status live">已上线 →</span>'
+        : '<span class="sp-status planned">周日放出</span>';
+      var wiInner =
+        '<span class="sp-date">' + esc(wi.date_label) + "</span>" +
+        '<span class="sp-topic">' + esc(wi.topic) + "</span>" +
+        wiStatus;
+      wkRowHtml = wiLive
+        ? '<a class="sp-row sp-row-weekly is-live" href="' + esc(wi.url) + '">' + wiInner + "</a>"
+        : '<div class="sp-row sp-row-weekly is-planned">' + wiInner + "</div>";
+    }
+
+    var progText = sp.published_count >= sp.total_count
+      ? (sp.total_count + " / " + sp.total_count + " 已上线")
+      : (sp.published_count + " / " + sp.total_count + " 已上线 · 其余排期中");
+
+    els.weeklySpotlightSlot.innerHTML =
+      '<div class="spotlight-card' + (collapsed ? " is-collapsed" : "") + '" id="spotlightCard">' +
+        '<div class="sp-head">' +
+          '<div class="sp-head-left">' +
+            '<span class="sp-badge">本周看点</span>' +
+            '<span class="sp-range">' + esc(sp.date_range) + " · " + esc(sp.week) + "</span>" +
+          "</div>" +
+          '<div class="sp-head-right">' +
+            '<span class="sp-progress">' + esc(progText) + "</span>" +
+            '<button type="button" class="sp-toggle" id="spToggleBtn" aria-expanded="' + (collapsed ? "false" : "true") + '">' +
+              (collapsed ? "展开 ▾" : "收起 ▴") +
+            "</button>" +
+          "</div>" +
+        "</div>" +
+        '<div class="sp-list" id="spList"' + (collapsed ? " hidden" : "") + ">" +
+          rowsHtml +
+          wkRowHtml +
+        "</div>" +
+      "</div>";
+
+    var toggleBtn = document.getElementById("spToggleBtn");
+    var spList = document.getElementById("spList");
+    var spCard = document.getElementById("spotlightCard");
+    if (toggleBtn && spList && spCard) {
+      toggleBtn.addEventListener("click", function () {
+        var nowHidden = !spList.hidden;
+        spList.hidden = nowHidden;
+        spCard.classList.toggle("is-collapsed", nowHidden);
+        toggleBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
+        toggleBtn.textContent = nowHidden ? "展开 ▾" : "收起 ▴";
+        try { sessionStorage.setItem("insight_spotlight_collapsed", nowHidden ? "1" : "0"); } catch (e) {}
+      });
+    }
   }
 
   /* Render Tab 1: Features (Single-Event Reports) */
@@ -487,6 +575,7 @@
         var evCount = (data.articles || []).filter(function (a) { return a.kind === "event"; }).length;
         var wkCount = (data.articles || []).filter(function (a) { return a.kind === "weekly"; }).length;
         els.buildMetaFoot.textContent = "最近同步：" + (data.built_at || "-") + " · " + evCount + " 篇特稿 / " + wkCount + " 期周报";
+        renderSpotlight();
         renderFeatureFilters();
         renderFeatures();
         renderWeekly();

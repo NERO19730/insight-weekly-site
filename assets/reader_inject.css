@@ -204,6 +204,39 @@
   border-color: var(--line);
 }
 
+/* Dark Mode for Weekly Brief (Single-Event Focused Flow) */
+:root[data-theme="dark"] .wk-stage,
+:root[data-theme="dark"] .wk-overview-card,
+:root[data-theme="dark"] .wk-cross-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .wk-ev-card,
+:root[data-theme="dark"] .wk-flow-box.emo-box {
+  background: #23201C;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .wk-tab {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+:root[data-theme="dark"] .wk-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+:root[data-theme="dark"] .wk-ev-tab {
+  background: #24211D;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+:root[data-theme="dark"] .wk-ev-tab.active {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
 :root[data-theme="dark"] .detail-panel .dp-type.tone-ally { background: var(--teal-soft) !important; color: var(--teal) !important; border-color: transparent; filter: none; }
 :root[data-theme="dark"] .detail-panel .dp-type.tone-tactical { background: var(--amber-soft) !important; color: var(--amber) !important; border-color: transparent; filter: none; }
 :root[data-theme="dark"] .detail-panel .dp-type.tone-rift { background: var(--purple-soft) !important; color: var(--purple) !important; border-color: transparent; filter: none; }
@@ -221,7 +254,7 @@
 }
 
 /* Proportional Font Scaling (preserves editorial hierarchy across all modules) */
-main p,
+main .prose-col p,
 .lead-quote,
 .premise-box {
   font-size: calc(16.5px * var(--reader-scale));
@@ -265,9 +298,18 @@ table.fact-table td {
 .myth-proof {
   font-size: calc(14.2px * var(--reader-scale));
 }
+.wk-flow-text {
+  font-size: calc(14.6px * var(--reader-scale));
+}
+.wk-ev-desc,
+.wk-cross-text,
+.wk-cross-list li,
+.wk-ov-desc {
+  font-size: calc(13.8px * var(--reader-scale));
+}
 
 @media (max-width: 640px) {
-  main p,
+  main .prose-col p,
   .lead-quote,
   .premise-box {
     font-size: calc(15.5px * var(--reader-scale));
