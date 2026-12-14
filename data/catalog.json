@@ -1,6 +1,6 @@
 {
   "site_title": "What Now",
-  "built_at": "2026-12-14 20:00",
+  "built_at": "2026-12-14 20:30",
   "weeks": [
     "2026-W50"
   ],
@@ -24,6 +24,7 @@
   "spotlight": {
     "week": "2026-W51",
     "date_range": "12月14日–20日",
+    "monday_date": "12月14日 周一",
     "published_count": 0,
     "total_count": 5,
     "items": [

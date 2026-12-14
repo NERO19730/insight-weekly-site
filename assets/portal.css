@@ -505,7 +505,7 @@ html, body {
 
 .sp-row {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 10px 8px;
@@ -524,26 +524,24 @@ html, body {
   background: var(--surface-muted);
 }
 
+.sp-row-monday {
+  padding: 10px 8px;
+}
+
+.sp-monday-note {
+  font-size: calc(13px * var(--reader-scale));
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  min-width: 0;
+}
+
 .sp-row-weekly {
   background: var(--bg);
   margin-top: 6px;
   padding: 10px 10px;
   border-bottom: none;
   border: 1px solid var(--line);
-}
-
-.sp-date {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.sp-row.is-planned .sp-date {
-  color: var(--ink-muted);
-  opacity: 0.85;
 }
 
 .sp-topic {
@@ -564,14 +562,20 @@ html, body {
 .sp-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sp-status.live {
-  color: var(--ink);
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  line-height: 1.3;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .sp-status.live::before {
@@ -583,12 +587,24 @@ html, body {
   flex-shrink: 0;
 }
 
+.sp-row.is-live:hover .sp-status.live {
+  opacity: 0.86;
+  transform: translateX(1px);
+}
+
 .sp-status.planned {
-  padding: 2px 7px;
-  border-radius: 3px;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
   background: var(--surface-muted);
   color: var(--ink-muted);
+  font-family: var(--font-mono);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-status.sp-status-rest {
+  background: transparent;
+  border: 1px dashed var(--line);
 }
 
 /* Inline Toolbar & Collapsible Filter Panel */
@@ -1360,24 +1376,20 @@ mark.hl {
   }
   .sp-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 3px;
-    column-gap: 8px;
-    padding: 9px 2px;
+    gap: 10px;
+    padding: 9px 4px;
   }
   .sp-row-weekly {
     padding: 9px 8px;
   }
-  .sp-date {
-    grid-column: 1 / 2;
-    font-size: 11px;
+  .sp-topic {
+    font-size: calc(13.6px * var(--reader-scale));
+  }
+  .sp-monday-note {
+    font-size: calc(12.6px * var(--reader-scale));
   }
   .sp-status {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-  }
-  .sp-topic {
-    grid-column: 1 / -1;
-    font-size: calc(13.6px * var(--reader-scale));
+    font-size: 11px;
   }
   .portal-colophon {
     flex-direction: column;

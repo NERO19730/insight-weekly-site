@@ -235,15 +235,27 @@
       collapsed = sessionStorage.getItem("insight_spotlight_collapsed") === "1";
     } catch (e) {}
 
+    var hasMondayItem = sp.items.some(function (it) {
+      return String(it.planned_date || it.date_label || "").indexOf("周一") !== -1;
+    });
+    var mondayRowHtml = "";
+    if (!hasMondayItem) {
+      var monLabel = sp.monday_date || "周一";
+      mondayRowHtml =
+        '<div class="sp-row sp-row-monday">' +
+          '<span class="sp-monday-note">一周的第一天留给自己，好好工作，好好生活，好好爱，有什么明天再说</span>' +
+          '<span class="sp-status planned sp-status-rest">' + esc(monLabel) + "</span>" +
+        "</div>";
+    }
+
     var rowsHtml = sp.items.map(function (it) {
       var isLive = it.status === "published" && it.url;
+      var scheduleLabel = it.planned_date || it.date_label || "排期中";
       var statusHtml = isLive
-        ? '<span class="sp-status live">已上线 →</span>'
-        : '<span class="sp-status planned">预计放出</span>';
-      var dateText = isLive ? it.date_label : ("预计 " + it.date_label);
+        ? '<span class="sp-status live">立即阅读 →</span>'
+        : '<span class="sp-status planned">' + esc(scheduleLabel) + "</span>";
       var displayTopic = it.topic || it.title;
       var inner =
-        '<span class="sp-date">' + esc(dateText) + "</span>" +
         '<span class="sp-topic">' + esc(displayTopic) + "</span>" +
         statusHtml;
 
@@ -257,11 +269,11 @@
     if (sp.weekly_item) {
       var wi = sp.weekly_item;
       var wiLive = wi.status === "published" && wi.url;
+      var wiSchedule = wi.date_label || "周日";
       var wiStatus = wiLive
-        ? '<span class="sp-status live">已上线 →</span>'
-        : '<span class="sp-status planned">周日放出</span>';
+        ? '<span class="sp-status live">立即阅读 →</span>'
+        : '<span class="sp-status planned">' + esc(wiSchedule) + "</span>";
       var wiInner =
-        '<span class="sp-date">' + esc(wi.date_label) + "</span>" +
         '<span class="sp-topic">' + esc(wi.topic) + "</span>" +
         wiStatus;
       wkRowHtml = wiLive
@@ -288,6 +300,7 @@
           "</div>" +
         "</div>" +
         '<div class="sp-list" id="spList"' + (collapsed ? " hidden" : "") + ">" +
+          mondayRowHtml +
           rowsHtml +
           wkRowHtml +
         "</div>" +
