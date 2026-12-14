@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>老实刷题成了笑话？国网泄题重考背后的焦虑账本｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Unobtrusive inline editorial reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* WhyNot-inspired Full-Bleed Hero Cover */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: 680px;
+    height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    filter: contrast(1.04) brightness(0.9);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.2) 0%,
+      rgba(12, 14, 17, 0.38) 42%,
+      rgba(12, 14, 17, 0.85) 76%,
+      rgba(12, 14, 17, 0.96) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(26px, 4.5vw, 44px);
+    line-height: 1.24;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 780px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.5px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
+    margin: 0 0 22px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.64);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Column + Breakout Modules */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+
+  /* Editorial Pullquote */
+  blockquote.voice-quote {
+    margin: 26px 0;
+    padding: 18px 22px;
+    background: var(--surface);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow);
+  }
+  blockquote.voice-quote p {
+    margin: 0 0 8px;
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.78;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.voice-quote footer {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Responsive HTML/CSS Data Visualizations (No wide static SVG!) */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 32px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.2px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.55;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 22px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar-row {
+    margin-bottom: 13px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* KPI Grid for Re-exam Cost Spillover */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.52;
+    color: var(--ink-soft);
+  }
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.2px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot {
+    transform: scale(1.16);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after {
+    background: var(--accent);
+  }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode A Interactive Stakeholder Tension Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    min-height: 34px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .legend-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .graph-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-line {
+    fill: none;
+    stroke-linecap: round;
+    cursor: pointer;
+    transition: opacity 0.2s, stroke-width 0.2s;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 22;
+    cursor: pointer;
+  }
+  .node-group { cursor: pointer; }
+  .node-circle {
+    transition: transform 0.2s ease, stroke-width 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .node-group:hover .node-circle { transform: scale(1.06); }
+
+  .detail-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 22px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dp-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .dp-counter {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .dp-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.38;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .dp-body p {
+    font-size: 14.8px;
+    line-height: 1.78;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .dp-boundary {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+  .dp-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink); }
+
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .rel-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font: inherit;
+  }
+  .rel-card:hover { border-color: var(--ink-muted); }
+  .rel-card.active {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .rc-title {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* Chapter 4 Collapsible Audit Drawer */
+  details.audit-drawer {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 16px 20px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 3px 9px;
+    background: var(--accent-soft);
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 4px 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+  .audit-body h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 14px 0 6px;
+  }
+  .audit-body ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .audit-body li { margin-bottom: 6px; }
+
+  /* Clean Public Footer */
+  footer.report-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 12.8px;
+    color: var(--ink-muted);
+  }
+  footer.report-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top Button */
+  #backToTop {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #backToTop.show { opacity: 1; pointer-events: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .graph-layout { grid-template-columns: 1fr; }
+    .detail-panel { min-height: auto; }
+  }
+
+  @media (max-width: 640px) {
+    header.hero { min-height: 430px; height: auto; }
+    .hero-content { padding: 96px 18px 26px; }
+    .toc-inner { padding: 8px 16px; }
+    main { padding: 30px 16px 68px; }
+    p { text-align: left; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    .v-timeline { padding-left: 24px; margin-bottom: 32px; }
+    .v-tl-track { left: 5px; }
+    .v-tl-dot { left: -24px; width: 12px; height: 12px; }
+    .v-tl-item { padding-bottom: 22px; }
+    .myth-trigger { padding: 14px 14px; gap: 12px; }
+    .myth-panel-pad { padding: 12px 14px 15px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1; text-align: center; }
+    footer.report-footer { padding: 18px 16px 64px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=b128927db0" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=b128927db0" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=b128927db0" />
+<script src="../../assets/analytics.js?v=b128927db0"></script>
+
+</head>
+<body data-pub-date="2026-12-15">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_01.jpg" alt="冬日黄昏高校自习室书桌与窗外高压输电铁塔意象配图" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">老实刷题成了笑话？国网泄题重考背后的焦虑账本</h1>
+    <p class="hero-dek">一份考前发进近两千人加密群的 PDF，让国家电网 2027 届电工类本科笔试重考一次。涉事机构参保只有 5 人，卖的是 2,598 元一套的网课。重考的车票和住宿，要考生自己掏钱。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-15</span>
+        <span>2026-W51</span>
+        <span>社会学 · 心理学 · 经济学 · 法学与公共治理</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">考场外的加密 PDF</a>
+    <a href="#ch2">十二天脉络与误读核查</a>
+    <a href="#ch3">五方张力交互图谱</a>
+    <a href="#ch4">尾声：没关紧的门</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">考场外的加密 PDF，与 63 万人次报名的独木桥</h2>
+
+      <p>2026 年 12 月 6 日上午，国家电网 2027 届高校毕业生第一批统一笔试开考。一位考生家长事后对媒体回忆，往年国网统考计算量大，很少有人提前交卷。这回不一样。江苏等考点有很多考生，“在 2 个小时多一点就提前交卷了”（网易新闻援引媒体采访）。</p>
+
+      <p>考后，多名考生在社交平台发帖。一家叫“珞研教育”的考培机构，12 月 3 日至 4 日，在近 2,000 人的付费 QQ 群里发过 7 份加密 PDF。文件标着“禁止外传”，要密码才能打开。12 月 6 日考完不久，文件打不开了，群里也全员禁言（凤凰网、潮新闻等报道）。</p>
+
+      <p>考生们逐题比对，越对越心凉。网传重合题目有 34 至 43 道，按 43 道算折合约 32 分，占电气专业知识 80 分的四成。有考生说，部分选择题的题干和选项一致，连计算题小数点后的数字都一样（搜狐新闻、网易新闻报道）。那份 PDF 还覆盖了新考纲新增的新型储能冷门考点。</p>
+
+      <blockquote class="voice-quote">
+        <p>“我们几个室友为了国网，从大四开学甚至大三暑假就开始起早贪黑地刷题、背专业书，推掉了好几个秋招 offer。结果呢？人家花两千多买个‘密卷’就能直接对上几十道题，连数字都不带变的！这让我们这些老实备考、熬了无数个通宵的人算什么？真成小丑了。”</p>
+        <footer>—— 参加 2027 届国网一批电工类本科笔试的考生公开发声（搜狐新闻、凤凰网 2026 年 12 月整理）</footer>
+      </blockquote>
+
+      <p>另一名考生说，看到重合 43 题的消息时手都是抖的。“就像你辛辛苦苦跑了九十米，突然发现别人直接坐在了终点线上，天塌了。”</p>
+
+      <p>从考试当天到警方立案、国网宣布重考，隔了六天。12 月 8 日，国家电网向武汉市东湖新技术开发区公安分局报案，驻国网纪检监察组跟进。12 月 12 日，警方通报立案，国网致歉，决定重新组织电工类本科笔试。12 月 14 日，重考定在 12 月 27 日上午（<a class="ref" href="https://zhaopin.sgcc.com.cn/" target="_blank" rel="noopener">国家电网人力资源招聘平台</a>）。</p>
+
+      <h3 class="subhead">为什么是国网，为什么让人如此输不起？</h3>
+
+      <p>把镜头拉远一点。教育部公开数据预计，2027 届高校毕业生达 1,299 万人，比 2026 届的 1,270 万多近 30 万。民营岗位波动大，应届生往大型央国企挤。</p>
+
+      <p>智联招聘历年调研显示，期望进入国企的应届生，从 2020 年约 36% 升到 2024 届的 47.7%。2026 年度调研里，把央国企列为首选的达到 62.3%（搜狐新闻等转引，见信源总表）。两次问法不同，不能直接连成一条曲线。<a class="ref" href="https://doi.org/10.1017/S0305741023001510" target="_blank" rel="noopener">发表在《中国季刊》的一项实证研究</a>也发现，面对经济不确定和学历通胀，多数毕业生仍把公共部门和大型国企当首选，主要动因是工作稳定。</p>
+
+      <p>工资统计里的账更直白。按<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局 2025 年城镇单位就业人员年平均工资数据</a>，全国私营单位年均工资 71,590 元，非私营单位 129,441 元。电力、热力、燃气及水生产和供应业的城镇非私营单位，年均 160,897 元，名义增长 7.1%，是全国私营单位均值的 2.25 倍。两者口径不同，只能粗看差距。<a class="ref" href="https://doi.org/10.1007/s00181-022-02274-w" target="_blank" rel="noopener">一项关于中国公私部门工资差距的研究</a>发现，控制学历和工作经验后，能源、电力等垄断型国企仍有工资溢价。</p>
+
+      <p>2027 届国网第一批计划招录约 2.1 万余人，网报超过 63 万人次。每人最多可报 3 个省级单位，所以这不是 63 万个人。电工类占录用人数六到七成，笔试占 65%，面试占 35%。上海电力大学、东北电力大学等原电力部属院校的学生，还有普通一本的电气生，对这场统考格外看重。它是少数不太卡第一学历、靠做题就能争取稳定工作的通道。</p>
+
+      <p>赌注因此越压越重。多名受访毕业生说，他们按要求签了空白三方协议。考研复习放弃了，其他企业的 Offer 也推掉了。“赌上了全部的就业机会”（澎湃新闻、虎嗅 2026 年 12 月报道）。</p>
+    </div>
+
+    <!-- DATA VIZ 1: Wage Premium & Exam Prep Pricing -->
+    <div class="viz-card">
+      <div class="viz-title">账本两端：2.25 倍的行业工资差与 3.6 万元的考培阶梯</div>
+      <p class="viz-sub">左图为 2025 年全国城镇单位年平均工资对比；右图为国网垂直考培市场三档典型定价（含涉事机构网课与头部机构协议班公开账单）。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>2025 年城镇单位年平均工资（元）</span><span>公开统计</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">电力/热力/燃气及水（非私营）</span>
+              <span class="bar-val">160,897 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+            <div class="bar-note">同比名义增长 7.1%，为全国私营单位均值的 2.25 倍</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">全国城镇非私营单位均值</span>
+              <span class="bar-val">129,441 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 80.4%;"></div></div>
+            <div class="bar-note">同比名义增长 4.3%，约为私营单位的 1.81 倍</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">全国城镇私营单位均值</span>
+              <span class="bar-val">71,590 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 44.5%;"></div></div>
+            <div class="bar-note">同比名义增长 3.0%</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>国网电工类垂直考培三档定价</span><span>行业公开报价</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">高端协议班（奕诚四阶段合计）</span>
+              <span class="bar-val">36,200 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 100%;"></div></div>
+            <div class="bar-note">预习 5,800 + 强化 16,800 + 刷题 3,800 + 冲刺 9,800 元</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">线下系统面授 / 集训班</span>
+              <span class="bar-val">数千至上万元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 28%;"></div></div>
+            <div class="bar-note">含全真机考模拟与考前集中强化</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">涉事线上密押班（珞研教育）</span>
+              <span class="bar-val">2,598 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 7%;"></div></div>
+            <div class="bar-note">向近 2,000 人 QQ 群发 7 份加密 PDF，按标准价粗算毛营收最高约 519.6 万元</div>
+          </div>
+        </div>
+      </div>
+      <div class="viz-source">
+        数据来源：工资数据取自<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局 2025 年城镇单位就业人员年平均工资公报</a>；考培定价取自奕诚教育官网公开协议班账单及澎湃新闻、界面新闻 2026 年 12 月对“珞研教育”收费与工商信息核查（本地归档快照）。注：珞研单群毛营收为按标准价乘群人数估算值，实际流水待官方披露。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">5 人参保的公司，一个 2,000 人的群</h3>
+
+      <p>岗位溢价高，影子教育（Shadow Education）从中小学一路延伸到毕业季。<a class="ref" href="https://doi.org/10.1080/01425692.2022.2072810" target="_blank" rel="noopener">一项关于中国课外辅导的研究</a>观察到，家庭觉得风险变大，就会花钱买辅导来对冲。<a class="ref" href="https://doi.org/10.1016/j.ssresearch.2024.103053" target="_blank" rel="noopener">另一项实证分析</a>发现，商业辅导会拉大不同家庭背景学生的分数差距。</p>
+
+      <p>在国网考培赛道，这套生意显得格外轻巧。工商核查显示，“珞研教育”的认证主体是湖北省襄阳市知盐教育科技有限责任公司。这家公司 2022 年成立，注册资本 100 万元，企业年报参保人数仅 5 人（界面新闻、澎湃新闻核查）。</p>
+
+      <p>5 个人，一套售价 2,598 元的线上课，一个近 2,000 人的付费 QQ 群。按标准价粗算，这个群的毛营收最高约 519.6 万元，实际流水没有披露。复制转发一份 PDF，边际成本几乎为零。试题的来源警方还没有公布。如果确系考前泄露，“押中真题”能一次换来数百万元现金和下一年的招牌，寻租（Rent-Seeking）的诱惑就大了。</p>
+
+      <p>“内部密押”这类话术，碰上了两种心理。一是<a class="ref" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">损失厌恶（Loss Aversion）</a>：花 2,598 元，像是买一份防落榜的保险。二是<a class="ref" href="https://doi.org/10.1016/j.chb.2013.02.014" target="_blank" rel="noopener">错失恐惧（Fear of Missing Out）</a>：眼看群里近两千人刷同一套题，不买怕被甩下。</p>
+
+      <p>青年想要稳定工作，愿意为备考花钱，这是考培市场长大的土壤。直接的责任在别处：谁非法拿到并卖了没公开的试题，命题保密环节有没有失守。焦虑天天都有，守住公平靠制度闸口。板子不该打在考生身上。</p>
+
+      <h3 class="subhead">成绩卡在“统计中”的四天，与谁来买单的重考</h3>
+
+      <p>为什么一次疑似泄题，比考砸了更让人崩溃？<a class="ref" href="https://doi.org/10.2307/258595" target="_blank" rel="noopener">招聘选拔公平研究</a>指出，规则透明时，落榜者多半归因于自己准备不足。程序一旦失信，努力和回报的默契就断了。<a class="ref" href="https://doi.org/10.1177/1088868311430825" target="_blank" rel="noopener">相对剥夺感（Relative Deprivation）元分析</a>覆盖 21 万余名样本。结果也一样：看到别人靠“不应得的优势”越过自己，人更容易生出集体义愤。</p>
+
+      <p>等待同样耗人。原定 12 月 8 日出分的页面一直卡在“统计中”，直到 12 月 12 日通报。<a class="ref" href="https://doi.org/10.1177/0963721418769442" target="_blank" rel="noopener">等待高利害又不可控的消息</a>，往往比直接知道坏消息更累。一名考生在社交平台写道：“天天刷论坛到凌晨两三点，生怕等来的是‘不予处理’或者‘正常出分’。那几天真的整夜失眠、精神衰弱，头发一把一把地掉。”（搜狐新闻 2026 年 12 月整理）</p>
+
+      <p>12 月 12 日，国网决定单独重考电工类本科，给了公平一个交代。可纠偏的账单，落回了没做错事的考生头上。12 月 14 日的通知把重考定在 12 月 27 日上午，正好撞上高校期末考周和年底出行高峰。国网允许考生改选就读院校所在省的考点，广东、广西、云南、贵州、海南的考生可就近选一处。通知里没有提差旅报销或补贴（网易新闻援引重考通知）。</p>
+
+      <blockquote class="voice-quote">
+        <p>“重考本身我们没有意见，但上次考试产生的酒店住宿费、往返车票等额外费用怎么办？这笔经济损失总不能让还没有收入的学生来买单吧？”</p>
+        <footer>—— 受访电工类本科考生（网易新闻 2026 年 12 月报道）</footer>
+      </blockquote>
+
+      <p>手续费之外，还有<a class="ref" href="https://doi.org/10.1177/1359105318763510" target="_blank" rel="noopener">决策疲劳（Decision Fatigue）</a>。刚松下来的大脑，又得重新刷题，还要在 12 月 18 日至 19 日这个窗口里重选考点、协调期末考。一名考生说：“好不容易熬过一次地狱级别的统考，现在又要重新捡起厚厚的专业书，重新经历一次脱产备考的折磨，实在太煎熬、太崩溃了。”那些已经推掉秋招保底机会的人，沉没成本把他们锁在这场二次考试里。</p>
+    </div>
+
+    <!-- DATA VIZ 2: Re-exam Cost Spillover -->
+    <div class="viz-card">
+      <div class="viz-title">一次泄题的负外部性账本：谁在替“2,598 元密卷”买单？</div>
+      <p class="viz-sub">按 63 万人次网报折算、电工类占录用人数六到七成，粗估 12 月 27 日重考带来的成本外溢。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-tag">受波及考生估算规模</div>
+          <div class="kpi-num">5 万–10 万人</div>
+          <div class="kpi-desc">官方未披露电工本科实考人数；按网报志愿折算与电工类主力占比推算。</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-tag">考生群体显性直接支出</div>
+          <div class="kpi-num">1,500 万–8,000 万元</div>
+          <div class="kpi-desc">计入就近选点减负后，按滞留食宿与二次交通人均 300–800 元保守测算。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">组织方二次机考增量</div>
+          <div class="kpi-num">400 万–1,500 万元</div>
+          <div class="kpi-desc">参照标准化机考市场单价 80–150 元/人/场估算，未含紧急二次命题成本。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">涉事单群估算毛营收</div>
+          <div class="kpi-num">约 519.6 万元</div>
+          <div class="kpi-desc">按近 2,000 人付费群 × 2,598 元标准价粗算；实际财务流水尚待警方核查。</div>
+        </div>
+      </div>
+      <div class="viz-source">
+        口径说明：2027 届首批网报 63 万人次、招录约 2.1 万余人和 2,598 元定价，是公开报道的事实。实考人数、人均差旅和机考单价没有公开数据，表中为区间估算，详见文末方法说明和经济学证据快照。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">准公共考试的法律灰色地带</h3>
+
+      <p>笔试是一种筛选：功底扎实的人，拿高分更省力（<a class="ref" href="https://doi.org/10.2307/1882010" target="_blank" rel="noopener">Spence 的信号模型</a>）。原题能买到，这个信号就不准了。要让机构不再铤而走险，按<a class="ref" href="https://doi.org/10.1086/259394" target="_blank" rel="noopener">犯罪经济学模型</a>，被查处的概率和惩罚，得高过暴利。</p>
+
+      <p>落到法律条文，央国企统考卡在灰色地带。63 万人次报名，法律上仍是“企业自主用工招聘”。</p>
+
+      <p>依据最高法、最高检<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">法释〔2019〕13 号司法解释第一条</a>，《刑法》第 284 条之一的涉考罪名有适用范围。它只管全国人大及其常委会制定的法律所规定的国家考试。国家电网招聘不在其列。按 2024 年 5 月施行的<a class="ref" href="https://www.npc.gov.cn/" target="_blank" rel="noopener">新修订《保守国家秘密法》</a>，未经法定程序定密的企业试卷，一般也难以直接套用国家秘密类罪名。</p>
+
+      <p>这不等于法外之地。同一份司法解释第十条规定，国家考试以外的考试，非法出售、提供试题答案，符合非法利用信息网络罪等犯罪构成的，依法追责。几条可能的路径，来自律师解读和已有报道，警方还没有公布立案罪名。试题考前采取了保密措施，违法所得或重考直接损失达到 30 万元，可按<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">2025 年 4 月施行的法释〔2025〕5 号</a>以侵犯商业秘密罪追责。若有黑客入侵或买通命题人，可能涉及非法获取计算机信息系统数据罪，以及受贿、行贿类犯罪。专门建两千人加密群投放试题，也可能触及非法利用信息网络罪。</p>
+
+      <p>涉事机构早前辩称，题库是“老师自主归纳总结”。北京律师葛树春在公开解读里提到“接触、实质性相似、没有合法来源”的判断规则。他说，43 道题连题干、选项顺序和计算数据都一致，机构又是加密发放、限时解锁、禁止截图，已经超出正常教研。机构若称独立研发，得拿出备课底稿、知识点清单和录制时间戳自证（网易新闻、腾讯新闻 2026 年 12 月报道）。</p>
+
+      <p>最难办的是两类普通考生。付费学员想要回 2,598 元，机构公开电话无人接听；涉案账户一旦被刑事查封，可能要等“先刑后民”的漫长程序。估计数万名被迫重考的考生，每人几百元的车票住宿费太分散，走民事诉讼几乎不划算。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">十二天脉络与误读核查</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>从加密 PDF 到 12 月 27 日重考</h3>
+        <p class="sub-hint">下滑阅读，逐条核对 2026 年 12 月 3 日至 14 日的公开节点。</p>
+      </div>
+
+      <div class="v-timeline" id="eventTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-03 至 12-04｜考前 48–72 小时</div>
+          <p class="v-tl-body">“珞研教育”由襄阳市知盐教育科技有限责任公司运营，涉事网课售价 2,598 元。机构在近 2,000 人的付费 QQ 群里，下发 7 份标注“禁止外传”、需密码开启的加密 PDF《考前必做题库》。另有报道称，下发从 12 月 2 日起（凤凰网、潮新闻报道）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-06｜统一笔试日</div>
+          <p class="v-tl-body">国家电网 2027 届首批统一笔试开考。一位考生家长回忆，江苏等考点有很多考生两个多小时就交了卷。考后加密文件失效，学员群全员禁言，考生比对出 34 至 43 道高度重合的专业题（网易新闻、搜狐新闻整理）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-08｜报案与纪检介入</div>
+          <p class="v-tl-body">国家电网正式向武汉市东湖新技术开发区公安分局报案。同日国网总部纪委回应已接到大量反馈，由驻国网纪检监察组牵头跟进。原定出分页面持续停留在“统计中”（凤凰网报道）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-08 至 12-12｜机构回应与地方监管</div>
+          <p class="v-tl-body">“珞研教育”工作人员先说“不清楚情况，等官方消息”，一度辩称题卷是老师自主归纳的。媒体拨打其公开电话，无人接听或被挂断。襄阳市襄州区市场监管等部门，对知盐教育的资质和经营合规性展开调查（凤凰网、腾讯新闻报道）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-12｜警方立案与官宣重考</div>
+          <p class="v-tl-body">武汉东湖高新公安分局发布警情通报，确认已依法立案调查。国家电网同日承认电工类本科部分试题与网传题库相似并公开致歉。官方宣布重考电工类本科，其余 9 类专业照常推进（<a class="ref" href="https://zhaopin.sgcc.com.cn/" target="_blank" rel="noopener">国家电网招聘平台</a>）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026-12-14｜重考细则落地</div>
+          <p class="v-tl-body">国网发布重考通知，定于 12 月 27 日 9:00–12:00 重考，12 月 17 日前公布考点、18–19 日选点、26 日领证。允许改选就读院校所在省及南方五省区就近考点，但未提及差旅经济补贴（网易新闻援引通知）。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact-Check</span>
+        <h3>五条流传最广的误读，点开看证据</h3>
+        <p class="sub-hint">点击任意一条常见说法查看纠偏结论与依据；再次点击收起。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“培训机构只是老师研究历年真题押得准，算不上泄题。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="verdict-pill">押题说不通，来源待查</span>
+                    <span class="myth-block-label">为什么不对</span>
+                  </div>
+                  <p class="myth-why">常规押题只能覆盖相近知识点或题型，解释不了几十道题的题干、选项顺序和计算题小数参数几乎原样出现。考前限时加密、考后文件失效、全员禁言，也超出正常教研。不过，试题是怎么到机构手里的，警方还没有公布，“泄题”的最终定性要等侦查结论。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">国家电网 12 月 12 日通报已确认电工类本科部分试题与网传题库相似，武汉东湖高新警方同日立案调查。北京律师葛树春援引“接触 + 实质性相似 + 无合法来源”规则指出。机构若主张自主教研，须提交备课底稿与录制时间戳自证（警方通报与法律解读快照）。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“国网招考泄题，直接按刑法‘组织考试作弊罪’判刑就行。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="verdict-pill">法条适用有误</span>
+                    <span class="myth-block-label">为什么不对</span>
+                  </div>
+                  <p class="myth-why">《刑法》第 284 条之一只适用于“法律规定的国家考试”，央国企自主招聘无法直接套用。这不等于脱罪。律师解读提到侵犯商业秘密罪、计算机信息系统类犯罪和职务犯罪等路径，要看警方的侦查结果。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">两高<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">法释〔2019〕13 号第一条</a>明确，“法律规定的国家考试”仅限全国人大及其常委会制定的法律所规定的考试。第十条规定，其他考试中非法出售、提供试题答案，符合其他犯罪构成要件的，依法追责。<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">法释〔2025〕5 号</a>第十七条把侵犯商业秘密罪“情节严重”的门槛，定为损失或违法所得 30 万元。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“花 2,598 元买课的学员都是花钱买题的合谋者，不值得同情。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="verdict-pill nuance">一刀切失真</span>
+                    <span class="myth-block-label">为什么不对</span>
+                  </div>
+                  <p class="myth-why">付费群近两千人，成分不会一样。有人只是想买份心安，有人可能明知。目前没有抽样数据能说清各占多少。律师的解读是，没有事前共谋的付费学员，原则上不负刑事责任，但可能承担考试纪律责任，比如成绩作废、取消资格。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">涉事 2,598 元课程，在线上网课常见的 2,000 至 3,000 元价位内。加密 PDF 是考前两三天才发进群的。机构公开电话无人接听，学员的退费路径还不明朗（法律解读快照）。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“国网宣布重考并开放就近选考点后，考生的损失已经基本消化了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="verdict-pill nuance">只减轻了一部分</span>
+                    <span class="myth-block-label">为什么不对</span>
+                  </div>
+                  <p class="myth-why">就近选考点省下了跨省长途的车票机票，但首次赴考的滞留食宿、退改签手续费和省内往返，仍要学生自己出。重考又撞上期末周，推掉其他秋招 Offer 的时间也追不回来。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">12 月 14 日国网重考通知没有差旅报销或补贴条款。按 5 万至 10 万名考生、人均 300 至 800 元粗估，群体直接支出约 1,500 万至 8,000 万元。这是本文的估算，国网没有公布实考人数（经济学成本快照）。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“这事闹这么大，纯粹是短视频平台算法故意挑动情绪对立。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="verdict-pill nuance">归因过于单一</span>
+                    <span class="myth-block-label">为什么不对</span>
+                  </div>
+                  <p class="myth-why">商业平台偏好冲突叙事，会加快扩散。但没有证据说明算法是起因。事件从考生比对题目开始，12 月 8 日国网报案、纪检介入。公众的公平诉求、平台传播和官方响应都在起作用，各占多大比重，无法量化。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">12 月 6 日考后，考生自发比对题干和参数。12 月 8 日国网报案，驻国网纪检监察组跟进。12 月 12 日警方通报立案。以上依据公开时间线，不涉及任何未公开的内部指令（社会学快照）。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">一张试卷扯出的五方张力</h2>
+      <p>这场疑似泄题的风波里，有五方人：自学考生、付费学员、考培机构、国网与警方，以及高校就业圈和舆论场。点击图谱里的连线、节点或下方卡片，逐组看他们之间的拉扯。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" id="graphLegend" role="toolbar" aria-label="按关系类型筛选">
+        <button class="legend-btn active" type="button" data-filter="all">全部 6 组关系</button>
+        <button class="legend-btn" type="button" data-filter="rift"><span class="legend-dot" style="background:#C8322B;"></span>内部撕裂 / 反噬</button>
+        <button class="legend-btn" type="button" data-filter="arbitrage"><span class="legend-dot" style="background:#B45309;"></span>灰产套利 / 维权</button>
+        <button class="legend-btn" type="button" data-filter="governance"><span class="legend-dot" style="background:#1B365D;"></span>纠偏外溢 / 公信力</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 400" role="img" aria-label="国家电网招考泄题风波五方群体关系交互图谱">
+            <defs>
+              <filter id="nodeShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#141413" flood-opacity="0.1"/>
+              </filter>
+            </defs>
+            <g id="svgEdges"></g>
+            <g id="svgNodes"></g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div>
+            <div class="dp-head">
+              <span class="dp-badge" id="dpBadge"></span>
+              <span class="dp-counter" id="dpCounter">1 / 6</span>
+            </div>
+            <h3 class="dp-title" id="dpTitle"></h3>
+            <div class="dp-body" id="dpBody"></div>
+            <div class="dp-boundary" id="dpBoundary"></div>
+          </div>
+          <div class="dp-pager">
+            <button class="pager-btn" type="button" id="prevRelBtn">← 上一组关系</button>
+            <button class="pager-btn" type="button" id="nextRelBtn">下一组关系 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rel-cards" id="relCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：12 月 27 日的考场之外，还有哪道门没关紧</h2>
+
+      <p>离 12 月 27 日上午九点重新开考，只剩不到两周。大批电工类大四生一边准备期末考，一边盯着 12 月 18 日至 19 日的考点重选系统。</p>
+
+      <p>重考之后，还有三件事没有答案。</p>
+
+      <p>第一件在武汉东湖高新警方的卷宗里。截至 12 月 15 日，警方没有公布立案罪名，也没说那 43 道题从哪里漏出去。是外部命题专家、第三方机考服务商、内部涉密环节，还是静态题库长期复用被还原？答案决定责任落在谁身上，也决定侵犯商业秘密罪的 30 万元门槛是否适用。</p>
+
+      <p>第二件摆在大型央国企的招考制度面前。公共部门招聘安全治理常提一条原则：考务运营可以外包，法律与合规责任不能外包。一场 63 万人次报名的机考，若仍靠静态题库和松散的外部专家库，重考就只是事后补课。本文参考的调研报告建议，把命题、审题、组卷、运维四个环节分开，引入随机参数组卷，再由官方公开更透明的样题和考纲。这样，背原题答案的生意才会没有土壤。</p>
+
+      <p>第三件，藏在高校就业指导中心和市场监管部门之间的缝隙里。垂直考培机构既不是学科类教培，人社部门也少管，市场监管多半事后才介入。出了事，机构就删群、失联。调研报告建议，对“保过协议班”做预付资金托管，对“内部密押”宣传建立跨部门黑名单。没有这些，换个马甲，同样的事会再来一遍。</p>
+
+      <p>12 月 27 日上午 9 点到 12 点，电工类本科考生要再考一次，成绩将在考后 2 个工作日内公布。到 12 月 15 日，警方的结论和考生的差旅补偿，都还没有消息。</p>
+
+      <details class="audit-drawer">
+        <summary>方法论说明：本文研判前提、边界反例与当前数据缺口</summary>
+        <div class="audit-body">
+          <h4>一、核心推断前提</h4>
+          <ul>
+            <li>本文对泄题性质、考培越界与命题保密漏洞的讨论，建立在国家电网 2026 年 12 月 12 日官方确认“电工类本科部分试题与网传题库存在相似情况”及武汉东湖高新公安分局同日立案调查的公开事实之上。</li>
+            <li>对双非及普通一本工科生“稳态托底”机制的判断，前提是国网笔试维持 65% 的高量化权重，且网申初筛没有全面排除非双一流院校。</li>
+            <li>重考社会成本估算，基于 2027 届首批 63 万人次网报、电工类占录用人数六到七成，以及标准化机考市场通行单价（80–150 元/人/场）。实考人数为估算，国网没有公布。</li>
+          </ul>
+          <h4>二、边界与潜在反例</h4>
+          <ul>
+            <li>若警方最终侦查结论排除了刑事窃密，而证实系官方历史题库长期未更新被机构逆向拼凑，则涉事机构的刑事入罪路径将发生根本改变，治理问责重心将完全转向国网自身命题机制。</li>
+            <li>对于已握有其他优质 Offer、或身处原考点同城且已结束期末考的毕业生，重考引发的相对剥夺感与决策疲劳将显著弱于异地高沉没成本考生。</li>
+          </ul>
+          <h4>三、截至 2026-12-15 的公开数据缺口</h4>
+          <ul>
+            <li><strong>侦查细节缺口</strong>：武汉东湖高新警方尚未披露立案罪名、涉案人员身份、试题流出环节，以及管辖地（武汉光谷）与涉事公司注册地（湖北襄阳）之间的具体法律关联。</li>
+            <li><strong>实考与财务缺口</strong>：国网未公开 12 月 6 日电工类本科实际赴考精确人数、录用者院校与家庭背景明细及第三方机考采购中标单价；“知盐教育”非上市公司，其真实付费人数、退费比例与涉案资金流水均待监管核查。</li>
+            <li><strong>行政处置缺口</strong>：襄阳市襄州区市场监管局对知盐教育的调查结论，以及国网后续是否针对 12 月 27 日重考出台补充关怀措施，目前尚未公布。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="report-footer">
+  <div>What Now · 深度特稿（基于多学科公开实证与新闻核查整理）</div>
+  <div>延伸查阅：<a href="sources/INDEX.md">本事件公开信源总表（INDEX）</a></div>
+</footer>
+
+<button id="backToTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  /* 1. Vertical Scroll-Reveal Timeline */
+  var timeline = document.getElementById("eventTimeline");
+  var progressBar = document.getElementById("vTlProgress");
+  if (timeline) {
+    var items = Array.prototype.slice.call(timeline.querySelectorAll(".v-tl-item"));
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && "IntersectionObserver" in window) {
+      timeline.classList.add("has-js");
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function(el) { io.observe(el); });
+    } else {
+      items.forEach(function(el) { el.classList.add("is-visible"); });
+    }
+
+    function updateProgress() {
+      var rect = timeline.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height || 1;
+      var passed = vh * 0.65 - rect.top;
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressBar) progressBar.style.height = pct.toFixed(1) + "%";
+      items.forEach(function(el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.62 && r.bottom > vh * 0.2) {
+          el.classList.add("is-active");
+        } else {
+          el.classList.remove("is-active");
+        }
+      });
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Single-Open Interactive Myth Accordion */
+  var accordion = document.getElementById("mythAccordion");
+  if (accordion) {
+    var mythItems = Array.prototype.slice.call(accordion.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Chapter 3 Interactive 5-Group Tension Graph (Mode A) */
+  var nodes = [
+    { id: "G1", label: "自学/普通", sub: "电工类考生", x: 92, y: 112, color: "#C8322B" },
+    { id: "G2", label: "付费参训", sub: "加密群学员", x: 368, y: 112, color: "#B45309" },
+    { id: "G3", label: "垂直考培", sub: "珞研等机构", x: 392, y: 278, color: "#6D28D9" },
+    { id: "G4", label: "国网招考", sub: "与监管体系", x: 230, y: 344, color: "#1B365D" },
+    { id: "G5", label: "高校就业圈", sub: "与公共舆论场", x: 68, y: 278, color: "#0F766E" }
+  ];
+
+  var rels = [
+    {
+      id: 0, from: "G1", to: "G2", cat: "rift",
+      badge: "机会不平等 · 内部撕裂", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "普通自学考生 × 付费参训学员：同在独木桥，却像隔着一堵墙",
+      paragraphs: [
+        "表面上，两边都是挤在 2027 届求职季里的电气大四生。但一份 2,598 元的加密题库，把原本藏在水面下的备考资源差距，摊到了考场桌上。",
+        "自学的考生觉得，自己起早贪黑刷完的厚教材，被一份标着“禁止外传”的 PDF 轻松越过，怒气容易顺手指向整个付费群。可付费学员里，有些人最初只是花钱买个心安。考后群被禁言，机构联系不上，他们还要听“花钱买公平”的指责。"
+      ],
+      boundary: "分析边界：目前缺乏涉事近两千人付费群的购买动机抽样数据，无法定量区分“常规买网课”与“明知泄题背诵”的各自占比。"
+    },
+    {
+      id: 1, from: "G1", to: "G3", cat: "rift",
+      badge: "焦虑收割 · 信任反噬", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "普通备考考生 × 垂直考培机构：靠焦虑卖课，疑似越过了底线",
+      paragraphs: [
+        "国网统考专业课范围广，官方历年真题不公开，垂直考培靠整理考点和模拟机考填补信息差。考生对机构的态度一向矛盾：嫌协议班动辄三万多元太贵，又怕不跟紧就掉队。",
+        "这次涉事机构从常规辅导，滑向涉嫌兜售原题。考试一结束，考生们拼出了 43 道重合题的比对清单。国网随后报案，警方立案。“神押题”的招牌，成了刑事调查的线索。"
+      ],
+      boundary: "分析边界：并非所有垂直考培机构都涉及泄题，合规模考教研与非法获取未公开试题之间存在明确的法律界线。"
+    },
+    {
+      id: 2, from: "G2", to: "G3", cat: "arbitrage",
+      badge: "退费僵局 · 维权受阻", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "付费参训学员 × 垂直考培机构：一禁言一失联，钱卡在刑民交叉口",
+      paragraphs: [
+        "12 月 6 日笔试刚完，加密 PDF 迅速失效，近两千人的 QQ 群立刻全员禁言，涉事公司公开电话也打不通。对交了 2,598 元的学员来说，考试成绩作废重来，学费却悬在半空。",
+        "按《民法典》和《消费者权益保护法》，若查实存在欺诈或违法经营，学员有权主张撤销合同并退费。但刑事立案、账户被查封后，个人走 12315 或民事起诉，可能被“先刑后民”拉长周期。若有人被认定明知泄题仍背诵，还可能受考纪处理，有些人举报维权时会犹豫。"
+      ],
+      boundary: "分析边界：襄阳市襄州区市场监管局的调查与武汉警方的刑事侦查仍在进行，最终退费与追赃方案须待官方结案后明确。"
+    },
+    {
+      id: 3, from: "G3", to: "G4", cat: "arbitrage",
+      badge: "制度漏洞 · 灰产套利", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "垂直考培机构 × 国网命题体系：试题到底从哪一环流出",
+      paragraphs: [
+        "一家参保仅 5 人的小公司，如果真拿到了一场 63 万人次报名统考里四成分值的专业题，暴露的不只是机构胆大，还有社会化机考的防线。",
+        "国考、研考是封闭入闱命题。央国企专业笔试常依赖外部高校专家或第三方考务机构，刑法上又够不到“国家考试”专罪。违法成本低，电子题库复制成本近乎零，静态题库更新慢、外包审计松，灰产就会反复试探。"
+      ],
+      boundary: "分析边界：截至 2026 年 12 月 15 日，警方尚未公布试题确切流出链条，尚不能断定漏洞出在内部人员、外包环节还是静态题库复用。"
+    },
+    {
+      id: 4, from: "G4", to: "G1", cat: "governance",
+      badge: "底线止损 · 纠偏成本外溢", badgeBg: "#EEF4FA", badgeColor: "#1B365D", stroke: "#1B365D",
+      title: "国网官方与警方 × 全体电工类考生：重考给了交代，账单落在考生身上",
+      paragraphs: [
+        "从 12 月 8 日报案、驻国网纪检监察组跟进，到 12 月 12 日立案、宣布重考，再到 14 日开放就近选考点，官方没有拖。",
+        "但纠偏的账单没有消失。重考定在 12 月 27 日，撞上高校期末周，通知也没有安排差旅补贴。估计 5 万至 10 万名考生，要承担退改签和二次奔波的花费，还得再脱产复习一轮。国网自己是报案方，普通考生在现行民事框架下，很难找到低成本的索赔出口。"
+      ],
+      boundary: "分析边界：就近选考点政策已明显压低跨省长途支出，但省内往返、前期滞留住宿与秋招窗口延误等成本仍未获制度补偿。"
+    },
+    {
+      id: 5, from: "G5", to: "G4", cat: "governance",
+      badge: "公信力考验 · 三方合力", badgeBg: "#EEF4FA", badgeColor: "#1B365D", stroke: "#1B365D",
+      title: "高校就业圈与舆论场 × 央国企招考公信力：三股力量如何推着纠偏落地",
+      paragraphs: [
+        "在 1,299 万毕业生的就业压力下，国家电网被不少应届工科生看作少有的确定性去处。一场考试出问题，整个高校就业圈都会盯着。",
+        "这八天里，舆论没有失控。考生比对出的题库证据，平台流量算法对“寒窗苦读”与“加密原题”反差的放大，加上官方的快速响应（纪检介入、警方立案、单独重考），一起把事情推到了重考。公信力暂时稳住了，能不能留住，要看后续侦查是否透明、命题机制是否真改。"
+      ],
+      boundary: "分析边界：对舆论治理响应逻辑的分析基于公开通报时间线与制度常识，不臆测任何未公开的内部行政指令。"
+    }
+  ];
+
+  var svgEdges = document.getElementById("svgEdges");
+  var svgNodes = document.getElementById("svgNodes");
+  var relCards = document.getElementById("relCards");
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var currentFilter = "all";
+  var activeRelId = 0;
+
+  function getNode(id) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].id === id) return nodes[i];
+    }
+    return nodes[0];
+  }
+
+  function getVisibleRels() {
+    if (currentFilter === "all") return rels;
+    return rels.filter(function(r) { return r.cat === currentFilter; });
+  }
+
+  function renderGraph() {
+    var visible = getVisibleRels();
+    var activeObj = rels[activeRelId] || visible[0];
+    if (visible.indexOf(activeObj) === -1) {
+      activeObj = visible[0];
+      activeRelId = activeObj.id;
+    }
+
+    var edgeHtml = "";
+    rels.forEach(function(r) {
+      var n1 = getNode(r.from);
+      var n2 = getNode(r.to);
+      var isVis = currentFilter === "all" || r.cat === currentFilter;
+      var isAct = r.id === activeRelId;
+      var mx = (n1.x + n2.x) / 2;
+      var my = (n1.y + n2.y) / 2;
+      var dx = n2.x - n1.x;
+      var dy = n2.y - n1.y;
+      var cx = mx - dy * 0.08;
+      var cy = my + dx * 0.08;
+      var d = "M " + n1.x + " " + n1.y + " Q " + cx.toFixed(1) + " " + cy.toFixed(1) + " " + n2.x + " " + n2.y;
+      var op = !isVis ? 0.12 : (isAct ? 1 : 0.42);
+      var sw = isAct ? 4.2 : 2.2;
+      edgeHtml += '<path class="edge-line" d="' + d + '" stroke="' + r.stroke + '" stroke-width="' + sw + '" opacity="' + op + '" />';
+      edgeHtml += '<path class="edge-hit" data-rel="' + r.id + '" d="' + d + '" />';
+    });
+    svgEdges.innerHTML = edgeHtml;
+
+    var nodeHtml = "";
+    nodes.forEach(function(n) {
+      var isEndpoint = (activeObj.from === n.id || activeObj.to === n.id);
+      var rSize = isEndpoint ? 37 : 33;
+      var strokeW = isEndpoint ? 3.5 : 2;
+      nodeHtml += '<g class="node-group" data-node="' + n.id + '" filter="url(#nodeShadow)">';
+      nodeHtml += '<circle class="node-circle" cx="' + n.x + '" cy="' + n.y + '" r="' + rSize + '" fill="#FFFFFF" stroke="' + n.color + '" stroke-width="' + strokeW + '" />';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y - 4) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#141413">' + n.label + '</text>';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y + 13) + '" text-anchor="middle" font-size="10.8" fill="#5C5852">' + n.sub + '</text>';
+      nodeHtml += '</g>';
+    });
+    svgNodes.innerHTML = nodeHtml;
+
+    /* Update Detail Panel */
+    var idxInVis = visible.indexOf(activeObj);
+    var badge = document.getElementById("dpBadge");
+    badge.textContent = activeObj.badge;
+    badge.style.background = activeObj.badgeBg;
+    badge.style.color = activeObj.badgeColor;
+    document.getElementById("dpCounter").textContent = (idxInVis + 1) + " / " + visible.length;
+    document.getElementById("dpTitle").textContent = activeObj.title;
+    document.getElementById("dpBody").innerHTML = activeObj.paragraphs.map(function(p) {
+      return "<p>" + p + "</p>";
+    }).join("");
+    document.getElementById("dpBoundary").textContent = activeObj.boundary;
+
+    /* Update Bottom Cards */
+    relCards.innerHTML = visible.map(function(r) {
+      var cls = r.id === activeRelId ? "rel-card active" : "rel-card";
+      return '<button type="button" class="' + cls + '" data-rel="' + r.id + '">' +
+        '<div class="rc-top" style="color:' + r.badgeColor + ';"><span>' + r.badge + '</span></div>' +
+        '<div class="rc-title">' + r.title + '</div>' +
+        '</button>';
+    }).join("");
+
+    /* Bind clicks */
+    Array.prototype.slice.call(svgEdges.querySelectorAll(".edge-hit")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var rid = parseInt(el.getAttribute("data-rel"), 10);
+        if (currentFilter !== "all" && rels[rid].cat !== currentFilter) {
+          currentFilter = "all";
+          syncLegend();
+        }
+        activeRelId = rid;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(svgNodes.querySelectorAll(".node-group")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var nid = el.getAttribute("data-node");
+        var matches = visible.filter(function(r) { return r.from === nid || r.to === nid; });
+        if (!matches.length) {
+          currentFilter = "all";
+          syncLegend();
+          matches = rels.filter(function(r) { return r.from === nid || r.to === nid; });
+        }
+        var curPos = matches.findIndex(function(r) { return r.id === activeRelId; });
+        activeRelId = matches[(curPos + 1) % matches.length].id;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(relCards.querySelectorAll(".rel-card")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        activeRelId = parseInt(el.getAttribute("data-rel"), 10);
+        renderGraph();
+      });
+    });
+  }
+
+  function syncLegend() {
+    legendBtns.forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === currentFilter);
+    });
+  }
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentFilter = btn.getAttribute("data-filter");
+      syncLegend();
+      renderGraph();
+    });
+  });
+
+  document.getElementById("prevRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx - 1 + visible.length) % visible.length].id;
+    renderGraph();
+  });
+
+  document.getElementById("nextRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx + 1) % visible.length].id;
+    renderGraph();
+  });
+
+  renderGraph();
+
+  /* 4. Back to Top */
+  var topBtn = document.getElementById("backToTop");
+  if (topBtn) {
+    window.addEventListener("scroll", function() {
+      topBtn.classList.toggle("show", window.scrollY > 420);
+    }, { passive: true });
+    topBtn.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W51-01", "kind": "event", "week": "2026-W51", "tags": ["就业公平", "国企招考治理", "考培灰产"], "title": "老实刷题成了笑话？国网泄题重考背后的焦虑账本", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W51/01.html"};</script>
+<script src="../../assets/reader_inject.js?v=b128927db0"></script>
+</body>
+</html>
