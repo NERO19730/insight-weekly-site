@@ -1,6 +1,6 @@
 {
   "site_title": "What Now",
-  "built_at": "2026-12-13 21:32",
+  "built_at": "2026-12-14 19:49",
   "weeks": [
     "2026-W50"
   ],
@@ -22,95 +22,95 @@
     "阶层流动"
   ],
   "spotlight": {
-    "week": "2026-W50",
-    "date_range": "12月7日–13日",
-    "published_count": 5,
+    "week": "2026-W51",
+    "date_range": "12月14日–20日",
+    "published_count": 0,
     "total_count": 5,
     "items": [
       {
         "event_no": "01",
         "kind": "event",
-        "topic": "纽约华人厨师梁杰财遇袭身亡案",
-        "title": "老实干活为何回不了家？纽约夜班华工的地铁恐惧",
+        "topic": "国家电网招考泄题风波与重考",
+        "title": "国家电网招考泄题风波与重考",
         "tags": [
-          "公共安全",
-          "族裔权益",
-          "未成年人司法"
+          "就业公平",
+          "国企招考治理",
+          "考培灰产"
         ],
-        "date_label": "12月11日 周五",
-        "planned_date": "12月8日 周二",
-        "status": "published",
-        "url": "reports/2026-W50/01.html"
+        "date_label": "12月15日 周二",
+        "planned_date": "12月15日 周二",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "02",
         "kind": "event",
-        "topic": "中央经济工作会议与居民收入分配",
-        "title": "利率越降越抢定存：普通家庭为何攥紧钱袋不敢花？",
+        "topic": "居民医保400元三年不涨与医保目录扩围",
+        "title": "居民医保400元三年不涨与医保目录扩围",
         "tags": [
-          "宏观政策",
-          "收入分配",
-          "房地产转型"
+          "医疗保障",
+          "宏观财政分配",
+          "创新药可及性"
         ],
-        "date_label": "12月12日 周六",
-        "planned_date": "12月9日 周三",
-        "status": "published",
-        "url": "reports/2026-W50/02.html"
+        "date_label": "12月16日 周三",
+        "planned_date": "12月16日 周三",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "03",
         "kind": "event",
-        "topic": "AI智能体渗透与恩格斯停顿就业焦虑",
-        "title": "AI 干得越快，人越不敢停：写字楼里的替代焦虑",
+        "topic": "哈尔滨正规肉厂收购病猪跨省流出",
+        "title": "哈尔滨正规肉厂收购病猪跨省流出",
         "tags": [
-          "技术与劳动",
-          "就业保障",
-          "阶层流动"
+          "食品安全",
+          "监管失灵",
+          "农业龙头背书与黑产洗白"
         ],
-        "date_label": "12月13日 周日",
-        "planned_date": "12月10日 周四",
-        "status": "published",
-        "url": "reports/2026-W50/03.html"
+        "date_label": "12月17日 周四",
+        "planned_date": "12月17日 周四",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "04",
         "kind": "event",
-        "topic": "银发经济爆发与社区嵌入养老转型",
-        "title": "请对父母说“我是朋友”：异地子女藏在陪诊单里的愧疚",
+        "topic": "澳大利亚青少年社媒禁令一周年复盘",
+        "title": "澳大利亚青少年社媒禁令一周年复盘",
         "tags": [
-          "人口老龄化",
-          "养老制度",
-          "新职业"
+          "数字治理",
+          "青少年心理",
+          "平台监管与隐私"
         ],
-        "date_label": "12月13日 周日",
-        "planned_date": "12月11日 周五",
-        "status": "published",
-        "url": "reports/2026-W50/04.html"
+        "date_label": "12月18日 周五",
+        "planned_date": "12月18日 周五",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "05",
         "kind": "event",
-        "topic": "光伏行业反内卷与产能出清阵痛",
-        "title": "上午领奖，下午签 N+1：熬不到拐点的光伏人与县城",
+        "topic": "塞尔维亚军工厂爆炸波及中企员工",
+        "title": "塞尔维亚军工厂爆炸波及中企员工",
         "tags": [
-          "产业治理",
-          "产能周期",
-          "企业与地方博弈"
+          "跨国劳工安全",
+          "工业选址",
+          "中企出海风险"
         ],
-        "date_label": "12月13日 周日",
-        "planned_date": "12月12日 周六",
-        "status": "published",
-        "url": "reports/2026-W50/05.html"
+        "date_label": "12月19日 周六",
+        "planned_date": "12月19日 周六",
+        "status": "scheduled",
+        "url": null
       }
     ],
     "weekly_item": {
       "event_no": "周报",
       "kind": "weekly",
-      "topic": "12月7日–13日周报速览",
-      "title": "2026年12月7日–13日周报",
-      "date_label": "12月13日 周日",
-      "status": "published",
-      "url": "reports/2026-W50/weekly.html"
+      "topic": "12月14日–20日周报速览",
+      "title": "2026年12月14日–20日周报",
+      "date_label": "12月20日 周日",
+      "status": "scheduled",
+      "url": null
     }
   },
   "articles": [
