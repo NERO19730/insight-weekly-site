@@ -524,18 +524,6 @@ html, body {
   background: var(--surface-muted);
 }
 
-.sp-row-monday {
-  padding: 10px 8px;
-}
-
-.sp-monday-note {
-  font-size: calc(13px * var(--reader-scale));
-  font-weight: 400;
-  color: var(--ink-muted);
-  line-height: 1.5;
-  min-width: 0;
-}
-
 .sp-row-weekly {
   background: var(--bg);
   margin-top: 6px;
@@ -600,11 +588,6 @@ html, body {
   font-family: var(--font-mono);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-
-.sp-status.sp-status-rest {
-  background: transparent;
-  border: 1px dashed var(--line);
 }
 
 /* Inline Toolbar & Collapsible Filter Panel */
@@ -1384,9 +1367,6 @@ mark.hl {
   }
   .sp-topic {
     font-size: calc(13.6px * var(--reader-scale));
-  }
-  .sp-monday-note {
-    font-size: calc(12.6px * var(--reader-scale));
   }
   .sp-status {
     font-size: 11px;

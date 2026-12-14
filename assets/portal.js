@@ -235,19 +235,6 @@
       collapsed = sessionStorage.getItem("insight_spotlight_collapsed") === "1";
     } catch (e) {}
 
-    var hasMondayItem = sp.items.some(function (it) {
-      return String(it.planned_date || it.date_label || "").indexOf("周一") !== -1;
-    });
-    var mondayRowHtml = "";
-    if (!hasMondayItem) {
-      var monLabel = sp.monday_date || "周一";
-      mondayRowHtml =
-        '<div class="sp-row sp-row-monday">' +
-          '<span class="sp-monday-note">一周的第一天留给自己，好好工作，好好生活，好好爱，有什么明天再说</span>' +
-          '<span class="sp-status planned sp-status-rest">' + esc(monLabel) + "</span>" +
-        "</div>";
-    }
-
     var rowsHtml = sp.items.map(function (it) {
       var isLive = it.status === "published" && it.url;
       var scheduleLabel = it.planned_date || it.date_label || "排期中";
@@ -300,7 +287,6 @@
           "</div>" +
         "</div>" +
         '<div class="sp-list" id="spList"' + (collapsed ? " hidden" : "") + ">" +
-          mondayRowHtml +
           rowsHtml +
           wkRowHtml +
         "</div>" +
