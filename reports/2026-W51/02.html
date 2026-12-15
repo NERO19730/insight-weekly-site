@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>400元连冻三年：一张医保单为何还让人算得手紧？｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Inline reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Full-bleed WhyNot-style Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: 680px;
+    height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: contrast(1.03) brightness(0.9);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.38) 38%,
+      rgba(12, 14, 17, 0.86) 74%,
+      rgba(12, 14, 17, 0.97) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 34px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.3vw, 43px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.8px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 20px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.8);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.64);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Layout */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 20px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stacked-track {
+    width: 100%;
+    height: 11px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+    display: flex;
+  }
+  .seg-personal { background: var(--accent); height: 100%; }
+  .seg-fiscal { background: var(--navy); height: 100%; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+  .legend-inline {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .legend-inline span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* KPI Grid & Bill Comparison Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  .bill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+    gap: 16px;
+  }
+  .bill-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bill-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .bill-nums {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bill-old {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: line-through;
+  }
+  .bill-arrow {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .bill-new {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .bill-new.teal { color: var(--teal); }
+  .bill-new.navy { color: var(--navy); }
+  .bill-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.64;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot { transform: scale(1.16); }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode B Interactive Cross-Group Transmission Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 22;
+    cursor: pointer;
+  }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line {
+    opacity: 1;
+    stroke-width: 4.2;
+  }
+  .edge-group.is-dimmed .edge-line {
+    opacity: 0.1;
+  }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: #FFFFFF;
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s, r 0.18s;
+  }
+  .node-g.is-active .node-circle {
+    fill: var(--navy);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .node-code {
+    font-size: 11px;
+    font-weight: 800;
+    fill: var(--navy);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  .node-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--ink);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink-muted); }
+  .pager-count {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+  }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: -4px 0 2px;
+  }
+  .detail-body p {
+    font-size: 14.4px;
+    line-height: 1.76;
+    margin: 0 0 11px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .edge-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+
+  /* Chapter 4: Audit Drawer */
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .audit-body h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 16px 0 6px;
+  }
+  .audit-body p {
+    font-size: 13.8px;
+    line-height: 1.72;
+    margin: 0 0 8px;
+    text-align: left;
+  }
+
+  /* Clean Public Footer */
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top */
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .back-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Tablet & Mobile Overrides */
+  @media (max-width: 860px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 110px 18px 26px; }
+    .toc-inner { padding: 8px 16px; }
+    main { padding: 30px 18px 68px; }
+    p { text-align: left; font-size: 15.8px; line-height: 1.84; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 20px 18px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=b128927db0" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=b128927db0" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=b128927db0" />
+<script src="../../assets/analytics.js?v=b128927db0"></script>
+
+</head>
+<body data-pub-date="2026-12-16">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_02.jpg" alt="冬日清晨桌前的素面药盒、医疗票据与长辈双手" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">400元连冻三年：一张医保单为何还让人算得手紧？</h1>
+    <p class="hero-dek">2027年居民医保个人缴费继续停在400元，新版目录新增107种药，分娩镇痛全面入保。年年涨价的压力暂时停住，但年底要一次掏出的全家现金，县城药房里买不到的新药，仍在拉扯普通家庭。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-16</span>
+        <span>医疗保障 · 财政分配 · 生活账本</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、岁末账本与大池子</a>
+    <a href="#ch2">二、十年脉络与常见误传</a>
+    <a href="#ch3">三、一口池子里的六类人</a>
+    <a href="#ch4">四、停涨之后的考卷</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section class="chapter" id="ch1">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">四百元背后，那本算不轻松的岁末账</h2>
+
+      <p>南方某山村的村民李邦发（化名）家里有8口人。《半月谈》2024年的走访记下了他2023年的账：每人380元，全家3,040元。“家里一时很难筹到这么多现金，只能等儿子过年挣了钱回来再缴。”</p>
+
+      <p>同村的王和长（化名）家6口人，仅居民医保一项就要2,280元，他说只能“等收成后再说”。个人缴费从2016年的150元涨到2024年的400元，对这样的家庭，钱得按户凑，年底一次拿出来。</p>
+
+      <p>2026年12月12日，<a class="ref" href="https://www.nhsa.gov.cn/">全国医疗保障工作会议</a>给出了一个让基层松口气的数字：2027年居民医保个人缴费最低标准继续维持400元。自2025缴费年度起，个人最低缴费连续三年没涨。11月14日公布的<a class="ref" href="https://www.news.cn/">2026年新版国家医保药品目录</a>新增107个品种，总数3,331个，2027年1月1日起执行。会议还提到，全国基本实现生育保险政策范围内住院分娩“无自付”，分娩镇痛也在全面纳入医保。</p>
+
+      <p>账面上松了口气，纠结却没散场。村口、医院窗口和外卖骑手的手机屏上，各有各的算法。</p>
+
+      <h3 class="subhead">每天一块一，为何年底掏钱还是肉疼？</h3>
+
+      <p>从账面看，这笔钱不算贵。2026年，国家对居民医保的人均财政补助提至724元，占人均总筹资的64.4%。个人这400元摊到365天，每天刚过1块1毛。可基层动员时，最难说服的往往是身体硬朗的青壮年和打零工的年轻人。</p>
+
+      <p>这里有两本错位的账。第一本是收入账。与按工资比例缴费的城镇职工医保不同，居民医保实行定额缴费（flat-rate contribution）。不管年收入三万还是三十万，每人交一样的钱。<a class="ref" href="https://doi.org/10.3389/fpubh.2025.1689510">中央财经大学学者的研究</a>指出，这种定额缴费在低收入农村家庭收入里的占比，远高于高收入家庭。按今年的400元算，8口之家在9月至12月的集中缴费期要一次拿出3,200元，“每天1块1”就变成了手头的现金缺口。</p>
+
+      <p>第二本是心里那本<a class="ref" href="https://doi.org/10.1002/(SICI)1099-0771(199909)12:3&lt;183::AID-BDM318&gt;3.0.CO;2-F">心理账户（Mental Accounting）</a>。居民医保当年筹资、当年使用，一年没去医院，钱就没了。行为经济学的<a class="ref" href="https://doi.org/10.1287/mksc.17.1.4">研究</a>发现，一笔集中、醒目又换不来即时消费的支出，会让人格外有痛感。对现金流本就紧的家庭，<a class="ref" href="https://doi.org/10.1257/mic.20240042">年底一次性预付保费的损失感</a>，比账面数字更重。</p>
+
+      <p>于是有些家庭摸索出一套带风险的省钱办法：只给老人、孩子和慢病患者交，身子骨硬朗的中青年先停一年。停缴那年碰巧没生病，“不交也没事”就容易在<a class="ref" href="https://doi.org/10.1007/BF00055564">现状偏差（Status Quo Bias）</a>里变成习惯。直到一场大病砸下来，这本账才会翻面。</p>
+
+      <blockquote class="pull">
+        “涨再多，我们全家都会参保。幸亏我们缴费了，不然后悔都来不及。谁知道哪天会有意外！一旦得了大病，对于农村家庭来说，真的是天都塌了。”
+        <cite>——安徽阜阳村民周凤梅。2023年秋，她丈夫突发急性髓细胞白血病住院花去近10万元，医保报销后自付2万多元；隔壁村一户未参保人家住院花去30多万元，一分未报（央广网/央视网，2024年3月）。</cite>
+      </blockquote>
+
+      <p>同样站在十字路口的，还有在城市跑单的外卖骑手和网约车司机。《人民日报》等媒体的新就业形态参保调研里，有骑手算过一笔账：“如果缴社保，每个月我个人要出几百元，这相当于我要送多少个订单。”他也直言：“我在老家已经缴纳了新农合，在大城市再单交职工社保，负担太重，来回转移接续也麻烦。”400元连冻三年，让老家那份居民医保少了涨价的担心。但在大城市要不要另交职工医保，这道题还摆在他们面前。</p>
+
+      <h3 class="subhead">基金账本的紧平衡：个人停涨，钱从哪来？</h3>
+
+      <p>再看全国账本。国家医保局<a class="ref" href="https://www.nhsa.gov.cn/">历年统计公报</a>显示，全国居民医保参保人数从2023年的9.63亿人降至2024年的9.47亿人。2025年底再微降至9.42亿人，两年净减约2,081万人。</p>
+
+      <p>原因有好几个：全国平台清理了跨区重复参保，有流动人口转入城镇职工医保，也有人口自然缩减。但<a class="ref" href="https://doi.org/10.3389/fpubh.2025.1723767">一项最新实证研究</a>提醒：健康群体持续退出，剩下的风险池人均赔付成本就会被动抬高。自2025年起落地的<a class="ref" href="https://www.gov.cn/">参保长效机制（国办发〔2024〕38号）</a>于是既给奖励，也设约束。连续参保满4年后，每连续一年，次年大病保险封顶线可提高至少1,000元；当年零报销，次年也可提高。断保再参保，要经历3个月的固定待遇等待期。再加上个人缴费锁在400元，政策想打破“明年肯定还涨”的预期。</p>
+
+      <p>代价落在财政账本上。2025年，全国居民医保基金总收入11,237.72亿元，总支出10,678.63亿元，当期结余559.09亿元，结余率只有4.98%。个人缴费停涨后，筹资增量几乎全靠财政补助。2026年人均财政补助从700元提到724元，按9.42亿参保人粗算，单这24元就是约226亿元，要由各级财政多出。</p>
+    </div>
+
+    <!-- VIZ 1: Responsive HTML/CSS Financing & Fund Balance -->
+    <div class="viz-card">
+      <div class="viz-title">十年筹资账本与基金紧平衡：个人停在 400 元，财政挑起超六成担子</div>
+      <p class="viz-sub">2016至2026年城乡居民医保人均最低筹资构成（元/人·年）及中央—地方五档财政分担格局。</p>
+
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>人均最低筹资演变（个人 vs 财政）</span>
+            <span style="font-size:12px; color:var(--ink-muted);">单位：元/年</span>
+          </div>
+          <div class="legend-inline">
+            <span><i class="legend-dot" style="background:var(--accent);"></i>个人缴费最低标准</span>
+            <span><i class="legend-dot" style="background:var(--navy);"></i>人均财政补助标准</span>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">2016 年（两制合一）</span>
+              <span class="bar-val">150 + 420 = 570 元</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-personal" style="width:13.3%"></div>
+              <div class="seg-fiscal" style="width:37.4%"></div>
+            </div>
+            <div class="bar-note">个人占 26.3%，财政占 73.7%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">2020 年</span>
+              <span class="bar-val">280 + 550 = 830 元</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-personal" style="width:24.9%"></div>
+              <div class="seg-fiscal" style="width:48.9%"></div>
+            </div>
+            <div class="bar-note">个人占 33.7%，年均调增 30–40 元</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">2024 年（个人占比高点）</span>
+              <span class="bar-val">400 + 670 = 1,070 元</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-personal" style="width:35.6%"></div>
+              <div class="seg-fiscal" style="width:59.6%"></div>
+            </div>
+            <div class="bar-note">个人占 37.4%，为统计区间内最高</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">2025 年（首年冻涨）</span>
+              <span class="bar-val">400 + 700 = 1,100 元</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-personal" style="width:35.6%"></div>
+              <div class="seg-fiscal" style="width:62.3%"></div>
+            </div>
+            <div class="bar-note">个人占比回落至 36.4%</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">2026 年（连冻两年）</span>
+              <span class="bar-val">400 + 724 = 1,124 元</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-personal" style="width:35.6%"></div>
+              <div class="seg-fiscal" style="width:64.4%"></div>
+            </div>
+            <div class="bar-note">财政占比升至 64.4%；2027 年个人继续维持 400 元（财政补助待公布）</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>财政补助中央与地方五档分担比例</span>
+            <span style="font-size:12px; color:var(--ink-muted);">地方配套比例</span>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">西部 12 省（川黔滇桂陕等）</span>
+              <span class="bar-val">地方 20% / 中央 80%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:20%"></div></div>
+            <div class="bar-note">中央转移支付托底力度最大</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">中部及东北 10 省（豫湘皖冀等）</span>
+              <span class="bar-val">地方 40% / 中央 60%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:40%"></div></div>
+            <div class="bar-note">人口大省基数庞大，人均须配约 290 元，县域压力最显性</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">第三档（辽、闽、鲁）</span>
+              <span class="bar-val">地方 50% / 中央 50%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:50%"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">第四档（津苏浙粤及 5 计划单列市）</span>
+              <span class="bar-val">地方 70% / 中央 30%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:70%"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">第五档（北京、上海）</span>
+              <span class="bar-val">地方 90% / 中央 10%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:90%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-tag">2025 年居民医保参保基数</div>
+          <div class="kpi-num">9.42 亿人</div>
+          <div class="kpi-desc">较 2023 年净减约 2,081 万人（含平台去重、转职工医保与人口变动）。</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-tag">2025 年基金当期结余率</div>
+          <div class="kpi-num">4.98%</div>
+          <div class="kpi-desc">收入 11,237.72 亿、支出 10,678.63 亿，整体处于弱结余紧平衡。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">财政补助每涨 24 元新增</div>
+          <div class="kpi-num">约 226 亿元</div>
+          <div class="kpi-desc">按 9.42 亿人静态粗算，未含困难群体全额资助的叠加成本。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">职工医保个账累计结余</div>
+          <div class="kpi-num">超 1.5 万亿元</div>
+          <div class="kpi-desc">截至 2025 年底，正探索向商业健康险与家庭共济进一步打开闸门。</div>
+        </div>
+      </div>
+
+      <div class="viz-source">
+        支持材料：国家医疗保障局《2023—2025 年全国医疗保障事业发展统计公报》、2026 年 12 月 12 日全国医疗保障工作会议公开数据、财政部与国家医保局居民医保财政补助五档分担标准（本地经济数据归档）。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">107 种新药与无痛分娩：进了目录，离家门口还有多远？</h3>
+
+      <p>2026年版目录将于2027年1月1日执行，新增107个品种里有51个1类创新药，数量创历史新高。血友病用药艾美赛珠单抗、双抗ADC肿瘤药，以及国产降糖新药玛仕度肽（限2型糖尿病）都在其列。</p>
+
+      <p>最具标志性的是药明巨诺的瑞基奥仑赛注射液，国内首款纳入基本医保的嵌合抗原受体T细胞免疫疗法（CAR-T）。它此前定价约129万元，业内统计，超过96%的适应症患者因此望而却步。2025年它先进入首版商保创新药目录，2026年随着关键原材料国产化与医保谈判，支付标准压到28.86万元，降幅77.6%。哈尔滨血液病肿瘤研究所所长马军接受媒体采访时说，这个价格让过去被天价挡在门外的患者看到了临床治愈的希望。</p>
+
+      <p>对重病家庭来说，高额自付费用在肿瘤研究里被称为<a class="ref" href="https://doi.org/10.1634/theoncologist.2012-0279">经济毒性（Financial Toxicity）</a>。账单压下来，患者和家属的心理负担加重，有人因此自行减药。按常见报销比例和大病二次报销粗估，这针药的患者自付有望降到10万至15万元，部分报道称可能在10万元以内，各地细则不同。</p>
+
+      <p>可纸面降价之后，医院门口还有一道看不见的门槛。在公立医院取消药品加成与推行按病组付费（DRG/DIP）的制度下，医院实行“结余留用、超支自担”。一颗单价数万甚至二十多万元的高值新药，既不给医院带来毛利，又极易让单个病例的住院费用突破病组定额。如果豁免流程不顺畅，亏损就会落到科室绩效和医生工资头上。</p>
+
+      <p><a class="ref" href="https://doi.org/10.3389/fpubh.2025.1718627">一项基于全国医保平台数据的实证研究</a>发现，国谈创新药的实际配备集中在东部地区和城市三级公立医院，中西部县域机构明显偏低。这里要分清两件事。县城罕见病患者少、冷链周转成本高，是客观的规模约束。医院以“一品两规”或药占比考核为由拖延药事会、跨区电子处方流转卡壳，则是需要疏通的执行短板。</p>
+
+      <p>2026年11月，国家卫健委、国家医保局等四部门联合发文，明确1类新药不计入“一品两规”与次均药费增幅考核。上海市卫生和健康发展研究中心主任金春林评价说，新政拿掉了医院把新药挡在门外的“挡箭牌”。新药能不能顺畅进病房，还要看各省“特例单议”的口径和通过率是否透明。在此之前，全国超10万家“双通道”定点药房仍是患者的重要出口。福建患者王强国（化名）2022年对《人民日报》说：“以前医院没有药品时，到药店购买只能自费，现在有了‘双通道’政策，能报销了……”</p>
+
+      <p>产房里的账也变了。过去，无痛分娩多需自费1,000至3,000元，不少产妇在剧烈宫缩和家庭账单之间硬扛。2025年10月，湖北汉川市妇幼保健院的产妇周女士成为当地分娩镇痛入保的首位受益者，出院时个人只掏了329元。她对《湖北日报》记者说：“之前担心‘无痛分娩’要多花不少钱，没想到今天不仅没怎么遭罪……自己只用花329元！”</p>
+
+      <p>钱的门槛降下来了，人的缺口还在。国家卫健委数据显示，首批900余家试点医院的分娩镇痛率已升至60.2%，全国整体普及率仍在50%上下，欧美是85%至90%。全国麻醉执业（助理）医师只有9万至10万人，每万人口0.65至0.7名，欧美为2.5至2.8名，缺口约30万人。到了县级医院，凌晨临产的产妇碰上急诊手术占用当班麻醉师，依然可能遇到“医保能报、人排不上”。</p>
+    </div>
+
+    <!-- VIZ 2: Four Everyday Medical Bills Before vs After -->
+    <div class="viz-card">
+      <div class="viz-title">四张真实账单的账面变化：减负落在哪，边界又在哪？</div>
+      <p class="viz-sub">把宏观政策放回具体家庭的结算单上，能看清哪些支出实打实降了，哪些门槛仍需另算。</p>
+
+      <div class="bill-grid">
+        <div class="bill-card">
+          <div class="bill-head">① 农村多口之家岁末缴费账</div>
+          <div class="bill-nums">
+            <span class="bill-old">连涨八年（150→400）</span>
+            <span class="bill-arrow">→</span>
+            <span class="bill-new">400 元/人（连冻三年）</span>
+          </div>
+          <p class="bill-note">6 口之家锁定 2,400 元、8 口之家锁定 3,200 元。稳住了“明年又涨”的焦虑，但年底一次性现金压力仍在。</p>
+        </div>
+
+        <div class="bill-card">
+          <div class="bill-head">② 淋巴瘤 CAR-T 疗法（瑞基奥仑赛）</div>
+          <div class="bill-nums">
+            <span class="bill-old">约 129 万元全自费</span>
+            <span class="bill-arrow">→</span>
+            <span class="bill-new teal">28.86 万元支付标准</span>
+          </div>
+          <p class="bill-note">降幅 77.6%。2027 年执行后叠加基本医保与大病二次报销，患者自付有望压至 10 万–15 万元。这是编辑部按常见报销比例粗估，部分报道称可低于 10 万元，视各地细则而定。</p>
+        </div>
+
+        <div class="bill-card">
+          <div class="bill-head">③ 住院分娩与无痛镇痛结算账</div>
+          <div class="bill-nums">
+            <span class="bill-old">自付约 2,000–3,500 元（含自费无痛麻醉）</span>
+            <span class="bill-arrow">→</span>
+            <span class="bill-new teal">政策范围内 0 元自付</span>
+          </div>
+          <p class="bill-note">湖北汉川等早期落地案例中无痛镇痛自付降至约 300 元。边界：特需单人间、导乐陪产及目录外耗材仍全额自费。</p>
+        </div>
+
+        <div class="bill-card">
+          <div class="bill-head">④ 职工个账为全家买惠民保</div>
+          <div class="bill-nums">
+            <span class="bill-old">沉睡在个人账户</span>
+            <span class="bill-arrow">→</span>
+            <span class="bill-new navy">516–1,170 元/全家·年</span>
+          </div>
+          <p class="bill-note">以 2026 版沪惠保（129 元/人）或北京普惠健康保（195 元/人）计，用个账替全家 4–6 人投保几乎无现金痛感，但须留意高免赔额。</p>
+        </div>
+      </div>
+
+      <div class="viz-source">
+        支持材料：国家医保局 2026 年新版目录公开信息、21 世纪经济报道、上海市及北京市政府网、湖北日报及《半月谈》基层访谈（详见 本事件信源总表）。
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chapter" id="ch2">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">十年账本与常见误传</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>从年年涨价到连续冻涨：关键节点回看</h3>
+        <p class="sub-hint">向下滚动，逐条回看城乡居民医保十年筹资轨迹与 2026 年底新政的落地节奏。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2016 年 · 两制合一</span>
+          <p class="v-tl-body">国务院整合城镇居民医保与新农合，建立统一的城乡居民医保制度。当年个人缴费最低标准 150 元、人均财政补助 420 元，个人占比 26.3%。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2017—2023 年 · 连续阶梯上调</span>
+          <p class="v-tl-body">个人缴费以每年 30 至 40 元节奏连涨七年，2023 年升至 380 元（财政补助 640 元）。个人占比攀至 37.3%，农村多口之家的岁末缴费焦虑与局部选择性参保开始显露。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2024 年 · 长效机制出台，缴费升至 400 元</span>
+          <p class="v-tl-body">国务院办公厅8月印发<a class="ref" href="https://www.gov.cn/">国办发〔2024〕38 号文</a>，确立自 2025 年起实施的连续参保与零报销激励，断保人员须经 3 个月固定待遇等待期。2024 年度个人缴费由 380 元升至 400 元，人均财政补助 670 元。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2025 年 · 首次冻涨与参保基数</span>
+          <p class="v-tl-body">2025 年度居民医保个人缴费首次停在 400 元，人均财政补助提至 700 元。年末全国居民医保参保 9.42 亿人，基金收入 11,237.72 亿元，当期结余率 4.98%。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 11 月 · 新目录与入院松绑</span>
+          <p class="v-tl-body">11 月 14 日，国家医保局发布 2026 年新版药品目录，新增 107 种药品（含 51 个 1 类创新药）。首款入保 CAR-T 瑞基奥仑赛由 129 万元降至 28.86 万元支付标准，《商保创新药目录》同步扩至 28 种。四部门联合发文，明确 1 类新药不计入“一品两规”与次均药费增幅考核。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 12 月 12 日 · 三年不涨官宣</span>
+          <p class="v-tl-body"><a class="ref" href="https://www.nhsa.gov.cn/">全国医疗保障工作会议</a>明确 2027 年居民医保个人缴费继续保持 400 元，实现连续三年不涨（2026 年财政补助已达 724 元）。会议同时宣布基本实现政策范围内住院分娩“无自付”、分娩镇痛全面纳保，并支持职工个账购买合规商业健康险。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2027 年 1 月 1 日 · 新目录正式执行</span>
+          <p class="v-tl-body">3,331 种药品按新目录执行。医院药事会的配备速度、DRG/DIP 特例单议的通过率、县域双通道药房的承接能力，要到这时才见分晓。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact Check</span>
+        <h3>流传最广的五种说法，到底对不对？</h3>
+        <p class="sub-hint">点击任意一条常见说法查看核查结论与支持证据（单开互斥，再次点击可收起）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“居民医保交 400 元一年没生病，钱就全打水漂了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">混淆储蓄与共济</span>
+                  </div>
+                  <p class="myth-why">基本医保不是个人存钱罐，而是全员共担大病风险的现收现付大池子。你没生病的这一年，你的 400 元和国家补的 724 元，在替突发重病的参保人垫底。自 2025 年起，当年零报销，次年还可提高大病保险封顶线。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.gov.cn/">国办发〔2024〕38 号文</a>明确：当年基金零报销的居民，次年大病保险最高支付限额原则上提高不低于 1,000 元。连续参保满 4 年后每年另加至少 1,000 元（累计上限为原封顶线 20%）。不过对极少触及大病封顶线的健康年轻人，这种远期奖励体感仍偏弱。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“400 元连冻三年，说明全国所有人今年交医保都绝不会超过 400 元。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill nuance">口径忽略地方分档</span>
+                  </div>
+                  <p class="myth-why">400 元是国家划定的个人缴费“最低标准”，不是全国统一的“封顶价”。部分经济发达或实行多档缴费的统筹区，实际个人缴费可能高于 400 元。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">2026 年 12 月 12 日<a class="ref" href="https://www.nhsa.gov.cn/">全国医保工作会议</a>及历年国家医保局筹资通知均明确表述为“个人缴费最低标准维持 400 元”。调研报告提到，部分统筹区实际个人缴费达 430 元至 510 元以上，具体以当地医保部门公布为准。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“只要 107 种新药进了国家医保目录，1 月 1 日去家门口县医院就能直接开到。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">跳过医院配备流程</span>
+                  </div>
+                  <p class="myth-why">目录生效代表医保系统开始按新价报销，但不代表所有医院药房当天就有现货。高值创新药进院仍需走医院药事会审批、冷链备货与 DRG/DIP 特例单议，基层县医院短期内常依赖“双通道”定点药房承接。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://doi.org/10.3389/fpubh.2025.1718627">全国医保平台国谈药配备实证研究</a>显示，高值谈判药高度集中于东部与城市三级医院。2025 年新增的 105 个国谈药，截至 2026 年 1 月上旬在全国 11,129 家定点医药机构配备。其中定点医疗机构 6,537 家，定点零售药店 4,592 家。县域患者不少要靠电子处方流转，到院外取药。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“住院分娩实现‘无自付’，以后去医院生孩子一分钱都不用自己掏了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill nuance">漏看“政策范围内”限定</span>
+                  </div>
+                  <p class="myth-why">“无自付”针对的是生育保险政策范围内的基本住院分娩与分娩镇痛服务包。如果产妇家庭自主选择特需单人间、一对一导乐陪产、美容缝合或目录外自费耗材，超出基本包的部分仍需个人掏钱。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">2026 年 12 月全国医保工作会议明确表述为“基本实现生育保险政策范围内住院分娩‘无自付’”。湖北、江苏等地 2025—2026 年公开的结算案例显示，政策范围内的顺产自付可到 0 元，湖北汉川的分娩镇痛自付为 300 余元。特需病房与包外耗材仍单列自费。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“国家放开职工医保个人账户买商保，以后大病全靠商业保险兜底就行。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">高估商保承接力</span>
+                  </div>
+                  <p class="myth-why">商业健康险目前只是基本医保之外的补充层，远远替代不了基本医保。它既存在 1.5 万至 2 万元的常见免赔额，又面临严重的逆向选择和赔付波动，无法单独托底全国基本医疗。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">公开卫生经济数据显示，我国商业健康险赔付仅占全国卫生总费用的 4%–5%。部分城市的普惠型惠民保因健康人群续保率下滑，赔付率突破 100%，个别达到 120%–130%。职工个账超过 1.5 万亿元的存量资金能为商保注入活水，但前提仍是基本医保牢牢托底。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: MODE B CROSS-GROUP TRANSMISSION GRAPH -->
+  <section class="chapter" id="ch3">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">一口大池子里，六个互不相识的人</h2>
+      <p>医保很少引来站队互骂，却把六类平时互不相干的人拴在同一口资金池上。山村里犹豫要不要交400元的年轻人，替村民催缴的村支书，怕高价药冲破病组定额的医生，个人账户里有余额的职工，都在其中。一端动一格，压力会顺着看不见的管道传到另一端。</p>
+    </div>
+
+    <div class="graph-shell" id="modeBGraph">
+      <div class="graph-legend" id="graphLegend" role="toolbar" aria-label="传导类型筛选">
+        <button class="legend-btn is-active" type="button" data-filter="all">全部 6 条传导链</button>
+        <button class="legend-btn" type="button" data-filter="fiscal"><i class="legend-swatch" style="background:#C8322B"></i>财政与回款传导</button>
+        <button class="legend-btn" type="button" data-filter="pool"><i class="legend-swatch" style="background:#1B365D"></i>风险池互助博弈</button>
+        <button class="legend-btn" type="button" data-filter="hospital"><i class="legend-swatch" style="background:#B45309"></i>控费与拿药错配</button>
+        <button class="legend-btn" type="button" data-filter="capital"><i class="legend-swatch" style="background:#0F766E"></i>存量资金与支付重构</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 390" role="img" aria-label="六大社会群体隐性传导图谱">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="fiscal">
+              <path class="edge-line" d="M 105 92 Q 230 42 355 92" stroke="#C8322B" />
+              <path class="edge-hit" d="M 105 92 Q 230 42 355 92" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="pool">
+              <path class="edge-line" d="M 105 92 Q 52 195 105 298" stroke="#1B365D" />
+              <path class="edge-hit" d="M 105 92 Q 52 195 105 298" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="hospital">
+              <path class="edge-line" d="M 105 298 Q 230 348 355 298" stroke="#B45309" />
+              <path class="edge-hit" d="M 105 298 Q 230 348 355 298" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="fiscal">
+              <path class="edge-line" d="M 355 92 Q 408 195 355 298" stroke="#C8322B" stroke-dasharray="6 4" />
+              <path class="edge-hit" d="M 355 92 Q 408 195 355 298" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="capital">
+              <path class="edge-line" d="M 230 154 L 230 236" stroke="#0F766E" />
+              <path class="edge-hit" d="M 230 154 L 230 236" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="capital">
+              <path class="edge-line" d="M 230 236 Q 175 282 105 298" stroke="#0F766E" stroke-dasharray="5 4" />
+              <path class="edge-hit" d="M 230 236 Q 175 282 105 298" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="G1" transform="translate(105,92)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G1</text>
+              <text class="node-label" y="40">农村多口之家与骑手</text>
+            </g>
+            <g class="node-g is-active" data-node="G2" transform="translate(355,92)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G2</text>
+              <text class="node-label" y="40">基层村社与地方财政</text>
+            </g>
+            <g class="node-g" data-node="G3" transform="translate(105,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G3</text>
+              <text class="node-label" y="40">慢病与重病患者家庭</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(355,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G4</text>
+              <text class="node-label" y="40">基层医院与临床医生</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(230,154)">
+              <circle class="node-circle" r="22" />
+              <text class="node-code" y="4">G5</text>
+              <text class="node-label" y="-30">职工参保人（个账）</text>
+            </g>
+            <g class="node-g" data-node="G6" transform="translate(230,236)">
+              <circle class="node-circle" r="22" />
+              <text class="node-code" y="4">G6</text>
+              <text class="node-label" y="38">商业健康险与药企</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane" id="detailPane" aria-live="polite">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">财政与回款传导</span>
+            <div class="detail-pager">
+              <button class="pager-btn" type="button" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button class="pager-btn" type="button" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle">400 元冻涨松了村口催缴的弦，绷紧了中部县域财政</h3>
+          <div class="detail-pair" id="detailPair">G1 农村多口之家与骑手 × G2 基层村社与地方财政</div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: EPILOGUE -->
+  <section class="chapter" id="ch4">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：停涨之后，要看药房和产房</h2>
+
+      <p>400元停在原地三年，对拿着催缴名单的村干部和算着年底现金的农户，是一口实实在在的喘息。但医保账本是动的，停涨不会让它自动宽裕。</p>
+
+      <p>2027年有三处落点值得盯。第一处在中部人口大省的财政局。个人缴费停涨后，人均补助每多涨几十元，按40%配套的地方支出就跟着抬高。土地收入若迟迟不回暖，配套钱能否按时拨进医保池，会影响基层医院的回款周期。</p>
+
+      <p>第二处在医院药事会和县城产房的夜班表上。四部门已把1类新药移出“一品两规”和次均药费考核。但医生敢不敢开28.86万元的CAR-T，还要看各省“特例单议”批得快不快。无痛分娩进了医保，约30万人的麻醉医师缺口却补不上，县城产妇凌晨宫缩时，可能还是排不上号。</p>
+
+      <p>第三处在1.5万亿元职工个人账户的流向。允许个账买商业健康险，给基本医保之外的高价药多开了一扇窗。但普惠型商保若还是高免赔、健康人退保、赔付率破百的老样子，刷个账只是一次性输血。</p>
+
+      <p>老龄化在加深，新药在变贵，参保人数在缓慢减少。三年不涨争取到一段信任窗口，县城药房的断货、特例单议的审批速度，都要在这段时间里见效。这些事办得怎样，明年年底的缴费名单上看得出来。</p>
+
+      <details class="audit-drawer">
+        <summary>研判方法论说明：推断前提、边界与数据缺口</summary>
+        <div class="audit-body">
+          <h4>一、推断前提</h4>
+          <p>1. 基层参保情绪缓和的判断，以 2027 年多数地区严守 400 元最低基准线、且不再恢复行政强摊派与违规捆绑考核为前提。</p>
+          <p>2. 职工个账向商保导流 450 亿至 1,200 亿元的情景估算，前提是 1.5 万亿元存量实现 3%–8% 转化。同时，产品须真正衔接《商保创新药目录》并打通一站式结算。</p>
+          <p>3. 107 种新药与分娩镇痛的获得感兑现，取决于各省 DRG/DIP 特例单议常态化评审透明度及基层麻醉医师薪酬与排班机制的实质改善。</p>
+
+          <h4>二、边界与反例</h4>
+          <p>1. 心理减负边界：学界实证存在分歧（详见<a class="ref" href="https://doi.org/10.1213/ANE.0000000000000107">本土产科队列</a>与<a class="ref" href="https://doi.org/10.1016/j.jclinane.2019.109658">国际观察性研究荟萃分析</a>）。分娩镇痛入保能明确缓解产时恐惧与经济内耗，但不可夸大为预防产后抑郁的单一特效手段。</p>
+          <p>2. 区域分化反例：全国居民医保 4.98% 的当期结余率属于加总口径，掩盖了人口净流入城市与老龄化县域的冷热不均。部分发达统筹区实际缴费高于 400 元，基层体感亦不完全等同。</p>
+          <p>3. 舆论归因边界：社交媒体上的医保讨论受公共宣导、平台算法推荐与民众真实就医体感三股力量共同塑造，本文不臆测任何未公开的内部指令。</p>
+
+          <h4>三、数据缺口</h4>
+          <p>1. 2027 年居民医保人均财政补助最低标准及 2026 年末全国居民医保参保人数尚未公布。</p>
+          <p>2. 国家医保局《2025 年统计公报》未单列居民医保累计结存绝对值。文中约 8,742 亿元系 2024 年末存量加 2025 年当期结存的静态推算，未计入跨年结算时滞。</p>
+          <p>3. 2026 年新版目录 98 个谈判新增品种的统一平均降幅，以及全国分县域“双通道”药房真实动销率，目前尚无公开明细。2025 年长效激励实施后 18–40 岁农村青壮年续保率的全国大样本追踪数据，同样缺乏公开披露。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now · 社会学 · 心理学 · 经济学联合深研特稿（所有核心数字与引语均来自公开官方公报、学术文献与主流媒体报道）</div>
+  <div>What Now · 深度特稿</div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  /* 1. Chapter 2 Vertical Scroll-Reveal Timeline */
+  var tl = document.getElementById("vTimeline");
+  var progressEl = document.getElementById("vTlProgress");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tl && !prefersReduced) {
+    tl.classList.add("has-js");
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+      items.forEach(function(item) { io.observe(item); });
+    } else {
+      items.forEach(function(item) { item.classList.add("is-visible"); });
+    }
+
+    var updateProgress = function() {
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = vh * 0.65 - rect.top;
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressEl) progressEl.style.height = pct.toFixed(1) + "%";
+      items.forEach(function(item) {
+        var r = item.getBoundingClientRect();
+        var active = r.top < vh * 0.68 && r.bottom > vh * 0.15;
+        item.classList.toggle("is-active", active);
+      });
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Chapter 2 Single-Open Myth Accordion */
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Chapter 3 Mode B Cross-Group Transmission Data & Interaction */
+  var EDGES = [
+    {
+      id: 0,
+      cat: "fiscal",
+      catLabel: "财政与回款传导",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G2"],
+      pair: "G1 农村多口之家与骑手 × G2 基层村社与地方财政",
+      title: "400 元冻涨松了村口催缴的弦，绷紧了中部县域财政",
+      paragraphs: [
+        "过去连年提价时，村干部夹在“自愿参保”与“90%以上参保率考核”之间两头受气。在《半月谈》记录的东部山区，有村支书一年替村民垫付上万元医保费。他说，有村民一年无病无痛，就觉得这个钱没必要缴，“最后成为烂账”。个人缴费连冻三年，有望打断“明年肯定又涨”的预期，入户动员少了一层替涨价解释的麻烦。",
+        "钱不会凭空变出来。2026年人均财政补助涨到724元，按9.42亿人粗算，单涨24元就是约226亿元财政支出。中部及东北省份的地方分担约占40%，折合人均约290元。农民手头松了口气，县域财政的配套压力可能跟着抬高。"
+      ],
+      boundary: "分析边界：东部发达地区或实行多档缴费的统筹区实际缴费高于 400 元；2027 年人均财政补助新标准尚未公布。"
+    },
+    {
+      id: 1,
+      cat: "pool",
+      catLabel: "风险池互助博弈",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G1", "G3"],
+      pair: "G1 健康年轻参保人 × G3 慢病与重病患者家庭",
+      title: "年轻人按时交的那 400 元，托着大病患者的救命钱",
+      paragraphs: [
+        "居民医保是大数法则撑起来的现收现付池。2025年基金当期结余率只有4.98%，几乎是收多少花多少。只有足够多健康的农村青壮年和外卖骑手按时续保，这口池子才撑得住新增107种高值药和大病二次报销。",
+        "网上“400元值不值”的争吵，正卡在这条管道上。官方反复讲“财政补724元、每天一块多”，又推出零报销提额和3个月断保等待期。短视频平台容易放大“一家六口掏2,400元”或“断保花十万全自费”这类两极故事。官方宣导、平台推荐和老百姓自己的就医体验，一起塑造着这场争论。这根链条稳不稳，看的是门诊和药房里的实际体验。"
+      ],
+      boundary: "分析边界：现有公开数据尚无法剥离量化 2025 年长效激励与 2026 年“三年不涨”对 18–40 岁群体续保率的各自独立贡献。"
+    },
+    {
+      id: 2,
+      cat: "hospital",
+      catLabel: "控费与拿药错配",
+      badgeBg: "#FEF8EC",
+      badgeColor: "#B45309",
+      nodes: ["G3", "G4"],
+      pair: "G3 慢病与重病患者家庭 × G4 基层医院与临床医生",
+      title: "目录越扩越大，医院越开越小心，患者跑到院外找药",
+      paragraphs: [
+        "2026年新版目录纳入了51个1类创新药，连129万元的CAR-T都砍到了28.86万元。可到了公立医院内部，取消药品加成叠加按病组付费（DRG/DIP），让高值新药成了可能拖垮科室绩效的“烫手山芋”——开一针就可能冲破病组定额，亏损得科室自己扛。",
+        "政策善意与医院控费一错位，奔波成本就转嫁到了患者家庭头上。部分县域重症病人要先到省城三甲开方，再去“双通道”药房找药。四部门已不再把1类新药计入“一品两规”，但各省“特例单议”审批顺不顺、快不快，仍是关键。"
+      ],
+      boundary: "分析边界：县域低发罕见病的冷链备货难属于规模约束，应与医院拖延药事会、电子处方流转梗阻等执行短板加以区分。"
+    },
+    {
+      id: 3,
+      cat: "fiscal",
+      catLabel: "财政与回款传导",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G2", "G4"],
+      pair: "G2 地方财政部门 × G4 基层公立医院",
+      title: "财政配套慢半拍，就会变成医院账上的回款拉锯",
+      paragraphs: [
+        "全国居民医保目前仍以市级统筹为主，基金结余在区域间冷热不均。人口净流入的大城市池子充裕，老龄化较深、财政偏紧的县域，结余更薄。",
+        "地方财政配套若拨付滞后，医保基金给公立医院的回款周期就可能拉长。医院现金流一紧，备货意愿、医护绩效和夜间排班都可能受影响。"
+      ],
+      boundary: "分析边界：各统筹区具体医保回款周期与县级医院现金流明细缺乏全国统一公开统计，此传导机制基于财政分担结构与业内访谈归纳。"
+    },
+    {
+      id: 4,
+      cat: "capital",
+      catLabel: "存量资金与支付重构",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G5", "G6"],
+      pair: "G5 城镇职工参保人（个账） × G6 商业健康险与创新药企",
+      title: "激活 1.5 万亿沉睡个账，给商保找活水也考产品真功夫",
+      paragraphs: [
+        "与居民医保的紧平衡不同，截至2025年底，全国职工医保个人账户累计结余已经突破1.5万亿元，其中2025年家庭共济已达4.64亿人次、688亿元。允许职工刷个账买合规商业健康险，等于把一笔花出去“不肉疼”的存量钱引向了商保市场。",
+        "假设1.5万亿元存量里有3%至8%流向商保，对应450亿至1,200亿元保费（编辑部情景假设，非官方预测）。但险企如果还只卖高免赔、易赔穿的百元惠民保，不把中端商保的精算做实，这笔钱也挡不住健康人退保。"
+      ],
+      boundary: "分析边界：增量资金测算高度依赖各地一站式直赔打通进度与合规商保产品清单的落地节奏。"
+    },
+    {
+      id: 5,
+      cat: "capital",
+      catLabel: "存量资金与支付重构",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G6", "G3"],
+      pair: "G6 商业健康险与创新药企 × G3 慢病与重病患者家庭",
+      title: "商保创新药目录当跳板，替基本医保分担前沿天价药",
+      paragraphs: [
+        "2026年同步更新的《商保创新药目录》已扩至28种。瑞基奥仑赛（CAR-T）就是最鲜活的样本：2025年它先进入首版商保创新药目录，2026年随着原材料国产化与工艺降本，价格压到28.86万元，转入基本医保。",
+        "对重病家庭，“商保先行、成熟后进基本医保”多了一条路。前提是手里的商保保单真能覆盖院外特药，理赔时不被免赔额挡在门外。"
+      ],
+      boundary: "分析边界：目前商业健康险赔付仅占全国卫生总费用 4%–5%，短期内仍只能作为基本医保的补充层。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    document.getElementById("detailBadge").textContent = item.catLabel;
+    document.getElementById("detailBadge").style.background = item.badgeBg;
+    document.getElementById("detailBadge").style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) {
+        return i > curIdx && e.nodes.indexOf(code) !== -1;
+      });
+      if (next === -1) {
+        next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      }
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  /* 4. Back to Top */
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W51-02", "kind": "event", "week": "2026-W51", "tags": ["医疗保障", "宏观财政分配", "创新药可及性"], "title": "400元连冻三年：一张医保单为何还让人算得手紧？", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W51/02.html"};</script>
+<script src="../../assets/reader_inject.js?v=b128927db0"></script>
+</body>
+</html>
