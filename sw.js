@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-7996ffd5f2";
+const CACHE_NAME = "insight-weekly-e6f80c1098";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/");
   if (isDynamic) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();

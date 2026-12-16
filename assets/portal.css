@@ -224,6 +224,59 @@ html, body {
   color: var(--bg);
 }
 
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.icon-btn.is-spinning svg {
+  animation: spin360 0.75s linear infinite;
+}
+
+/* Pull-to-Refresh Indicator (iOS PWA & Mobile) */
+.ptr-indicator {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ptr-indicator.is-settling {
+  transition: height 0.22s ease, opacity 0.22s ease, margin-bottom 0.22s ease;
+}
+
+.ptr-indicator.is-active {
+  margin-bottom: 10px;
+}
+
+.ptr-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+
+.ptr-indicator.is-ready {
+  color: var(--ink);
+}
+
+.ptr-indicator.is-ready .ptr-icon {
+  transform: rotate(180deg);
+}
+
+.ptr-indicator.is-loading .ptr-icon {
+  animation: spin360 0.75s linear infinite;
+}
+
 /* Search Bar */
 .search-bar-wrap {
   max-width: 980px;

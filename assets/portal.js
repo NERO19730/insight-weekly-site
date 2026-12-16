@@ -10,8 +10,12 @@
 
   var els = {
     brandHome: document.getElementById("brandHome"),
+    refreshBtn: document.getElementById("refreshBtn"),
     searchToggleBtn: document.getElementById("searchToggleBtn"),
     settingsToggleBtn: document.getElementById("settingsToggleBtn"),
+    ptrIndicator: document.getElementById("ptrIndicator"),
+    ptrIcon: document.getElementById("ptrIcon"),
+    ptrText: document.getElementById("ptrText"),
     searchBarWrap: document.getElementById("searchBarWrap"),
     searchInput: document.getElementById("searchInput"),
     searchClearBtn: document.getElementById("searchClearBtn"),
@@ -65,6 +69,89 @@
 
   var searchTrackTimer = null;
   var lastTrackedQuery = "";
+  var toastTimer = null;
+  var isRefreshing = false;
+  var lastFetchedAt = 0;
+
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.hidden = true;
+    }, 2200);
+  }
+
+  function catalogSignature(data) {
+    if (!data) return "";
+    var arts = data.articles || [];
+    var sp = data.spotlight || {};
+    var firstId = arts[0] ? arts[0].id : "";
+    return [data.built_at || "", arts.length, sp.week || "", sp.published_count || 0, firstId].join("|");
+  }
+
+  function applyCatalog(data) {
+    catalog = data;
+    var evCount = (data.articles || []).filter(function (a) { return a.kind === "event"; }).length;
+    var wkCount = (data.articles || []).filter(function (a) { return a.kind === "weekly"; }).length;
+    els.buildMetaFoot.textContent = "最近同步：" + (data.built_at || "-") + " · " + evCount + " 篇特稿 / " + wkCount + " 期周报";
+    renderSpotlight();
+    renderFeatureFilters();
+    renderFeatures();
+    renderWeekly();
+    if (els.searchInput && els.searchInput.value.trim()) {
+      runSearch(els.searchInput.value);
+    }
+  }
+
+  function refreshCatalog(opts) {
+    var manual = !!(opts && opts.manual);
+    if (isRefreshing) return Promise.resolve(false);
+    isRefreshing = true;
+    if (manual && els.refreshBtn) {
+      els.refreshBtn.classList.add("is-spinning");
+    }
+    var prevSig = catalogSignature(catalog);
+
+    if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
+    }
+
+    return fetch("data/catalog.json", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        lastFetchedAt = Date.now();
+        var nextSig = catalogSignature(data);
+        var changed = prevSig !== nextSig;
+        if (changed || !catalog) {
+          applyCatalog(data);
+        }
+        if (manual) {
+          showToast(changed ? "已更新至最新内容" : "已是最新内容");
+        } else if (changed && prevSig) {
+          showToast("已自动更新至最新内容");
+        }
+        return changed;
+      })
+      .catch(function () {
+        if (manual) {
+          showToast("刷新失败，请检查网络后重试");
+        }
+        return false;
+      })
+      .finally(function () {
+        isRefreshing = false;
+        if (els.refreshBtn) {
+          els.refreshBtn.classList.remove("is-spinning");
+        }
+      });
+  }
 
   function highlight(text, query) {
     var safe = esc(text);
@@ -441,6 +528,114 @@
       }
     });
 
+    if (els.refreshBtn) {
+      els.refreshBtn.addEventListener("click", function () {
+        refreshCatalog({ manual: true });
+      });
+    }
+
+    /* Auto-refresh when PWA returns to foreground */
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - lastFetchedAt > 60000) {
+        refreshCatalog({ manual: false });
+      }
+    });
+
+    window.addEventListener("pageshow", function (ev) {
+      if (ev.persisted && Date.now() - lastFetchedAt > 60000) {
+        refreshCatalog({ manual: false });
+      }
+    });
+
+    /* Pull-to-Refresh for iOS standalone PWA & touch devices */
+    if (els.ptrIndicator && els.ptrText && "ontouchstart" in window) {
+      var ptrStartX = 0;
+      var ptrStartY = 0;
+      var ptrPulling = false;
+      var ptrTriggered = false;
+      var ptrDist = 0;
+      var PTR_THRESHOLD = 58;
+      var PTR_MAX = 88;
+      var ptrArrowSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>';
+      var ptrSpinSvg = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/></svg>';
+
+      function resetPtr() {
+        ptrPulling = false;
+        ptrDist = 0;
+        els.ptrIndicator.classList.add("is-settling");
+        els.ptrIndicator.classList.remove("is-ready", "is-loading", "is-active");
+        els.ptrIndicator.style.height = "0px";
+        els.ptrIndicator.style.opacity = "0";
+        if (els.ptrIcon) els.ptrIcon.innerHTML = ptrArrowSvg;
+        els.ptrText.textContent = "下拉刷新";
+      }
+
+      document.addEventListener("touchstart", function (ev) {
+        if (ptrTriggered || isRefreshing) return;
+        if (ev.touches.length !== 1) return;
+        if (window.scrollY > 0) return;
+        if (els.settingsSheet && !els.settingsSheet.hidden) return;
+        ptrStartX = ev.touches[0].clientX;
+        ptrStartY = ev.touches[0].clientY;
+        ptrPulling = true;
+        ptrDist = 0;
+        els.ptrIndicator.classList.remove("is-settling");
+      }, { passive: true });
+
+      document.addEventListener("touchmove", function (ev) {
+        if (!ptrPulling || ptrTriggered) return;
+        if (window.scrollY > 0) {
+          ptrPulling = false;
+          return;
+        }
+        var dx = ev.touches[0].clientX - ptrStartX;
+        var dy = ev.touches[0].clientY - ptrStartY;
+        if (dy <= 0) {
+          if (ptrDist > 0) resetPtr();
+          return;
+        }
+        if (Math.abs(dx) > Math.abs(dy) && ptrDist === 0) {
+          ptrPulling = false;
+          return;
+        }
+        if (dy > 8) {
+          ev.preventDefault();
+          ptrDist = Math.min(PTR_MAX, (dy - 8) * 0.48);
+          els.ptrIndicator.classList.add("is-active");
+          els.ptrIndicator.style.height = ptrDist + "px";
+          els.ptrIndicator.style.opacity = String(Math.min(1, ptrDist / 36));
+          var ready = ptrDist >= PTR_THRESHOLD;
+          els.ptrIndicator.classList.toggle("is-ready", ready);
+          els.ptrText.textContent = ready ? "松手立即刷新" : "下拉刷新";
+        }
+      }, { passive: false });
+
+      function endPtr() {
+        if (!ptrPulling) return;
+        ptrPulling = false;
+        if (ptrDist >= PTR_THRESHOLD && !ptrTriggered) {
+          ptrTriggered = true;
+          els.ptrIndicator.classList.add("is-settling", "is-loading", "is-active");
+          els.ptrIndicator.classList.remove("is-ready");
+          els.ptrIndicator.style.height = "42px";
+          els.ptrIndicator.style.opacity = "1";
+          if (els.ptrIcon) els.ptrIcon.innerHTML = ptrSpinSvg;
+          els.ptrText.textContent = "正在刷新…";
+          refreshCatalog({ manual: true }).finally(function () {
+            setTimeout(function () {
+              ptrTriggered = false;
+              resetPtr();
+            }, 260);
+          });
+        } else {
+          resetPtr();
+        }
+      }
+
+      document.addEventListener("touchend", endPtr, { passive: true });
+      document.addEventListener("touchcancel", endPtr, { passive: true });
+    }
+
     els.searchToggleBtn.addEventListener("click", function () {
       var willOpen = els.searchBarWrap.hidden;
       els.searchBarWrap.hidden = !willOpen;
@@ -646,21 +841,15 @@
     tagClarity("page_type", "portal");
     bindEvents();
 
-    fetch("data/catalog.json", { cache: "no-cache" })
+    fetch("data/catalog.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        catalog = data;
-        var evCount = (data.articles || []).filter(function (a) { return a.kind === "event"; }).length;
-        var wkCount = (data.articles || []).filter(function (a) { return a.kind === "weekly"; }).length;
-        els.buildMetaFoot.textContent = "最近同步：" + (data.built_at || "-") + " · " + evCount + " 篇特稿 / " + wkCount + " 期周报";
-        renderSpotlight();
-        renderFeatureFilters();
-        renderFeatures();
-        renderWeekly();
+        lastFetchedAt = Date.now();
+        applyCatalog(data);
         setTab(initialTab, false);
       })
       .catch(function () {
-        els.featuresList.innerHTML = '<div class="empty-state">加载目录失败，请下拉刷新重试。</div>';
+        els.featuresList.innerHTML = '<div class="empty-state">加载目录失败，请下拉或点击右上角刷新重试。</div>';
       });
   }
 
