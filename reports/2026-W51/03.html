@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>蓝章龙头厂也藏病猪：菜篮子还敢信谁？｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Unobtrusive inline editorial reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* WhyNot-inspired Full-Bleed Hero Cover */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    max-height: 680px;
+    height: 66vh;
+    display: flex;
+    align-items: flex-end;
+    background: #10141C;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    filter: contrast(1.04) brightness(0.92);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 18, 0.18) 0%,
+      rgba(12, 14, 18, 0.38) 42%,
+      rgba(12, 14, 18, 0.84) 76%,
+      rgba(12, 14, 18, 0.96) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(26px, 4.5vw, 44px);
+    line-height: 1.24;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 780px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.5px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
+    margin: 0 0 22px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.64);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Column + Breakout Modules */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+
+  /* Editorial Pullquote */
+  blockquote.voice-quote {
+    margin: 26px 0;
+    padding: 18px 22px;
+    background: var(--surface);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow);
+  }
+  blockquote.voice-quote p {
+    margin: 0 0 8px;
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.78;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.voice-quote footer {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 32px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.2px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.55;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 22px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar-row { margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.52;
+    color: var(--ink-soft);
+  }
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.4px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot { transform: scale(1.16); }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode A Interactive Stakeholder Tension Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .legend-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .graph-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-line {
+    fill: none;
+    stroke-linecap: round;
+    cursor: pointer;
+    transition: opacity 0.2s, stroke-width 0.2s;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 24;
+    cursor: pointer;
+  }
+  .node-group { cursor: pointer; }
+  .node-circle {
+    transition: transform 0.2s ease, stroke-width 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .node-group:hover .node-circle { transform: scale(1.06); }
+
+  .detail-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 22px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dp-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .dp-counter {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .dp-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.38;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .dp-body p {
+    font-size: 14.8px;
+    line-height: 1.78;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .dp-boundary {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+  .dp-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink); }
+
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .rel-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font: inherit;
+  }
+  .rel-card:hover { border-color: var(--ink-muted); }
+  .rel-card.active {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .rc-title {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* Chapter 4 Collapsible Audit Drawer */
+  details.audit-drawer {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 16px 20px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 3px 9px;
+    background: var(--accent-soft);
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 4px 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+  .audit-body h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 14px 0 6px;
+  }
+  .audit-body ul { margin: 0; padding-left: 18px; }
+  .audit-body li { margin-bottom: 6px; }
+
+  /* Clean Public Footer */
+  footer.report-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 12.8px;
+    color: var(--ink-muted);
+  }
+  footer.report-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top Button */
+  #backToTop {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #backToTop.show { opacity: 1; pointer-events: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .graph-layout { grid-template-columns: 1fr; }
+    .detail-panel { min-height: auto; }
+  }
+
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 84px 18px 28px; }
+    .toc-inner { padding: 9px 16px; }
+    main { padding: 30px 18px 64px; }
+    p { text-align: left; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    .detail-panel { padding: 16px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1 1 120px; text-align: center; }
+    footer.report-footer { padding: 20px 18px 54px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=75bfa83462" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=75bfa83462" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=75bfa83462" />
+<script src="../../assets/analytics.js?v=75bfa83462"></script>
+
+</head>
+<body data-pub-date="2026-12-17">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_03.jpg" alt="冬夜冷链屠宰厂铁门与冷藏货车意象图" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">蓝章龙头厂也藏病猪：菜篮子还敢信谁？</h1>
+    <p class="hero-dek">哈尔滨两家持证定点屠宰厂，白天走正规流程，下午四点半后宰杀濒死病猪。106 天里，其中一家向山东发出 917.4 吨猪胴体，混产比例官方还没公布。哈尔滨红肠和守法养猪户也被牵连。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-17</span>
+        <span>食品安全 · 监管治理 · 农业周期</span>
+      </div>
+      <div class="hero-credit">编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">下午四点半后的铁门</a>
+    <a href="#ch2">时间线与四条误传</a>
+    <a href="#ch3">六方利益与信任图谱</a>
+    <a href="#ch4">尾声：三件待解的事</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 第一章 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">下午四点半后的铁门，与直播间里被拦下的红肠</h2>
+
+      <p>十二月中旬，哈尔滨冰雪旅游旺季刚开始。几家红肠老字号的直播间里，留言突然刷成了同一句话。</p>
+
+      <blockquote class="voice-quote">
+        <p>“你的肉有没有问题？”“刚在直播间买了一半，看到新闻不敢吃了，剩下的怎么办？”</p>
+        <footer>—— 2026 年 12 月中旬，消费者在哈尔滨红肠品牌直播间刷屏留言，据<a class="ref" href="https://www.zaobao.com/" target="_blank" rel="noopener">联合早报</a>与<a class="ref" href="https://www.sohu.com/" target="_blank" rel="noopener">搜狐新闻</a>报道</footer>
+      </blockquote>
+
+      <p>有消费者在物流半路拦下刚发货的红肠快递，直接退货。主播把肉源供应商“牧原”“千喜鹤”贴在镜头前，一遍遍举起盖章的检验合格证。<a class="ref" href="https://www.ifeng.com/" target="_blank" rel="noopener">正阳楼</a>自 12 月 13 日起连发三份声明，强调与涉事肉厂“无任何业务往来”。<a class="ref" href="https://www.sohu.com/" target="_blank" rel="noopener">哈肉联</a>也公开回应，强调企业坚持自有屠宰场和层层检验。</p>
+
+      <p>事情起于<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻“影子调查队”</a>12 月 11 日刊发的三个月暗访。让人心里发凉的是涉事企业的身份：它们不是城乡结合部的无证黑作坊。</p>
+
+      <p>呼兰区长岭镇的哈尔滨福润食品有限公司，持有正规生猪定点屠宰资质，2026 年 3 月刚获评“哈尔滨市农业产业化重点龙头企业”。另一家涉事的哈尔滨华康肉制品加工有限责任公司，位于巴彦县兴隆镇，同样持证经营。</p>
+
+      <p>据暗访报道，两家厂白天正常接收健康生猪，配合常规检疫。下午四点半以后，改装皮卡和双层运猪车陆续开进厂区，作业一直到深夜十一点多。</p>
+
+      <p>车上卸下来的，是皮包骨、浑身红斑、腹部鼓着大肉瘤的濒死病猪，有的已经四肢僵硬。监控拍到，工人对奄奄一息的病猪省去刺杀放血，割掉体表肉瘤和病变腺体，直接推上分割线。这批肉出厂时，照样拿到《肉品品质检验合格证》。</p>
+
+      <p>记者随机买下涉事厂区的猪下水，送第三方检测，检出国家二类动物疫病病原体——猪繁殖与呼吸综合征病毒（PRRSV，俗称猪蓝耳病病毒）核酸阳性。猪下水有一部分流进哈尔滨本地和吉林的熟食厂，经酱卤熏烧上色，肉色和异味都被盖住。</p>
+
+      <p>更大的去向在千里之外。黑龙江“智慧龙牧”平台有记录。2026 年 8 月 18 日至 12 月 1 日的 106 天里，福润食品向山东三家企业发出 <a class="ref" href="https://www.21jingji.com/" target="_blank" rel="noopener">917.4 吨猪胴体</a>。接货的是临沂宏康食品、临沂宝利食品和日照福之源食品。其中，临沂宏康曾中标多地中小学和幼儿园食堂的食材供应项目，家长群里一下子炸开。917.4 吨是总发货量，里面有多少病猪肉，官方没有公布。</p>
+
+      <h3 class="subhead">猪圈里的止损账</h3>
+
+      <p>事情发生在生猪行业的长期亏损里。2025 年 9 月中旬起，生猪养殖由盈转亏，至今已一年多。行业监测显示，2026 年 11 月全国外三元生猪出栏均价一度跌破每公斤 9 元。<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局</a>的流通领域口径是：12 月上旬外三元每公斤 9.7 元，比 11 月下旬又降 3.0%。</p>
+
+      <p>东北是生猪净调出区，猪价偏低。12 月东北标猪报价每公斤 8.7 至 9.3 元，折合每斤不到 4.65 元。当地中小散户饲料议价弱、死淘率偏高，完全成本多在每公斤 12.5 至 14 元。按卓创资讯测算，全国自繁自养头均亏损 200 至 400 元，散户只会更重。</p>
+
+      <p>能繁母猪在减少，猪价却涨不起来。<a class="ref" href="https://www.moa.gov.cn/" target="_blank" rel="noopener">农业农村部</a>2026 年 5 月把能繁母猪正常保有量下调到 3,750 万头，三季度末存栏 3,602 万头，前三季度同比降幅超过 10%。可前三季度猪肉产量反而涨了 3.2%。行业分析人士朱增勇的解释是，非瘟之后规模化养殖和繁育效率大幅提高，加上压栏增重，母猪少了供给就紧的老规律失灵了。</p>
+
+      <p>亏损拖了一年多，巴彦县兴隆镇的散户日子不好过。养猪十余年的当地养殖户赵冉（化名）告诉暗访记者，自己从未买过生猪保险，“有些地方组织买，但我们这里一直没有”。猪圈里一旦发病就得赶紧清出去，“否则死得快，传染也快”。</p>
+
+      <blockquote class="voice-quote">
+        <p>“三四十斤的小猪，折算下来 1 元一斤；百来斤的，约 2 元一斤；两三百斤的也最多卖 3 元一斤，有些小的死的，不给钱也一起拉走……打个电话就来。”</p>
+        <footer>—— 巴彦县受访养殖户讲述“猪伢子”收猪价格与习惯，据澎湃新闻 2026 年 12 月 11 日报道</footer>
+      </blockquote>
+
+      <p><a class="ref" href="https://www.caixin.com/" target="_blank" rel="noopener">财新网</a>在 12 月 15 日的追踪中证实，巴彦县其实有政府免费上门清运病死猪的无害化渠道。问题出在账本上。按<a class="ref" href="https://www.moa.gov.cn/" target="_blank" rel="noopener">财政部与农业农村部</a>的现行机制，80 元一头的无害化补助拨给处理厂，不发给养殖户。保险理赔则要求耳标、免疫档案等材料齐全。</p>
+
+      <p>没投保的散户，把一头 200 斤的病猪交去无害化处理，到手是 0 元。冬天的偏远村屯，还得等车，可能倒贴运费。“猪伢子”一个电话就上门，按每斤 1 到 3 元当场付现，一头 200 斤的病猪能拿回 200 到 600 元。这笔账在村里反复算，成了灰色链条的起点。</p>
+    </div>
+
+    <!-- 自适应 HTML/CSS 图表 1：账本与暴利对比 -->
+    <div class="viz-card" role="region" aria-label="病猪止损账与屠宰洗白利润对比">
+      <h3 class="viz-title">从猪圈到流水线：合规与违规之间的账本落差</h3>
+      <p class="viz-sub">左栏以一头 200 斤（100 公斤）濒死病猪为例，对比农村未投保散户的到手现金流。右栏对比 2025–2026 年守法屠宰厂正常头均毛利，与违规洗白一头病猪的估算超额毛利。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>一头 200 斤病猪 · 散户到手现金</span>
+            <span style="color:var(--accent);">元 / 头</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">合规无害化处理（未投保散户）</span>
+              <span class="bar-val">约 0 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 3%;"></div></div>
+            <div class="bar-note">财政 80 元/头补助多直拨处理厂；冬季偏远散户自送可能倒贴运费。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">极重濒死猪按头作价卖给猪伢子</span>
+              <span class="bar-val">约 30 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 8%;"></div></div>
+            <div class="bar-note">暗访中部分极瘦弱或已死亡猪只，猪伢子按头收走或免费拉走。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">按 1–3 元/斤卖给猪伢子（当场现结）</span>
+              <span class="bar-val">200 – 600 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+            <div class="bar-note">零门槛上门拉走、即时隔离传染源，构成强烈逆向激励。</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>屠宰环节 · 单头毛利对比</span>
+            <span style="color:var(--navy);">元 / 头</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">守法屠宰厂淡季头均毛利（7–8 月）</span>
+              <span class="bar-val">14 – 18 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 6%;"></div></div>
+            <div class="bar-note">传统社会定点屠宰厂产能利用率常不足 50%，纯代宰微利承压。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">守法屠宰厂全年平均头均毛利</span>
+              <span class="bar-val">31 – 37 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 12%;"></div></div>
+            <div class="bar-note">2025 年行业均值约 31–32 元/头，2026 年预计约 37 元/头。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">违规洗白 1 头病猪估算超额毛利</span>
+              <span class="bar-val">240 – 640 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+            <div class="bar-note">约等于守法厂宰杀 8 至 18 头健康猪的毛利总和（按 80 公斤胴体、每公斤 3–8 元价差估算）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="viz-source">
+        <strong>数据出处与测算口径：</strong>收购价与无害化机制据澎湃新闻（2026-12-11）、财新网（2026-12-15）及财政部、农业农村部公开政策；屠宰头均毛利与产能利用率据卓创资讯及行业监测（2025–2026）；东北标猪按 8.7–9.3 元/公斤、出肉率 72%–75% 折算，病猪按到厂价 4–7 元/公斤、出肉率 60%–65% 折算。官方尚未公布涉案企业实际混掺比例与非法获利总额，上述超额毛利为单位经济学区间估算。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">猪周期只是引子，真正失守的是三道法定闸口</h3>
+
+      <p>把责任全推给猪周期和散户，找错了病灶。同样的亏损行情，并不是每家养殖户和屠宰厂都走了这条路。几百元一头的“残猪”能变成带证的跨省商品肉，关键在中游：假耳标、夜间宰杀，还有没起作用的监管。</p>
+
+      <p>按照<a class="ref" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">《生猪屠宰管理条例》</a>和<a class="ref" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">《动物防疫法》</a>，一头生猪进厂前必须查验已激活的免疫耳标与产地检疫证明。进厂后还要过两道关：官方兽医驻厂同步检疫，开具《动物检疫合格证明》；企业肉品品质检验员负责品检，出具《肉品品质检验合格证》。</p>
+
+      <p>这三道关，本案一道都没拦住。猪伢子把病猪拉到巴彦县兴隆镇建华村的一处废弃养殖场，过秤后打上粉色假耳标。记者把耳标号输入中国动物疫病预防控制中心的系统，显示“未使用”。入场时只要扫码，这样的猪进不了车间。可入场查验的第一责任人，是屠宰厂自己。</p>
+
+      <p>下午四点半以后开工，晚于一般的白班时间。肉品品质检验员由屠宰厂雇佣，拿厂里的工资。官方兽医当时在不在场，调查组还没公布。外部的黑龙江“智慧龙牧”数字化平台，对三项反常记录也没有拉响警报。</p>
+
+      <blockquote class="voice-quote">
+        <p>“一家定点屠宰企业连续七个月未在平台上报合格证记录，检验员一栏长期只有同一个名字，两分钟内连开三张五千公斤合格证，这些本来是日常监管就能捕捉到的预警信号，怎么非要等到记者暗访的镜头，才有人去按响警铃？”</p>
+        <footer>—— <a class="ref" href="https://www.xhby.net/" target="_blank" rel="noopener">《新华日报》/ 交汇点新闻</a>，2026 年 12 月 15 日评论《四问“濒死病猪宰销”事件》</footer>
+      </blockquote>
+
+      <p>不少社会屠宰厂开工不足，产能利用率常常不到 50%。守法宰一头猪，行业平均毛利只有三十多元。按估算，宰一头病猪的超额毛利，抵得上守法厂宰 8 到 18 头健康猪。这是区间估算，实际混掺比例和获利，官方都没有公布。</p>
+    </div>
+
+    <!-- 自适应 HTML/CSS 图表 2：三道防线失守与司法红线 KPI -->
+    <div class="viz-card" role="region" aria-label="监管平台异常信号与刑事追责关键数字">
+      <h3 class="viz-title">四个关键数字：失灵的预警与逼近的刑责红线</h3>
+      <p class="viz-sub">从“智慧龙牧”平台长期沉睡的异常台账，到《刑法》与司法解释划定的定罪量刑门槛。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">平台数据断崖</div>
+          <div class="kpi-num">7 个月</div>
+          <div class="kpi-desc">2026 年 1 月 5 日至 8 月 13 日，福润食品在“智慧龙牧”平台连续零上报，报道称系统没有预警。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">高频异常出证</div>
+          <div class="kpi-num">2 分钟 · 3 张</div>
+          <div class="kpi-desc">检验员一栏长期只有同一个名字，还出现过两分钟内连开三张 5,000 公斤合格证的记录。</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-tag">106 天跨省发货</div>
+          <div class="kpi-num">917.4 吨</div>
+          <div class="kpi-desc">2026-08-18 至 12-01 福润向山东三企发出猪胴体总量（含正常与病猪混产，精确比例待查）。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">重刑竞合红线</div>
+          <div class="kpi-num">200 万元</div>
+          <div class="kpi-desc">若查实病死猪肉销售额达 200 万元，依《刑法》第 140 条竞合择一重罪，可处 15 年或无期徒刑。</div>
+        </div>
+      </div>
+      <div class="viz-source">
+        <strong>依据与出处：</strong>平台异常与 917.4 吨发货数据据澎湃新闻（2026-12-11）、21 世纪经济报道（2026-12-12）及《新华日报》（2026-12-15）；刑事门槛据<a class="ref" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">《中华人民共和国刑法》</a>第 140、143、149 条及两高<a class="ref" href="https://www.court.gov.cn/" target="_blank" rel="noopener">法释〔2021〕24 号</a>司法解释（销售额 20 万元或面向校园/未成年人 10 万元即触及第 143 条“其他严重情节”）。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">当“蓝章”失效，为什么恐慌伤到了无辜的人</h3>
+
+      <p>买肉的人没法自己去猪圈验血，只能看“大厂、蓝章、龙头企业、老字号”这些标记。<a class="ref" href="https://doi.org/10.1111/risa.13325" target="_blank" rel="noopener">风险心理学研究</a>发现，缺乏专业知识的人会把判断交给这类标记，换一份安心。</p>
+
+      <p>持证的龙头大厂成了洗白通道，“挑大厂、看蓝章”就不管用了。酱卤熏烧又盖住了颜色和气味。心理学上的<a class="ref" href="https://doi.org/10.1037/0022-3514.50.4.703" target="_blank" rel="noopener">“传染厌恶”</a>随之被点燃：只要觉得沾了边，煮熟了、拿出证明了，心里也过不去。下游企业之一曾给学校食堂供货，孩子在食堂没得选，家长群里更急。</p>
+
+      <p>“声誉连坐”接着出现。<a class="ref" href="https://doi.org/10.2307/2298112" target="_blank" rel="noopener">集体声誉理论</a>认为，个别违规者分不清时，整个地域和品类都会受牵连。下游，红肠老字号在旅游旺季忙着自证清白。上游，据<a class="ref" href="https://www.caixin.com/" target="_blank" rel="noopener">财新网</a>采访，巴彦县守法的养殖企业反映，南方和省外的收猪商因为担心，暂停或减少了去当地收猪。</p>
+
+      <p>愤怒过去之后，更怕的是“反正防不住”的麻木。心理学把反复躲不掉之后的这种状态叫<a class="ref" href="https://doi.org/10.1037/0096-3445.105.1.3" target="_blank" rel="noopener">习得性无助</a>，它比愤怒更难修复。</p>
+    </div>
+  </section>
+
+  <!-- 第二章：脉络与误读核查 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">七个月的盲区，与四条被放大的传言</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Event Timeline</span>
+        <h3>从平台断崖到多省连夜封存</h3>
+        <p class="sub-hint">向下滚动，看这条链条的几个关键节点。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-01-05 至 08-13</span>
+          <p class="v-tl-body"><strong>“智慧龙牧”出现 7 个月数据空白。</strong>哈尔滨福润食品在黑龙江省级兽医数字化平台上连续 7 个月未上报合格证记录，《新华日报》评论称，平台没有为此预警（据<a class="ref" href="https://www.xhby.net/" target="_blank" rel="noopener">《新华日报》</a>）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-03</span>
+          <p class="v-tl-body"><strong>获评市级重点龙头企业。</strong>在数据长期空白期间，位于呼兰区长岭镇的哈尔滨福润食品获评“哈尔滨市农业产业化重点龙头企业”，获得更高一级的信用背书。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-08-18 至 12-01</span>
+          <p class="v-tl-body"><strong>106 天跨省发出 917.4 吨猪胴体。</strong>平台恢复上传后，福润食品向山东临沂宏康、临沂宝利、日照福之源累计发货 917.4 吨。平台上另有检验员长期同一署名，以及“两分钟连开三张 5,000 公斤合格证”的异常记录（据<a class="ref" href="https://www.21jingji.com/" target="_blank" rel="noopener">21 世纪经济报道</a>）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-12-11</span>
+          <p class="v-tl-body"><strong>三个月暗访曝光。</strong><a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻“影子调查队”</a>发布报道，公开巴彦县 1–3 元/斤收病猪、建华村打假耳标、两厂下午 4:30 后屠宰及检出蓝耳病病毒等证据。原报道引发全网震动后在官方渠道下架。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-12-12</span>
+          <p class="v-tl-body"><strong>哈尔滨连夜查封，山东、吉林启动排查。</strong><a class="ref" href="https://www.harbin.gov.cn/" target="_blank" rel="noopener">哈尔滨市联合调查组</a>通报已连夜取证、控制相关责任人并查封有关现场；山东临沂、日照莒县及吉林等地同步成立调查组进驻下游企业封存库存、抽样检测。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-12-13 至 12-14</span>
+          <p class="v-tl-body"><strong>哈尔滨红肠遭遇退货潮与自证风波。</strong>正阳楼连发声明撇清关系。秋林里道斯、哈肉联、商委红肠等也在直播间公示牧原、千喜鹤肉源与合格证，应对消费者“半路拦截快递”退货潮（据<a class="ref" href="https://www.guancha.cn/" target="_blank" rel="noopener">观察者网</a>、凤凰网）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026-12-15</span>
+          <p class="v-tl-body"><strong>上游守法养殖户承压，官媒追问平台失灵。</strong><a class="ref" href="https://www.caixin.com/" target="_blank" rel="noopener">财新网</a>报道巴彦县部分外地收猪商暂停采购本地生猪；同日《新华日报》发文四问事件，直指“智慧龙牧”预警空转。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Claim Check</span>
+        <h3>点击核验：四条流传最广的说法</h3>
+        <p class="sub-hint">以下为社交平台与家长群里传播度最高的四条说法。点击任意一条，展开查看核查结论与支持证据。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“送检猪下水检出猪蓝耳病病毒，吃了涉事猪肉人就会染上传染病。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">科学失实</span>
+                  </div>
+                  <p class="myth-why">猪蓝耳病病毒（PRRSV）具有严格的宿主特异性，只感染猪科动物，不会传染给人类，不属于人畜共患病。但病死猪依然绝对不能吃，真正的健康风险在病毒之外的继发细菌、耐热毒素与过量兽药残留。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof"><a class="ref" href="https://www.woah.org/" target="_blank" rel="noopener">世界动物卫生组织（WOAH）</a>与<a class="ref" href="https://www.moa.gov.cn/" target="_blank" rel="noopener">农业农村部</a>《动物疫病病种名录》《人畜共患传染病名录》均明确 PRRS 为二类动物疫病、非人畜共患病。不过 PRRSV 会严重摧毁猪的免疫系统，导致濒死猪极易并发猪链球菌或沙门氏菌感染。国家对病死畜禽仍严守“不准屠宰、不准饮食、不准转运、不准买卖”铁律。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“只要高温煮熟、做成酱卤熏烧熟食，病死猪肉就没有安全风险了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">危险误区</span>
+                  </div>
+                  <p class="myth-why">高温能灭活蓝耳病病毒，却消不掉耐热细菌毒素和化学兽药残留。酱卤重料上色遮住了异味与淤血，反而让人失去感官警惕。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof">兽医和食品安全专家的解释是，PRRSV 虽在 56℃ 以上对热敏感，但濒死病猪省略放血工序后极易腐败。细菌繁殖产生的内毒素、肠毒素及霉菌毒素耐热性强，常规卤煮难以彻底破坏。患病期超量用药、未过休药期的抗生素残留，也不会因高温消失。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“发往山东的 917.4 吨全都是病死猪肉，而且已经确认吃进了中小学食堂。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill nuance">口径放大</span>
+                  </div>
+                  <p class="myth-why">917.4 吨是福润食品 106 天向山东三家企业发货的猪胴体总量，包含白天正常屠宰和夜间混宰部分。临沂宏康曾有学校食堂供货记录，并不等同于涉事问题批次已确认流入具体学校餐桌。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof">“智慧龙牧”台账仅记录 2026-08-18 至 12-01 福润向临沂宏康、临沂宝利（涉宠物食品）和日照福之源的总发货量。山东临沂、日照莒县已封存库存抽检。问题肉混掺比例及是否进入具体校园餐盘，须以联合调查组逐批次溯源通报为准（据<a class="ref" href="https://www.ifeng.com/" target="_blank" rel="noopener">凤凰网</a>及 21 世纪经济报道）。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“哈尔滨红肠品牌都用了涉事肉厂的病猪，本地红肠全不能吃了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">无依据连坐</span>
+                  </div>
+                  <p class="myth-why">截至 12 月 17 日，公开的官方通报和媒体报道里，没有看到秋林里道斯、哈肉联、正阳楼、商委红肠等老字号采购福润或华康猪肉的证据。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof">暗访报道称，猪下水流向部分本地及吉林的熟食加工厂，没有点名这些老字号。正阳楼已连发三份声明称无业务往来，秋林里道斯公示肉源为牧原与千喜鹤，哈肉联明确系自有屠宰场（据<a class="ref" href="https://www.guancha.cn/" target="_blank" rel="noopener">观察者网</a>、搜狐新闻）。这些声明是企业自述，第三方抽检结果还没有公布。把两家企业的问题推给全市红肠，缺乏依据。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三章：六群体食安博弈与信任图谱（模式 A） -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">一张合格证背后，六个群体的算盘与裂痕</h2>
+      <p>从巴彦县的猪圈，到山东和吉林的冷库，再到哈尔滨的红肠直播间，同一条链条把六类人连在一起。点击下方图谱中的连线、圆点或卡片，查看各组群体之间的利益交易、制度卡点与信任裂痕。</p>
+    </div>
+
+    <div class="graph-shell" role="region" aria-label="六群体食安博弈与信任交互图谱">
+      <div class="graph-legend" role="tablist" aria-label="按关系类型筛选">
+        <button type="button" class="legend-btn active" data-filter="all">
+          <span class="legend-dot" style="background:#141413;"></span>全部关系 (6)
+        </button>
+        <button type="button" class="legend-btn" data-filter="arbitrage">
+          <span class="legend-dot" style="background:#B45309;"></span>灰产套利 (2)
+        </button>
+        <button type="button" class="legend-btn" data-filter="governance">
+          <span class="legend-dot" style="background:#1B365D;"></span>监管失守 (2)
+        </button>
+        <button type="button" class="legend-btn" data-filter="trust">
+          <span class="legend-dot" style="background:#C8322B;"></span>信任反噬 (2)
+        </button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 400" aria-label="六群体关系网络图">
+            <defs>
+              <filter id="nodeShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#141413" flood-opacity="0.1" />
+              </filter>
+            </defs>
+            <g id="svgEdges"></g>
+            <g id="svgNodes"></g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div>
+            <div class="dp-head">
+              <span class="dp-badge" id="dpBadge"></span>
+              <span class="dp-counter" id="dpCounter">1 / 6</span>
+            </div>
+            <h3 class="dp-title" id="dpTitle"></h3>
+            <div class="dp-body" id="dpBody"></div>
+            <div class="dp-boundary" id="dpBoundary"></div>
+          </div>
+          <div class="dp-pager">
+            <button type="button" class="pager-btn" id="prevRelBtn">← 上一组关系</button>
+            <button type="button" class="pager-btn" id="nextRelBtn">下一组关系 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rel-cards" id="relCards"></div>
+    </div>
+  </section>
+
+  <!-- 第四章：尾声 + 折叠式研判审计抽屉 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：三件待解的事</h2>
+
+      <p>12 月 12 日，哈尔滨联合调查组查封厂区、控制责任人；山东临沂和日照莒县的调查组也进驻下游企业封存库存。公众关心的几个问题，通报里还没有答案。</p>
+
+      <p>后面有三件事值得盯。第一，黑龙江、山东、吉林三地的逐批次溯源清单和司法审计。最终通报如果只写“已依法处理相关责任人”，就不够。917.4 吨胴体里掺了多少病猪、有没有进入具体学校食堂、“智慧龙牧”七个月空白期间谁在值守，都得有答案。否则消费者只能继续靠退货自保。</p>
+
+      <p>第二，数字化监管能不能真正拦住违规。耳标扫出“未使用”，系统可以直接锁死出证。非报备时段启线屠宰，可以触发“云智眼”向市级后台报警。重点龙头企业两三年才复审一次，平台出现极端异常时，荣誉和财政奖补也该暂停。以上是本文的建议，尚未见官方表态。</p>
+
+      <p>第三，回到巴彦县的猪圈。未投保的散户把病猪交去无害化处理，到手是零；猪伢子一个电话就给几百元现金。这个落差不改，源头的漏洞很难堵死。可行的办法包括把养殖保险覆盖到散户，让补贴和赔款在收运确认后直接打给农户。</p>
+
+      <p>眼下，两家企业的病猪肉究竟卖出去多少、卖到了哪里，调查组还没有公布。</p>
+
+      <details class="audit-drawer">
+        <summary>研判审计：推断前提、失效边界与当前数据缺口</summary>
+        <div class="audit-body">
+          <h4>核心推断前提</h4>
+          <ul>
+            <li><strong>信任修复前提</strong>：若黑龙江、山东、吉林的联合调查组在短期内公开逐批次封存抽检结果、明确学校食堂是否涉案批次，并公开驻厂检疫失守与平台预警失灵的问责细节，消费者恐慌与哈尔滨红肠的集体声誉折损有望逐步缓和。</li>
+            <li><strong>刑事重刑前提</strong>：依据《刑法》第 143 条与第 140 条竞合规则，涉案核心责任人是否适用 15 年有期徒刑或无期徒刑量刑档，前提在于司法会计鉴定查实病死猪肉实际销售金额达到 200 万元以上。</li>
+            <li><strong>单位暴利估算前提</strong>：单头 240–640 元超额毛利测算基于 2026 年 11–12 月东北标猪 8.7–9.3 元/公斤、病猪到厂价 4–7 元/公斤及 80 公斤胴体均重假设。</li>
+          </ul>
+          <h4>失效边界与反例</h4>
+          <ul>
+            <li>若最终通报回避跨省流向明细与公职人员监管责任认定，或短期内再次发生持证大厂同类事件，公众对“蓝章/龙头企业”的信任可能长期低迷，转向高价的封闭渠道。</li>
+            <li>若涉案企业向山东发货时因品质瑕疵给出大幅折价、或病猪切除病变后出肉率低于 50%，实际单位非法毛利将低于测算上限；反之若计入本地及吉林熟食猪下水收益，则实际获利更高。</li>
+            <li>对涉案链条从业者的心理合理化剖析基于经典实证心理学机制推演，不构成对任何未公开个体的临床诊断，亦不适用于明知故犯主导牟利者的法律减责。</li>
+          </ul>
+          <h4>截至 2026 年 12 月 17 日的数据缺口</h4>
+          <ul>
+            <li><strong>917.4 吨混掺比例与结算价</strong>：官方尚未公布福润食品发往山东三企的 917.4 吨猪胴体中病死猪与正常猪的精确占比、华康肉制品同期发货量，以及各下游企业封存销毁与核酸复检结果。</li>
+            <li><strong>学校食堂终端核查</strong>：公开记录仅证实临沂宏康曾具备部分中小学及幼儿园食堂供货资质，尚无官方通报证实涉事问题批次已实际进入校园餐桌。</li>
+            <li><strong>驻厂检疫与内部渎职调查</strong>：联合调查组尚未公布涉事两厂驻厂官方兽医排班台账及是否涉及《刑法》第 408 条之一监管渎职或受贿线索，不宜未审先判。</li>
+            <li><strong>声誉损失定量数据</strong>：尚缺乏第三方电商监测数据量化哈尔滨红肠整体退货率与销售额降幅，以及巴彦县生猪跨省外调量的日度变动统计。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="report-footer">
+  <div>What Now · 深度特稿（2026-12-17）</div>
+  <div>公开信源索引：<a href="sources/INDEX.md">sources/INDEX.md</a></div>
+</footer>
+
+<button type="button" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  /* 1. Vertical Scroll-Reveal Timeline */
+  var timeline = document.getElementById("vTimeline");
+  var progressBar = document.getElementById("vTlProgress");
+  if (timeline) {
+    timeline.classList.add("has-js");
+    var items = Array.prototype.slice.call(timeline.querySelectorAll(".v-tl-item"));
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function(it) { it.classList.add("is-visible"); });
+    } else {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function(it) { io.observe(it); });
+    }
+
+    function updateProgress() {
+      var rect = timeline.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = Math.max(0, Math.min(total, vh * 0.62 - rect.top));
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressBar) progressBar.style.height = pct.toFixed(1) + "%";
+
+      var activeIdx = -1;
+      items.forEach(function(it, idx) {
+        var r = it.getBoundingClientRect();
+        if (r.top < vh * 0.66) activeIdx = idx;
+      });
+      items.forEach(function(it, idx) {
+        it.classList.toggle("is-active", idx === activeIdx);
+      });
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Single-Open Interactive Myth Accordion */
+  var accordion = document.getElementById("mythAccordion");
+  if (accordion) {
+    var mythItems = Array.prototype.slice.call(accordion.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Chapter 3 Interactive 6-Group Tension Graph (Mode A) */
+  var nodes = [
+    { id: "G1", label: "基层散户", sub: "未投保养殖户", x: 86, y: 92, color: "#B45309" },
+    { id: "G2", label: "乡间猪伢子", sub: "假耳标中转", x: 230, y: 56, color: "#D97706" },
+    { id: "G3", label: "涉事肉厂", sub: "福润 / 华康", x: 374, y: 118, color: "#C8322B" },
+    { id: "G4", label: "检疫与监管", sub: "智慧龙牧 / 评优", x: 374, y: 282, color: "#1B365D" },
+    { id: "G5", label: "下游供应链", sub: "熟食 / 食堂关联", x: 230, y: 344, color: "#6D28D9" },
+    { id: "G6", label: "消费者与同行", sub: "家长 / 红肠 / 守法户", x: 86, y: 266, color: "#0F766E" }
+  ];
+
+  var rels = [
+    {
+      id: 0, from: "G1", to: "G2", cat: "arbitrage",
+      badge: "止损算计 · 灰产起点", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "基层散户 × 乡间猪伢子：一通电话换回两百到六百元现金",
+      paragraphs: [
+        "在持续超一年的生猪亏损周期里，巴彦县部分中小散户既没买保险，走免费无害化渠道又拿不到现金，一头 200 斤的病猪合规处理净现金流趋近于零。游走村屯的“猪伢子”靠熟人网络随叫随到，按每斤 1 到 3 元当场结账。",
+        "对散户，这是一笔止损的急钱，疫病风险也一并推出了自家猪圈。对猪伢子，把病猪叫成“残猪”，在废弃养殖场打上粉色假耳标，就把风险和心理负担交给了下一环。"
+      ],
+      boundary: "分析边界：猪周期亏损与无害化激励落差解释了源头流出的经济诱因，但私售病死猪仍违反《动物防疫法》；暗访未公开涉案散户与猪贩的完整交易流水。"
+    },
+    {
+      id: 1, from: "G2", to: "G3", cat: "arbitrage",
+      badge: "资质寻租 · 洗白合谋", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "乡间猪伢子 × 涉事正规肉厂：假耳标进厂，估算毛利高出八到十八倍",
+      paragraphs: [
+        "猪伢子没有屠宰牌照，也开不出跨省流通的合格证。福润食品有定点屠宰资质，3 月还获评市级重点龙头企业；华康肉制品同样持证经营。不少社会屠宰厂产能过剩，头均合规毛利仅三十多元，夜间宰一头病猪的估算超额毛利却有 240 至 640 元。",
+        "白天宰正常猪做掩护，下午四点半后集中宰病猪。卸车的、割瘤的、开证的各管一道工序，每个人手里只有一小段。这是依据暗访描述作出的分析，各人的具体角色有待调查认定。"
+      ],
+      boundary: "分析边界：单头超额毛利系基于 2026 年底东北猪价与常规出肉率的区间测算；涉案两厂实际混掺比例与非法获利总额有待司法审计公布。"
+    },
+    {
+      id: 2, from: "G3", to: "G4", cat: "governance",
+      badge: "监管空转 · 背书反噬", badgeBg: "#EEF4FA", badgeColor: "#1B365D", stroke: "#1B365D",
+      title: "涉事正规肉厂 × 检疫与监管体系：三道闸口为何都没拦住",
+      paragraphs: [
+        "从法条看，入场查验、驻厂同步检疫和企业自检层层设防。可入场查验靠企业自己做，品质检验员拿企业的工资，官方兽医当时是否在场尚无公开说法。系统里显示“未使用”的粉色假耳标，照样进了厂。",
+        "“智慧龙牧”平台也没起作用：福润食品连续 7 个月零上报，检验员长期只有同一个名字，还有两分钟连开三张 5,000 公斤合格证的记录，系统没有拉响警报。2026 年 3 月，这家企业还拿到了市级重点龙头称号。"
+      ],
+      boundary: "分析边界：截至 2026 年 12 月 17 日，联合调查组尚未公布驻厂官方兽医排班及是否存在徇私舞弊或受贿行为，严禁对公职人员作未审先判。"
+    },
+    {
+      id: 3, from: "G3", to: "G5", cat: "governance",
+      badge: "跨省断点 · 低价传导", badgeBg: "#EEF4FA", badgeColor: "#1B365D", stroke: "#1B365D",
+      title: "涉事正规肉厂 × 下游食品与食堂供应链：917.4 吨货怎样过了省界",
+      paragraphs: [
+        "屠宰归农业农村部门管，进入冷链流通、熟食加工和学校食堂后移交市场监管部门。只要上游大厂把《肉品品质检验合格证》配齐，销地的采购商和监管部门在日常抽查中不容易发现源头造假。",
+        "团餐和餐饮采购常看低价，手续齐全又便宜的冷链白条容易受欢迎。这是行业分析的判断，涉案合同价格没有公开。8 月 18 日至 12 月 1 日，福润向山东三家企业发出 917.4 吨猪胴体。媒体曝光次日，临沂和日照莒县的调查组进驻封存。另据联合早报等报道，临沂宏康 2023 年就曾被媒体曝光涉嫌处理病死猪。"
+      ],
+      boundary: "分析边界：现有公开信息仅证实临沂宏康过往具备校园食材供货资质，尚不能断定 917.4 吨中的问题批次已实际进入学校餐桌，须待官方抽检通报。"
+    },
+    {
+      id: 4, from: "G5", to: "G6", cat: "trust",
+      badge: "感官失明 · 选择有限", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "下游熟食与食堂链 × 普通消费者与家长：看不见的肉最让人无力",
+      paragraphs: [
+        "猪下水经酱卤熏烧重料上色，把病猪的淤血和异味盖得严严实实。有条件的家庭可能转向高价品牌肉或封闭渠道。买低价卤味的人，和在学校食堂吃饭的孩子，选择就少得多。",
+        "虽然猪蓝耳病病毒本身不传染人，但濒死病猪伴随的继发细菌感染、耐热毒素和兽药残留卤煮难以消除。当人们发现“看蓝章、挑大厂”都躲不开，愤怒容易滑向“反正防不住”的疲惫。"
+      ],
+      boundary: "分析边界：公众对食安风险的应对存在阶层与地域差异，目前缺乏针对本案全国消费者情绪与购买行为变化的定量问卷追踪。"
+    },
+    {
+      id: 5, from: "G6", to: "G4", cat: "trust",
+      badge: "信任锚崩塌 · 声誉连坐", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "消费者与守法同行 × 监管与舆论场：曝光、查封与恐慌叠在一起",
+      paragraphs: [
+        "三股力量在推拉。其一，澎湃新闻的三个月暗访撕开了基层盲区；报道后来在官方渠道下架，后续信息主要来自官方通报和其他媒体转引。其二，哈尔滨以及山东、吉林次日起查封、封存。其三，短视频和直播放大了“肉瘤”“学校食堂”这些具体画面，推动了跨省追查，也把恐慌带给了无辜者。",
+        "逐批次流向清单还没有公布，红肠老字号遇到半路拦截快递的退货，巴彦县守法养猪户遇到外地收猪商暂停或减少收猪。事后查封挡不住信任流失，需要公开溯源清单和常态问责。"
+      ],
+      boundary: "分析边界：对媒体传播收束与应急治理节奏的观察基于公开时间线与制度现实，不臆测任何未公开的内部行政指令。"
+    }
+  ];
+
+  var svgEdges = document.getElementById("svgEdges");
+  var svgNodes = document.getElementById("svgNodes");
+  var relCards = document.getElementById("relCards");
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var currentFilter = "all";
+  var activeRelId = 0;
+
+  function getNode(id) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].id === id) return nodes[i];
+    }
+    return nodes[0];
+  }
+
+  function getVisibleRels() {
+    if (currentFilter === "all") return rels;
+    return rels.filter(function(r) { return r.cat === currentFilter; });
+  }
+
+  function renderGraph() {
+    var visible = getVisibleRels();
+    var activeObj = rels[activeRelId] || visible[0];
+    if (visible.indexOf(activeObj) === -1) {
+      activeObj = visible[0];
+      activeRelId = activeObj.id;
+    }
+
+    var edgeHtml = "";
+    rels.forEach(function(r) {
+      var n1 = getNode(r.from);
+      var n2 = getNode(r.to);
+      var isVis = currentFilter === "all" || r.cat === currentFilter;
+      var isAct = r.id === activeRelId;
+      var mx = (n1.x + n2.x) / 2;
+      var my = (n1.y + n2.y) / 2;
+      var dx = n2.x - n1.x;
+      var dy = n2.y - n1.y;
+      var cx = mx - dy * 0.09;
+      var cy = my + dx * 0.09;
+      var d = "M " + n1.x + " " + n1.y + " Q " + cx.toFixed(1) + " " + cy.toFixed(1) + " " + n2.x + " " + n2.y;
+      var op = !isVis ? 0.12 : (isAct ? 1 : 0.44);
+      var sw = isAct ? 4.2 : 2.2;
+      edgeHtml += '<path class="edge-line" d="' + d + '" stroke="' + r.stroke + '" stroke-width="' + sw + '" opacity="' + op + '" />';
+      edgeHtml += '<path class="edge-hit" data-rel="' + r.id + '" d="' + d + '" />';
+    });
+    svgEdges.innerHTML = edgeHtml;
+
+    var nodeHtml = "";
+    nodes.forEach(function(n) {
+      var isEndpoint = (activeObj.from === n.id || activeObj.to === n.id);
+      var rSize = isEndpoint ? 39 : 34;
+      var strokeW = isEndpoint ? 3.5 : 2;
+      nodeHtml += '<g class="node-group" data-node="' + n.id + '" filter="url(#nodeShadow)">';
+      nodeHtml += '<circle class="node-circle" cx="' + n.x + '" cy="' + n.y + '" r="' + rSize + '" fill="#FFFFFF" stroke="' + n.color + '" stroke-width="' + strokeW + '" />';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y - 4) + '" text-anchor="middle" font-size="12.2" font-weight="800" fill="#141413">' + n.label + '</text>';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y + 13) + '" text-anchor="middle" font-size="10.2" fill="#5C5852">' + n.sub + '</text>';
+      nodeHtml += '</g>';
+    });
+    svgNodes.innerHTML = nodeHtml;
+
+    var idxInVis = visible.indexOf(activeObj);
+    var badge = document.getElementById("dpBadge");
+    badge.textContent = activeObj.badge;
+    badge.style.background = activeObj.badgeBg;
+    badge.style.color = activeObj.badgeColor;
+    document.getElementById("dpCounter").textContent = (idxInVis + 1) + " / " + visible.length;
+    document.getElementById("dpTitle").textContent = activeObj.title;
+    document.getElementById("dpBody").innerHTML = activeObj.paragraphs.map(function(p) {
+      return "<p>" + p + "</p>";
+    }).join("");
+    document.getElementById("dpBoundary").textContent = activeObj.boundary;
+
+    relCards.innerHTML = visible.map(function(r) {
+      var cls = r.id === activeRelId ? "rel-card active" : "rel-card";
+      return '<button type="button" class="' + cls + '" data-rel="' + r.id + '">' +
+        '<div class="rc-top" style="color:' + r.badgeColor + ';"><span>' + r.badge + '</span></div>' +
+        '<div class="rc-title">' + r.title + '</div>' +
+        '</button>';
+    }).join("");
+
+    Array.prototype.slice.call(svgEdges.querySelectorAll(".edge-hit")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var rid = parseInt(el.getAttribute("data-rel"), 10);
+        if (currentFilter !== "all" && rels[rid].cat !== currentFilter) {
+          currentFilter = "all";
+          syncLegend();
+        }
+        activeRelId = rid;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(svgNodes.querySelectorAll(".node-group")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var nid = el.getAttribute("data-node");
+        var matches = visible.filter(function(r) { return r.from === nid || r.to === nid; });
+        if (!matches.length) {
+          currentFilter = "all";
+          syncLegend();
+          matches = rels.filter(function(r) { return r.from === nid || r.to === nid; });
+        }
+        var curPos = matches.findIndex(function(r) { return r.id === activeRelId; });
+        activeRelId = matches[(curPos + 1) % matches.length].id;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(relCards.querySelectorAll(".rel-card")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        activeRelId = parseInt(el.getAttribute("data-rel"), 10);
+        renderGraph();
+      });
+    });
+  }
+
+  function syncLegend() {
+    legendBtns.forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === currentFilter);
+    });
+  }
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentFilter = btn.getAttribute("data-filter");
+      syncLegend();
+      renderGraph();
+    });
+  });
+
+  document.getElementById("prevRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx - 1 + visible.length) % visible.length].id;
+    renderGraph();
+  });
+
+  document.getElementById("nextRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx + 1) % visible.length].id;
+    renderGraph();
+  });
+
+  renderGraph();
+
+  /* 4. Back to Top */
+  var topBtn = document.getElementById("backToTop");
+  if (topBtn) {
+    window.addEventListener("scroll", function() {
+      topBtn.classList.toggle("show", window.scrollY > 420);
+    }, { passive: true });
+    topBtn.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W51-03", "kind": "event", "week": "2026-W51", "tags": ["食品安全", "监管失灵", "农业龙头背书与黑产洗白"], "title": "蓝章龙头厂也藏病猪：菜篮子还敢信谁？", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W51/03.html"};</script>
+<script src="../../assets/reader_inject.js?v=75bfa83462"></script>
+</body>
+</html>
