@@ -41,6 +41,12 @@
   var pendingEvents = [];
   var umamiReady = false;
 
+  function redactSensitiveText(str) {
+    return String(str || "")
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted-email]")
+      .replace(/\b\d{7,}\b/g, "[redacted-num]");
+  }
+
   function sanitizeProps(props) {
     if (!props || typeof props !== "object") return undefined;
     var out = {};
@@ -50,15 +56,45 @@
       var v = props[k];
       if (v === undefined || v === null || v === "") continue;
       if (typeof v === "string") {
-        out[k] = v.length > 120 ? v.slice(0, 120) : v;
+        var cleanStr = redactSensitiveText(v);
+        out[k] = cleanStr.length > 120 ? cleanStr.slice(0, 120) : cleanStr;
       } else if (typeof v === "number" || typeof v === "boolean") {
         out[k] = v;
       } else {
-        out[k] = String(v).slice(0, 120);
+        var coerced = redactSensitiveText(String(v));
+        out[k] = coerced.slice(0, 120);
       }
     }
     return Object.keys(out).length ? out : undefined;
   }
+
+  window.__WHATNOW_IS_TRACKING_ENABLED__ = function () {
+    try {
+      return localStorage.getItem(NOTRACK_KEY) !== "1";
+    } catch (e) {
+      return !disabled;
+    }
+  };
+
+  window.__WHATNOW_SET_TRACKING__ = function (enabled) {
+    try {
+      if (enabled) {
+        localStorage.removeItem(NOTRACK_KEY);
+      } else {
+        localStorage.setItem(NOTRACK_KEY, "1");
+      }
+    } catch (e) {}
+    disabled = shouldDisableTracking();
+    if (disabled) {
+      pendingEvents = [];
+      try {
+        if (typeof window.clarity === "function") {
+          window.clarity("consent", false);
+          window.clarity("stop");
+        }
+      } catch (e) {}
+    }
+  };
 
   function flushUmamiQueue() {
     if (disabled || !window.umami || typeof window.umami.track !== "function") return;

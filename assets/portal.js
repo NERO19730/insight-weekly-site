@@ -55,6 +55,27 @@
       .replace(/"/g, "&quot;");
   }
 
+  function safeUrl(raw, fallback) {
+    var u = String(raw || "").trim();
+    if (!u) return fallback || "#";
+    if (/^(?:https:\/\/|mailto:|#|\.\.\/index\.html|\.\/|index\.html|reports\/|assets\/)/i.test(u)) {
+      return u;
+    }
+    if (/^http:\/\//i.test(u) && /^(?:localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")) {
+      return u;
+    }
+    return fallback || "#";
+  }
+
+  function scrubSearchQuery(q) {
+    var s = String(q || "").trim();
+    s = s
+      .replace(/https?:\/\/\S+/gi, "[url]")
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+      .replace(/\b\d{7,}\b/g, "[num]");
+    return s.length > 32 ? s.slice(0, 32) : s;
+  }
+
   function trackEvent(name, props) {
     if (typeof window.__WHATNOW_TRACK__ === "function") {
       window.__WHATNOW_TRACK__(name, props);
@@ -154,10 +175,24 @@
   }
 
   function highlight(text, query) {
-    var safe = esc(text);
-    if (!query) return safe;
-    var q = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return safe.replace(new RegExp("(" + q + ")", "gi"), '<mark class="hl">$1</mark>');
+    var raw = String(text || "");
+    if (!query) return esc(raw);
+    var qEsc = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp(qEsc, "gi");
+    var out = "";
+    var lastIdx = 0;
+    var m;
+    while ((m = re.exec(raw)) !== null) {
+      if (m[0].length === 0) {
+        re.lastIndex++;
+        continue;
+      }
+      out += esc(raw.slice(lastIdx, m.index));
+      out += '<mark class="hl">' + esc(m[0]) + "</mark>";
+      lastIdx = m.index + m[0].length;
+    }
+    out += esc(raw.slice(lastIdx));
+    return out;
   }
 
   /* Theme & Font Scale */
@@ -188,6 +223,21 @@
     }
     document.querySelectorAll("#fontSeg button").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-scale-val") === val);
+    });
+  }
+
+  function syncTrackingSegUi() {
+    var enabled = true;
+    try {
+      if (typeof window.__WHATNOW_IS_TRACKING_ENABLED__ === "function") {
+        enabled = window.__WHATNOW_IS_TRACKING_ENABLED__();
+      } else {
+        enabled = localStorage.getItem("whatnow_notrack") !== "1";
+      }
+    } catch (e) {}
+    document.querySelectorAll("#trackSeg button").forEach(function (btn) {
+      var val = btn.getAttribute("data-track-val");
+      btn.classList.toggle("active", enabled ? val === "on" : val === "off");
     });
   }
 
@@ -270,8 +320,9 @@
     var weekLabel = isWeekly ? (item.week + " · 每周 TL;DR") : (item.week + " · #" + item.event_no);
     var ctaText = isWeekly ? "打开交互周报 →" : "阅读特稿 →";
 
+    var safeItemUrl = safeUrl(item.url, "#");
     var coverHtml = item.cover
-      ? '<a class="ac-cover-wrap" href="' + esc(item.url) + '"><img class="ac-cover" src="' + esc(item.cover) + '" alt="' + esc(item.short_title || item.title) + '" loading="lazy" /></a>'
+      ? '<a class="ac-cover-wrap" href="' + esc(safeItemUrl) + '"><img class="ac-cover" src="' + esc(safeUrl(item.cover, "")) + '" alt="' + esc(item.short_title || item.title) + '" loading="lazy" /></a>'
       : "";
 
     var cls = "article-card"
@@ -293,7 +344,7 @@
           '<span class="ac-week">' + esc(weekLabel) + "</span>" +
           kindBadge +
         "</div>" +
-        '<a class="ac-link" href="' + esc(item.url) + '">' +
+        '<a class="ac-link" href="' + esc(safeItemUrl) + '">' +
           '<h3 class="ac-title">' + highlight(item.title, query) + "</h3>" +
           '<p class="ac-dek">' + highlight(item.dek, query) + "</p>" +
         "</a>" +
@@ -301,7 +352,7 @@
         (tagsHtml ? '<div class="ac-tags">' + tagsHtml + "</div>" : "") +
         '<div class="ac-foot">' +
           "<span>" + esc(metaText) + "</span>" +
-          '<a class="ac-cta" href="' + esc(item.url) + '">' + ctaText + "</a>" +
+          '<a class="ac-cta" href="' + esc(safeItemUrl) + '">' + ctaText + "</a>" +
         "</div>" +
         "</div>" +
       "</article>"
@@ -334,7 +385,7 @@
         statusHtml;
 
       if (isLive) {
-        return '<a class="sp-row is-live" href="' + esc(it.url) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="' + esc(it.kind || "event") + '" data-sp-no="' + esc(it.event_no || "") + '" data-sp-topic="' + esc(displayTopic) + '">' + inner + "</a>";
+        return '<a class="sp-row is-live" href="' + esc(safeUrl(it.url, "#")) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="' + esc(it.kind || "event") + '" data-sp-no="' + esc(it.event_no || "") + '" data-sp-topic="' + esc(displayTopic) + '">' + inner + "</a>";
       }
       return '<div class="sp-row is-planned">' + inner + "</div>";
     }).join("");
@@ -351,7 +402,7 @@
         '<span class="sp-topic">' + esc(wi.topic) + "</span>" +
         wiStatus;
       wkRowHtml = wiLive
-        ? '<a class="sp-row sp-row-weekly is-live" href="' + esc(wi.url) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="weekly" data-sp-no="weekly" data-sp-topic="' + esc(wi.topic) + '">' + wiInner + "</a>"
+        ? '<a class="sp-row sp-row-weekly is-live" href="' + esc(safeUrl(wi.url, "#")) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="weekly" data-sp-no="weekly" data-sp-topic="' + esc(wi.topic) + '">' + wiInner + "</a>"
         : '<div class="sp-row sp-row-weekly is-planned">' + wiInner + "</div>";
     }
 
@@ -506,7 +557,7 @@
     searchTrackTimer = setTimeout(function () {
       if (q && q !== lastTrackedQuery) {
         lastTrackedQuery = q;
-        trackEvent("site_search", { query: q, hits: hits.length });
+        trackEvent("site_search", { query: scrubSearchQuery(q), query_len: q.length, hits: hits.length });
       }
     }, 800);
   }
@@ -712,6 +763,22 @@
       });
     });
 
+    document.querySelectorAll("#trackSeg button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var enable = btn.getAttribute("data-track-val") === "on";
+        if (typeof window.__WHATNOW_SET_TRACKING__ === "function") {
+          window.__WHATNOW_SET_TRACKING__(enable);
+        } else {
+          try {
+            if (enable) localStorage.removeItem("whatnow_notrack");
+            else localStorage.setItem("whatnow_notrack", "1");
+          } catch (e) {}
+        }
+        syncTrackingSegUi();
+        showToast(enable ? "已开启匿名阅读统计（刷新后生效）" : "已关闭本设备的统计追踪");
+      });
+    });
+
     document.addEventListener("click", function (ev) {
       var cardLink = ev.target.closest(".article-card a.ac-cover-wrap, .article-card a.ac-link, .article-card a.ac-cta");
       if (cardLink) {
@@ -792,7 +859,7 @@
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     if (inIframe) {
       els.iframeCallout.hidden = false;
-      els.openStandaloneLink.href = cfg.canonical_base_url || window.location.href;
+      els.openStandaloneLink.href = safeUrl(cfg.canonical_base_url, window.location.href);
     }
 
     /* PWA Install */
@@ -838,6 +905,7 @@
 
     applyTheme(savedTheme);
     applyScale(savedScale);
+    syncTrackingSegUi();
     tagClarity("page_type", "portal");
     bindEvents();
 

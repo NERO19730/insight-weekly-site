@@ -33,6 +33,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  function safeUrl(raw, fallback) {
+    var u = String(raw || "").trim();
+    if (!u) return fallback || "#";
+    if (/^(?:https:\/\/|mailto:|#|\.\.\/\.\.\/index\.html|\.\.\/index\.html|\.\/|index\.html|reports\/|assets\/)/i.test(u)) {
+      return u;
+    }
+    if (/^http:\/\//i.test(u) && /^(?:localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")) {
+      return u;
+    }
+    return fallback || "#";
+  }
+
   /* Theme & Font Scale sync */
   function applyTheme(pref) {
     try { localStorage.setItem("insight_theme", pref); } catch (e) {}
@@ -91,7 +103,7 @@
     var crumb = document.createElement("div");
     crumb.className = "r-crumb-bar";
     crumb.innerHTML =
-      '<a class="r-crumb-link" href="' + esc(meta.home_url || "../../index.html") + '">' +
+      '<a class="r-crumb-link" href="' + esc(safeUrl(meta.home_url, "../../index.html")) + '">' +
         '<span class="r-crumb-arrow" aria-hidden="true">←</span>' +
         '<span class="r-crumb-logo">' + LOGO_SVG + "</span>" +
         '<span>' + esc(meta.site_short_name || "What Now") + "</span>" +
@@ -174,13 +186,22 @@
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     var standaloneHtml = "";
     if (inIframe) {
-      var directUrl = meta.canonical_url || window.location.href;
+      var directUrl = safeUrl(meta.canonical_url, window.location.href);
       standaloneHtml =
         '<div style="background:var(--navy-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;">' +
           '<div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">当前在 Google Sites 嵌入视图中</div>' +
           '<a href="' + esc(directUrl) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-decoration:none;margin-top:4px;">在独立全屏窗口阅读 ↗</a>' +
         "</div>";
     }
+
+    var trackOn = true;
+    try {
+      if (typeof window.__WHATNOW_IS_TRACKING_ENABLED__ === "function") {
+        trackOn = window.__WHATNOW_IS_TRACKING_ENABLED__();
+      } else {
+        trackOn = localStorage.getItem("whatnow_notrack") !== "1";
+      }
+    } catch (e) {}
 
     var html =
       standaloneHtml +
@@ -207,6 +228,16 @@
           '<div class="r-fp-meta"><span>实时预览</span><span id="rFontScalePct">100%</span></div>' +
           '<p class="r-fp-body">天天大事看累了，挑几件拆开细看。主页卡片与文章正文将按此比例同步缩放。</p>' +
         "</div>" +
+      "</div>" +
+      '<div class="r-setting-group">' +
+        '<div class="r-setting-label-row">' +
+          '<div class="r-setting-label">阅读统计与隐私</div>' +
+          '<span class="r-setting-scope">匿名统计阅读进度，可随时关闭</span>' +
+        "</div>" +
+        '<div class="r-seg" id="rTrackSeg">' +
+          '<button type="button" data-track="on"' + (trackOn ? ' class="active"' : "") + ">开启匿名统计</button>" +
+          '<button type="button" data-track="off"' + (!trackOn ? ' class="active"' : "") + ">关闭追踪</button>" +
+        "</div>" +
       "</div>";
 
     openSheet("排版与护眼模式", html);
@@ -218,6 +249,23 @@
     });
     document.querySelectorAll("#rFontSeg button").forEach(function (b) {
       b.addEventListener("click", function () { applyScale(b.getAttribute("data-val")); });
+    });
+    document.querySelectorAll("#rTrackSeg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var enable = b.getAttribute("data-track") === "on";
+        if (typeof window.__WHATNOW_SET_TRACKING__ === "function") {
+          window.__WHATNOW_SET_TRACKING__(enable);
+        } else {
+          try {
+            if (enable) localStorage.removeItem("whatnow_notrack");
+            else localStorage.setItem("whatnow_notrack", "1");
+          } catch (e) {}
+        }
+        document.querySelectorAll("#rTrackSeg button").forEach(function (btn) {
+          btn.classList.toggle("active", (btn.getAttribute("data-track") === "on") === enable);
+        });
+        showToast(enable ? "已开启匿名阅读统计（刷新后生效）" : "已关闭本设备的统计追踪");
+      });
     });
   }
 
@@ -267,7 +315,7 @@
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
 
-    var directUrl = meta.canonical_url || window.location.href;
+    var directUrl = safeUrl(meta.canonical_url, window.location.href);
     if (inIframe) {
       var sep = directUrl.indexOf("?") === -1 ? "?" : "&";
       var exportUrl = directUrl + sep + "export=pdf";
@@ -302,7 +350,7 @@
 
   /* Interactive Share & PDF Export Sheet */
   function openShareSheet() {
-    var url = meta.canonical_url || window.location.href;
+    var url = safeUrl(meta.canonical_url, window.location.href);
     var title = meta.title || document.title;
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
@@ -412,7 +460,7 @@
   dock.className = "r-dock";
   dock.setAttribute("aria-label", "阅读工具栏");
   dock.innerHTML =
-    '<a class="r-dock-btn" href="' + esc(meta.home_url || "../../index.html") + '" aria-label="返回首页">' +
+    '<a class="r-dock-btn" href="' + esc(safeUrl(meta.home_url, "../../index.html")) + '" aria-label="返回首页">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>' +
       "<span>首页</span>" +
     "</a>" +
