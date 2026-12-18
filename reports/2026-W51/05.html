@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>宿舍距炸药厂两百米：埋在废墟里的护照与打工账｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Unobtrusive inline editorial reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* WhyNot-inspired Full-Bleed Hero Cover */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    max-height: 680px;
+    height: 66vh;
+    display: flex;
+    align-items: flex-end;
+    background: #10141C;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    filter: contrast(1.03) brightness(0.92);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 18, 0.14) 0%,
+      rgba(12, 14, 18, 0.34) 44%,
+      rgba(12, 14, 18, 0.82) 76%,
+      rgba(12, 14, 18, 0.96) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 36px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(26px, 4.5vw, 44px);
+    line-height: 1.24;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 780px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.5px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.88);
+    margin: 0 0 22px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.78);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.64);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Column + Breakout Modules */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+
+  /* Editorial Pullquote */
+  blockquote.voice-quote {
+    margin: 26px 0;
+    padding: 18px 22px;
+    background: var(--surface);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow);
+  }
+  blockquote.voice-quote p {
+    margin: 0 0 8px;
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.78;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.voice-quote footer {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 32px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.2px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.55;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 22px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar-row { margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.purple { background: var(--purple); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.52;
+    color: var(--ink-soft);
+  }
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.4px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Callout Strip */
+  .callout-strip {
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--navy);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 24px 0;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .callout-strip strong { color: var(--ink); }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Myth Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot { transform: scale(1.16); }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode A Interactive Stakeholder Tension Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .legend-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .graph-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-line {
+    fill: none;
+    stroke-linecap: round;
+    cursor: pointer;
+    transition: opacity 0.2s, stroke-width 0.2s;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 24;
+    cursor: pointer;
+  }
+  .node-group { cursor: pointer; }
+  .node-circle {
+    transition: transform 0.2s ease, stroke-width 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .node-group:hover .node-circle { transform: scale(1.06); }
+
+  .detail-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 22px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dp-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .dp-counter {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .dp-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.38;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .dp-body p {
+    font-size: 14.8px;
+    line-height: 1.78;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .dp-boundary {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+  .dp-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink); }
+
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .rel-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font: inherit;
+  }
+  .rel-card:hover { border-color: var(--ink-muted); }
+  .rel-card.active {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .rc-title {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  /* Chapter 4 Collapsible Audit Drawer */
+  details.audit-drawer {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 16px 20px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 3px 9px;
+    background: var(--accent-soft);
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 4px 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+  .audit-body h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 14px 0 6px;
+  }
+  .source-list { margin: 0; padding-left: 18px; }
+  .source-list li {
+    margin-bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(20, 20, 19, 0.25);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .source-host {
+    font-size: 11.8px;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Clean Public Footer */
+  footer.report-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 12.8px;
+    color: var(--ink-muted);
+  }
+  footer.report-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top Button */
+  #backToTop {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  #backToTop.show { opacity: 1; pointer-events: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .graph-layout { grid-template-columns: 1fr; }
+    .detail-panel { min-height: auto; }
+  }
+
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 84px 18px 28px; }
+    .toc-inner { padding: 9px 16px; }
+    main { padding: 30px 18px 64px; }
+    p { text-align: left; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    .detail-panel { padding: 16px; }
+    .dp-pager { flex-wrap: wrap; }
+    .pager-btn { flex: 1 1 120px; text-align: center; }
+    footer.report-footer { padding: 20px 18px 54px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=5823f2ba7d" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=5823f2ba7d" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=5823f2ba7d" />
+<script src="../../assets/analytics.js?v=5823f2ba7d"></script>
+
+</head>
+<body data-pub-date="2026-12-19">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_05.jpg" alt="冬日清晨透过震碎的工业宿舍窗户望向雾中烟囱与远方路灯的纪实意象图" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">宿舍距炸药厂两百米：埋在废墟里的护照与打工账</h1>
+    <p class="hero-dek">塞尔维亚巴里奇军工厂凌晨连环爆炸，截至 12 月 18 日已致 16 人遇难、逾 1,770 人就医。两百米外，20 余名中方员工受伤，护照埋进宿舍瓦砾。厂长曾反问超储的炸药“放我头上吗”，而一份年多挣几万元的外派合同，从未写进这道风险。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-19</span>
+        <span>跨国劳工安全 · 工业选址 · 中企出海风险</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">两百米外的巨响</a>
+    <a href="#ch2">时间线与五条误读</a>
+    <a href="#ch3">六方风险博弈图谱</a>
+    <a href="#ch4">尾声：等待那张护照</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 第一章 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">凌晨三点半，两百米外的连环巨响</h2>
+
+      <p>当地时间 2026 年 12 月 12 日凌晨 3 点半左右，塞尔维亚巴里奇镇（Barič）还在熟睡。这里位于首都贝尔格莱德（Belgrade）西南约 30 公里，属奥布雷诺瓦茨区（Obrenovac）。</p>
+
+      <p>一栋中资企业员工宿舍里，大多数人还在熟睡。第一声闷响传过来时，屋里没人当回事。两三百米外，就是炸响的源头。</p>
+
+      <p>紧接着第二声响了。整栋楼晃起来。有人开始喊着往外跑。一两分钟后，第三声炸裂。</p>
+
+      <blockquote class="voice-quote">
+        <p>“第二次动静稍微大点，房子就晃动了。也就一两分钟的时间，第三次爆炸就响了，反应快的就跑出去了，反应慢的就有好多人被炸伤了。”</p>
+        <footer>—— 李先生（化姓），亲历爆炸的中资企业员工，据极目新闻 2026 年 12 月报道</footer>
+      </blockquote>
+
+      <p>一共五次巨响。飞溅的玻璃和杂物灌进楼道。据极目新闻报道，撤离太过仓促，李先生和同事的护照、身份证全部埋进了宿舍废墟里。后来使馆和企业把大家安排进了酒店，管吃管住。他们最着急的，仍是能不能从瓦砾里找回证件，好买票回国。</p>
+
+      <p>在厂区外约 500 米的民宅里，当地居民内纳德·耶夫杰诺维奇（Nenad Jevđenović）同样被气浪掀醒。他后来向<a class="ref" href="https://www.theguardian.com/" target="_blank" rel="noopener">《卫报》（The Guardian）</a>回忆，二次冲击波把一家人“在屋里像布娃娃一样甩来甩去”。天亮后看着断壁残垣，他说了一句：“巴里奇已经不存在了。”</p>
+
+      <p>另一位巴里奇的母亲面对镜头，话更短：“我家里现在既没有窗户，也没有门，没有天花板，也没有屋顶了。”</p>
+
+      <h3 class="subhead">炸响的是一座近九十年的老厂</h3>
+
+      <p>发生连环爆炸的，是塞尔维亚国有控股的“第一火花”国防生产厂（Prva Iskra – Namenska proizvodnja）。厂子始建于 1938 至 1939 年间，专门生产和拆解 TNT、黑索金（RDX）等军用高爆炸药。主爆触发的震动，相当于里氏 2.8 级地震。</p>
+
+      <p>明火烧了整整四天，直到 12 月 16 日才完全扑灭。据 12 月 18 日塞内务部与紧急情况指挥部<a class="ref" href="https://n1info.rs/" target="_blank" rel="noopener">最新通报</a>，遇难人数已从早期 13 人升至 16 人。其中包括 1 名消防救援人员和 1 名女宪兵。另有 48 人从废墟中获救，1,772 人前往就医。</p>
+
+      <p>巴里奇全镇约 6,000 至 6,600 名居民被迫撤离。中国驻塞尔维亚大使馆证实，爆炸波及邻近两家中资企业，共造成 20 余名中方员工受伤，其中曾有 14 人留院治疗。所幸均无生命危险，无中方人员死亡。</p>
+    </div>
+
+    <!-- Viz 1: 灾情快照与历年军工事故 -->
+    <div class="viz-card" role="region" aria-label="巴里奇爆炸最新灾情与塞尔维亚军工事故对比">
+      <h3 class="viz-title">截至 12 月 18 日灾情、军工旧账与外资补贴</h3>
+      <p class="viz-sub">上方为 2026 年 12 月 12 日爆炸核心统计。左下为塞军工厂近年典型爆炸死亡人数，右下为外资流入与美泰一期补贴占比。</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">确认遇难人数</div>
+          <div class="kpi-num">16 人</div>
+          <div class="kpi-desc">含 1 名消防员与 1 名女宪兵（较初期 13 人上调）</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-tag">累计就医人数</div>
+          <div class="kpi-num">1,772 人</div>
+          <div class="kpi-desc">另有 48 人从废墟中获救，12 月 16 日明火扑灭</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">受伤中方员工</div>
+          <div class="kpi-num">20 余人</div>
+          <div class="kpi-desc">曾有 14 人留院，均无生命危险，无中方人员死亡</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">全镇紧急疏散</div>
+          <div class="kpi-num">约 6,000–6,600 人</div>
+          <div class="kpi-desc">含约 200–300 名第三国外籍移工（IOM 估算）</div>
+        </div>
+      </div>
+
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>塞尔维亚军工典型爆炸死亡人数</span><span>单位：人</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">第一火花（巴里奇，2026-12）</span><span class="bar-val">16 人</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+            <div class="bar-note">T3 车间首爆后连环殉爆，震感达 2.8 级</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">第一火花（巴里奇，2006-05）</span><span class="bar-val">3 人</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 18.8%;"></div></div>
+            <div class="bar-note">该厂此前亦在 1976、1978、1996 年发生爆炸</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">EdePro（莱什塔内，2021-11）</span><span class="bar-val">3 人</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 18.8%;"></div></div>
+            <div class="bar-note">火箭发动机车间爆炸，另致 16 人受伤</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">米兰·布拉戈耶维奇（2017-07）</span><span class="bar-val">2 人</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 12.5%;"></div></div>
+            <div class="bar-note">火药单元起火爆炸，引发数年高管诉讼</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">克鲁希克 / 特拉亚尔（2020 / 2024）</span><span class="bar-val">各 1 人</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 6.3%;"></div></div>
+            <div class="bar-note">2021 年 6 月自由厂 15 天内两爆，0 死 3 伤</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>2024 年塞尔维亚外资流入占比</span><span>总额 52.11 亿欧元</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">来自中国的外资流入</span><span class="bar-val">约 16.3 亿欧元（31.3%）</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 31.3%;"></div></div>
+            <div class="bar-note">年度口径首次成为塞单一最大外资来源国</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">其他国家与地区合计</span><span class="bar-val">约 35.81 亿欧元（68.7%）</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 68.7%;"></div></div>
+            <div class="bar-note">2025 年塞整体外资流入回落至约 35 亿欧元</div>
+          </div>
+          <div class="bar-row" style="margin-top: 22px;">
+            <div class="bar-label-line"><span class="bar-name">美泰欧洲一期政府现金补贴占比</span><span class="bar-val">37.8%</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 37.8%;"></div></div>
+            <div class="bar-note">2016 年一期投资约 6,000 万欧元，获补贴 2,270 万欧元</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="viz-source">数据出处：塞尔维亚内务部与共和国紧急情况指挥部（2026-12-18，<a class="ref" href="https://n1info.rs/" target="_blank" rel="noopener">N1</a> / <a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华网</a>）；国际移民组织（<a class="ref" href="https://www.iom.int/" target="_blank" rel="noopener">IOM</a>）；塞尔维亚国家银行（<a class="ref" href="https://www.nbs.rs/" target="_blank" rel="noopener">NBS</a>）；<a class="ref" href="https://seenews.com/" target="_blank" rel="noopener">SeeNews</a>；巴尔干媒体历史事故档案。</div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">两百米外，是谁把厂房建进了炸药厂旧址？</h3>
+
+      <p>一座拥有 1,500 多名工人的现代汽车零部件厂，为什么会紧挨着 TNT 炸药厂？答案藏在 2016 年的一份投资账本里。</p>
+
+      <p>目前公开报道已具名确认受损的企业，是距“第一火花”仅 150 至 300 米的<a class="ref" href="https://seenews.com/" target="_blank" rel="noopener">美泰欧洲公司（Mei Ta Europe）</a>。这家源自中国台湾美泰集团的企业，专门生产涡轮增压器与发动机精密铸件，客户包括戴姆勒和福特。至于使馆通报中提到的另一家受波及中资企业，截至 12 月 19 日尚未在公开报道中具名。</p>
+
+      <p>2016 年 4 月，美泰欧洲一期工程破土动工，厂址就划在原“第一火花”军工化工综合体的土地上。一期投资约 6,000 万欧元，塞尔维亚政府直接给了 2,270 万欧元现金补贴，占了一期资本开支的 37.8%。</p>
+
+      <p>2019 年二期投产，投资约 9,000 万欧元，两期合计约 1.5 亿欧元。这笔账在当年显得非常划算。</p>
+
+      <p>对出海制造业来说，塞尔维亚手握稀缺的“关税双接口”。2024 年 7 月 1 日生效的<a class="ref" href="https://www.gov.cn/" target="_blank" rel="noopener">《中塞自由贸易协定》</a>，最终会让双方约 90% 的税目实现零关税，覆盖进口额占比约 95%。另一头，塞尔维亚与欧盟签有《稳定与结盟协定》（SAA），本地加工的工业品可以免税直通欧盟单一市场。</p>
+
+      <p>税负也很诱人。塞尔维亚标准企业所得税为 15%。投资满约 850 万欧元且新增 100 名长期雇员，还能拿到最长 10 年的免税期。这项优惠将在 2028 年 1 月 1 日废止，近年更刺激了不少企业赶着落子。</p>
+
+      <p>而对经历过前南斯拉夫解体去工业化、又在 2014 年遭遇特大洪灾的奥布雷诺瓦茨来说，就业压倒一切。把自带水电管网的国有老旧“棕地”（brownfield）打包出让，配上近四成现金补贴，成了最快招商的办法。</p>
+
+      <p>代价直到十年后才露出来。灾后，可再生能源与环境监管研究所（RERI）援引既往检查报告。报告指出，美泰部分阶段曾缺综合环境许可（IPPC），厂区还违规存过数百吨危废。高补贴换来的速度，把环保与安全缓冲带一起挤薄了。</p>
+
+      <h3 class="subhead">年多挣几万块，换不来一张风险告知书</h3>
+
+      <p>12 月 12 日凌晨三点半，冲击波并没有区分护照颜色。</p>
+
+      <p>据<a class="ref" href="https://www.iom.int/" target="_blank" rel="noopener">国际移民组织（IOM）</a>估算，巴里奇约 6,600 名疏散人员中，有 200 至 300 名第三国外籍移工。他们来自中国、印度、印度尼西亚、尼泊尔、孟加拉国和巴基斯坦。孟加拉国外交部证实，有数名本国公民受伤、1 人失踪。</p>
+
+      <p>事发当晚，美泰欧洲的夜班至少有 200 名工人在岗（部分报道估算更高）。来自印度的工人桑贾伊（Sandžaj）后来被安置在贝尔格莱德会展中心（Belgrade Fair）。他在临时安置点向<a class="ref" href="https://www.rferl.org/" target="_blank" rel="noopener">自由欧洲电台（RFE/RL）</a>讲述那一夜：</p>
+
+      <blockquote class="voice-quote">
+        <p>“凌晨三点左右我听到第一次爆炸就冲了出去。第二次和第三次爆炸更猛烈，门窗都被震碎了，我拼命往远处跑……我一直在和妈妈通话，她不停地打来问我是否安全，要我回家。”</p>
+        <footer>—— 桑贾伊（Sandžaj），印度籍美泰欧洲工人，据自由欧洲电台 2026 年 12 月报道</footer>
+      </blockquote>
+
+      <p>塞尔维亚籍工人伊维察·斯特凡诺维奇（Ivica Stefanović）因为生病躲过了当晚的夜班。他向<a class="ref" href="https://www.rtv.rs/" target="_blank" rel="noopener">伏伊伏丁那广播电视台（RTV）</a>转述，在岗同事被气浪掀翻后，“撤到铸造车间后面，撬开围栏”，才逃离那座还在爆炸的军工厂。</p>
+
+      <p>平时，中国技工、南亚移工和塞尔维亚本地蓝领分属不同的薪酬体系。就连灾后，会展中心也把当地家庭和外籍移工分在了不同展厅。但凌晨三点，他们睡在或站在同一片 300 米半径内。</p>
+
+      <p>社会学研究早就把这种把宿舍直接贴在厂房旁的用工方式，称为<a class="ref" href="https://doi.org/10.1080/09585190600804762" target="_blank" rel="noopener">“宿舍劳动体制”</a>。企业借此降低通勤成本，让工人随时适应三班倒。工人却也因此失去了下班后离开高危片区的距离。</p>
+
+      <p>明知在异国打工辛苦，为什么大家还是愿意来？翻开 2025 至 2026 年国内赴塞蓝领的公开招聘行情，数字很直观。</p>
+    </div>
+
+    <!-- Viz 2: 外派薪资与国内基准对比 -->
+    <div class="viz-card" role="region" aria-label="赴塞外派蓝领月薪与国内及本地基准对比">
+      <h3 class="viz-title">外派塞尔维亚的薪资账：年多挣 4 万至 10 万元</h3>
+      <p class="viz-sub">外派岗位通常“包吃住”，每月可额外省下约 1,500–2,500 元人民币生活开销。图中以各岗位公开招聘区间中位数示意，下方注明完整区间。</p>
+
+      <div class="viz-panel">
+        <div class="viz-panel-head"><span>月薪水平横向对比（折合人民币，示意）</span><span>单位：元/月</span></div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">赴塞熟练电焊工（包吃住）</span><span class="bar-val">12,000–18,000 元</span></div>
+          <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+          <div class="bar-note">约合国内制造均薪的 1.8–2.7 倍</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">赴塞机修 / 设备维修工（包吃住）</span><span class="bar-val">10,000–16,000 元</span></div>
+          <div class="bar-track"><div class="bar-fill navy" style="width: 86.7%;"></div></div>
+          <div class="bar-note">含底薪、加班及海外津贴</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">赴塞普通技工（电工/木工等）</span><span class="bar-val">9,000–14,000 元</span></div>
+          <div class="bar-track"><div class="bar-fill amber" style="width: 76.7%;"></div></div>
+          <div class="bar-note">多为定期劳务派遣或外包合同</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">赴塞普工 / 小工（包吃住）</span><span class="bar-val">7,000–10,000 元</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 56.7%;"></div></div>
+          <div class="bar-note">叠加省下的食宿费，年净溢价仍有吸引力</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">国内规上企业制造人员均薪（基准）</span><span class="bar-val">约 6,728 元</span></div>
+          <div class="bar-track"><div class="bar-fill slate" style="width: 44.8%;"></div></div>
+          <div class="bar-note">2025 年税前年均 80,739 元；私营制造业月均约 6,338 元</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span class="bar-name">塞尔维亚本地普通产线操作工</span><span class="bar-val">约 420–600 欧元</span></div>
+          <div class="bar-track"><div class="bar-fill purple" style="width: 26%;"></div></div>
+          <div class="bar-note">约合人民币 3,200–4,600 元（按 2026 年底汇率估算，参考美泰等本地产线净薪）</div>
+        </div>
+      </div>
+
+      <div class="viz-source">数据出处：<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">中国国家统计局</a>（2025 年规模以上企业工资统计）；2025–2026 年国内对外劳务合作公开招聘行情；塞尔维亚本地媒体与行业披露。注：涉事两家中企受伤员工的精确个人薪酬未公开。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>名义月薪约为国内同岗位的 1.4 到 2.2 倍，加上包吃住，一年能多攒下 4 万到 10 万元。面对房贷、孩子学费和老人养老，这笔钱足够让人签下合同。</p>
+
+      <p>劳动经济学里讲“补偿性工资差异”：高危岗位之所以工资高，前提是工人签字前知道危险在哪。但这每年多出来的几万块，买的是离家万里、封闭管理和三班倒。招工简章里，没人写“隔壁两百米是炸药车间”。</p>
+
+      <p>心理学家也发现，人很容易把“二十年没出事”当成“永远不会出事”，这叫<a class="ref" href="https://doi.org/10.1037/0022-3514.39.5.806" target="_blank" rel="noopener">非现实乐观偏误</a>。同时，人们天然看重眼前确定到账的津贴，对遥远、概率不明的风险<a class="ref" href="https://doi.org/10.1257/002205102320161311" target="_blank" rel="noopener">大幅打折</a>。</p>
+
+      <p>但一旦风险炸在眼前，账本立刻失效。住进安全酒店后，李先生和同事最想做的就是翻出护照回国。证件被埋在瓦砾下，在异乡等于暂时丢掉了“随时能走”的物理退路。</p>
+
+      <h3 class="subhead">工伤盲区，与悬在保单上的“定性开关”</h3>
+
+      <p>爆炸过后，留下的医疗账和停产账，立刻撞上了跨境制度的缝隙。</p>
+
+      <p>很多人以为，中塞签有社保互免协定，外派工人出事可以直接走国内保障。但 2021 年 2 月 1 日生效的《中塞社会保障协定》，只互免基本养老保险和失业保险。它不包含工伤保险，也不包含医疗保险。</p>
+
+      <p>依据中国《工伤保险条例》第 44 条，职工被派遣出境工作，若按当地法律应当参加当地工伤保险，国内工伤保险关系就会中止。更微妙的是凌晨三点半的时间点。</p>
+
+      <p>对当时在美泰夜班在岗的约 200 名工人来说，属于工作时间和工作场所内受伤，工伤认定相对清晰。但对在宿舍熟睡中被碎玻璃划伤的中方员工，是否算“因工作原因”，在实务中往往容易扯皮，最终只能高度依赖企业另买的商业意外险或直接垫付。</p>
+
+      <p>在企业资产端，美泰巴里奇厂房受损严重，部分生产设备被气浪震离了固定位置。管理层已宣布照常发放全体员工 12 月份全额工资。欧盟委员会主席冯德莱恩（Ursula von der Leyen）于 12 月 17 日访问贝尔格莱德。她承诺调动 <a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">6,000 万欧元</a>专项资金，用于灾后清理、重建和帮扶受灾家庭。</p>
+
+      <p>但这笔欧盟资金是否涵盖外资厂房的修缮与停产损失，目前尚无明确说法。真正决定企业能不能拿到保险理赔的，是调查报告的最终定性。</p>
+
+      <p>标准的企业财产一切险和营业中断险（BI），通常会把战争、恐怖活动和带有政治动机的蓄意破坏（Sabotage）列为除外责任。除非企业事前花大价钱加保了政治暴力与恐怖主义险（PVT），否则一旦触发条款，保险公司可以合法拒赔。</p>
+
+      <p>换句话说，塞方检方的定性，就是一道可能牵动数千万欧元的“理赔开关”。定为工业事故，企业先找保险公司赔，再由保险公司向“第一火花”追偿。定为蓄意破坏，未买专项险的企业就只能去起诉一座已经被夷为平地的国有军工厂。</p>
+
+      <h3 class="subhead">明火灭了，水禁解了，为何仍不敢拧开龙头？</h3>
+
+      <p>12 月 16 日，明火扑灭。贝尔格莱德市公共卫生研究所（GZJZ）监测显示，巴里奇疏散区 24 小时甲醛浓度已降至 25 微克/立方米。这一数值远低于 100 微克/立方米的限值。</p>
+
+      <p>12 月 17 日，塞卫生部、“巴图特”与贝尔格莱德市公卫所确认，连续 5 天理化与微生物采样达标。奥布雷诺瓦茨与巴里奇的<a class="ref" href="https://www.rtv.rs/" target="_blank" rel="noopener">市政自来水禁饮令</a>随之解除。此前，中国驻塞使馆也曾在 12 月 13 日紧急提醒公民佩戴 N95 口罩、暂勿饮用当地市政自来水。</p>
+
+      <p>技术指标回来了，但人的安全感往往慢半拍。</p>
+
+      <p>灾害心理学把自然灾害与工业灾难分得很清楚。地震、洪水往往有明确的“最低点”；而伴随毒气、粉尘的工业爆炸，<a class="ref" href="https://doi.org/10.1177/0013916583153004" target="_blank" rel="noopener">缺乏清晰的心理终点</a>。看不见、摸不着、自己测不了的化工残留，同时踩中了人们恐惧感最高、未知感最强的<a class="ref" href="https://doi.org/10.1126/science.3563507" target="_blank" rel="noopener">两个按钮</a>。</p>
+
+      <p>荷兰<a class="ref" href="https://doi.org/10.1093/ije/dyi096" target="_blank" rel="noopener">恩斯赫德（Enschede）</a>烟花厂与法国<a class="ref" href="https://doi.org/10.1136/jech.2006.057273" target="_blank" rel="noopener">图卢兹（Toulouse）</a>AZF 化工厂爆炸都做过追踪。研究发现，距爆心越近的居民，灾后数年睡眠障碍比例依然偏高。加上“第一火花”曾在 1999 年北约轰炸中受损，又在 2006 年炸死过 3 人，老记忆很容易被重新唤醒。</p>
+
+      <p>震后，塞尔维亚红十字会与多家机构开通了 24 小时心理热线并派出流动团队。<a class="ref" href="https://www.savethechildren.net/" target="_blank" rel="noopener">救助儿童会（Save the Children）</a>强调，在满足吃住的同时，必须立刻提供心理社会支持，帮孩子找回安全感。</p>
+
+      <p>但对不懂塞语的外派工人和南亚移工来说，这层本地支持网很难接上。截至 12 月 19 日，公开报道中仍未见到针对受伤中方员工及夜班亲历者的中文专业心理援助披露。正如<a class="ref" href="https://doi.org/10.1007/s13753-016-0077-6" target="_blank" rel="noopener">移工灾害研究</a>所提醒的，语言障碍和对雇主的强依附，常让外籍劳工在灾后重建中变得“隐形”。</p>
+
+      <p>屏幕另一端的国内家属，同样不好过。冬季中塞有 7 小时时差，爆炸发生时，正是北京时间上午 10 点半左右。家属在手机上刷到火光冲天的短视频，却一时拨不通语音。美国对波士顿马拉松爆炸案的研究显示，反复观看大量灾情画面的人，其急性应激反应有时甚至<a class="ref" href="https://doi.org/10.1073/pnas.1316265110" target="_blank" rel="noopener">高于部分在场但未受伤者</a>。</p>
+
+      <p>美泰宣布全额发放 12 月工资，稳住了短期钱包。但这笔钱也悄悄拉扯着工人的去留：留下，还能保住收入和后续安置；立刻回国，就要面对国内重新找工作的账单，和电话那头家人的反复劝返。</p>
+
+      <h3 class="subhead">“我能把它放哪儿，放我头上吗？”</h3>
+
+      <p>这场 16 死、逾 1,770 人就医的灾难，究竟是怎么发生的？截至 12 月 19 日，接手侦办的塞尔维亚有组织犯罪检察官办公室（JTOK）已扣押监控服务器，正式表态“不排除任何原因”。</p>
+
+      <p>欧美部分官员与媒体把目光投向了“混合战”与蓄意破坏。2024 年 6 月《金融时报》估算，2022 年以来约 8 亿欧元塞尔维亚弹药经第三方流入乌克兰。2025 年 5 至 6 月，俄罗斯对外情报局（SVR）公开指责塞方军工“背后捅刀”。爆炸后，欧盟防务与太空事务专员安德里乌斯·库比柳斯（Andrius Kubilius）也称，“不排除某种恐怖袭击的可能性”。俄外交部发言人扎哈罗娃（Maria Zakharova）则表达了慰问，未回应涉案猜测。</p>
+
+      <p>但截至目前，没有任何公开的物理证据，能证实或证伪外部破坏。与此同时，另一份来自内部的账单已经浮出水面。</p>
+
+      <p>巴尔干调查报道网（<a class="ref" href="https://birn.rs/" target="_blank" rel="noopener">BIRN</a>）披露，2025 年 10 至 11 月，塞内务部查出厂区超量储存了数百吨炸药。有的露天袋装，或堆在 20 到 30 吨集装箱里，部分建筑缺少防护土堤。内务部在 2026 年 1 月和 3 月先后下达了紧急整改与停用令，但相关文件被列为机密，周边居民和两百米外的中资工厂一无所知。</p>
+
+      <p>工会成员马尔科·泰希奇（Marko Tešić）也公开透露，事发前厂里刚获批出口 480 吨炸药。厂内储量早已超限，部分存放在没有防爆措施的仓库里。</p>
+
+      <p>总经理斯塔诺耶·比奥恰宁（Stanoje Biočanin）承认，首爆发生在 T3 自动化炸药干燥车间。飞溅的碎片随后引爆了其他建筑。面对超储质询，他辩称自 2018 年起就多次申请新建仓库未果，并甩出一句反问：“我能把它放哪儿，放我头上吗？”</p>
+
+      <div class="callout-strip">
+        <strong>结构诱因与直接责任的边界：</strong>欧洲弹药需求激增、塞尔维亚急于招商拉动就业、中国制造业近岸外包，以及普通工人的增收压力，这些宏观背景共同解释了“为什么人、工厂和炸药会被挤进同一个 300 米半径”。但宏观背景绝不是免罪牌。若最终调查证实存在违法超储、整改令未落实或选址审批失守，<strong>直接责任</strong>仍严格属于涉事军工厂的安管主体、东道国审批与监管部门，以及未能做好周边高危尽调与事前告知的入驻企业。
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二章 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">从旧厂房到 16 个名字：脉络与五条误读</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>二十年伏笔与灾后七日</h3>
+        <p class="sub-hint">向下滑动逐条点亮关键节点，核对早期二手报道中的伤亡与水质误差。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2006 年 5 月 29 日</div>
+          <p class="v-tl-body">“第一火花”国防生产厂发生严重爆炸，致 3 名工人死亡。此前该厂已在 1976、1978、1996 年发生过爆炸，并于 1999 年北约轰炸中严重受损。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2016 年 4 月</div>
+          <p class="v-tl-body">美泰欧洲公司在原“第一火花”综合体相关地块动工，一期投资约 6,000 万欧元，获塞尔维亚政府 2,270 万欧元现金补贴。2019 年二期投产，累计投资约 1.5 亿欧元。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2025 年 10–11 月</div>
+          <p class="v-tl-body">据 <a class="ref" href="https://birn.rs/" target="_blank" rel="noopener">BIRN</a> 披露，塞内务部检查发现“第一火花”超量储存数百吨炸药，含露天袋装与集装箱堆放，部分建筑缺防护土堤。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 1 月 &amp; 3 月</div>
+          <p class="v-tl-body">塞内务部先后下达紧急与最终整改及停用令，但文件被列为机密。毗邻社区与两百米外的中资工厂未获公开告知。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 12 日 · 03:30–03:40</div>
+          <p class="v-tl-body">当地时间凌晨，T3 自动化炸药干燥车间疑似首爆，引发连环殉爆与里氏 2.8 级微震。巴里奇全镇约 6,000–6,600 人疏散。中国驻塞使馆连夜启动应急机制对接救治。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 12–13 日</div>
+          <p class="v-tl-body">使馆探望急救中心与泽蒙医院伤员，确认 20 余名中方员工受伤，曾有 14 人留院、无死亡。次日使馆发布<a class="ref" href="https://rs.china-embassy.gov.cn/" target="_blank" rel="noopener">安全提醒</a>，呼吁戴 N95 口罩、暂勿饮用当地自来水。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 13–15 日</div>
+          <p class="v-tl-body">塞尔维亚举行为期三天的全国哀悼日。代理总统亚历山大·丘皮奇（Aleksandar Čupić）召集国家安全委员会会议，有组织犯罪检察官办公室（JTOK）接手侦办。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 16 日</div>
+          <p class="v-tl-body">厂区及 A 区明火完全扑灭。排爆与法医取证逐步展开，美泰欧洲宣布照常发放全体员工 12 月份全额工资。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 17 日</div>
+          <p class="v-tl-body">塞卫生部与公卫机构宣布连续 5 天采样达标，正式解除奥布雷诺瓦茨与巴里奇市政自来水禁饮令。同日，欧盟委员会主席冯德莱恩访塞，承诺 6,000 万欧元专项援助。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <div class="v-tl-date">2026 年 12 月 18 日</div>
+          <p class="v-tl-body">塞紧急情况指挥部最新通报：遇难人数升至 16 人（含消防员与女宪兵），48 人获救，1,772 人就医。第二家受波及中企名称及最终起爆原因仍待公布。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact Check</span>
+        <h3>流传最广的五条说法，真相如何？</h3>
+        <p class="sub-hint">点击任意一条说法展开核查结论与依据（每次仅展开一条）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“这次爆炸造成 13 人遇难，还有中方员工失联？”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">数字过时 / 混传</span></div>
+              <p class="myth-why">13 人是早期通报数字，目前已升至 16 人；此外，没有中方员工死亡或失联。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+              <p class="myth-proof">据 2026 年 12 月 18 日塞紧急情况指挥部与<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华网</a>通报，遇难人数已升至 16 人。其中包括 1 名消防员与 1 名女宪兵，另有 1,772 人就医。中国驻塞使馆确认 20 余名中方员工受伤，均无生命危险、无死亡。失踪消息系孟加拉国外交部证实的 1 名孟籍移工，与中方无关。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“巴里奇的自来水至今有毒，全贝尔格莱德都不能喝？”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">夸大 / 已解禁</span></div>
+              <p class="myth-why">贝尔格莱德主城区供水始终安全，奥布雷诺瓦茨与巴里奇的预防性禁饮令也已于 12 月 17 日解除。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+              <p class="myth-proof">贝尔格莱德市公卫所与塞卫生部连续 5 天采样，理化与微生物指标均达标。12 月 17 日官方<a class="ref" href="https://www.rtv.rs/" target="_blank" rel="noopener">正式宣布</a>，市政管网自来水可正常饮用和烹饪。仅私人水井与泉水仍建议停用，并持续加强监测。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“官方已经定性，是外部势力发动的‘混合战’蓄意破坏？”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">尚无定论</span></div>
+              <p class="myth-why">塞方检方只是说“不排除任何原因”，截至 12 月 19 日并无公开物理证据证实外部破坏。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+              <p class="myth-proof">有组织犯罪检察官办公室（JTOK）已扣押监控服务器，但因现场残存不稳定炸药，法医取证尚未结束。同时，<a class="ref" href="https://birn.rs/" target="_blank" rel="noopener">BIRN</a> 调查与工会披露均指向厂区长期违规超储数百吨炸药且整改令未公开落实，事故原因仍待技术鉴定。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“外派员工出事，直接走中塞社保互免协定和国内工伤险就行？”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">存在制度盲区</span></div>
+              <p class="myth-why">双边协定根本不管工伤和医疗，且在宿舍熟睡中受伤容易引发工伤认定争议。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+              <p class="myth-proof">2021 年 2 月 1 日生效的《中塞社会保障协定》仅互免基本养老与失业保险，不含工伤与医疗保险。按中国《工伤保险条例》第 44 条，出境应当参加当地工伤险的，国内工伤险关系中止。凌晨在宿舍受伤的赔付，高度依赖商业团体意外险或雇主垫付。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">“欧洲订单暴涨导致超负荷，这只是一场没办法的意外？”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill nuance">混淆因果边界</span></div>
+              <p class="myth-why">外部订单增长是宏观背景，但不能用来洗白具体的违规超储、保密停用令与缓冲带缺失。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+              <p class="myth-proof">即使欧洲防务需求推高了产能压力，塞内务部早在 2025 年底就查出数百吨超储隐患并于 2026 年初下达整改令。同时，“第一火花”历史多次爆炸后，2016 年仍获批在紧邻地块建设千人级民用工厂，这属于可提前识别和干预的具体监管与合规问题。</p>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三章 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">谁在承担两百米外的代价？</h2>
+      <p>同一声巨响，在不同人眼里是完全不同的故事。在巴里奇街头，它是破掉的屋顶和对监管的愤怒。在中文社交平台上，它是“同胞平安”与选址隐忧。在欧美媒体里，它是欧洲 TNT 供应链断裂和“混合战”猜想。</p>
+      <p>焦距之所以错位，源于各国议程与议题许可的不对称，也受平台算法偏爱强冲突内容的影响，底层则是普通人对安全与生计的担忧。点击下方图谱中的节点或连线，查看六方之间的真实张力。</p>
+    </div>
+
+    <div class="graph-shell" role="region" aria-label="六方风险与舆论博弈交互关系图谱">
+      <div class="graph-legend" role="group" aria-label="按关系类型筛选">
+        <button type="button" class="legend-btn active" data-filter="all">全部关系（6）</button>
+        <button type="button" class="legend-btn" data-filter="labor"><span class="legend-dot" style="background:#C8322B;"></span>劳工与企业</button>
+        <button type="button" class="legend-btn" data-filter="local"><span class="legend-dot" style="background:#B45309;"></span>地方与监管</button>
+        <button type="button" class="legend-btn" data-filter="geo"><span class="legend-dot" style="background:#1B365D;"></span>地缘与领保</button>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 390" role="img" aria-label="六方群体互动关系网络图">
+            <defs>
+              <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#141413" flood-opacity="0.08" />
+              </filter>
+            </defs>
+            <g id="svgEdges"></g>
+            <g id="svgNodes"></g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" aria-live="polite">
+          <div>
+            <div class="dp-head">
+              <span class="dp-badge" id="dpBadge"></span>
+              <span class="dp-counter" id="dpCounter"></span>
+            </div>
+            <h3 class="dp-title" id="dpTitle"></h3>
+            <div class="dp-body" id="dpBody"></div>
+            <div class="dp-boundary" id="dpBoundary"></div>
+          </div>
+          <div class="dp-pager">
+            <button type="button" class="pager-btn" id="prevRelBtn">← 上一组关系</button>
+            <button type="button" class="pager-btn" id="nextRelBtn">下一组关系 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rel-cards" id="relCards"></div>
+    </div>
+  </section>
+
+  <!-- 第四章 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：等待那张被压住的护照</h2>
+
+      <p>接下来几个月，决定巴里奇走向的，有几张尚未翻开的牌。</p>
+
+      <p>第一张是塞尔维亚有组织犯罪检察官办公室的技术鉴定。因为现场还残留不稳定炸药，取证和监控服务器分析注定漫长。这份报告会回答 T3 车间为何首爆，也会顺手扳动那道可能牵动数千万欧元的保险“定性开关”。</p>
+
+      <p>第二张是 2025 年底那份被列为机密的内务部整改令。塞尔维亚正处在议会选举后的看守政府期，民众对公共安全的不满仍带着 2024 年诺维萨德火车站雨棚坍塌案的余温。如果机密文件继续锁在抽屉里，即便市政自来水解了禁，信任也很难跟着恢复。</p>
+
+      <p>第三张牌留给所有正在加速“出海建厂”的中国制造业企业。塞尔维亚的 10 年所得税免税期将在 2028 年 1 月 1 日到期，未来一年里，或许还会有更多企业赶着签约、拿地、建厂。巴里奇的爆炸提醒了一个最朴素的常识：买地时省下来的那笔补贴，如果没把两百米外的危化源和专项保险算进去，迟早要以另一种方式还回去。</p>
+
+      <p>至于那家尚未在公开报道中露面的第二家中资企业，它的受损细节、员工赔付与复工时间，目前仍是空白。2027 年 1 月之后，美泰的工资怎么发、厂房何时能修好，也还没有答案。</p>
+
+      <p>在贝尔格莱德的临时酒店里，被震醒的外派工人们还在等警方通知。巴里奇的居民按限时批次返家收拾细软，而他们只希望能从塌掉的宿舍里，把那本被埋住的护照挖出来。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 23 项）</summary>
+        <div class="audit-body">
+          <h4>官方公报、统计数据与法规</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://rs.china-embassy.gov.cn/" target="_blank" rel="noopener">中国驻塞尔维亚大使馆：紧急应急响应通报与 2026-12-13 安全提醒 ↗</a><span class="source-host">rs.china-embassy.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.news.cn/" target="_blank" rel="noopener">新华网：巴里奇军工厂爆炸致 16 死及欧盟 6,000 万欧元援助报道（2026-12） ↗</a><span class="source-host">news.cn</span></li>
+            <li><a class="source-link" href="https://www.nbs.rs/" target="_blank" rel="noopener">塞尔维亚国家银行（NBS）：2024 年外资流入统计（52.11 亿欧元） ↗</a><span class="source-host">nbs.rs</span></li>
+            <li><a class="source-link" href="https://www.gov.cn/" target="_blank" rel="noopener">中国政府网：《中塞自由贸易协定》（2024-07）与《中塞社会保障协定》（2021-02） ↗</a><span class="source-host">gov.cn</span></li>
+            <li><a class="source-link" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">中国国家统计局：2025 年规模以上企业生产制造人员平均工资统计 ↗</a><span class="source-host">stats.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.iom.int/" target="_blank" rel="noopener">国际移民组织（IOM）：巴里奇疏散区外籍移工评估与会展中心安置 ↗</a><span class="source-host">iom.int</span></li>
+            <li><a class="source-link" href="https://www.savethechildren.net/" target="_blank" rel="noopener">救助儿童会（Save the Children）：巴里奇受灾儿童心理社会支持声明（2026-12） ↗</a><span class="source-host">savethechildren.net</span></li>
+          </ul>
+          <h4>媒体报道与调查</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://birn.rs/" target="_blank" rel="noopener">BIRN：2025 年底塞内务部超量储药检查与 2026 年初机密整改令调查 ↗</a><span class="source-host">birn.rs</span></li>
+            <li><a class="source-link" href="https://n1info.rs/" target="_blank" rel="noopener">N1：塞尔维亚紧急情况指挥部 12-18 灾情汇报与 JTOK 调查进展 ↗</a><span class="source-host">n1info.rs</span></li>
+            <li><a class="source-link" href="https://www.rtv.rs/" target="_blank" rel="noopener">RTV：12-17 市政自来水禁饮令解除、美泰全额发薪及工人访谈 ↗</a><span class="source-host">rtv.rs</span></li>
+            <li><a class="source-link" href="https://seenews.com/" target="_blank" rel="noopener">SeeNews：美泰欧洲投资额、2,270 万欧元一期补贴与受损复工报道 ↗</a><span class="source-host">seenews.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/" target="_blank" rel="noopener">The Guardian：巴里奇居民 Nenad Jevđenović 访谈与现场报道（2026-12） ↗</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://www.rferl.org/" target="_blank" rel="noopener">RFE/RL：印度籍工人桑贾伊访谈与欧洲弹药供应链分析（2026-12） ↗</a><span class="source-host">rferl.org</span></li>
+          </ul>
+          <h4>学术论文与实证研究</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.1080/09585190600804762" target="_blank" rel="noopener">Smith, C., &amp; Pun, N. — Int. J. Hum. Resour. Manag., 17(8)（2006） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/0950017007073611" target="_blank" rel="noopener">Pun, N., &amp; Smith, C. — Work, Employment and Society, 21(1)（2007） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/0013916583153004" target="_blank" rel="noopener">Baum, A., Fleming, R., &amp; Davidson, L. M. — Environment and Behavior（1983） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1126/science.3563507" target="_blank" rel="noopener">Slovic, P. — Science, 236(4799)（1987） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1093/ije/dyi096" target="_blank" rel="noopener">Yzermans, C. J., et al. — Int. J. Epidemiol.（2005，恩斯赫德爆炸） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1136/jech.2006.057273" target="_blank" rel="noopener">Rivière, S., et al. — JECH（2008，图卢兹 AZF 爆炸） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1007/s13753-016-0077-6" target="_blank" rel="noopener">Guadagno, L. — Int. J. Disaster Risk Sci.（2016，移工脆弱性） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1037/0022-3514.39.5.806" target="_blank" rel="noopener">Weinstein, N. D. — JPSP（1980，乐观偏误） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1257/002205102320161311" target="_blank" rel="noopener">Frederick, S., Loewenstein, G., &amp; O’Donoghue, T. — JEL（2002，跨期折现） ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1073/pnas.1316265110" target="_blank" rel="noopener">Holman, E. A., Garfin, D. R., &amp; Silver, R. C. — PNAS（2014，媒介暴露） ↗</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="report-footer">
+  <div>What Now · 深度特稿（2026-12-19）</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button type="button" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function() {
+  /* 1. Vertical Scroll-Reveal Timeline */
+  var timeline = document.getElementById("vTimeline");
+  var progressBar = document.getElementById("vTlProgress");
+  if (timeline) {
+    timeline.classList.add("has-js");
+    var items = Array.prototype.slice.call(timeline.querySelectorAll(".v-tl-item"));
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function(it) { it.classList.add("is-visible"); });
+    } else {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function(it) { io.observe(it); });
+    }
+
+    function updateProgress() {
+      var rect = timeline.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = Math.max(0, Math.min(total, vh * 0.62 - rect.top));
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressBar) progressBar.style.height = pct.toFixed(1) + "%";
+
+      var activeIdx = -1;
+      items.forEach(function(it, idx) {
+        var r = it.getBoundingClientRect();
+        if (r.top < vh * 0.66) activeIdx = idx;
+      });
+      items.forEach(function(it, idx) {
+        it.classList.toggle("is-active", idx === activeIdx);
+      });
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Single-Open Interactive Myth Accordion */
+  var accordion = document.getElementById("mythAccordion");
+  if (accordion) {
+    var mythItems = Array.prototype.slice.call(accordion.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Chapter 3 Interactive 6-Group Tension Graph (Mode A) */
+  var nodes = [
+    { id: "G1", label: "外派与外籍劳工", sub: "20余伤 / 护照被埋", x: 230, y: 58, color: "#C8322B" },
+    { id: "G2", label: "出海中资企业", sub: "美泰等 / 停产待赔", x: 378, y: 128, color: "#B45309" },
+    { id: "G3", label: "巴里奇本地居民", sub: "6千疏散 / 问责监管", x: 378, y: 264, color: "#0F766E" },
+    { id: "G4", label: "塞官方与军工", sub: "招商 / 机密整改令", x: 230, y: 334, color: "#1B365D" },
+    { id: "G5", label: "使馆与领保体系", sub: "连夜救治 / 事后兜底", x: 82, y: 264, color: "#6D28D9" },
+    { id: "G6", label: "国际地缘舆论场", sub: "混合战猜想 / 供应链", x: 82, y: 128, color: "#475569" }
+  ];
+
+  var rels = [
+    {
+      id: 0, from: "G1", to: "G2", cat: "labor",
+      badge: "信息不对称 · 成本外化", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "外派与外籍劳工 × 出海中资企业：多挣的钱，没给炸药厂定价",
+      paragraphs: [
+        "赴塞蓝领靠比国内高出一截的月薪和包吃住，每年多攒 4 万到 10 万元。但在签约前，一线工人对厂区周边两百米外的炸药车间几乎没有知情权和议价权。",
+        "事发后美泰宣布全额发放 12 月工资，稳住了短期情绪，但也抬高了工人立刻辞职回国的成本。而宿舍紧邻厂区的布局，让非在岗工人同时面临工伤认定争议与证件被埋的双重困境。"
+      ],
+      boundary: "分析边界：涉事两家中企受伤员工的精确薪酬及合同是否含周边高危告知条款尚未公开；外派溢价基于 2025–2026 年公开招聘行情估算。"
+    },
+    {
+      id: 1, from: "G1", to: "G3", cat: "labor",
+      badge: "同处险境 · 分舱安置", badgeBg: "#FDF2F2", badgeColor: "#C8322B", stroke: "#C8322B",
+      title: "外派与外籍劳工 × 巴里奇本地居民：日常隔绝，爆炸时共享半径",
+      paragraphs: [
+        "平日里，中国技工、南亚移工与塞尔维亚本地蓝领拿不同工资、住不同片区，甚至灾后在贝尔格莱德会展中心也被分在不同展厅。",
+        "但凌晨三点半的气浪不认护照。本地人失去了自有房屋和世代邻里，外籍劳工则面临语言不通、难以接入塞语心理热线的隐形孤立。两群人共同承受了高危混建的后果。"
+      ],
+      boundary: "分析边界：第三国移工人数（200–300 人）源自国际移民组织（IOM）估算；目前缺乏对中文及南亚移工的灾后大样本心理追踪。"
+    },
+    {
+      id: 2, from: "G2", to: "G4", cat: "local",
+      badge: "招商红利 · 治理短板", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "出海中资企业 × 塞官方与军工：拿了近四成补贴，撞上机密整改令",
+      paragraphs: [
+        "塞尔维亚急需外资拉动就业，2016 年给美泰一期提供了 2,270 万欧元现金补贴（占一期投资 37.8%），并批出原“第一火花”旧址土地。企业借此省下了地价和周期。",
+        "但塞内务部 2025 年底查出军工厂超储数百吨炸药并下达停用令后，文件被列为机密，邻近外企毫无知情权。如今厂房停产，检方对“事故还是破坏”的定性，将直接决定企业保单能否获赔。"
+      ],
+      boundary: "分析边界：第二家受波及中资企业的名称、投资额及两家企业的实际保险投保清单均未公开披露；欧盟 6,000 万欧元援助是否覆盖外企停产损失尚无依据。"
+    },
+    {
+      id: 3, from: "G3", to: "G4", cat: "local",
+      badge: "公开问责 · 信任透支", badgeBg: "#FEF8EC", badgeColor: "#B45309", stroke: "#B45309",
+      title: "巴里奇本地居民 × 塞官方与军工：水禁解了，旧账还在",
+      paragraphs: [
+        "“第一火花”1999 年曾遭轰炸，2006 年炸死过 3 人。如今再次夺走 16 条人命，且曝出整改令被保密，迅速激发了塞本地舆论的愤怒。",
+        "爆炸恰逢塞尔维亚议会选举后的看守政府期，独立媒体迅速将其与 2024 年诺维萨德火车站雨棚坍塌案并提。即便 12 月 17 日市政自来水宣布达标解禁，居民对老旧军工监管透明度的质疑仍难消散。"
+      ],
+      boundary: "分析边界：舆论走势分析基于 N1、Danas、RTV 等公开报道，不臆测未公开的内部政治决策。"
+    },
+    {
+      id: 4, from: "G1", to: "G5", cat: "geo",
+      badge: "事后兜底 · 事前缺位", badgeBg: "#F5F2FF", badgeColor: "#6D28D9", stroke: "#6D28D9",
+      title: "外派劳工 × 中国使馆与领保：快速救援，替代不了事前缓冲",
+      paragraphs: [
+        "爆炸当夜，中国驻塞使馆迅速对接塞内务部、卫生部及医院，探望 14 名留院伤员并联动侨团安置酒店，第二天即发出 N95 口罩与暂勿饮水提醒。",
+        "在中文社交平台上，议程高度集中在“同胞平安”与“使馆高效”。但领事保护本质上是事后应急网，商务部现行境外安全管理指南属推荐性规范，难以提前拦住民营制造企业在第三方高危设施旁建厂。"
+      ],
+      boundary: "分析边界：对中文舆论场议程聚合的观察，综合考量了议题许可不对称、平台算法偏好与公众庆幸情绪，不臆测未公开指令。"
+    },
+    {
+      id: 5, from: "G4", to: "G6", cat: "geo",
+      badge: "叙事碰撞 · 地缘外溢", badgeBg: "#EEF4FA", badgeColor: "#1B365D", stroke: "#1B365D",
+      title: "塞官方与军工 × 国际地缘舆论场：一桩爆炸，三种讲法",
+      paragraphs: [
+        "因塞尔维亚曾被指经第三方对乌流出约 8 亿欧元弹药，欧美部分官员与媒体很快将爆炸与“混合战”蓄意破坏联系起来；欧盟专员公开表示不排除恐袭可能，而俄方仅表达慰问。",
+        "在物理证据出炉前，过度地缘政治化会挤压东道国回旋空间。它在客观上也可能转移视线，让外界忽略“违法超储数百吨炸药”这一具体安全失职。"
+      ],
+      boundary: "分析边界：截至 2026 年 12 月 19 日，JTOK 尚未公布法医取证结论，外部破坏既未被证实也未被证伪。"
+    }
+  ];
+
+  var svgEdges = document.getElementById("svgEdges");
+  var svgNodes = document.getElementById("svgNodes");
+  var relCards = document.getElementById("relCards");
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var currentFilter = "all";
+  var activeRelId = 0;
+
+  function getNode(id) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].id === id) return nodes[i];
+    }
+    return nodes[0];
+  }
+
+  function getVisibleRels() {
+    if (currentFilter === "all") return rels;
+    return rels.filter(function(r) { return r.cat === currentFilter; });
+  }
+
+  function renderGraph() {
+    var visible = getVisibleRels();
+    var activeObj = rels[activeRelId] || visible[0];
+    if (visible.indexOf(activeObj) === -1) {
+      activeObj = visible[0];
+      activeRelId = activeObj.id;
+    }
+
+    var edgeHtml = "";
+    rels.forEach(function(r) {
+      var n1 = getNode(r.from);
+      var n2 = getNode(r.to);
+      var isVis = currentFilter === "all" || r.cat === currentFilter;
+      var isAct = r.id === activeRelId;
+      var mx = (n1.x + n2.x) / 2;
+      var my = (n1.y + n2.y) / 2;
+      var dx = n2.x - n1.x;
+      var dy = n2.y - n1.y;
+      var cx = mx - dy * 0.08;
+      var cy = my + dx * 0.08;
+      var d = "M " + n1.x + " " + n1.y + " Q " + cx.toFixed(1) + " " + cy.toFixed(1) + " " + n2.x + " " + n2.y;
+      var op = !isVis ? 0.12 : (isAct ? 1 : 0.44);
+      var sw = isAct ? 4.2 : 2.2;
+      edgeHtml += '<path class="edge-line" d="' + d + '" stroke="' + r.stroke + '" stroke-width="' + sw + '" opacity="' + op + '" />';
+      edgeHtml += '<path class="edge-hit" data-rel="' + r.id + '" d="' + d + '" />';
+    });
+    svgEdges.innerHTML = edgeHtml;
+
+    var nodeHtml = "";
+    nodes.forEach(function(n) {
+      var isEndpoint = (activeObj.from === n.id || activeObj.to === n.id);
+      var rSize = isEndpoint ? 41 : 36;
+      var strokeW = isEndpoint ? 3.5 : 2;
+      nodeHtml += '<g class="node-group" data-node="' + n.id + '" filter="url(#nodeShadow)">';
+      nodeHtml += '<circle class="node-circle" cx="' + n.x + '" cy="' + n.y + '" r="' + rSize + '" fill="#FFFFFF" stroke="' + n.color + '" stroke-width="' + strokeW + '" />';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y - 4) + '" text-anchor="middle" font-size="11.2" font-weight="800" fill="#141413">' + n.label + '</text>';
+      nodeHtml += '<text x="' + n.x + '" y="' + (n.y + 13) + '" text-anchor="middle" font-size="9.4" fill="#5C5852">' + n.sub + '</text>';
+      nodeHtml += '</g>';
+    });
+    svgNodes.innerHTML = nodeHtml;
+
+    var idxInVis = visible.indexOf(activeObj);
+    var badge = document.getElementById("dpBadge");
+    badge.textContent = activeObj.badge;
+    badge.style.background = activeObj.badgeBg;
+    badge.style.color = activeObj.badgeColor;
+    document.getElementById("dpCounter").textContent = (idxInVis + 1) + " / " + visible.length;
+    document.getElementById("dpTitle").textContent = activeObj.title;
+    document.getElementById("dpBody").innerHTML = activeObj.paragraphs.map(function(p) {
+      return "<p>" + p + "</p>";
+    }).join("");
+    document.getElementById("dpBoundary").textContent = activeObj.boundary;
+
+    relCards.innerHTML = visible.map(function(r) {
+      var cls = r.id === activeRelId ? "rel-card active" : "rel-card";
+      return '<button type="button" class="' + cls + '" data-rel="' + r.id + '">' +
+        '<div class="rc-top" style="color:' + r.badgeColor + ';"><span>' + r.badge + '</span></div>' +
+        '<div class="rc-title">' + r.title + '</div>' +
+        '</button>';
+    }).join("");
+
+    Array.prototype.slice.call(svgEdges.querySelectorAll(".edge-hit")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var rid = parseInt(el.getAttribute("data-rel"), 10);
+        if (currentFilter !== "all" && rels[rid].cat !== currentFilter) {
+          currentFilter = "all";
+          syncLegend();
+        }
+        activeRelId = rid;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(svgNodes.querySelectorAll(".node-group")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        var nid = el.getAttribute("data-node");
+        var matches = visible.filter(function(r) { return r.from === nid || r.to === nid; });
+        if (!matches.length) {
+          currentFilter = "all";
+          syncLegend();
+          matches = rels.filter(function(r) { return r.from === nid || r.to === nid; });
+        }
+        var curPos = matches.findIndex(function(r) { return r.id === activeRelId; });
+        activeRelId = matches[(curPos + 1) % matches.length].id;
+        renderGraph();
+      });
+    });
+    Array.prototype.slice.call(relCards.querySelectorAll(".rel-card")).forEach(function(el) {
+      el.addEventListener("click", function() {
+        activeRelId = parseInt(el.getAttribute("data-rel"), 10);
+        renderGraph();
+      });
+    });
+  }
+
+  function syncLegend() {
+    legendBtns.forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === currentFilter);
+    });
+  }
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentFilter = btn.getAttribute("data-filter");
+      syncLegend();
+      renderGraph();
+    });
+  });
+
+  document.getElementById("prevRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx - 1 + visible.length) % visible.length].id;
+    renderGraph();
+  });
+
+  document.getElementById("nextRelBtn").addEventListener("click", function() {
+    var visible = getVisibleRels();
+    var idx = visible.findIndex(function(r) { return r.id === activeRelId; });
+    activeRelId = visible[(idx + 1) % visible.length].id;
+    renderGraph();
+  });
+
+  renderGraph();
+
+  /* 4. Back to Top */
+  var topBtn = document.getElementById("backToTop");
+  if (topBtn) {
+    window.addEventListener("scroll", function() {
+      topBtn.classList.toggle("show", window.scrollY > 420);
+    }, { passive: true });
+    topBtn.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W51-05", "kind": "event", "week": "2026-W51", "tags": ["跨国劳工安全", "工业选址", "中企出海风险"], "title": "宿舍距炸药厂两百米：埋在废墟里的护照与打工账", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W51/05.html"};</script>
+<script src="../../assets/reader_inject.js?v=5823f2ba7d"></script>
+</body>
+</html>
