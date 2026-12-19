@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>2026年12月14日–20日周报｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 8px 22px rgba(20, 20, 19, 0.04);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --purple: #C4B5FD;
+    --purple-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.42);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  /* Mobile-Safe Auto-Height Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 290px;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    filter: contrast(1.04) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12,14,17,0.34) 0%, rgba(12,14,17,0.62) 45%, rgba(12,14,17,0.92) 85%, rgba(12,14,17,0.98) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 26px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.4vw, 38px);
+    line-height: 1.22;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(14px, 1.8vw, 15.8px);
+    line-height: 1.62;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 16px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.2px;
+    color: rgba(240, 238, 233, 0.8);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .hero-credit { font-size: 11px; color: rgba(240, 238, 233, 0.58); }
+
+  /* Sticky Quick Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 26px 24px 76px;
+  }
+
+  section.chapter {
+    margin-bottom: 44px;
+    scroll-margin-top: 58px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.32;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .chapter-sub {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Event Switcher Strip (Mobile-Friendly Horizontal Scroll) */
+  .wk-switcher-wrap {
+    margin: 0 0 16px;
+  }
+  .wk-switcher {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wk-switcher::-webkit-scrollbar { display: none; }
+  .wk-tab {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .wk-tab:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .wk-tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .wk-tab .tab-num {
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0.72;
+  }
+  .wk-tab.all-tab {
+    border-style: dashed;
+  }
+  .wk-tab.all-tab.active {
+    border-style: solid;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Single-Event Focused Vertical Causal Flow Card */
+  .wk-stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .wk-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .wk-topic-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .wk-step-counter {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .wk-event-title {
+    margin: 0 0 16px;
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18.5px, 2.8vw, 22px);
+    line-height: 1.36;
+    color: var(--ink);
+  }
+
+  /* Vertical Flow */
+  .wk-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .wk-flow-box {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: var(--bg);
+  }
+  .wk-flow-box.emo-box {
+    background: var(--accent-soft);
+    border-color: rgba(200, 50, 43, 0.28);
+  }
+  .wk-flow-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .wk-flow-step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .wk-emo-headline {
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .wk-flow-text {
+    margin: 0;
+    font-size: 14.4px;
+    line-height: 1.66;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Crisp Vertical Flow Connector Arrow */
+  .wk-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  /* Focused 2-Evidence Interactive Switcher */
+  .wk-ev-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .wk-ev-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    transition: all 0.15s ease;
+  }
+  .wk-ev-tab:hover { border-color: var(--ink-muted); }
+  .wk-ev-tab.active {
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .ev-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ev-dot.confirm { background: var(--accent); }
+  .ev-dot.correct { background: var(--purple); }
+  .ev-dot.gap { background: var(--teal); }
+
+  .wk-ev-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 13px 14px;
+  }
+  .wk-ev-card.tone-correct { border-left-color: var(--purple); }
+  .wk-ev-card.tone-gap { border-left-color: var(--teal); }
+
+  .wk-ev-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .wk-ev-card.tone-correct .wk-ev-badge {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+  .wk-ev-card.tone-gap .wk-ev-badge {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .wk-ev-anchor {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .wk-ev-desc {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.64;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Takeaway + Direct Link + Pager */
+  .wk-takeaway {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .wk-stage-foot {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-read-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.15s;
+  }
+  .wk-read-btn:hover { opacity: 0.92; }
+
+  .wk-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wk-pager-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 7px;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 12.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wk-pager-btn:hover { background: var(--surface-muted); }
+
+  /* All-5 Quick Scan View */
+  .wk-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-overview-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 9px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wk-ov-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wk-ov-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .wk-ov-title {
+    margin: 0;
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .wk-ov-desc {
+    margin: 0;
+    font-size: 13.6px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+  .wk-ov-emo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wk-ov-actions {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wk-ov-inspect {
+    border: 1px solid var(--line);
+    background: var(--surface-muted);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .wk-ov-inspect:hover { border-color: var(--accent); color: var(--accent); }
+  .wk-ov-read {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* Module 2: Clean 2-Card Recap (Commonalities + Key Fact-Checks) */
+  .wk-cross-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .wk-cross-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .wk-cross-card.diff-card {
+    border-top-color: var(--amber);
+  }
+  .wk-cross-pair {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .wk-cross-card.diff-card .wk-cross-pair {
+    color: var(--amber);
+  }
+  .wk-cross-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-cross-list li {
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .wk-cross-list li:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .wk-cross-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14.2px;
+    margin-bottom: 2px;
+  }
+
+  footer.report-footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 24px 68px;
+    border-top: 1px solid var(--line);
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.show { display: inline-flex; }
+
+  @media (max-width: 640px) {
+    header.hero {
+      min-height: 240px;
+      height: auto;
+    }
+    .hero-content {
+      padding: 22px 16px 20px;
+    }
+    main {
+      padding: 20px 16px 56px;
+    }
+    section.chapter {
+      margin-bottom: 36px;
+    }
+    .wk-stage {
+      padding: 16px 14px 15px;
+    }
+    .wk-flow-box {
+      padding: 12px 12px;
+    }
+    .wk-ev-tabs {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    footer.report-footer {
+      padding: 16px 16px 64px;
+    }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=5823f2ba7d" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=5823f2ba7d" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=5823f2ba7d" />
+<script src="../../assets/analytics.js?v=5823f2ba7d"></script>
+
+</head>
+<body data-read-min="3" data-pub-date="2026-12-20">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_weekly.jpg" alt="十二月暮色中的城市街口与远方输电塔，居民楼窗户亮起暖黄灯光" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">2026年12月14日–20日周报</h1>
+    <p class="hero-dek">本周 5 件热点：国网招考泄题重考、居民医保 400 元冻涨、哈尔滨肉厂宰病猪、澳洲青少年社媒禁令满周年、塞尔维亚军工厂爆炸波及中企。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-W51</span>
+        <span>约 3 分钟速览</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="周报导航">
+  <div class="toc-inner">
+    <a href="#brief">一、本周 5 件事</a>
+    <a href="#cross">二、一周横看</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== MODULE 1: SINGLE-EVENT FOCUSED INTERACTIVE BOARD ==================== -->
+  <section id="brief" class="chapter">
+    <div class="chapter-kicker">本周速报</div>
+    <h2 class="chapter-title">本周 5 件事速览</h2>
+    <p class="chapter-sub">点选下方任意事件逐件看清来龙去脉与两条关键证据；点「全部 5 件」可一屏扫完。</p>
+
+    <div class="wk-switcher-wrap">
+      <div class="wk-switcher" id="wkSwitcher" role="tablist" aria-label="切换本周事件"></div>
+    </div>
+
+    <div id="wkBoard"></div>
+  </section>
+
+  <!-- ==================== MODULE 2: WEEKLY RECAP (COMMONALITIES + KEY FACT-CHECKS) ==================== -->
+  <section id="cross" class="chapter">
+    <h2 class="chapter-title">一周横看</h2>
+
+    <div class="wk-cross-grid">
+      <article class="wk-cross-card">
+        <div class="wk-cross-pair">共通之处</div>
+        <ul class="wk-cross-list">
+          <li><strong>事前的牌照与红线，挡不住台下的账本</strong>哈尔滨“市级重点龙头企业”挂着蓝章却在下午四点半后宰病猪，塞尔维亚国有军工厂领到内务部整改停用令仍继续超储，国网考培 5 人公司把原题卖进两千人群。缺了动态抽查与真实违法成本，纸面闸口就会在暗处松动。</li>
+          <li><strong>出事后的纠偏代价，常落回普通人手里</strong>国网重考给了公平交代，可撞上期末周的车票住宿要学生自掏；澳洲一刀切封号后，偏远镇少年和残障青年先丢了联络网；巴里奇爆炸后，外派工人护照埋进废墟，还要面对宿舍受伤的工伤认定盲区。</li>
+          <li><strong>政策减负与禁令落地，都卡在“最后一公里”</strong>居民医保 400 元停涨、107 种新药和无痛分娩入保，但县城缺麻醉师、高值药怕冲破病组定额；澳洲封掉 153.6 万个账号，八成多孩子仍不登录照刷。纸面规则变成生活体感，往往还要补齐人手与细则。</li>
+        </ul>
+      </article>
+
+      <article class="wk-cross-card diff-card">
+        <div class="wk-cross-pair">本周重点辟谣</div>
+        <ul class="wk-cross-list">
+          <li><strong>“国网不算国家考试，泄题机构就能脱罪”</strong>《刑法》第 284 条之一虽只管法定国家考试，但两高司法解释明确非国家考试泄题可按侵犯商业秘密罪（30 万元入罪门槛）或非法利用信息网络罪追责，武汉警方已立案。</li>
+          <li><strong>“猪蓝耳病会传染人，哈尔滨所有红肠都不能吃了”</strong>猪蓝耳病病毒（PRRSV）只感染猪、不传染人，真正危险的是病死猪继发细菌、耐热毒素与药残；目前无证据显示秋林里道斯、正阳楼、哈肉联等老字号采购了涉事肉厂猪肉。</li>
+          <li><strong>“澳洲社媒禁令罚家长孩子，TikTok 因放行孩子被罚 36.4 万澳元”</strong>澳洲法律只罚平台、不罚未成年人或家长，也不禁未登录看公开内容；首张 36.4 万澳元罚单罚的是涉嫌未按期提交合规文件，并非实质违规裁定。</li>
+          <li><strong>“中塞签了社保互免协定，外派工人宿舍受伤可直接走国内工伤”</strong>《中塞社会保障协定》只互免基本养老与失业保险，不管工伤与医疗；出境应参保当地工伤险的，国内工伤关系中止，宿舍受伤多靠商业意外险或企业垫付。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 编辑部 · 2026年12月14日–20日周报</div>
+  <div>点击卡片底部按钮可直达对应完整特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  var events = [
+    {
+      no: "01",
+      shortTab: "国网重考",
+      category: "就业公平 · 招考治理",
+      title: "老实刷题成了笑话？国网泄题重考背后的焦虑账本",
+      url: "01.html",
+      trigger: "国网电工类笔试疑遭考培机构提前泄题，武汉警方已立案，定于 12 月 27 日重考。",
+      emoHeadline: "推掉秋招老实刷题，别人花两千多直接对上几十道原题",
+      emoDetail: "大四生为这场统考推掉其他工作、签下空白三方，看到 5 人小公司把几十道原题卖进两千人群，心里彻底失衡。重考给了公平交代，可撞上期末周的车票住宿还得学生自掏。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 工资差与暴利账",
+          badge: "现实依据",
+          anchor: "电力非私营年均 16.09 万 · 5 人机构群收或超 500 万",
+          desc: "<a class=\"ref\" href=\"https://www.stats.gov.cn/\" target=\"_blank\" rel=\"noopener\">国家统计局</a>数据显示，电力等行业非私营年均工资是私营单位的 2.25 倍，63 万人次争抢 2.1 万岗位。涉事机构参保仅 5 人，2,598 元网课卖进近两千人群，转卖试题暴利惊人。"
+        },
+        {
+          tone: "correct",
+          tabLabel: "常见误传 · 并非法外之地",
+          badge: "常见误传",
+          anchor: "不属法定国家考试，但 30 万元即可入商业秘密罪",
+          desc: "《刑法》第 284 条之一只管法定国家考试，但两高<a class=\"ref\" href=\"https://www.court.gov.cn/\" target=\"_blank\" rel=\"noopener\">司法解释</a>明确非国家考试泄题可按侵犯商业秘密罪（30 万元门槛）或非法利用信息网络罪追责，武汉警方已立案侦查。"
+        }
+      ],
+      takeaway: "一句话：重考补上了这次程序缺口，但静态题库不换、考培黑名单不立，换个马甲还会重演。"
+    },
+    {
+      no: "02",
+      shortTab: "居民医保",
+      category: "医疗保障 · 财政账本",
+      title: "400元连冻三年：一张医保单为何还让人算得手紧？",
+      url: "02.html",
+      trigger: "2027 年居民医保个人缴费连冻三年，新版目录增 107 种药，分娩镇痛全面入保。",
+      emoHeadline: "每天摊下来一块一，年底全家一次掏三千还是肉疼",
+      emoDetail: "连续三年不涨价让村口催缴松了口气，但居民医保按人头定额交、一年没生病钱就清零。多口之家年底一次凑几千元现金仍有压力，县城患者也担心新药进了目录却买不到。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 基金紧平衡",
+          badge: "现实依据",
+          anchor: "两年少 2,081 万参保人 · 当期结余率 4.98%",
+          desc: "<a class=\"ref\" href=\"https://www.nhsa.gov.cn/\" target=\"_blank\" rel=\"noopener\">国家医保局</a>公报显示，2025 年底居民医保参保降至 9.42 亿人。个人停涨后，2026 年人均财政补助提至 724 元，增出的约 226 亿元须由各级财政扛下。"
+        },
+        {
+          tone: "gap",
+          tabLabel: "现实卡点 · 进院与人手",
+          badge: "现实卡点",
+          anchor: "首款 CAR-T 降至 28.86 万 · 全国麻醉医师缺约 30 万",
+          desc: "129 万元天价抗癌药进医保降幅达 77.6%，但<a class=\"ref\" href=\"https://doi.org/10.3389/fpubh.2025.1718627\" target=\"_blank\" rel=\"noopener\">全国医保平台研究</a>显示国谈药集中在城市三甲；无痛分娩入保后，县级医院仍面临麻醉师排班紧张。"
+        }
+      ],
+      takeaway: "一句话：三年不涨争取到了信任窗口，但县城药房配不配齐、麻醉师够不够用，明年年底的缴费名单会给出答案。"
+    },
+    {
+      no: "03",
+      shortTab: "哈尔滨病猪",
+      category: "食品安全 · 监管失灵",
+      title: "蓝章龙头厂也藏病猪：菜篮子还敢信谁？",
+      url: "03.html",
+      trigger: "哈尔滨两家持证肉厂被曝夜间宰杀病猪，106 天向山东发出 917.4 吨猪胴体。",
+      emoHeadline: "连持证蓝章和市级龙头都靠不住，买肉还能信什么",
+      emoDetail: "涉事的福润食品今年刚获评市级重点龙头企业，照样给病猪盖出合格证。下游接货方曾给学校食堂供货，家长群炸了锅，哈尔滨老字号红肠直播间也跟着遭遇退货潮。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 账本与监管盲区",
+          badge: "现实依据",
+          anchor: "散户交无害化到手 0 元 · 平台 7 个月空白无预警",
+          desc: "生猪连亏一年多，未投保散户交病猪无害化到手 0 元，卖给“猪伢子”能拿 200 至 600 元现金。<a class=\"ref\" href=\"https://www.xhby.net/\" target=\"_blank\" rel=\"noopener\">《新华日报》</a>披露，“智慧龙牧”7 个月未上报且两分钟连开三张五吨证，却无人警报。"
+        },
+        {
+          tone: "correct",
+          tabLabel: "常见误传 · 蓝耳病与老字号",
+          badge: "常见误传",
+          anchor: "猪蓝耳病不传染人 · 917.4 吨非全为病猪肉",
+          desc: "<a class=\"ref\" href=\"https://www.woah.org/\" target=\"_blank\" rel=\"noopener\">世界动物卫生组织（WOAH）</a>明确猪蓝耳病病毒（PRRSV）不传染人，真正危险的是继发细菌、耐热毒素与药残。917.4 吨是总发货量，混掺比例待查，目前无证据牵涉红肠老字号。"
+        }
+      ],
+      takeaway: "一句话：猪周期亏损只是引子，真正失守的是假耳标能进厂、检验员拿厂里工资、平台异常七个月没人管。"
+    },
+    {
+      no: "04",
+      shortTab: "澳洲社媒禁令",
+      category: "数字治理 · 青少年",
+      title: "封掉 153 万账号后，卧室屏幕为何没暗？",
+      url: "04.html",
+      trigger: "澳洲 16 岁以下社媒禁令满周年，Meta 封 153.6 万号，TikTok 领首张罚单。",
+      emoHeadline: "父母想借法律替自己当黑脸，孩子却悄悄退回无账号暗处",
+      emoDetail: "双职工家庭无力独自对抗手机，超六成成年人支持禁令。但 16 岁以下少年里只有 38% 认可，很多人借壳、换小众应用或不登录照刷，偏远小镇和残障少年反而先断了联络网。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 封号与真实使用",
+          badge: "现实依据",
+          anchor: "持号率降至 42.3% · 仍有 81.0% 在用受限平台",
+          desc: "<a class=\"ref\" href=\"https://www.esafety.gov.au/\" target=\"_blank\" rel=\"noopener\">澳大利亚电子安全专员公署（eSafety）</a>半年追踪显示，霸凌与有害内容暴露有所下降，但睡眠、孤独感等指标无显著变化，无账号访问比例反而升至 34%。"
+        },
+        {
+          tone: "gap",
+          tabLabel: "现实卡点 · 首单罚得有多轻",
+          badge: "现实卡点",
+          anchor: "首张罚单 36.4 万澳元 ≈ TikTok 4.7 小时营收",
+          desc: "这张罚单罚的是涉嫌未按期交出合规文件，仅占 <a class=\"ref\" href=\"https://mumbrella.com.au/\" target=\"_blank\" rel=\"noopener\">TikTok 澳区年营收</a>约 0.054%。澳洲已通过新法，一年后将允许用户关掉算法推荐，并把罚款上限提至 1.092 亿澳元。"
+        }
+      ],
+      takeaway: "一句话：只在门口拦账号挡不住不登录刷屏，真正的硬仗是明年让用户关掉推荐算法和压实平台责任。"
+    },
+    {
+      no: "05",
+      shortTab: "塞尔维亚爆炸",
+      category: "跨国劳工 · 出海安全",
+      title: "宿舍距炸药厂两百米：埋在废墟里的护照与打工账",
+      url: "05.html",
+      trigger: "塞尔维亚军工厂凌晨连环爆炸致 16 死，邻近中企 20 余名中方员工受伤。",
+      emoHeadline: "年多挣几万块的招工简章，没写隔壁两百米就是炸药车间",
+      emoDetail: "凌晨三点半连响五声，玻璃砸进员工宿舍，大家穿着睡衣往外跑，护照全埋在瓦砾里。外派包吃住一年能多攒 4 万到 10 万元，可一旦出事，人被困在异乡最怕失去随时能回国的退路。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 补贴选址与超储",
+          badge: "现实依据",
+          anchor: "获 2,270 万欧元补贴落子 · 军工厂早被查出超储",
+          desc: "受波及的美泰欧洲公司一期获塞政府 37.8% 现金补贴，厂址就在军工旧址旁。<a class=\"ref\" href=\"https://birn.rs/\" target=\"_blank\" rel=\"noopener\">巴尔干调查报道网（BIRN）</a>披露，塞内务部年初就下达过整改停用令，但被列为机密，邻厂毫不知情。"
+        },
+        {
+          tone: "gap",
+          tabLabel: "现实卡点 · 工伤与理赔开关",
+          badge: "现实卡点",
+          anchor: "中塞社保互免不管工伤 · 事故定性牵动保单赔付",
+          desc: "<a class=\"ref\" href=\"https://www.gov.cn/\" target=\"_blank\" rel=\"noopener\">《中塞社会保障协定》</a>只免养老与失业险，凌晨宿舍受伤极易卡在工伤认定盲区。检方最终定性为工业事故还是蓄意破坏，还将直接决定企业财产险能否获赔。"
+        }
+      ],
+      takeaway: "一句话：出海拿地省下的补贴和免税账，如果没把两百米外的危化源和专项保险算进去，迟早要加倍还回去。"
+    }
+  ];
+
+  var mode = "single";
+  var activeEventIdx = 0;
+  var activeEvIdx = 0;
+
+  var switcherEl = document.getElementById("wkSwitcher");
+  var boardEl = document.getElementById("wkBoard");
+
+  function renderSwitcher() {
+    var html = events.map(function (ev, idx) {
+      var isAct = mode === "single" && idx === activeEventIdx;
+      return (
+        '<button type="button" class="wk-tab ' + (isAct ? "active" : "") + '" data-ev-select="' + idx + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+          '<span class="tab-num">' + ev.no + "</span>" +
+          "<span>" + ev.shortTab + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    html +=
+      '<button type="button" class="wk-tab all-tab ' + (mode === "all" ? "active" : "") + '" data-mode-all="1" role="tab" aria-selected="' + (mode === "all" ? "true" : "false") + '">' +
+        "<span>全部 5 件</span>" +
+      "</button>";
+
+    switcherEl.innerHTML = html;
+
+    switcherEl.querySelectorAll("[data-ev-select]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = "single";
+        activeEventIdx = Number(btn.getAttribute("data-ev-select"));
+        activeEvIdx = 0;
+        render();
+      });
+    });
+    var allBtn = switcherEl.querySelector("[data-mode-all]");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        mode = "all";
+        render();
+      });
+    }
+  }
+
+  function renderSingle() {
+    var ev = events[activeEventIdx];
+    var curEvidence = ev.evidences[activeEvIdx] || ev.evidences[0];
+
+    var evTabsHtml = ev.evidences.map(function (item, idx) {
+      var dotCls = item.tone === "correct" ? "correct" : (item.tone === "gap" ? "gap" : "confirm");
+      return (
+        '<button type="button" class="wk-ev-tab ' + (idx === activeEvIdx ? "active" : "") + '" data-sub-ev="' + idx + '">' +
+          '<span class="ev-dot ' + dotCls + '"></span>' +
+          "<span>" + item.tabLabel + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    var cardToneCls = curEvidence.tone === "correct" ? "tone-correct" : (curEvidence.tone === "gap" ? "tone-gap" : "");
+
+    boardEl.innerHTML =
+      '<div class="wk-stage">' +
+        '<div class="wk-stage-head">' +
+          '<span class="wk-topic-tag">事件 ' + ev.no + " · " + ev.category + "</span>" +
+          '<span class="wk-step-counter">' + (activeEventIdx + 1) + " / " + events.length + "</span>" +
+        "</div>" +
+        '<h3 class="wk-event-title">' + ev.title + "</h3>" +
+
+        '<div class="wk-flow">' +
+          '<div class="wk-flow-box">' +
+            '<div class="wk-flow-label"><span class="wk-flow-step-no">1</span><span>发生了什么</span></div>' +
+            '<p class="wk-flow-text">' + ev.trigger + "</p>" +
+          "</div>" +
+
+          '<div class="wk-arrow" aria-hidden="true">↓</div>' +
+
+          '<div class="wk-flow-box emo-box">' +
+            '<div class="wk-emo-headline">' + ev.emoHeadline + "</div>" +
+            '<p class="wk-flow-text">' + ev.emoDetail + "</p>" +
+          "</div>" +
+
+          '<div class="wk-arrow" aria-hidden="true">↓</div>' +
+
+          '<div class="wk-flow-box">' +
+            '<div class="wk-flow-label"><span class="wk-flow-step-no">2</span><span>关键证据（点击切换）</span></div>' +
+            '<div class="wk-ev-tabs">' + evTabsHtml + "</div>" +
+            '<div class="wk-ev-card ' + cardToneCls + '">' +
+              '<span class="wk-ev-badge">' + curEvidence.badge + "</span>" +
+              '<div class="wk-ev-anchor">' + curEvidence.anchor + "</div>" +
+              '<p class="wk-ev-desc">' + curEvidence.desc + "</p>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="wk-takeaway">' + ev.takeaway + "</div>" +
+
+        '<div class="wk-stage-foot">' +
+          '<a class="wk-read-btn" href="' + ev.url + '">读完整特稿：《' + ev.title + "》 →</a>" +
+          '<div class="wk-pager">' +
+            '<button type="button" class="wk-pager-btn" id="wkPrevBtn">← 上一件事</button>' +
+            '<button type="button" class="wk-pager-btn" id="wkNextBtn">下一件事 →</button>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    boardEl.querySelectorAll("[data-sub-ev]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeEvIdx = Number(btn.getAttribute("data-sub-ev"));
+        renderSingle();
+      });
+    });
+
+    document.getElementById("wkPrevBtn").addEventListener("click", function () {
+      activeEventIdx = (activeEventIdx - 1 + events.length) % events.length;
+      activeEvIdx = 0;
+      render();
+      scrollTabIntoView();
+    });
+    document.getElementById("wkNextBtn").addEventListener("click", function () {
+      activeEventIdx = (activeEventIdx + 1) % events.length;
+      activeEvIdx = 0;
+      render();
+      scrollTabIntoView();
+    });
+  }
+
+  function renderAllOverview() {
+    boardEl.innerHTML =
+      '<div class="wk-overview-list">' +
+      events.map(function (ev, idx) {
+        return (
+          '<article class="wk-overview-card">' +
+            '<div class="wk-ov-top">' +
+              '<span class="wk-ov-num">' + ev.no + " · " + ev.category + "</span>" +
+            "</div>" +
+            '<h3 class="wk-ov-title">' + ev.title + "</h3>" +
+            '<p class="wk-ov-desc">' + ev.trigger + "</p>" +
+            '<div class="wk-ov-emo">' + ev.emoHeadline + "</div>" +
+            '<p class="wk-ov-desc"><strong>关键证据：</strong>' + ev.evidences[0].anchor + "</p>" +
+            '<div class="wk-ov-actions">' +
+              '<button type="button" class="wk-ov-inspect" data-open-ev="' + idx + '">查看证据拆解</button>' +
+              '<a class="wk-ov-read" href="' + ev.url + '">读特稿 →</a>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("") +
+      "</div>";
+
+    boardEl.querySelectorAll("[data-open-ev]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = "single";
+        activeEventIdx = Number(btn.getAttribute("data-open-ev"));
+        activeEvIdx = 0;
+        render();
+        scrollTabIntoView();
+        var sec = document.getElementById("brief");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function scrollTabIntoView() {
+    var activeTabEl = switcherEl.querySelector(".wk-tab.active");
+    if (activeTabEl && activeTabEl.scrollIntoView) {
+      activeTabEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+
+  function render() {
+    renderSwitcher();
+    if (mode === "all") renderAllOverview();
+    else renderSingle();
+  }
+
+  render();
+
+  var backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", function () {
+    backTop.classList.toggle("show", window.scrollY > 340);
+  }, { passive: true });
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W51-weekly", "kind": "weekly", "week": "2026-W51", "tags": ["周报速览"], "title": "2026年12月14日–20日周报", "home_url": "../../index.html#weekly", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W51/weekly.html"};</script>
+<script src="../../assets/reader_inject.js?v=5823f2ba7d"></script>
+</body>
+</html>

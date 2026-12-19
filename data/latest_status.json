@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-19 06:03",
+  "built_at": "2026-12-20 07:04",
   "latest_week": "2026-W51",
   "spotlight_week": "2026-W51",
   "published_events": [
@@ -9,5 +9,5 @@
     "04",
     "05"
   ],
-  "weekly_published": false
+  "weekly_published": true
 }
