@@ -1,6 +1,6 @@
 {
   "site_title": "What Now",
-  "built_at": "2026-12-20 07:04",
+  "built_at": "2026-12-21 04:06",
   "weeks": [
     "2026-W51",
     "2026-W50"
@@ -38,95 +38,95 @@
     "食品安全"
   ],
   "spotlight": {
-    "week": "2026-W51",
-    "date_range": "12月14日–20日",
-    "published_count": 5,
+    "week": "2026-W52",
+    "date_range": "12月21日–27日",
+    "published_count": 0,
     "total_count": 5,
     "items": [
       {
         "event_no": "01",
         "kind": "event",
-        "topic": "国家电网招考泄题风波与重考",
-        "title": "老实刷题成了笑话？国网泄题重考背后的焦虑账本",
+        "topic": "民航充电宝新规与消费年抛焦虑",
+        "title": "民航充电宝新规与消费年抛焦虑",
         "tags": [
-          "就业公平",
-          "国企招考治理",
-          "考培灰产"
+          "公共安全标准",
+          "消费合规成本",
+          "政策迭代治理"
         ],
-        "date_label": "12月15日 周二",
-        "planned_date": "12月15日 周二",
-        "status": "published",
-        "url": "reports/2026-W51/01.html"
+        "date_label": "12月22日 周二",
+        "planned_date": "12月22日 周二",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "02",
         "kind": "event",
-        "topic": "居民医保400元三年不涨与医保目录扩围",
-        "title": "400元连冻三年：一张医保单为何还让人算得手紧？",
+        "topic": "尊界刹车踏板召回与车评人背书风波",
+        "title": "尊界刹车踏板召回与车评人背书风波",
         "tags": [
-          "医疗保障",
-          "宏观财政分配",
-          "创新药可及性"
+          "工业品控监管",
+          "新能源汽车",
+          "KOL 商业背书"
         ],
-        "date_label": "12月16日 周三",
-        "planned_date": "12月16日 周三",
-        "status": "published",
-        "url": "reports/2026-W51/02.html"
+        "date_label": "12月23日 周三",
+        "planned_date": "12月23日 周三",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "03",
         "kind": "event",
-        "topic": "哈尔滨正规肉厂收购病猪跨省流出",
-        "title": "蓝章龙头厂也藏病猪：菜篮子还敢信谁？",
+        "topic": "3元外卖恶意差评黑灰产逼停小店",
+        "title": "3元外卖恶意差评黑灰产逼停小店",
         "tags": [
-          "食品安全",
-          "监管失灵",
-          "农业龙头背书与黑产洗白"
+          "平台算法治理",
+          "小微商户生存",
+          "网络黑灰产"
         ],
-        "date_label": "12月17日 周四",
-        "planned_date": "12月17日 周四",
-        "status": "published",
-        "url": "reports/2026-W51/03.html"
+        "date_label": "12月24日 周四",
+        "planned_date": "12月24日 周四",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "04",
         "kind": "event",
-        "topic": "澳大利亚青少年社媒禁令一周年复盘",
-        "title": "封掉 153 万账号后，卧室屏幕为何没暗？",
+        "topic": "人口抚养比倒挂与多地幼改老潮",
+        "title": "人口抚养比倒挂与多地幼改老潮",
         "tags": [
-          "数字治理",
-          "青少年心理",
-          "平台监管与隐私"
+          "人口结构转型",
+          "老龄化与少子化",
+          "存量空间治理"
         ],
-        "date_label": "12月18日 周五",
-        "planned_date": "12月18日 周五",
-        "status": "published",
-        "url": "reports/2026-W51/04.html"
+        "date_label": "12月25日 周五",
+        "planned_date": "12月25日 周五",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "05",
         "kind": "event",
-        "topic": "塞尔维亚军工厂爆炸波及中企员工",
-        "title": "宿舍距炸药厂两百米：埋在废墟里的护照与打工账",
+        "topic": "全球AI数据中心扩张与社区水电抗议",
+        "title": "全球AI数据中心扩张与社区水电抗议",
         "tags": [
-          "跨国劳工安全",
-          "工业选址",
-          "中企出海风险"
+          "AI 算力基建",
+          "环境正义",
+          "跨境水电资源分配"
         ],
-        "date_label": "12月19日 周六",
-        "planned_date": "12月19日 周六",
-        "status": "published",
-        "url": "reports/2026-W51/05.html"
+        "date_label": "12月26日 周六",
+        "planned_date": "12月26日 周六",
+        "status": "scheduled",
+        "url": null
       }
     ],
     "weekly_item": {
       "event_no": "周报",
       "kind": "weekly",
-      "topic": "12月14日–20日周报速览",
-      "title": "2026年12月14日–20日周报",
-      "date_label": "12月20日 周日",
-      "status": "published",
-      "url": "reports/2026-W51/weekly.html"
+      "topic": "12月21日–27日周报速览",
+      "title": "2026年12月21日–27日周报",
+      "date_label": "12月27日 周日",
+      "status": "scheduled",
+      "url": null
     }
   },
   "articles": [
