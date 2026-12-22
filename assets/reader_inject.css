@@ -965,14 +965,18 @@ footer.report-footer {
   bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 100;
+  max-width: calc(100vw - 32px);
   background: var(--ink);
   color: var(--bg);
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 16px;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 @media (min-width: 1024px) {

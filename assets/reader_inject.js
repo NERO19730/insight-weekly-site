@@ -310,22 +310,98 @@
     }
   }
 
+  /* Detect mobile / PWA / in-app WebView environment for PDF print handling */
+  function getPrintEnv() {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var isMobile = isIOS || isAndroid || /Mobile/i.test(ua);
+    var isStandalone = Boolean(window.navigator.standalone) ||
+      Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    var isInAppWebView = /MicroMessenger|QQ\/|Weibo|DingTalk|Lark|Feishu|AliApp|XiaoHongShu|BytedanceWebview|Douyin|Toutiao|Line\//i.test(ua);
+    var isIOSNonSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua);
+    return {
+      isIOS: isIOS,
+      isAndroid: isAndroid,
+      isMobile: isMobile,
+      isStandalone: isStandalone,
+      isInAppWebView: isInAppWebView,
+      isIOSNonSafari: isIOSNonSafari
+    };
+  }
+
+  function showManualPdfGuide(env) {
+    var url = safeUrl(meta.canonical_url, window.location.href);
+    var tip = "";
+    if (env.isIOS) {
+      tip = env.isIOSNonSafari
+        ? "当前 iOS 浏览器未响应自动打印。请点浏览器底部或右上角「分享」→「打印」→ 双指放大预览图后存储为 PDF；或复制链接到 Safari 打开导出。"
+        : "当前浏览器未响应自动打印。请点底部「分享」图标 → 选择「打印」→ 在预览页双指放大（或点右上角分享）→「存储到文件」即可保存 PDF。";
+    } else if (env.isAndroid) {
+      tip = "当前浏览器未响应自动打印。请点浏览器右上角菜单「⋮」→「分享」→「打印」（或直接点「打印」）→ 将打印机选为「另存为 PDF」即可保存。";
+    } else {
+      tip = "未检测到打印对话框，请直接使用快捷键 Ctrl+P（macOS 按 ⌘+P），并将目标设为「另存为 PDF」。";
+    }
+
+    var html =
+      '<div class="r-share-card">' +
+        '<div class="r-share-head">' +
+          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+          '<span>手动导出 PDF 指引</span>' +
+        '</div>' +
+        '<p class="r-share-desc">' + esc(tip) + '</p>' +
+        '<div class="r-share-actions">' +
+          '<button type="button" class="r-share-btn primary" id="rManualCopyBtn">复制本文链接</button>' +
+          '<button type="button" class="r-share-btn" id="rManualRetryBtn">重试自动打印</button>' +
+        '</div>' +
+      '</div>';
+
+    openSheet("导出 PDF 指引", html);
+    var copyBtn = document.getElementById("rManualCopyBtn");
+    var retryBtn = document.getElementById("rManualRetryBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        copyTextReliable(url, null, function () {
+          showToast("已复制链接，可粘贴到 Safari / Chrome 打开导出");
+        });
+      });
+    }
+    if (retryBtn) {
+      retryBtn.addEventListener("click", function () {
+        triggerPdfExport();
+      });
+    }
+  }
+
   /* Prepare editorial print view & trigger Save as PDF */
   function triggerPdfExport() {
+    var env = getPrintEnv();
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
 
     var directUrl = safeUrl(meta.canonical_url, window.location.href);
-    if (inIframe) {
+    if (inIframe || (env.isIOS && env.isStandalone)) {
       var sep = directUrl.indexOf("?") === -1 ? "?" : "&";
       var exportUrl = directUrl + sep + "export=pdf";
       closeSheet();
       var win = window.open(exportUrl, "_blank", "noopener");
       if (!win) {
-        showToast("浏览器拦截了新窗口，请点击下方直达链接后按 Ctrl+P 导出 PDF");
+        showToast("浏览器拦截了新窗口，请复制链接在 Safari / Chrome 中打开导出");
       } else {
-        showToast("已在新窗口打开打印导出视图");
+        showToast(env.isMobile ? "已在浏览器中打开，请点击「导出 PDF」" : "已在新窗口打开打印导出视图");
       }
+      return;
+    }
+
+    if (env.isInAppWebView) {
+      copyTextReliable(directUrl, null, function () {
+        showToast("应用内浏览器不支持打印，已复制链接，请用 Safari / Chrome 打开");
+      });
+      return;
+    }
+
+    if (typeof window.print !== "function") {
+      showManualPdfGuide(env);
       return;
     }
 
@@ -334,27 +410,99 @@
     var prevStates = drawers.map(function (d) { return d.open; });
     drawers.forEach(function (d) { d.open = true; });
 
+    var printTriggered = false;
     var restored = false;
+
+    function onPrintSignal() {
+      printTriggered = true;
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) printTriggered = true;
+    }
+
+    function cleanupListeners() {
+      window.removeEventListener("beforeprint", onPrintSignal);
+      window.removeEventListener("blur", onPrintSignal);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    }
+
     function restoreAfterPrint() {
       if (restored) return;
       restored = true;
+      printTriggered = true;
       drawers.forEach(function (d, i) { d.open = prevStates[i]; });
       window.removeEventListener("afterprint", restoreAfterPrint);
+      cleanupListeners();
     }
+
+    window.addEventListener("beforeprint", onPrintSignal);
     window.addEventListener("afterprint", restoreAfterPrint);
-    setTimeout(function () {
+    window.addEventListener("blur", onPrintSignal);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    /* Call window.print() synchronously inside the user gesture so mobile browsers don't ignore it */
+    var t0 = Date.now();
+    var printError = false;
+    try {
       window.print();
-      setTimeout(restoreAfterPrint, 1200);
-    }, 120);
+    } catch (e) {
+      printError = true;
+    }
+    var elapsed = Date.now() - t0;
+    if (elapsed > 120) {
+      printTriggered = true;
+    }
+
+    if (printError) {
+      cleanupListeners();
+      drawers.forEach(function (d, i) { d.open = prevStates[i]; });
+      window.removeEventListener("afterprint", restoreAfterPrint);
+      showManualPdfGuide(env);
+      return;
+    }
+
+    /* Detect silent no-op on mobile browsers that ignore window.print() without throwing */
+    if (env.isMobile) {
+      setTimeout(function () {
+        if (!printTriggered) {
+          cleanupListeners();
+          drawers.forEach(function (d, i) { d.open = prevStates[i]; });
+          window.removeEventListener("afterprint", restoreAfterPrint);
+          showManualPdfGuide(env);
+        }
+      }, 700);
+    }
+
+    setTimeout(restoreAfterPrint, 1800);
   }
 
   /* Interactive Share & PDF Export Sheet */
   function openShareSheet() {
     var url = safeUrl(meta.canonical_url, window.location.href);
     var title = meta.title || document.title;
+    var env = getPrintEnv();
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     var canNativeShare = typeof navigator.share === "function" && !inIframe;
+
+    var pdfDesc = "";
+    var pdfActionHtml = "";
+    if (env.isIOS && env.isStandalone) {
+      var sep = url.indexOf("?") === -1 ? "?" : "&";
+      var safariExportUrl = url + sep + "export=pdf";
+      pdfDesc = "主屏幕独立应用模式下 iOS 限制直接调用打印。请先在浏览器视图中打开本文，再点击「导出 / 下载 PDF」或使用底部「分享 → 打印 → 存储到文件」。";
+      pdfActionHtml = '<a class="r-share-btn primary" id="rOpenBrowserPdfBtn" href="' + esc(safariExportUrl) + '" target="_blank" rel="noopener">在浏览器中打开并导出 PDF ↗</a>';
+    } else if (env.isInAppWebView) {
+      pdfDesc = "当前在应用内浏览器中打开，系统不支持直接导出 PDF。请点右上角「⋯」选择「在默认浏览器中打开」（Safari / Chrome），再点击导出 PDF。";
+      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">复制链接，去浏览器导出 PDF</button>';
+    } else if (env.isIOS) {
+      pdfDesc = "已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印预览中双指放大或点右上角「分享 → 存储到文件」即可保存 PDF。";
+      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>';
+    } else {
+      pdfDesc = "已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印对话框中将目标选为「另存为 PDF」即可保存。";
+      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>';
+    }
 
     var html =
       '<div class="r-share-card">' +
@@ -376,9 +524,9 @@
           '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>' +
           '<span>下载为 PDF</span>' +
         '</div>' +
-        '<p class="r-share-desc">已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印对话框中将目标选为「另存为 PDF」即可保存。</p>' +
+        '<p class="r-share-desc">' + esc(pdfDesc) + '</p>' +
         '<div class="r-share-actions">' +
-          '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>' +
+          pdfActionHtml +
         '</div>' +
       '</div>';
 
@@ -387,6 +535,7 @@
     var urlInput = document.getElementById("rShareUrlInput");
     var copyBtn = document.getElementById("rCopyLinkBtn");
     var pdfBtn = document.getElementById("rExportPdfBtn");
+    var openBrowserPdfBtn = document.getElementById("rOpenBrowserPdfBtn");
     var nativeBtn = document.getElementById("rNativeShareBtn");
 
     if (urlInput) {
@@ -417,6 +566,12 @@
         });
       });
     }
+    if (openBrowserPdfBtn) {
+      openBrowserPdfBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "export_pdf_open_browser" });
+        closeSheet();
+      });
+    }
     if (pdfBtn) {
       pdfBtn.addEventListener("click", function () {
         trackEvent("share_action", { id: articleId, title: articleTitle, action: "export_pdf" });
@@ -429,16 +584,24 @@
     openShareSheet();
   }
 
-  /* Auto-trigger print dialog if opened with ?export=pdf from Google Sites iframe */
+  /* Auto-trigger print dialog (desktop) or open export sheet (mobile, needs user tap) if opened with ?export=pdf */
   if (window.location.search && window.location.search.indexOf("export=pdf") !== -1) {
     window.addEventListener("load", function () {
-      setTimeout(function () {
-        try {
-          var cleanUrl = window.location.pathname + window.location.hash;
-          window.history.replaceState(null, "", cleanUrl);
-        } catch (e) {}
-        triggerPdfExport();
-      }, 450);
+      var env = getPrintEnv();
+      try {
+        var cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState(null, "", cleanUrl);
+      } catch (e) {}
+      if (env.isMobile) {
+        setTimeout(function () {
+          openShareSheet();
+          showToast("请点击「导出 / 下载 PDF」唤起打印");
+        }, 250);
+      } else {
+        setTimeout(function () {
+          triggerPdfExport();
+        }, 450);
+      }
     });
   }
 
