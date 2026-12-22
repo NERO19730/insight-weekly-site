@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>刚换3C又要重买：一块充电宝为何让人越买越累｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Inline reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Full-bleed WhyNot-style Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: 680px;
+    height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: contrast(1.03) brightness(0.88);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.42) 40%,
+      rgba(12, 14, 17, 0.88) 76%,
+      rgba(12, 14, 17, 0.97) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 34px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.3vw, 43px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.8px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 20px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.66);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Layout */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 20px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  .bill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 16px;
+  }
+  .bill-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bill-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .bill-new {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .bill-new.teal { color: var(--teal); }
+  .bill-new.navy { color: var(--navy); }
+  .bill-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.64;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot { transform: scale(1.16); }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode B Interactive Cross-Group Transmission Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 22;
+    cursor: pointer;
+  }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line {
+    opacity: 1;
+    stroke-width: 4.2;
+  }
+  .edge-group.is-dimmed .edge-line {
+    opacity: 0.1;
+  }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: #FFFFFF;
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle {
+    fill: var(--navy);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .node-code {
+    font-size: 11px;
+    font-weight: 800;
+    fill: var(--navy);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  .node-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--ink);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink-muted); }
+  .pager-count {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+  }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: -4px 0 2px;
+  }
+  .detail-body p {
+    font-size: 14.4px;
+    line-height: 1.76;
+    margin: 0 0 11px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .edge-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+
+  /* Chapter 4: Audit Drawer */
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .source-group-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 16px 0 8px;
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.4px;
+    line-height: 1.55;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clean Public Footer */
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top */
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .back-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 860px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 110px 18px 26px; }
+    .toc-inner { padding: 8px 16px; }
+    main { padding: 30px 18px 68px; }
+    p { text-align: left; font-size: 15.8px; line-height: 1.84; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 20px 18px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=5823f2ba7d" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=5823f2ba7d" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=5823f2ba7d" />
+<script src="../../assets/analytics.js?v=5823f2ba7d"></script>
+
+</head>
+<body data-pub-date="2026-12-22">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_01.jpg" alt="机场安检传送带上的灰色安检筐、素色充电宝与数据线" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">刚换3C又要重买：一块充电宝为何让人越买越累</h1>
+    <p class="hero-dek">一年半前，旅客刚在安检口扔掉旧电池、花百余元换上 3C 充电宝。2026 年 12 月，民航局征求意见稿拟自 2027 年起挂钩新国标，把一块电池推成“年抛品”的争议再次炸开。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-22</span>
+        <span>公共安全标准 · 消费合规成本 · 政策过渡期治理</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、安检筐与货架价差</a>
+    <a href="#ch2">二、三年脉络与误传核查</a>
+    <a href="#ch3">三、同一根链条上的六类人</a>
+    <a href="#ch4">四、12 月 24 日之后看什么</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section class="chapter" id="ch1">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">安检筐、涨价签与一年半前的旧账</h2>
+
+      <p>2026 年 12 月中旬，在转转等线下门店的货架上，两块容量和规格相同的充电宝并排摆着。贴着旧国标清仓签的那块卖 199 元，旁边的新国标款稳稳标着 299 元。店员对来访记者介绍，同规格旧款正在打折清仓，新国标则一直停在这个价位。</p>
+
+      <p>价签之所以敏感，源于 12 月 11 日中国民航局挂出的一份<a class="ref" href="https://www.caac.gov.cn/" target="_blank" rel="noopener">《关于旅客携带充电宝乘机的规定（征求意见稿）》</a>。这份文件征集意见到 12 月 24 日截止，全文共六条。最让人心里一紧的是第六条。条文拟规定，自 2027 年某月某日起，旅客携带境内购买的充电宝须符合新强标<a class="ref" href="https://www.samr.gov.cn/" target="_blank" rel="noopener">《移动电源安全技术规范》（GB 47372—2026）</a>。</p>
+
+      <p>消息一出，社交平台上立刻炸开了锅。“听说过年抛的隐形眼镜，没想到充电宝也变成年抛了。”这句话在微博和新闻评论区被反复转发。另一位刚换过设备的旅客更直接：“12月初刚花100多买的，你现在告诉我明年不能用了？”</p>
+
+      <blockquote class="pull">
+        “家里已经有四五个不能带上飞机的充电宝了，旧的是不是该给个处理方案？能不能来个以旧换新？”
+        <cite>—— 2026 年 12 月媒体汇总的旅客公开留言</cite>
+      </blockquote>
+
+      <p>这股火气，其实是从 2025 年夏天一路烧过来的。2025 年 6 月 26 日，民航局发出紧急通知，自 6 月 28 日起收紧境内航班安检。凡是无 3C（强制性产品认证，China Compulsory Certification）标识、标识不清或属召回批次的充电宝，一律禁带。从发文到落地，只隔了两天。</p>
+
+      <p>实施首日，上海浦东、北京首都、深圳宝安、杭州萧山等枢纽机场的安检口摆出了“充电宝自弃筐”。据<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华社与多家媒体现场回访</a>，开放仅一个多小时，筐里就堆满了好几大筐外观完好的充电宝。当时成都双流和天府机场不提供暂存。<a class="ref" href="https://www.chinanews.com.cn/" target="_blank" rel="noopener">中国新闻网记者实测</a>，用防火防爆袋和专车陆运寄往新疆，运费加 15 元安全包装费要 32 元。广州白云机场初期按普通行李收每天 20 元，引发争议后才改成 7 天免费暂存。</p>
+
+      <p>对异地出差的旅客来说，7 天免费暂存基本用不上，个人散件锂电池又常被顺丰和“三通一达”拒收。后面排着长队，登机口马上截载。许多人咬咬牙，把五六十到一百多块买来的旧电池丢进筐里，落地后再花 100 到 200 元换购带 3C 标识的新款。</p>
+
+      <h3 class="subhead">一块百元配件，为什么格外刺痛？</h3>
+
+      <p>从绝对金额看，一两百元远不如一张机票贵。但人们在心里会给不同商品划分用途和寿命——行为经济学把这叫<a class="ref" href="https://doi.org/10.1287/mksc.4.3.199" target="_blank" rel="noopener">心理账户（Mental Accounting）</a>。在多数人眼里，充电宝属于能用三五年的耐用配件，花钱换 3C 本是为了买一份长期的出行确定性。</p>
+
+      <p>当规则在 18 个月内两度抬高门槛，手里那块电量充沛的 3C 充电宝突然面临作废风险。心理学中的<a class="ref" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">损失厌恶（Loss Aversion）</a>和<a class="ref" href="https://doi.org/10.1016/0749-5978(85)90049-4" target="_blank" rel="noopener">沉没成本效应</a>会同时起作用。人们痛心的不是那 150 元本身，而是“按规矩花钱配合了，怎么刚过一年又成冤大头”。规则频繁变动又缺清晰过渡期，会持续消耗普通人的耐心，催生<a class="ref" href="https://doi.org/10.21423/JRS.REGSCI.141319" target="_blank" rel="noopener">合规疲劳（Compliance Fatigue）</a>。</p>
+
+      <p>把视线放宽到 2025 至 2026 年的消费大环境，这种刺痛更明显。<a class="ref" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">中国人民银行《城镇储户问卷调查报告》</a>显示，多个季度里倾向“更多储蓄”的居民占比停在 60% 以上，2025 年中达 63.8%。<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局</a> 2026 年 8 至 10 月的消费者信心指数，也一直在 89.0 到 89.8 之间徘徊。大家都在压减非必要开支。主动买件衣服能换来开心，被迫重复买块功能没变的充电宝，只让人觉得多交了一笔隐性税。</p>
+
+      <p>另一边，旅客又离不开它。一项覆盖 2,000 余名用户的<a class="ref" href="https://doi.org/10.1007/978-981-16-9690-9_2" target="_blank" rel="noopener">低电量焦虑（Low-Battery Anxiety）研究</a>显示，约九成手机用户在电量低于 20% 时会明显紧张。登机牌、打车、支付全在手机里，充电宝就是出行的心理安全阀。在安检口短短几十秒里，怕飞机起火和怕落地断联正面相撞。</p>
+
+      <h3 class="subhead">十年低价内卷的旧账，谁在买单？</h3>
+
+      <p>情绪归情绪，监管层三年内连跳三级，背后有躲不开的硬事实。2025 年上半年，中国民航机上发生 15 起旅客充电宝起火冒烟事件，比前一年同期翻了一倍。民航局有关部门负责人 2025 年 7 月初对<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华社</a>直言：“今年以来，中国民航已发生15起旅客充电宝起火冒烟的事件，给航空安全和旅客生命财产造成了严重威胁……统一管控有利于最大限度降低航空运输安全风险。”</p>
+
+      <p>祸根早就埋在过去十年的电商价格战里。39 元买 20000mAh 的“白菜价”背后，是大量白牌电芯、虚标容量和偷换来料。2025 年 6 月，罗马仕在国内召回约 49.17 万台，安克创新在国内召回超 71 万件（全球超 200 万台）。两家在华合计超 120 万台。溯源查到同一家上游供应商——安普瑞斯（无锡）有限公司部分批次违规替换了隔膜材料。业内估算，两家头部企业直接损失数亿至 10 亿元，仅安克创新国内退款就超 8,500 万元。</p>
+
+      <p>市场自发竞争守不住安全底线，强标补课势在必行。2026 年 3 月 31 日发布的 GB 47372—2026，把动力电池级别的苛刻测试搬进了充电宝。新品必须通过 4 毫米钢针满电针刺、20 千牛圆棒挤压、300 次循环老化析锂与 135 摄氏度热滥用测试。标准还要求加装智能电池管理系统（BMS）异常锁死功能，并标明“建议安全使用年限”和“一品一码”。</p>
+
+      <p>在工信部组织的新国标研讨会上，一家产业链企业负责人接受<a class="ref" href="https://36kr.com/" target="_blank" rel="noopener">财经媒体采访</a>时说得很干脆：“达不到标准就不要继续生产。”业内普遍预计，新国标落地后，近七成依赖公模和低端电芯的落后白牌产能会被淘汰出局。</p>
+    </div>
+
+    <!-- VIZ 1: BOM & Retail Price Breakdown -->
+    <div class="viz-card">
+      <h3 class="viz-title">从 39 元白牌到 299 元新国标：一块 10000mAh 充电宝的成本账</h3>
+      <p class="viz-sub">对比 10000mAh（22.5W 快充）主流机型在旧标白牌方案与 GB 47372—2026 合规方案下的单台量产物料成本（BOM）及终端价差（人民币，元）。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>单台制造 BOM 成本拆解（中值对比）</span>
+            <span>约 28–45 元 → 55–95 元</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">电芯（普通软包/B 品 → 一线高安全电芯）</span>
+              <span class="bar-val">15 元 → 35 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 78%;"></div></div>
+            <div class="bar-note">旧方案 12–18 元，新国标 25–45 元；满电针刺与 300 次循环析锂彻底淘汰杂牌电芯</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">主板与 BMS 电路（常规芯片 → 独立高精度 BMS）</span>
+              <span class="bar-val">8 元 → 17 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 52%;"></div></div>
+            <div class="bar-note">旧方案 6–10 元，新国标 12–22 元；须支持温压监测、异常存储与过充锁死</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">结构件与阻燃壳（普通 ABS → V-0 级阻燃加厚）</span>
+              <span class="bar-val">5.5 元 → 9.5 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 34%;"></div></div>
+            <div class="bar-note">旧方案 4–7 元，新国标 7–12 元；须通过 20kN 圆棒挤压测试</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">接口包材、人工与认证摊销</span>
+              <span class="bar-val">8 元 → 15.5 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 46%;"></div></div>
+            <div class="bar-note">单款新国标认证费 3 万–4 万元，产线与实验室改造需上百万元</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>2026 年 12 月渠道终端价差实探</span>
+            <span>同规格普遍贵 60–100 元</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">10000mAh 入门快充档（电商主流）</span>
+              <span class="bar-val">99–120 元 → 169–199 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 58%;"></div></div>
+            <div class="bar-note">BOM 增量约 20–50 元，经 2–3 倍渠道倍率与头部定价权回归后放大为终端溢价</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">20000mAh 自带线主流档（小米官方店）</span>
+              <span class="bar-val">105–130 元 → 166–199 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 62%;"></div></div>
+            <div class="bar-note">45W/67W 高功率新国标款标价进一步上探至 220–299 元</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">线下门店同规格清仓 vs. 新国标</span>
+              <span class="bar-val">199 元 → 299 元</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 82%;"></div></div>
+            <div class="bar-note">转转等线下门店实探价差 100 元；商圈高端磁吸多合一新款标至 399–499 元</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-tag">中国独立航空总人口</div>
+          <div class="kpi-num">超 5 亿人</div>
+          <div class="kpi-desc">截至 2025 年底跃居全球第一；2025 年民航旅客运输量达 7.70 亿人次</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-tag">2025 上半年机上起火冒烟</div>
+          <div class="kpi-num">15 起</div>
+          <div class="kpi-desc">同比翻倍；同期罗马仕与安克在华合计召回超 120 万台问题产品</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">预计出清落后白牌产能</div>
+          <div class="kpi-num">约七成</div>
+          <div class="kpi-desc">百万级实验室改造与单款 3 万–4 万元认证费加速行业向头部集中</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">2026 年中线上均价涨幅</div>
+          <div class="kpi-num">137 元（+12%）</div>
+          <div class="kpi-desc">3C 强监管清退低价白牌后均价反转，30–50 元低价时代宣告结束</div>
+        </div>
+      </div>
+      <div class="viz-source">数据出处：中国民航局《2025年民航行业发展统计公报》及 2026 年全国民航工作会议；新华社（2025）；36氪、中国日报、凤凰网、界面新闻与每日经济新闻供应链及渠道实探（2025–2026）。BOM 单项中值依据公开区间估算。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>看懂这本账，就能划清两件事的界限。让电芯更安全、把落后白牌清出市场、单价合理上涨 15% 到 25%，这是过去十年透支安全的必要补课，属于把火灾风险重新算进价格里的合理代价。</p>
+
+      <p>真正让人坐不住的，是另一笔账：<strong>制度性折旧带来的无谓损失</strong>。按照《标准化法》，强制性国标管的是生产、销售和进口。2027 年 4 月 1 日后不达标的不许再卖，但此前合法卖出的 3C 充电宝本来还能用两三年。征求意见稿第六条把生产端新国标直接连上登机门槛，却没写明存量 3C 的宽限年限。公众立刻想起了去年 6 月“两天急刹车”的阴影。</p>
+
+      <p>这笔潜在账有多大？目前缺乏全国旅客随身携带率与旧 3C 存量比例的公开抽样数据，存在明确数据缺口。我们按 5 亿独立航空人口中的 2 亿至 3 亿活跃客群、单台 150 至 200 元做情景推演。在最保守的高频商旅情景（3,000 万台）下，缺少过渡期就会凭空多出 45 亿至 60 亿元支出。在中性情景下则达 90 亿至 180 亿元，直逼 2024 年传统充电宝全行业约 126.9 亿元的年销售额。</p>
+    </div>
+
+    <!-- VIZ 2: Scenario Cost & International Regulatory Comparison -->
+    <div class="viz-card">
+      <h3 class="viz-title">如果缺少存量豁免：社会置换成本情景推演与国际路径对比</h3>
+      <p class="viz-sub">左侧为缺乏存量 3C 过渡期极端假设下的透明量级估算（非官方预测，存量携带率存在公开数据缺口）；右侧对比全球主要民航监管机构对充电宝的查验重心。</p>
+      <div class="bill-grid">
+        <div class="bill-card">
+          <div class="bill-head">保守情景：仅高频商旅提前换购</div>
+          <div class="bill-new navy">45 亿 — 60 亿元</div>
+          <p class="bill-note">假设活跃客群中 10%–15%（约 3,000 万台）需提前换新，按单台 150–200 元测算。</p>
+        </div>
+        <div class="bill-card">
+          <div class="bill-head">中性情景：常规携带客群提前换购</div>
+          <div class="bill-new">90 亿 — 180 亿元</div>
+          <p class="bill-note">假设 30% 活跃客群（6,000 万–9,000 万台）提前淘汰旧 3C，体量已逼近传统充电宝全年市场规模（约 126.9 亿元）。</p>
+        </div>
+        <div class="bill-card">
+          <div class="bill-head">国际主流路径 vs. 中国前端强门槛</div>
+          <div class="bill-new teal">行为隔离 vs. 认证准入</div>
+          <p class="bill-note">ICAO（2026-03 生效）、FAA、EASA 及日韩港新均聚焦<strong>机舱禁充、禁放头顶行李架、每人限 2 个</strong>，不查国别认证版本；中国是全球唯一将前端产品强标直接嵌入机场安检卡口的市场。</p>
+        </div>
+      </div>
+      <div class="viz-source">数据与规范出处：智研咨询 2024 年中国广义移动电源市场规模 242.6 亿元（传统充电宝占 52.3%）；国际民航组织 ICAO 2025–2026《技术细则》Addendum No. 1（icao.int）；美国 FAA 49 CFR 175.10（faa.gov）；香港民航处 DGAC 2/2026（cad.gov.hk）；日本国土交通省 MLIT（2026-04-24 新规）。</div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">被拦在安检筐里的旧电池，最后去了哪？</h3>
+
+      <p>换购让人肉疼，处理旧电池更让人犯难。按<a class="ref" href="https://ewastemonitor.info/" target="_blank" rel="noopener">国际电信联盟与联合国训练研究所《全球电子废弃物监测报告 2024》</a>，中国每年产生约 1,200 万吨电子废弃物，居全球首位。中国废旧锂电池年回收量虽已达 65.4 万吨，但绝大部分是渠道集中、金属值钱的新能源汽车动力电池。至于消费级小型充电宝的全国独立正规回收率，目前尚无权威公开统计。</p>
+
+      <p>背后的经济账是倒挂的。充电宝散落在亿万家庭抽屉里，外壳大多用超声波焊接和强力胶封装，很难机械拆解，单体能提炼的钴、锂、铜又少得可怜。正规危废企业既要防爆运输，又要人工拆解，收得越多亏得越多。街头废品站不收，主流数码回收商也普遍拒收，消费者只能“囤在家怕炸，想回收没门”。</p>
+
+      <p>更讽刺的是机场自弃筐的下游去向。2025 年夏天，<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">央视财经暗访</a>揭开了一条地下链条。本该交由危废企业销毁打粉的机场拦截充电宝，正以每吨约 9,000 元流出。一吨约 4,000 个，运到东莞折合每个只要 2 到 3 元，有回收企业每月能拿至少 20 吨货。涉事业务经理对着镜头直言：“我们从机场收回来的货都是好漂亮的，这12袋都是云南回来的，挑了一部分，已经走了一批，这些都是比较旧的。”</p>
+
+      <blockquote class="pull">
+        “转卖二手每吨可以赚8000到12000元，但拆解后打粉则只能赚4000元，利润差了一半。”
+        <cite>—— 央视财经 2025 年夏暗访涉事回收企业业务经理原声</cite>
+      </blockquote>
+
+      <p>每吨多赚 4,000 到 8,000 元的差价，把本该在万米高空被彻底消灭的隐患，重新推回了地面。这些标着“机场拦截盲盒”或按“十几元一斤”批发的旧电池，借由二手平台、地摊和乡镇手机店，流向了对价格更敏感的县城居民和学生宿舍床头。高空守住了零容忍，缺乏<a class="ref" href="https://doi.org/10.1111/jiec.12610" target="_blank" rel="noopener">循环经济与生产者责任延伸制（EPR）</a>托底的末端，却悄悄完成了风险的向下转移。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chapter" id="ch2">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">三年三级跳，与四个最容易传偏的说法</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>从“无专属强标”到拟挂钩 GB 47372—2026 的七个节点</h3>
+        <p class="sub-hint">向下滚动依次点亮关键时间点，看清生产端国标与民航登机门槛如何一步步靠拢。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2023 年 8 月 — 2024 年 8 月</div>
+          <p class="v-tl-body">市场监管总局 2023 年第 10 号公告落地，锂离子电池和移动电源首次纳入 3C 强制认证。2024 年 8 月 1 日起，无 3C 认证产品不得出厂销售，依据通用标准 GB 4943.1 与 GB 31241。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2025 年 1 月 28 日</div>
+          <p class="v-tl-body">韩国釜山航空 BX391 航班在金海机场起飞前，头顶行李架内充电宝短路起火。整架空客 A321 烧毁，机上 176 人全部逃生，引发全球民航收紧机舱充电宝管控。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2025 年 6 月 26 日 — 28 日</div>
+          <p class="v-tl-body">2025 上半年中国民航机上发生 15 起充电宝起火冒烟事件，叠加罗马仕与安克在华合计超 120 万台召回。民航局 6 月 26 日发文、28 日起在境内航班紧急禁带无 3C、标识不清及召回批次产品，引发第一轮集中换机潮。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2026 年 3 月 27 日</div>
+          <p class="v-tl-body">国际民航组织（ICAO）2025–2026 版《技术细则》第 1 号增补件生效：全球首次单列充电宝类别，统一每人限带 2 个，严禁在机上用客舱电源给充电宝充电。日、韩、港、新相继收紧机舱行为管控。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2026 年 3 月 31 日</div>
+          <p class="v-tl-body">市场监管总局发布首部移动电源专用强标《移动电源安全技术规范》（GB 47372—2026），定于 2027 年 4 月 1 日实施。新标给生产端留出 12 个月过渡期，新增满电针刺、300 次循环析锂、安全使用年限与“一品一码”。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2026 年 12 月 11 日</div>
+          <p class="v-tl-body">中国民航局发布《关于旅客携带充电宝乘机的规定（征求意见稿）》，截至 12 月 24 日。第四条拟将 3C 核验扩至境内始发国际及地区航班。第六条拟规定 2027 年某月某日起，境内购买的充电宝须符合新国标。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <div class="v-tl-date">2026 年 12 月中下旬</div>
+          <p class="v-tl-body">“充电宝成年抛产品”冲上热搜。民航局相关负责人与航科院危险品中心实验室主任杨强密集释疑，重申现行安检标准未变，正式出台前将听取意见并预留合理过渡期，避免简单“一刀切”。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact-Check</span>
+        <h3>关于充电宝新规的四个常见误传</h3>
+        <p class="sub-hint">点击任意一条流传说法，展开查看核查结论与依据。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“现在机场安检已经改规则了，没有新国标标识的 3C 充电宝马上就带不上飞机。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">混淆阶段</span>
+                  </div>
+                  <p class="myth-why">2026 年 12 月发布的是公开征求意见稿，并非已生效的正式规章。现阶段国内机场安检标准没有任何变化。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof">航科院危险品中心实验室主任杨强 2026 年 12 月接受<a class="ref" href="https://www.cctv.com/" target="_blank" rel="noopener">央视财经与中新网</a>采访时明确表示：“民航现阶段执行政策不变。在正式规定发布生效前，机场安检仍按现行规定执行；只要充电宝 CCC 标识清晰、不属于被召回型号批次、额定能量等符合现行要求，目前乘坐境内航班仍可正常随身携带。”</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“2027 年 4 月 1 日新国标一实施，2025 年刚买的 3C 充电宝就会一刀切全部作废。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill nuance">混同两个日期</span>
+                  </div>
+                  <p class="myth-why">2027 年 4 月 1 日是生产销售端强标 GB 47372—2026 的实施日，不等于民航登机端禁用存量 3C 产品的日期。征求意见稿第六条的施行日期刻意留白为“2027 年 x 月 x 日”，尚未定案。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华社与央视网</a> 2026 年 12 月报道，民航局负责人与专家均已表态。正式规定将综合生产周期、认证转换和存量更换节奏，“为生产制造企业和广大旅客预留合理的过渡期”，避免简单“一刀切”。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“新国标充电宝卖到两三百块，全是厂商借政策噱头涨价割韭菜。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill nuance">以偏概全</span>
+                  </div>
+                  <p class="myth-why">终端贵出的 60 至 100 元里，既有硬性的安全硬件增本，也有过渡初期的渠道倍率和头部定价权溢价，不能简单归结为纯炒作。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof">供应链拆解显示，为通过针刺、20kN 挤压与析锂检测，10000mAh 机型单台 BOM 成本从 28–45 元升至 55–95 元。此外还有单款 3 万–4 万元认证费和百万级实验室投入。2027 年后规模放量，溢价有望从 30%–50% 回落至 15%–25%。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“在机场安检口扔进自弃筐的旧充电宝，都会由机场统一环保销毁，不会再流回市场。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">现实存在漏斗</span>
+                  </div>
+                  <p class="myth-why">规范确实要求交由有资质危废企业拆解，但在拆解打粉利润偏低、监管链条存漏洞的情况下，已有大量自弃充电宝违规回流二手市场。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">支持证据</span>
+                  </div>
+                  <p class="myth-proof"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">央视财经 2025 年夏暗访</a>证实，部分机场自弃货源以约 9,000 元/吨流出，运至东莞折合单个 2–3 元。转卖二手每吨可赚 8,000–12,000 元，拆解打粉仅赚 4,000 元。部分问题电池最终以 10–30 元盲盒或“十几元一斤”流入二手平台与下沉市场。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="chapter" id="ch3">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">一块电池背后，被同一根链条绑住的六类人</h2>
+      <p>充电宝新规表面上是“旅客与民航局的争论”，实际上却把六个平时互不相干的群体绑在了同一根传导链上。点击下方节点或连线，逐组查看合规成本、情绪压力与安全隐患如何在他们之间流动。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="group" aria-label="传导机制筛选">
+        <button class="legend-btn is-active" type="button" data-filter="all">全部 6 组传导</button>
+        <button class="legend-btn" type="button" data-filter="cost"><span class="legend-swatch" style="background:#C8322B;"></span>成本与溢价转嫁</button>
+        <button class="legend-btn" type="button" data-filter="friction"><span class="legend-swatch" style="background:#1B365D;"></span>一线摩擦与情绪税</button>
+        <button class="legend-btn" type="button" data-filter="spillover"><span class="legend-swatch" style="background:#B45309;"></span>风险空间转移</button>
+        <button class="legend-btn" type="button" data-filter="governance"><span class="legend-swatch" style="background:#0F766E;"></span>跨部门协同与预期博弈</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 390" role="img" aria-label="六类群体跨链条隐性传导关系图">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="cost">
+              <path class="edge-hit" d="M 105,92 Q 230,40 355,92" />
+              <path class="edge-line" stroke="#C8322B" d="M 105,92 Q 230,40 355,92" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="friction">
+              <path class="edge-hit" d="M 105,92 L 230,154" />
+              <path class="edge-line" stroke="#1B365D" d="M 105,92 L 230,154" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="governance">
+              <path class="edge-hit" d="M 355,92 L 355,298" />
+              <path class="edge-line" stroke="#0F766E" d="M 355,92 L 355,298" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="friction">
+              <path class="edge-hit" d="M 230,154 L 355,298" />
+              <path class="edge-line" stroke="#1B365D" d="M 230,154 L 355,298" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="spillover">
+              <path class="edge-hit" d="M 230,154 L 230,248" />
+              <path class="edge-line" stroke="#B45309" d="M 230,154 L 230,248" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="spillover">
+              <path class="edge-hit" d="M 230,248 L 105,298" />
+              <path class="edge-line" stroke="#B45309" d="M 230,248 L 105,298" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="G1" transform="translate(105,92)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G1</text>
+              <text class="node-label" y="-32">商旅与返乡旅客</text>
+            </g>
+            <g class="node-g is-active" data-node="G3" transform="translate(355,92)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G3</text>
+              <text class="node-label" y="-32">品牌商与中小代工厂</text>
+            </g>
+            <g class="node-g" data-node="G2" transform="translate(230,154)">
+              <circle class="node-circle" r="22" />
+              <text class="node-code" y="4">G2</text>
+              <text class="node-label" y="-29">机场一线安检员</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(230,248)">
+              <circle class="node-circle" r="22" />
+              <text class="node-code" y="4">G4</text>
+              <text class="node-label" y="38">回收商与二手灰产</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(105,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G5</text>
+              <text class="node-label" y="40">县镇居民与宿舍买家</text>
+            </g>
+            <g class="node-g" data-node="G6" transform="translate(355,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" y="4">G6</text>
+              <text class="node-label" y="40">民航与市场监管部门</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane" id="detailPane" aria-live="polite">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">成本与溢价转嫁</span>
+            <div class="detail-pager">
+              <button class="pager-btn" type="button" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button class="pager-btn" type="button" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle">BOM 贵了三四十，货架贵出一百块，谁接住了最后一棒？</h3>
+          <div class="detail-pair" id="detailPair">G1 商旅与返乡旅客 × G3 品牌商与中小代工厂</div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="chapter" id="ch4">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：12 月 24 日之后，要看三条细则落不落地</h2>
+
+      <p>2026 年 12 月 24 日，民航局这份征求意见稿的反馈窗口就会关闭。这场围绕百元配件的喧哗，替一项涉及 5 亿航空人口的新规做了一次提前压力测试。旅客并不反对提高航空安全，真正在意的是安全升级的账单怎么分摊，才不让守规矩的人一遍遍替行业旧账买单。</p>
+
+      <p>接下来正式稿怎么写，有三件事最值得盯。第一件，是第六条里那个留白的日期，能不能给出清晰的存量豁免期。只写“合理过渡期”四个字，旅客过安检前还是心里打鼓。若明确 2027 年 4 月 1 日前生产、带清晰 3C 标识且不在召回清单内的旧电池，享有 2 到 3 年宽限期，去年刚换新的人就能松一口气。</p>
+
+      <p>第二件，是机场和电商能不能把“回收和寄递”的断头路接上。头部品牌借新国标拿回了市场份额和定价权。趁着“一品一码”和“安全使用年限”落地，把消费级小锂电纳入生产者责任延伸制试点，在机场和门店铺开折价换新与合规回收箱。同时要求机场对自弃电池做现场物理破坏并全程联单溯源，每吨 9,000 元流向县城和宿舍的灰产链才会被掐断。</p>
+
+      <p>第三件，落在部门协同的细节上。市场监管总局管认证和召回，工信部管国标起草，民航局管安检卡口。正式规定出台时，三方若能把新旧国标与召回清单做成统一扫码入口，并在值机前 48 小时推送提醒，安检员就不用在短短几十秒的过检窗口里替整个体系扛下火气。</p>
+
+      <p>2027 年春运和 4 月新国标生效日已经不远。下一次走进航站楼，旅客掏出包里的充电宝放进灰色安检筐时，心里是踏实还是发怵，答案就藏在 12 月 24 日之后落笔的那几行细则里。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 20 项）</summary>
+        <div class="audit-body">
+          <h4 class="source-group-title">官方公报、统计数据与法规</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.caac.gov.cn/" target="_blank" rel="noopener">中国民用航空局：2025 年 6 月紧急通知、2026 年 12 月《征求意见稿》及民航统计公报 ↗</a><span class="source-host">caac.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.samr.gov.cn/" target="_blank" rel="noopener">国家市场监督管理总局：2023 年第 10 号公告与 GB 47372—2026 发布通报 ↗</a><span class="source-host">samr.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">中国人民银行：《城镇储户问卷调查报告》（2025–2026） ↗</a><span class="source-host">pbc.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局：2026 年 8–10 月消费者信心指数公开数据 ↗</a><span class="source-host">stats.gov.cn</span></li>
+            <li><a class="source-link" href="https://www.icao.int/" target="_blank" rel="noopener">国际民航组织（ICAO）：2025–2026《技术细则》第 1 号增补件（2026-03-27 生效） ↗</a><span class="source-host">icao.int</span></li>
+            <li><a class="source-link" href="https://www.faa.gov/" target="_blank" rel="noopener">美国联邦航空局（FAA）：49 CFR 175.10 / PackSafe 锂电池规范 ↗</a><span class="source-host">faa.gov</span></li>
+            <li><a class="source-link" href="https://www.cad.gov.hk/" target="_blank" rel="noopener">香港民航处（CAD）：DGAC 2/2026 客舱充电宝安全规定 ↗</a><span class="source-host">cad.gov.hk</span></li>
+            <li><a class="source-link" href="https://ewastemonitor.info/" target="_blank" rel="noopener">ITU &amp; UNITAR：《全球电子废弃物监测报告 2024》 ↗</a><span class="source-host">ewastemonitor.info</span></li>
+          </ul>
+          <h4 class="source-group-title">媒体报道与行业调研</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.news.cn/" target="_blank" rel="noopener">新华社 / 央视财经：2025 上半年民航 15 起起火冒烟数据、“机场货”暗访与 2026 年 12 月释疑 ↗</a><span class="source-host">news.cn</span></li>
+            <li><a class="source-link" href="https://www.cctv.com/" target="_blank" rel="noopener">央视网：航科院危险品中心实验室主任杨强关于过渡期与现行政策回应 ↗</a><span class="source-host">cctv.com</span></li>
+            <li><a class="source-link" href="https://www.chinanews.com.cn/" target="_blank" rel="noopener">中国新闻网：成都机场充电宝陆运寄回费用实测（2025） ↗</a><span class="source-host">chinanews.com.cn</span></li>
+            <li><a class="source-link" href="https://36kr.com/" target="_blank" rel="noopener">36氪 / 凤凰网 / 财联社：新国标价格实探、百万级召回账本与产能出清报道 ↗</a><span class="source-host">36kr.com</span></li>
+          </ul>
+          <h4 class="source-group-title">学术论文与实证研究</h4>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">前景理论与损失厌恶 · Kahneman &amp; Tversky，1979 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1287/mksc.4.3.199" target="_blank" rel="noopener">心理账户与消费决策 · Thaler，1985 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1016/0749-5978(85)90049-4" target="_blank" rel="noopener">沉没成本心理学研究 · Arkes &amp; Blumer，1985 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.21423/JRS.REGSCI.141319" target="_blank" rel="noopener">跨部门监管与合规疲劳研究 · Tamhane，2026 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1007/978-981-16-9690-9_2" target="_blank" rel="noopener">移动用户低电量焦虑实证调查 · Zhang 等，2022 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/0893318912458213" target="_blank" rel="noopener">机场安检队列中的强制互动与“情绪税” · Malvini Redden，2013 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.3389/fpsyg.2016.00663" target="_blank" rel="noopener">超 1,100 名机场安检人员情绪耗竭实证 · Baeriswyl 等，2016 ↗</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1111/jiec.12610" target="_blank" rel="noopener">循环经济与产品生命周期折旧研究 · Den Hollander 等，2017 ↗</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now · 社会学 · 心理学 · 经济学 · 政策与技术标准联合深研特稿（所有核心数字与引语均来自公开官方公报、学术文献与主流媒体报道）</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  /* 1. Chapter 2 Vertical Scroll-Reveal Timeline */
+  var tl = document.getElementById("vTimeline");
+  var progressEl = document.getElementById("vTlProgress");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tl && !prefersReduced) {
+    tl.classList.add("has-js");
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+      items.forEach(function(item) { io.observe(item); });
+    } else {
+      items.forEach(function(item) { item.classList.add("is-visible"); });
+    }
+
+    var updateProgress = function() {
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = vh * 0.65 - rect.top;
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressEl) progressEl.style.height = pct.toFixed(1) + "%";
+      items.forEach(function(item) {
+        var r = item.getBoundingClientRect();
+        var active = r.top < vh * 0.68 && r.bottom > vh * 0.15;
+        item.classList.toggle("is-active", active);
+      });
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Chapter 2 Single-Open Myth Accordion */
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Chapter 3 Mode B Cross-Group Transmission Data & Interaction */
+  var EDGES = [
+    {
+      id: 0,
+      cat: "cost",
+      catLabel: "成本与溢价转嫁",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G3"],
+      pair: "G1 商旅与返乡旅客 × G3 品牌商与中小代工厂",
+      title: "BOM 贵了三四十，货架贵出一百块，谁接住了最后一棒？",
+      paragraphs: [
+        "2025 年百万级召回风波后，行业靠低价 B 品电芯卷价格的老路走到了头。为通过 GB 47372—2026 的针刺与 300 次循环析锂测试，10000mAh 机型单台 BOM 成本从 28–45 元抬升到 55–95 元，单款认证费要 3 万至 4 万元。",
+        "这笔成本经由 2 至 3 倍的渠道加价倍率和头部品牌定价权回归，落到货架上就变成了 60 至 100 元的零售价差。中小白牌代工厂预计出清近七成，留下的头部品牌拿回了利润空间，短期内却由刚需旅客先接住了换机溢价。"
+      ],
+      boundary: "分析边界：随着 2027 年后新国标电芯规模化放量，行业预计终端溢价将从过渡初期的 30%–50% 逐步回落至 15%–25%。"
+    },
+    {
+      id: 1,
+      cat: "friction",
+      catLabel: "一线摩擦与情绪税",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G1", "G2"],
+      pair: "G1 商旅与返乡旅客 × G2 机场一线安检员",
+      title: "政策没在购票前讲透，火气全涌向了安检台前的几十秒",
+      paragraphs: [
+        "对赶飞机的旅客来说，被拦下意味着要么交 32 元快递费或面对拒收，要么把刚买不久的电池扔进自弃筐。旅客见不到远在部委的起草者，焦虑与委屈只能就近倾泻在安检台前。",
+        "组织心理学将机场安检队列称为“强制互动”场景：一线安检员既没有任何自由裁量权，又必须保持冷静重复红线——“只要没有 3C 标识、标识不清晰或者属于被召回批次的，一律不准随身携带登机”。针对超 1,100 名安检员的实证研究显示，这类高冲突、零容错的“情绪税”会直接推高一线人员的情绪耗竭。"
+      ],
+      boundary: "分析边界：国内各大机场在 2025 年 6 月 3C 严查潮期间一线安检员的冲突频次与倦怠得分缺乏公开统计，机制分析依托海外实证与国内现场报道。"
+    },
+    {
+      id: 2,
+      cat: "governance",
+      catLabel: "跨部门协同与预期博弈",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G3", "G6"],
+      pair: "G3 品牌商与中小代工厂 × G6 民航与市场监管部门",
+      title: "生产端有 12 个月清库存，消费端却没拿到同一张时间表",
+      paragraphs: [
+        "工信部归口起草、市场监管总局发布 GB 47372—2026，给足了生产企业 12 个月的改产线与清库存窗口（2026 年 3 月底至 2027 年 4 月）。但当民航局在 2026 年 12 月拟将新国标挂钩登机门槛时，如果两端时间表贴得太近，反而会出现商家打折清旧标、旅客买完又怕明年不能登机的错位。",
+        "社交平台上的“年抛”热议，正是由官方安全宣导、平台热搜放大与旅客去年 6 月的亲身记忆共同推高的。好在征求意见稿第六条刻意留白日期，官方也已公开表态将综合存量更换节奏设置过渡期，给了制度纠偏的窗口。"
+      ],
+      boundary: "分析边界：2026 年 12 月 24 日征求意见截止后，正式文件具体的生效时间与存量豁免年限尚待民航局最终公布。"
+    },
+    {
+      id: 3,
+      cat: "friction",
+      catLabel: "一线摩擦与情绪税",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G6"],
+      pair: "G2 机场一线安检员 × G6 民航与市场监管部门",
+      title: "新规扩至国际航班后，几秒内怎么分辨“境内买”还是“境外买”？",
+      paragraphs: [
+        "征求意见稿第四条拟将 3C 核验扩展至境内始发的国际及地区航班，第六条又将新国标限定在“境内购买的充电宝”。纸面上兼顾了外籍旅客，可落到安检通道上，问题立刻变得棘手。",
+        "旧款充电宝常采用丝网印刷，放包里磨几个月 3C 字样就模糊了。如果未来缺少“一品一码”的统一扫码查验系统，安检员既要防漏检追责，又要在几秒内判断一块电池的购买地与新旧标准，一线执行成本会成倍增加。"
+      ],
+      boundary: "分析边界：GB 47372—2026 已要求新增唯一性编码，但民航安检终端能否同步接入扫码核验仍取决于跨部门系统建设进度。"
+    },
+    {
+      id: 4,
+      cat: "spillover",
+      catLabel: "风险空间转移",
+      badgeBg: "#FEF8EC",
+      badgeColor: "#B45309",
+      nodes: ["G2", "G4"],
+      pair: "G2 机场自弃筐 × G4 废旧电池回收商与二手灰产",
+      title: "打粉每吨赚 4,000，转卖能赚 12,000，监管漏洞就长在差价里",
+      paragraphs: [
+        "按规定，机场拦截和逾期未取的充电宝应交由有资质的环保企业无害化拆解。但小锂电胶粘封装、人工拆解贵、金属残值低，正规回收本就是负毛利生意。",
+        "央视财经 2025 年夏的暗访撕开了这道口子：机场流出的“漂亮货”每吨约 9,000 元，折合单个 2 到 3 元。正规打粉每吨只赚 4,000 元，挑出来转卖二手每吨能赚 8,000 到 12,000 元。只要缺乏现场物理破坏和全程联单追踪，利益差就会不断把自弃筐变成灰产货源。"
+      ],
+      boundary: "分析边界：全国机场累计自弃充电宝总量及违规流出的准确比例缺乏公开权威统计，上述价格与利润差来自央视财经 2025 年夏实地暗访样本。"
+    },
+    {
+      id: 5,
+      cat: "spillover",
+      catLabel: "风险空间转移",
+      badgeBg: "#FEF8EC",
+      badgeColor: "#B45309",
+      nodes: ["G4", "G5"],
+      pair: "G4 回收商与二手灰产 × G5 县镇居民与学生宿舍买家",
+      title: "高空守住了零容忍，淘汰下来的隐患电池却流向了床头插座",
+      paragraphs: [
+        "那些在机场被拦下的无 3C、老化甚至召回批次的充电宝，一旦经由灰产以 10 至 30 元的“机场拦截盲盒”或“十几元一斤”的方式重回二手平台和乡镇手机店，买单的往往是对价格高度敏感的县城居民和在校学生。",
+        "这构成了一个刺眼的现实：高空密闭机舱用最严的门槛挡住了热失控风险，可由于末端缺少强制性生产者责任延伸制（EPR）与补贴回收，这批被定性为高危的电芯并没有消失，而是顺着价格梯度下沉到了消防条件更薄弱的普通家庭与宿舍。"
+      ],
+      boundary: "分析边界：二手平台后续已屏蔽“机场拦截”等关键词并下架相关商品，但线下地摊与私域批发的流向仍难以通过公开数据量化。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    document.getElementById("detailBadge").textContent = item.catLabel;
+    document.getElementById("detailBadge").style.background = item.badgeBg;
+    document.getElementById("detailBadge").style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) {
+        return i > curIdx && e.nodes.indexOf(code) !== -1;
+      });
+      if (next === -1) {
+        next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      }
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  /* 4. Back to Top */
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W52-01", "kind": "event", "week": "2026-W52", "tags": ["公共安全标准", "消费合规成本", "政策迭代治理"], "title": "刚换3C又要重买：一块充电宝为何让人越买越累", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W52/01.html"};</script>
+<script src="../../assets/reader_inject.js?v=5823f2ba7d"></script>
+</body>
+</html>
