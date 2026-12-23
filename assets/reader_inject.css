@@ -1174,10 +1174,32 @@ footer.report-footer {
   .cliff-card,
   .rel-mini,
   .audit-item,
+  .v-tl-item,
+  .myth-item,
   table.fact-table tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
     box-shadow: none !important;
+  }
+
+  .v-timeline.has-js .v-tl-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .v-tl-dot {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+  }
+
+  .myth-panel {
+    grid-template-rows: 1fr !important;
+    transition: none !important;
+  }
+
+  .myth-icon {
+    display: none !important;
   }
 
   footer.report-footer {

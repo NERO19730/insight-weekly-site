@@ -310,6 +310,14 @@
     }
   }
 
+  /* Expand collapsible appendices automatically when headless browser renders static PDF */
+  if (window.location.search && window.location.search.indexOf("print_render=1") !== -1) {
+    document.querySelectorAll("details.audit-drawer").forEach(function (d) { d.open = true; });
+  }
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.audit-drawer").forEach(function (d) { d.open = true; });
+  });
+
   /* Detect mobile / PWA / in-app WebView environment for PDF print handling */
   function getPrintEnv() {
     var ua = navigator.userAgent || "";
@@ -328,6 +336,126 @@
       isInAppWebView: isInAppWebView,
       isIOSNonSafari: isIOSNonSafari
     };
+  }
+
+  /* Static pre-rendered PDF helpers (works natively in iOS/Android Home Screen PWA & all browsers) */
+  var staticPdfUrl = meta.pdf_url ? safeUrl(meta.pdf_url, "") : "";
+  var cachedPdfFile = null;
+  var pdfFetchPromise = null;
+
+  function buildPdfFilename() {
+    var clean = String(articleTitle || "WhatNow_Report")
+      .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+      .trim()
+      .slice(0, 80);
+    return (clean || "WhatNow_Report") + ".pdf";
+  }
+
+  function prefetchStaticPdf() {
+    if (!staticPdfUrl) return Promise.resolve(null);
+    if (cachedPdfFile) return Promise.resolve(cachedPdfFile);
+    if (pdfFetchPromise) return pdfFetchPromise;
+    pdfFetchPromise = fetch(staticPdfUrl, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error("PDF HTTP " + (res ? res.status : "err"));
+        return res.blob();
+      })
+      .then(function (blob) {
+        if (!blob || blob.size === 0) throw new Error("Empty PDF");
+        var fname = buildPdfFilename();
+        var file = null;
+        try {
+          file = new File([blob], fname, { type: "application/pdf" });
+        } catch (e) {
+          blob.name = fname;
+          file = blob;
+        }
+        cachedPdfFile = file;
+        return file;
+      })
+      .catch(function () {
+        pdfFetchPromise = null;
+        return null;
+      });
+    return pdfFetchPromise;
+  }
+
+  function downloadPdfDirect(url, filename) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function canShareFile(file) {
+    if (!file || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+    try {
+      return navigator.canShare({ files: [file] });
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function triggerStaticPdfSave(btnEl) {
+    var env = getPrintEnv();
+    var fname = buildPdfFilename();
+
+    /* Desktop: instant 1-click file download */
+    if (!env.isMobile) {
+      downloadPdfDirect(staticPdfUrl, fname);
+      showToast("正在下载 PDF 文件…");
+      closeSheet();
+      return;
+    }
+
+    /* Mobile (including iOS/Android Home Screen PWA): native Share Sheet with real PDF File */
+    if (cachedPdfFile && canShareFile(cachedPdfFile)) {
+      navigator.share({ files: [cachedPdfFile], title: articleTitle }).then(function () {
+        closeSheet();
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadPdfDirect(staticPdfUrl, fname);
+        closeSheet();
+      });
+      return;
+    }
+
+    /* If prefetch hasn't finished yet, load it first */
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "正在准备 PDF…";
+    }
+    prefetchStaticPdf().then(function (file) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = "下载 / 保存 PDF";
+      }
+      if (!file) {
+        downloadPdfDirect(staticPdfUrl, fname);
+        closeSheet();
+        return;
+      }
+      if (canShareFile(file)) {
+        navigator.share({ files: [file], title: articleTitle }).then(function () {
+          closeSheet();
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (err && err.name === "NotAllowedError") {
+            /* User gesture expired during network fetch; file is now cached so next tap is 0ms instant */
+            showToast("PDF 已就绪，请再点一次「下载 / 保存 PDF」");
+            return;
+          }
+          downloadPdfDirect(staticPdfUrl, fname);
+          closeSheet();
+        });
+      } else {
+        downloadPdfDirect(staticPdfUrl, fname);
+        closeSheet();
+      }
+    });
   }
 
   function showManualPdfGuide(env) {
@@ -488,7 +616,18 @@
 
     var pdfDesc = "";
     var pdfActionHtml = "";
-    if (env.isIOS && env.isStandalone) {
+    if (staticPdfUrl) {
+      prefetchStaticPdf();
+      if (env.isMobile) {
+        pdfDesc = "已预生成特稿排版 PDF（保留封面、彩色图表、时间线与全部引用信源）。点击后可直接保存到「文件」或转发给好友。";
+        pdfActionHtml = '<button type="button" class="r-share-btn primary" id="rStaticPdfBtn">下载 / 保存 PDF</button>';
+      } else {
+        pdfDesc = "已预生成特稿排版 PDF（保留封面、彩色图表、时间线与全部引用信源），点击即可直接下载。";
+        pdfActionHtml =
+          '<button type="button" class="r-share-btn primary" id="rStaticPdfBtn">下载 PDF</button>' +
+          '<button type="button" class="r-share-btn" id="rExportPdfBtn">浏览器打印…</button>';
+      }
+    } else if (env.isIOS && env.isStandalone) {
       var sep = url.indexOf("?") === -1 ? "?" : "&";
       var safariExportUrl = url + sep + "export=pdf";
       pdfDesc = "主屏幕独立应用模式下 iOS 限制直接调用打印。请先在浏览器视图中打开本文，再点击「导出 / 下载 PDF」或使用底部「分享 → 打印 → 存储到文件」。";
@@ -534,6 +673,7 @@
 
     var urlInput = document.getElementById("rShareUrlInput");
     var copyBtn = document.getElementById("rCopyLinkBtn");
+    var staticPdfBtn = document.getElementById("rStaticPdfBtn");
     var pdfBtn = document.getElementById("rExportPdfBtn");
     var openBrowserPdfBtn = document.getElementById("rOpenBrowserPdfBtn");
     var nativeBtn = document.getElementById("rNativeShareBtn");
@@ -564,6 +704,12 @@
             showToast("系统分享不可用，已为你复制链接");
           });
         });
+      });
+    }
+    if (staticPdfBtn) {
+      staticPdfBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "download_pdf" });
+        triggerStaticPdfSave(staticPdfBtn);
       });
     }
     if (openBrowserPdfBtn) {

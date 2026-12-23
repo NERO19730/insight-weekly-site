@@ -38,6 +38,7 @@ self.addEventListener("fetch", (event) => {
 
   const isDynamic =
     url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".pdf") ||
     url.pathname.endsWith(".json") ||
     url.pathname.endsWith(".js") ||
     url.pathname.endsWith(".css") ||
