@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>60万小店被5000元差评砸垮：评分回来，人没回来｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Inline reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Full-bleed WhyNot-style Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: 680px;
+    height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: contrast(1.03) brightness(0.86);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.44) 42%,
+      rgba(12, 14, 17, 0.88) 76%,
+      rgba(12, 14, 17, 0.97) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 34px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.3vw, 43px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.8px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 20px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.66);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Layout */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 20px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 16px;
+  }
+  .contrast-col {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .contrast-col.blind {
+    border-top: 3px solid var(--accent);
+  }
+  .contrast-col.claim {
+    border-top: 3px solid var(--navy);
+  }
+  .contrast-head {
+    font-size: 13.8px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .contrast-item {
+    padding: 9px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 13.2px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .contrast-item:first-of-type { border-top: none; padding-top: 0; }
+  .contrast-item strong { color: var(--ink); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.64;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-item.is-active .v-tl-dot { transform: scale(1.16); }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode B Interactive Cross-Group Transmission Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 22;
+    cursor: pointer;
+  }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line {
+    opacity: 1;
+    stroke-width: 4.2;
+  }
+  .edge-group.is-dimmed .edge-line {
+    opacity: 0.1;
+  }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: #FFFFFF;
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle {
+    fill: var(--navy);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .node-code {
+    font-size: 11px;
+    font-weight: 800;
+    fill: var(--navy);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  .node-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--ink);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink-muted); }
+  .pager-count {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+  }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: -4px 0 2px;
+  }
+  .detail-body p {
+    font-size: 14.4px;
+    line-height: 1.76;
+    margin: 0 0 11px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .edge-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+
+  /* Chapter 4: Audit Drawer */
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .source-group-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 16px 0 8px;
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.4px;
+    line-height: 1.55;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clean Public Footer */
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top */
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .back-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 860px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 110px 18px 26px; }
+    .toc-inner { padding: 8px 16px; }
+    main { padding: 30px 18px 68px; }
+    p { text-align: left; font-size: 15.8px; line-height: 1.84; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 20px 18px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=4917142e2d" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=4917142e2d" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=4917142e2d" />
+<script src="../../assets/analytics.js?v=4917142e2d"></script>
+
+</head>
+<body data-pub-date="2026-12-24">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_03.jpg" alt="打烊后的街边烧烤外卖店不锈钢操作台、成摞打包盒与微亮手机屏幕" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">60万小店被5000元差评砸垮：评分回来，人没回来</h1>
+    <p class="hero-dek">投资 60 万元、开业第二周日流水过万的郑州烧烤外卖店，4 个月内被近千条“吃了拉肚子”的幽灵订单拖死。同行只花了约 5,000 元，每条差评在“羊毛群”里明码标价 3 到 5 元。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-24</span>
+        <span>平台治理 · 小微商户 · 黑灰产</span>
+      </div>
+      <span class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">冷掉的幽灵外卖</a>
+    <a href="#ch2">时间线与五条误读</a>
+    <a href="#ch3">五张相连的牌桌</a>
+    <a href="#ch4">尾声与信源</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Chapter 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">深夜酒店前台的冷外卖，和一根 3 元钱就能扯断的绳子</h2>
+
+      <p>2026 年夏天的几个深夜，郑州烧烤店老板宋先生骑车挨个跑过附近的小区门口和酒店前台。他要找的是一袋袋没人来拿的烧烤。</p>
+      <p>两个月前，宋先生凑齐 60 万元，其中一半是银行贷款，加盟开了这家主做外卖的“霹雳火”烧烤店。夏天正好是烧烤旺季。据<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">《第一财经》</a>和<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>报道，开业第二周，店里日均冲到 200 单，日营业额破了 1 万元。</p>
+      <p>转折来得毫无征兆。开业第三周起，后台开始密集弹出食品安全差评：“东西不干净”“吃了拉肚子”。宋先生挨个回拨顾客电话，听筒里传来的几乎全是空号。</p>
+
+      <blockquote class="pull">
+        “正常的差评，你跟顾客打电话，他会跟商家进行沟通，但这 5 个打不通，很多是空号，而且订单地址也不清楚，都是放门口、放到酒店前台。”
+        <cite>—— 郑州烧烤外卖店主宋先生，接受央视《新闻周刊》与媒体采访</cite>
+      </blockquote>
+
+      <p>宋先生很快摸出规律：骑手把餐送到酒店大堂或小区门卫室，根本没人取，手机后台却准时多出一条食安差评。他按平台要求跑去现场找餐、拍照取证、逐条申诉，总算折叠了一批一星恶评。</p>
+      <p>对手很快换了打法。新涌进来的订单不再打一星，而是打出四星甚至五星好评，文字里却照样写着“吃了拉肚子”“食材不干净”。</p>
+      <p>这一招绕过了平台最敏锐的警报器。宋先生后来才明白，四星评价在系统里算好评，后台根本不会弹窗提醒商家。等他几天后翻看评论区，平台的食品安全负反馈机制早已抓取了关键词，悄悄扣掉了店铺的食安分。</p>
+      <p>开业不到 4 个月，这家新店累计吞下近 1,000 条恶意差评。店铺综合评分从 4.8 分跌到 4.3 分，日营业额腰斩再腰斩，只剩两三千元。到了 8 月中旬，订单几乎归零。9 月，宋先生关门止损。</p>
+      <p>后来，宋先生借助连锁品牌渠道向平台反馈，人工删掉了部分恶意扣分，店铺评分一度涨了回来。可生意没有回来。</p>
+      <p>“尽管评分恢复，但订单量并未回升。”宋先生对记者算了一笔账，“我为烧烤店投入了 60 万元，其中 30 万元为贷款，5,000 元的花费却让我遭受了 60 万元的损失。”</p>
+
+      <h3 class="subhead">50 元订单里只剩 1 到 3 元利润</h3>
+      <p>很多人看到新闻会纳闷：日流水过万元的店，怎么连 4 个月都扛不住？把一张 50 元外卖单拆开，答案就在账本里。</p>
+      <p>结合 2025 至 2026 年主流平台费率与餐饮商户实测，顾客实付 50 元，订单还没出锅，三分之一已经流向平台。基础技术服务费扣去约 3 元，3 公里内专送履约费扣去约 5.5 元，商家分摊的满减活动约 5 元，买流量的“点金推广”再扣约 3 元。</p>
+      <p>真正落进宋先生口袋的，只剩约 33.5 元。这笔钱要付 20 到 22 元的食材与包装，还要摊掉 10 到 12 元的房租、水电和人工。忙活一单，纯利只有 1 到 3 元。</p>
+      <p>这种微利生意全靠高单量摊薄房租。评分一掉、流量一断，固定房租和 30 万元贷款利息一分不少，门店立刻从微利转入每天净失血。它根本等不到半年后的刑事立案。</p>
+    </div>
+
+    <!-- Viz 1: 50-yuan order breakdown & Attack/Defense cost asymmetry -->
+    <div class="viz-card">
+      <div class="viz-title">账本对照：一份 50 元外卖单的微利钢丝，与 1:120 的毁店杠杆</div>
+      <p class="viz-sub">左栏为 2025–2026 年 3 公里内平台专送 50 元客单价的商户实测拆解；右栏对照郑州案与媒体暗访披露的黑灰产报价及删评溢价。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>50 元外卖订单资金去向</span>
+            <span>商家净利仅 2%–6%</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">食材与餐盒包装（刚性成本）</span>
+              <span class="bar-val">20–22 元（40%–44%）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 42%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">平台扣点、履约、满减与推广费</span>
+              <span class="bar-val">约 16.5 元（33%）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 33%;"></div></div>
+            <div class="bar-note">含约 6% 技术服务费、11% 专送履约、10% 满减分摊与 6% 竞价推广。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">房租、水电与人工摊销</span>
+              <span class="bar-val">10–12 元（20%–24%）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 22%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">单笔估算纯利</span>
+              <span class="bar-val">1–3 元（2%–6%）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 5%;"></div></div>
+            <div class="bar-note">与复旦大学课题组测算的外卖平均净利率 3.5% 基本一致。</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>黑灰产报价与攻防单价倒挂</span>
+            <span>申诉删评是刷评价 20–50 倍</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">羊毛群散单刷差评</span>
+              <span class="bar-val">3–5 元 / 条（高至 10 元）</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 6%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">灰产“申诉删评”报价</span>
+              <span class="bar-val">65–150 元 / 条</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 32%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">灰产“技术强删”报价</span>
+              <span class="bar-val">265–500 元 / 条</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 92%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">黑产“毁灭套餐”（90 人，按套餐计价）</span>
+              <span class="bar-val">约 2,700 元 / 次</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 60%;"></div></div>
+            <div class="bar-note">基础压制套餐约 450 元（30 人），中级垫底套餐约 1,890 元（60 人）。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">郑州案攻防投入比</div>
+          <div class="kpi-num">5,000 元 : 60 万</div>
+          <div class="kpi-desc">显性毁损比达 1:120，未计入 30 万元贷款利息与 4 个月房租损耗。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">餐饮平均闭店率</div>
+          <div class="kpi-num">23.70%</div>
+          <div class="kpi-desc">2025–2026 年餐宝典监测，炸串、小龙虾等低门槛品类闭店率超 30%。</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-tag">新店平均存活周期</div>
+          <div class="kpi-num">16.9 个月</div>
+          <div class="kpi-desc">2026 上半年全国餐饮商户总量由约 840 万家缩减至 798 万家。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">补贴战商家利润降幅</div>
+          <div class="kpi-num">-8.9%</div>
+          <div class="kpi-desc">复旦团队追踪 4 万余家商户：总订单涨 7%，实收降 4%，总利润大跌。</div>
+        </div>
+      </div>
+
+      <div class="viz-source">
+        支持材料：<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">《第一财经》</a>与央视《新闻周刊》郑州案报道（2026-12）；复旦大学经济学院张军团队<a class="ref" href="https://www.jfdaily.com/" target="_blank" rel="noopener"> 4 万余家餐饮商户实证报告</a>；餐宝典（NCBD）与<a class="ref" href="https://36kr.com/" target="_blank" rel="noopener"> 36 氪</a>餐饮开闭店监测（2025–2026）。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">千亿补贴退潮后的存量绞肉机</h3>
+      <p>宋先生的遭遇不是一桩孤立的街头治安案。把它放回 2025 到 2026 年的中国餐饮大盘，才能看清这把 3 元小刀为什么切得这么深。</p>
+      <p>过去一年多，美团、阿里旗下“淘宝闪购”与京东外卖打响了罕见的即时零售补贴大战。据<a class="ref" href="https://www.scmp.com/" target="_blank" rel="noopener">《南华早报》（South China Morning Post）</a>与行业机构追踪，三大平台全行业补贴累计超过 2,200 亿元。直到 2026 年中市场监管部门就外卖平台补贴规范公开征求意见、约谈“0 元购”式补贴，价格战才慢慢降温。</p>
+      <p>巨头烧钱换份额，买单的却往往是街边餐馆。复旦大学经济学院张军教授团队追踪了全国 4 万余家餐饮商户的日交易数据。补贴战最激烈时，商家“外卖加堂食”总订单量涨了 7%，实际总收入反降 4%，总利润保守估算大跌 8.9%。</p>
+      <p>症结在于高毛利的堂食被低毛利的外卖吸干了。堂食平均净利率还有约 10%，外卖净利率被压到只剩约 3.5%。餐宝典（NCBD）监测也显示，2025 至 2026 年全国餐饮平均闭店率升至 23.70%，新店平均存活周期缩到 16.9 个月。烧烤、炸串这类门槛低的品类，闭店率全部超过 30%。</p>
+      <p>生意越来越薄，平台评分的生杀大权却越来越重。<a class="ref" href="https://doi.org/10.1093/ser/mww033" target="_blank" rel="noopener">社会学研究早就指出</a>，数字评分从不是中立的市场镜子，它直接决定了商家能不能拿到流量。<a class="ref" href="https://doi.org/10.1287/mnsc.2015.2304" target="_blank" rel="noopener">对北美点评网站 Yelp 的长期实证研究</a>也发现同一个规律。商圈竞争一加剧，同行互刷虚假差评就会抬头，最先倒下的总是缺乏大品牌缓冲的新店。</p>
+      <p>当然，行业再卷、利润再薄，也绝不能替犯罪开脱。补贴战与算法漏洞是让小店变脆的土壤，但真正举起锤子的，是郑州当地另一家烧烤外卖连锁同行。他们出资约 5,000 元雇人持续 4 个月精准砸店，这是踩过刑法红线的故意破坏。</p>
+
+      <h3 class="subhead">“羊毛群”里的 3 元耗材，与越打分越慌的食客</h3>
+      <p>郑州警方顺着资金流往下查，结果让人意外。摧毁一家 60 万元门店的，并不是躲在机房里的固定水军团伙。</p>
+
+      <blockquote class="pull">
+        “他们这种恶意差评并不养固定的刷单员工，而是养了很多‘羊毛群’，在群里发布消息，每一单、每一天单独结算，大家谁也不认识谁，以此规避打击和监管……这些人员基本为在家待业人员，差评单价通常为 3 元至 5 元，更高的价格达到 10 元。”
+        <cite>—— 郑州市公安局郑东新区分局刑侦大队副大队长王森，接受央视《新闻周刊》与媒体采访</cite>
+      </blockquote>
+
+      <p>在微信和 QQ 的“羊毛群”里，毁掉别人半辈子积蓄的行为，被包装成“撸羊毛”和“日结悬赏任务”。<a class="ref" href="https://doi.org/10.1207/s15327957pspr0303_3" target="_blank" rel="noopener">心理学里的道德推脱机制</a>在这里运转得极为顺滑。近千条差评被切给数百个陌生人，每人每天只干一两单，很容易安慰自己“我只写了一条 3 块钱的评价”。</p>
+      <p>屏幕把真实的人彻底藏起来了。<a class="ref" href="https://doi.org/10.1089/1094931041291295" target="_blank" rel="noopener">线上匿名带来的去抑制感</a>让接单者看不见背着 30 万元贷款、半夜满街找冷外卖的宋先生。在职业差评中介嘴里，这种冷漠甚至变成了一套自洽的狡辩。媒体暗访时，一名自称“搞垮过八九十家店”的中介直言：“商家如果报警来查、打电话，那我就吃了，我吃了觉得不好吃，怎么了？”</p>
+      <p>而在评论区的另一头，普通消费者同样被套牢了。为什么 99 条好评抵不过 1 条“吃了拉肚子”？<a class="ref" href="https://doi.org/10.1037/1089-2680.5.4.323" target="_blank" rel="noopener">大量心理学实验证明</a>，坏消息对人类决策的冲击远大于好消息。<a class="ref" href="https://doi.org/10.1207/S15327957PSPR0504_2" target="_blank" rel="noopener">涉及饮食卫生与核心厌恶时</a>，这种恐惧还会像传染病一样瞬间污名化整家店——错过一顿烧烤无所谓，吃坏肚子去医院却是实打实的伤害。</p>
+      <p>更讽刺的是，外卖江湖盛行多年的“好评返现”和精修水军图，反过来帮黑灰产递了刀。<a class="ref" href="https://www.bjnews.com.cn/" target="_blank" rel="noopener">《新京报》等媒体的消费调查</a>显示，吃过太多次 4.8 分网红店的亏，不少食客摸出一套防御选店法。他们避开高分新店，不看精修好评，专门点开差评避坑。当好评因为注水贬值成噪音，差评就成了大家唯一敢信的“硬通货”。</p>
+      <p>结果就是宋先生面对的那堵隐形墙。<a class="ref" href="https://doi.org/10.1177/00018392211010118" target="_blank" rel="noopener">研究平台算法控制的学者</a>曾把不透明的评分系统称作“隐形牢笼（The Invisible Cage）”。算法可以把店铺分数从 4.3 分一键调回 4.8 分，可周边居民脑子里那句“吃坏肚子”没有撤回键。</p>
+
+      <h3 class="subhead">平台亮出成绩单，但有几笔账还没摊开</h3>
+      <p>2026 年 12 月 14 日，就在郑州案引发舆论热议之际，美团集中对外公布了一组反恶意差评数据。需要明确的是，这些数字均来自<a class="ref" href="https://www.meituan.com/" target="_blank" rel="noopener">美团官方单方披露</a>。平台称月均拦截恶意差评超 60 万条，近一年靠 AI 风控挽损近亿元。此外，平台累计处置 3,500 多家违规刷评同行，2025 年以来配合警方查处恶意索赔等案 100 余起。</p>
+      <p>月均 60 万条的拦截量，恰恰说明黑灰产已经成了工业规模的顽疾。但对比一线小微商户的真实遭遇，平台的成绩单里藏着几个绕不开的盲区。</p>
+    </div>
+
+    <!-- Viz 2: Platform claims vs undisclosed blind spots & Meituan revenue structure -->
+    <div class="viz-card">
+      <div class="viz-title">对照拆解：平台说了什么，又有哪些关键账目没有公开？</div>
+      <p class="viz-sub">左栏为 2026 年 12 月美团单方披露的治理成果；右栏对照财报口径变动与行业调研中暴露的结构性盲区。</p>
+      <div class="contrast-grid">
+        <div class="contrast-col claim">
+          <div class="contrast-head">平台单方披露（说了什么）</div>
+          <div class="contrast-item"><strong>拦截总量大</strong>：美团及大众点评月均拦截恶意差评超 60 万条，日均提供超千万次风控保护。</div>
+          <div class="contrast-item"><strong>挽损与封禁</strong>：称近一年 AI 风控挽回商家损失近亿元，累计处置 3,500 余家刷评同行。</div>
+          <div class="contrast-item"><strong>警企协作</strong>：2025 年以来配合警方查处敲诈勒索、恶意索赔案 100 余起，抓获 100 余人。</div>
+          <div class="contrast-item"><strong>规则表态</strong>：强调“与商家站在一起”，放宽部分申诉次数并缩短初审时效。</div>
+        </div>
+        <div class="contrast-col blind">
+          <div class="contrast-head">结构性盲区与利益张力（没说什么）</div>
+          <div class="contrast-item"><strong>漏网率与申诉通过率缺失</strong>：从未公开独立小店的一次申诉驳回率，及对“高星食安恶评”的识别率与误杀率。</div>
+          <div class="contrast-item"><strong>删评不等于复权</strong>：未说明恶意差评存续期触发的流量降权，在删评后是否同步回滚自然推荐权重。</div>
+          <div class="contrast-item"><strong>广告变现与降权的利益冲突</strong>：小店被差评降权、申诉无门时，常被迫加买“点金推广”续命，平台既是裁判又是卖流量的商家。</div>
+          <div class="contrast-item"><strong>财报口径合并降低透明度</strong>：2025 年美团净亏 233.5 亿元，但高毛利的在线营销服务（广告）收入逆势涨 5.4% 至约 519 亿元；自 2026 年 Q1 起，财报将佣金与在线营销收入合并为“商家服务收入”，外界更难追踪广告费占比。</div>
+        </div>
+      </div>
+      <div class="viz-source">
+        支持材料：<a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">新华网</a>与<a class="ref" href="https://www.meituan.com/" target="_blank" rel="noopener">美团官方披露</a>（2026-12-14）；美团 2025 年度业绩公告（<a class="ref" href="https://www.hkexnews.hk/" target="_blank" rel="noopener">港交所披露易</a>）；<a class="ref" href="https://36kr.com/" target="_blank" rel="noopener">36 氪</a>关于 2026 Q1 财报口径变更报道；<a class="ref" href="https://www.techinasia.com/" target="_blank" rel="noopener">Tech in Asia</a> 即时零售利润率追踪。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <p>这组财报数字点出了一层少有人提的利益张力。2025 年补贴大战打得最凶时，美团全年净亏 233.5 亿元，配送服务收入也同比下滑。可面向商家的两项收入却逆势上涨：佣金收入涨至约 1,055 亿元，高毛利的在线营销服务（广告推广）收入涨 5.4% 至约 519 亿元。</p>
+      <p>到了 2026 年底，据<a class="ref" href="https://www.techinasia.com/" target="_blank" rel="noopener">海外科技商业分析</a>追踪，美团核心本地商业经营利润率稳在约 7.3%。这只有补贴战前（21% 至 25%）的三分之一左右。平台比以往任何时候都更看重精细化变现。而自 2026 年第一季度起，美团又将“佣金收入”和“在线营销服务收入”合并为“商家服务收入”，外界更难看清商户究竟交了多少流量费。</p>
+      <p>在街头小店的真实处境里，自然流量一旦被恶意差评打断、申诉又卡在机器人审核里，老板想保住店，往往只能硬着头皮加投“点金推广”。规则制定者与流量售卖者合二为一，决定了只靠平台自觉去修补算法漏洞，动力天然有限。</p>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">从开业破万到刑拘落网：时间线与五条常见误读</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>半年时间里，一家新店是怎么被耗干的</h3>
+        <p class="sub-hint">向下滑动阅读事件关键节点，对照案件进程与同期法规变化。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2025 年 10 月 15 日</span>
+          <p class="v-tl-body">新修订的<a class="ref" href="https://www.cnipa.gov.cn/" target="_blank" rel="noopener">《反不正当竞争法》</a>正式施行。第 12 条首次明文禁止“指使他人”实施商业诋毁。第 13 条第 3 款首次将“滥用平台规则实施虚假评价”写入法律，最高罚款提至 500 万元。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2025 年底 – 2026 年初</span>
+          <p class="v-tl-body">江苏江阴法院一审判决“陈某涛破坏生产经营案”，该案后入选<a class="ref" href="https://rmfyalk.court.gov.cn/" target="_blank" rel="noopener">最高法人民法院案例库</a>（编号 2026-05-1-231-001）。判决确立了网店搜索权重、订单数据流与信用评价属于生产经营“核心要素”。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 6 月</span>
+          <p class="v-tl-body">郑州创业者宋先生投入 60 万元（含 30 万元银行贷款）加盟开设“霹雳火”烧烤外卖店。正值夏季旺季，开业第二周即达日均 200 单、日营业额超 1 万元。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 6 月底 – 8 月</span>
+          <p class="v-tl-body">开业第三周起，门店遭遇密集恶意食安差评，直至 9 月关停前累计近 1,000 条。宋先生申诉折叠一星恶评后，对手升级为“打四五星好评 + 写拉肚子”绕过弹窗预警，评分从 4.8 分跌至 4.3 分。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 8 月中旬 – 9 月</span>
+          <p class="v-tl-body">宋先生通过连锁品牌渠道申诉删除了部分食安扣分，评分一度回升，但周边客群已形成负面印象、订单几近归零。2026 年 9 月，门店被迫关停。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 12 月 12 日 – 23 日</span>
+          <p class="v-tl-body"><a class="ref" href="https://www.news.cn/" target="_blank" rel="noopener">央视《新闻周刊》</a>、《第一财经》与澎湃新闻集中曝光此案。郑州郑东新区警方查明幕后系当地同行花约 5,000 元经“羊毛群”按 3–5 元/条众包刷评，已刑拘 2 人。美团同步披露月均拦截 60 万条等单方治理数据。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact Check</span>
+        <h3>围绕“3 元差评”的五种常见说法，哪里出了偏差？</h3>
+        <p class="sub-hint">点击任意一条展开核查结论与支持证据（同时包含对平台公关话术与制度盲区的拆解）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <!-- Item 1 -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“只要店里东西没问题，几条恶意差评申诉删掉，生意很快就能缓过来。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">忽视不可逆损伤</span>
+                  </div>
+                  <p class="myth-why">宋先生借连锁品牌渠道删掉了部分扣分、评分也涨回来了，但订单依然归零。差评存在期间造成的订单断崖会被推荐算法记为“低活跃”，而食客脑中留下的“吃坏肚子”印象没有撤回键。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">宋先生向<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">《第一财经》</a>证实：“尽管评分恢复，但订单量并未回升。”外卖单笔纯利仅 1–3 元，新店 30–60 天冷启动期一旦被打断，现金流根本撑不到事后平反。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 (Anti-platform PR) -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“平台已经月均拦截 60 万条恶意差评、帮商家挽损近亿元，说明风控体系已经很成熟了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">漏了什么</span>
+                    <span class="verdict-pill nuance">单方口径缺分母</span>
+                  </div>
+                  <p class="myth-why">只报拦截总数、不报漏网率和申诉通过率，无法证明普通小店得到了足够保护。“打四五星写拉肚子”之所以能把一家店整整拖死 4 个月，恰恰暴露了系统重自动降权、轻人工复核的设计短板。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">美团 2026-12-14 公布的数据属<a class="ref" href="https://www.meituan.com/" target="_blank" rel="noopener">平台单方口径</a>，未披露独立小店一次申诉驳回率与删评复权机制。<a class="ref" href="https://www.sixthtone.com/" target="_blank" rel="noopener">Sixth Tone 报道</a>亦曾记录，平台将部分差评裁决外包给以大学生为主的众包评审团。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“刷差评的都是机房批量养号的水军工作室，平台封掉机器号就能堵住。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">黑产已转真人众包</span>
+                  </div>
+                  <p class="myth-why">黑灰产早就淘汰了容易被识别的虚拟黑号，转而在“羊毛群”里雇佣在家待业人员。他们用有正常消费记录的真人账号走完下单和配送流程，每单只付 3 到 5 元，一单一结、互不相识。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">郑州郑东新区警方刑侦大队副大队长王森向<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">媒体</a>披露，涉案团伙不养固定员工，靠“羊毛群”零散派单规避监管。<a class="ref" href="https://doi.org/10.1257/aer.104.8.2421" target="_blank" rel="noopener">海外实证研究</a>原本认为真实交易门槛能压制假评，但真人众包加空包配送正在绕过这道防线。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 (Anti-institutional optimism) -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“新《反不正当竞争法》最高罚 500 万，刑法也能抓人，小店遇到恶意差评报警起诉就行。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">漏了什么</span>
+                    <span class="verdict-pill nuance">个案破局难复制</span>
+                  </div>
+                  <p class="myth-why">郑州案能刑拘嫌疑人，是因为它同时集齐了连锁品牌渠道、60 万元高额损失与央媒关注。绝大多数无品牌背书的小馆，往往卡在“派出所当消费纠纷—平台以隐私为由拒给实名—没被告立不了民事案”的死循环里。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">北师大法学院教授吴沈括向<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>指出，“一单一结”拉长了共犯意思联络的举证链，流量降权也属累积间接损失。《刑法》第 221 条损害商誉罪常需 50 万元直接损失门槛，市场监管部门又缺乏刑侦手段穿透跨省“羊毛群”。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 (Causal boundary) -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“外卖太卷、利润太薄，同行花几千块互相刷差评，说到底是平台和市场逼出来的。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">混淆诱因与刑责</span>
+                  </div>
+                  <p class="myth-why">补贴战挤压毛利、算法黑箱放大杀伤力，这些确实是急需整改的外部土壤。但市场再卷，也绝不给任何人“花 5,000 元买凶砸店”的免责金牌。把故意犯罪全推给“大环境”，只会把商圈拖进丛林法则。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">郑州警方已以涉嫌<a class="ref" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">《刑法》第 276 条破坏生产经营罪</a>刑拘 2 名嫌疑人。最高法入库案例<a class="ref" href="https://rmfyalk.court.gov.cn/" target="_blank" rel="noopener">陈某涛案</a>亦明确，以非物理手段恶意干扰网店信用评价与订单流致其停摆，构成刑事犯罪。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Mode B Cross-Group Transmission Graph -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">五张被同一条 3 元差评绑在一起的牌桌</h2>
+      <p>如果只把这件事看成“坏同行欺负好老板”，会漏掉整条链条最冷酷的部分。郑州街头背贷的烧烤店主、承压越线的同行、远方点手机赚 3 块钱的待业者，看似各不相干。加上紧盯食安红线的平台算法，以及深夜靠差评避坑的食客，这五个群体其实被同一套评分机制连在了一起。点击图中的连线、节点或下方卡片，查看六组隐性传导关系。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" id="graphLegend">
+        <button class="legend-btn is-active" type="button" data-filter="all">全部 6 组传导</button>
+        <button class="legend-btn" type="button" data-filter="squeeze"><span class="legend-swatch" style="background:#C8322B"></span>零和倾轧与风险外包</button>
+        <button class="legend-btn" type="button" data-filter="arbitrage"><span class="legend-swatch" style="background:#B45309"></span>规则套利与隐性买单</button>
+        <button class="legend-btn" type="button" data-filter="trust"><span class="legend-swatch" style="background:#1B365D"></span>信任侵蚀与污名滞留</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 480 410" role="img" aria-label="五群体跨边界隐性传导关系图">
+            <!-- Edges -->
+            <g class="edge-group" data-edge="0" data-cat="squeeze">
+              <path class="edge-hit" d="M 110 110 Q 240 60 370 110" />
+              <path class="edge-line" d="M 110 110 Q 240 60 370 110" stroke="#C8322B" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="squeeze">
+              <path class="edge-hit" d="M 370 110 Q 418 195 385 280" />
+              <path class="edge-line" d="M 370 110 Q 418 195 385 280" stroke="#C8322B" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="arbitrage">
+              <path class="edge-hit" d="M 385 280 Q 318 345 240 352" />
+              <path class="edge-line" d="M 385 280 Q 318 345 240 352" stroke="#B45309" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="arbitrage">
+              <path class="edge-hit" d="M 240 352 Q 150 250 110 110" />
+              <path class="edge-line" d="M 240 352 Q 150 250 110 110" stroke="#B45309" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="trust">
+              <path class="edge-hit" d="M 240 352 Q 152 340 95 280" />
+              <path class="edge-line" d="M 240 352 Q 152 340 95 280" stroke="#1B365D" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="trust">
+              <path class="edge-hit" d="M 95 280 Q 68 195 110 110" />
+              <path class="edge-line" d="M 95 280 Q 68 195 110 110" stroke="#1B365D" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g" data-node="A">
+              <circle class="node-circle" cx="110" cy="110" r="24" />
+              <text class="node-code" x="110" y="114">A</text>
+              <text class="node-label" x="110" y="152">背贷开店的小微店主</text>
+            </g>
+            <g class="node-g" data-node="B">
+              <circle class="node-circle" cx="370" cy="110" r="24" />
+              <text class="node-code" x="370" y="114">B</text>
+              <text class="node-label" x="370" y="152">承压越线的同城同行</text>
+            </g>
+            <g class="node-g" data-node="C">
+              <circle class="node-circle" cx="385" cy="280" r="24" />
+              <text class="node-code" x="385" y="284">C</text>
+              <text class="node-label" x="385" y="322">羊毛群待业接单人</text>
+            </g>
+            <g class="node-g" data-node="D">
+              <circle class="node-circle" cx="240" cy="352" r="24" />
+              <text class="node-code" x="240" y="356">D</text>
+              <text class="node-label" x="240" y="394">外卖平台算法与风控</text>
+            </g>
+            <g class="node-g" data-node="E">
+              <circle class="node-circle" cx="95" cy="280" r="24" />
+              <text class="node-code" x="95" y="284">E</text>
+              <text class="node-label" x="95" y="322">靠差评避坑的食客</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane" id="detailPane" aria-live="polite">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge"></span>
+            <div class="detail-pager">
+              <button class="pager-btn" type="button" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="pagerCount">1 / 6</span>
+              <button class="pager-btn" type="button" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：当一条评价不再轻如鸿毛</h2>
+
+      <p>截至 2026 年 12 月下旬，郑州烧烤店案仍处在公安刑事拘留阶段。两名嫌疑人最终会被检察机关以破坏生产经营罪起诉，还是改按损害商业信誉罪定性，还要等后续司法文书落地。</p>
+      <p>比个案量刑更难解的，是宋先生关门后留下的空洞。只要平台评分还是决定新店生死的唯一开关，自动扣分又总比人工纠偏跑得快，下一个 5,000 元毁掉 60 万元的故事就只是时间问题。</p>
+      <p>欧美近年的做法，是直接把板子往上游打。<a class="ref" href="https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule" target="_blank" rel="noopener">美国联邦贸易委员会（FTC）禁止虚假评论最终规则（16 CFR Part 465）</a>已于 2024 年 10 月生效。该规则把无真实消费体验的造假评论定为联邦违法。每次明知违规最高可处逾 5 万美元民事罚款，补上了刑案门槛太高、民事赔偿太低的中间地带。而<a class="ref" href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">欧盟《数字服务法》（DSA）与《综合指令》（Omnibus Directive）</a>，则直接把举证和透明度压力压在平台身上。平台展示评价必须说明如何核验真实交易，超大型平台更要就系统性操纵风险做年度评估。</p>
+      <p>回到中国的外卖江湖，守住食品安全红线固然不能松口，但“先靠关键词暗扣流量、再让小店跑断腿自证”的做法已经走到了尽头。遇到空号、无人签收或“四五星写拉肚子”这类高权重食安差评，平台应设 24 到 72 小时的前置核验缓冲期。在未核实前，不应直接限流。同时，督促平台公开独立小店的申诉通过率、误伤率与删评复权规则，或许才是比事后抓人更实在的防线。</p>
+      <p>否则，在每天凌晨亮着灯的街边厨房里，小老板们守着的就永远不是一口烤炉，而是一块随时会被 3 块钱砸碎的手机屏幕。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 25 项）</summary>
+        <div class="audit-body">
+          <div class="source-group-title">一、法律法规、司法判例与财报披露</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://www.cnipa.gov.cn/" target="_blank" rel="noopener">《中华人民共和国反不正当竞争法》（2025 年修订，第 12 条、第 13 条第 3 款、第 28/29 条）</a>
+              <span class="source-host">cnipa.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">《中华人民共和国刑法》（第 221、274、276 条）与《中华人民共和国电子商务法》（第 39 条）</a>
+              <span class="source-host">flk.npc.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://rmfyalk.court.gov.cn/" target="_blank" rel="noopener">最高人民法院案例库：陈某涛破坏生产经营案（入库编号 2026-05-1-231-001）</a>
+              <span class="source-host">rmfyalk.court.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.spp.gov.cn/" target="_blank" rel="noopener">最高人民检察院涉网企保护典型案例：李某某等人损害商业信誉、商品声誉案</a>
+              <span class="source-host">spp.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.hkexnews.hk/" target="_blank" rel="noopener">美团《截至 2025 年 12 月 31 日止年度业绩公告》</a>
+              <span class="source-host">hkexnews.hk</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule" target="_blank" rel="noopener">U.S. FTC: Trade Regulation Rule on Consumer Reviews and Testimonials (16 CFR Part 465)</a>
+              <span class="source-host">ftc.gov</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">European Union: Digital Services Act (DSA, 2022/2065) &amp; Omnibus Directive (2019/2161)</a>
+              <span class="source-host">eur-lex.europa.eu</span>
+            </li>
+          </ul>
+
+          <div class="source-group-title">二、媒体调查、行业实证与海外报道</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://www.news.cn/" target="_blank" rel="noopener">央视《新闻周刊》/ 新华网：郑州烧烤店遭“3 元”恶意差评案与平台风控披露（2026-12）</a>
+              <span class="source-host">news.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.yicai.com/" target="_blank" rel="noopener">《第一财经》：60 万元烧烤新店遭遇近千条食安差评与“高星恶评”调查（2026-12）</a>
+              <span class="source-host">yicai.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻：郑州警方侦破“羊毛群”众包差评案与法学专家吴沈括评析（2026-12）</a>
+              <span class="source-host">thepaper.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.jfdaily.com/" target="_blank" rel="noopener">上观新闻 / 复旦大学经济学院张军团队：《补贴大战如何累及餐饮商户？》（4 万余家商户调研）</a>
+              <span class="source-host">jfdaily.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://36kr.com/" target="_blank" rel="noopener">36 氪 / 餐宝典（NCBD）：2025–2026 餐饮闭店率监测与美团 2026 Q1 财报口径追踪</a>
+              <span class="source-host">36kr.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.bjnews.com.cn/" target="_blank" rel="noopener">《新京报》：线上餐饮“好评返现”通胀与消费者避坑选店调研</a>
+              <span class="source-host">bjnews.com.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.meituan.com/" target="_blank" rel="noopener">美团官方：外卖恶意差评风控治理阶段性数据披露（2026-12-14，单方口径）</a>
+              <span class="source-host">meituan.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.scmp.com/" target="_blank" rel="noopener">South China Morning Post: 中国即时零售补贴战与网络水军生态追踪</a>
+              <span class="source-host">scmp.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.sixthtone.com/" target="_blank" rel="noopener">Sixth Tone: 美团“小美评审团”（cyber jurors）众包差评裁决报道</a>
+              <span class="source-host">sixthtone.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.techinasia.com/" target="_blank" rel="noopener">Tech in Asia: 中国外卖补贴退潮后平台核心本地商业利润率追踪</a>
+              <span class="source-host">techinasia.com</span>
+            </li>
+          </ul>
+
+          <div class="source-group-title">三、学术论文与行为实证研究</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://doi.org/10.1093/ser/mww033" target="_blank" rel="noopener">Fourcade &amp; Healy (2017): Seeing like a market, Socio-Economic Review</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1287/mnsc.2015.2304" target="_blank" rel="noopener">Luca &amp; Zervas (2016): Reputation, Competition, and Yelp Review Fraud, Management Science</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1257/aer.104.8.2421" target="_blank" rel="noopener">Mayzlin, Dover &amp; Chevalier (2014): Promotional Reviews, American Economic Review</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1037/1089-2680.5.4.323" target="_blank" rel="noopener">Baumeister et al. (2001): Bad Is Stronger Than Good, Review of General Psychology</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1207/S15327957PSPR0504_2" target="_blank" rel="noopener">Rozin &amp; Royzman (2001): Negativity Bias, Negativity Dominance, and Contagion, PSPR</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1207/s15327957pspr0303_3" target="_blank" rel="noopener">Bandura (1999): Moral Disengagement in the Perpetration of Inhumanities, PSPR</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1089/1094931041291295" target="_blank" rel="noopener">Suler (2004): The Online Disinhibition Effect, CyberPsychology &amp; Behavior</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1177/00018392211010118" target="_blank" rel="noopener">Rahman (2021): The Invisible Cage: Workers' Reactivity to Opaque Algorithmic Evaluations, ASQ</a>
+              <span class="source-host">doi.org</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now 深度特稿 · 独立调查与多学科核查</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function () {
+  /* 1. Vertical Scroll-Reveal Timeline */
+  var tl = document.getElementById("vTimeline");
+  var tlProg = document.getElementById("vTlProgress");
+  if (tl) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      tl.classList.add("has-js");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+    }
+
+    function updateProgress() {
+      if (!tlProg) return;
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var pct = Math.max(0, Math.min(100, ((vh * 0.62 - rect.top) / Math.max(1, rect.height)) * 100));
+      tlProg.style.height = pct.toFixed(1) + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Single-Open Myth Accordion */
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function (item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function (other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Mode B Cross-Group Transmission Graph */
+  var edges = [
+    {
+      idx: 0,
+      cat: "squeeze",
+      catLabel: "零和倾轧",
+      nodes: ["B", "A"],
+      pair: "承压越线的同城同行（B） → 背贷开店的小微店主（A）",
+      title: "5,000 元砸垮 60 万元的商圈囚徒困境",
+      paras: [
+        "补贴战退潮后，同城烧烤外卖的毛利被压到 3.5% 左右。合规经营想把评分涨 0.1 分，往往需要几个月口碑积累和数万元推广费。",
+        "郑州案里，当地另一家烧烤连锁同行选了另一条路：花约 5,000 元雇人连刷 4 个月食安差评，直接把日流水过万的新店拖死。攻防成本倒挂 120 倍，让存量商圈极易滑向劣币驱逐良币。"
+      ],
+      boundary: "分析边界：行业内卷解释了恶性竞争为何抬头，但绝不替雇凶砸店开脱；郑州警方已以涉嫌破坏生产经营罪刑拘 2 名嫌疑人。"
+    },
+    {
+      idx: 1,
+      cat: "squeeze",
+      catLabel: "风险外包",
+      nodes: ["B", "C"],
+      pair: "承压越线的同城同行（B） → 羊毛群待业接单人（C）",
+      title: "3 元日结如何把待业者变成“真人耗材”",
+      paras: [
+        "幕后同行和黑产中介不再养固定水军，而是通过“羊毛群”把近千条差评切给数百名在家待业人员。每单 3 到 5 元，当天结算，群里谁也不认识谁。",
+        "这种零工外壳让接单者把造谣当成“赚零花钱”，既帮上游规避了平台对机器黑号的拦截，也把刑事取证链条拉得极长，末端刷手往往低估了自身的共同违法风险。"
+      ],
+      boundary: "分析边界：目前公开信源尚缺“羊毛群”接单者的样本画像与被追责比例，系明确数据缺口。"
+    },
+    {
+      idx: 2,
+      cat: "arbitrage",
+      catLabel: "规则套利",
+      nodes: ["C", "D"],
+      pair: "羊毛群待业接单人（C） → 外卖平台算法与风控（D）",
+      title: "打四五星却写拉肚子，穿透低星防线",
+      paras: [
+        "平台风控原本重兵把守一二星差评。黑灰产很快摸透了规则：让真人账号正常下单、留空号、把餐送到酒店前台或小区门口，表面打四五星好评，文字里塞进“吃了拉肚子”。",
+        "系统把四星算作好评，跳过弹窗提醒，后台食安负反馈算法却照样抓取关键词暗扣权重。小店等几天后才发现，早已被扣得元气大伤。"
+      ],
+      boundary: "分析边界：平台披露月均拦截超 60 万条恶意差评，但从未公开针对“高星食安恶评”的真实识别率与漏网率。"
+    },
+    {
+      idx: 3,
+      cat: "arbitrage",
+      catLabel: "隐性买单",
+      nodes: ["D", "A"],
+      pair: "外卖平台算法与风控（D） → 背贷开店的小微店主（A）",
+      title: "食安暗扣 20% 权重，与降权后的推广费张力",
+      paras: [
+        "食品安全在平台评分中约占 20% 权重，对缺乏历史评价基数的新店几乎是一票否决。两三条严重食安差评就能把 4.8 分的新店拽到 4.3 分，自然流量随之断崖。",
+        "小微商户申诉常卡在机器人审核与高举证门槛里。为了保住门店，老板往往只能加买“点金推广”强行买流量。平台既是规则裁判又是广告卖方，两者之间存在客观的利益张力。"
+      ],
+      boundary: "分析边界：美团 2025 年在线营销服务收入约 519 亿元，2026 Q1 起已与佣金合并为“商家服务收入”；小店因差评被动加投的推广占比暂无公开统计。"
+    },
+    {
+      idx: 4,
+      cat: "trust",
+      catLabel: "信任侵蚀",
+      nodes: ["D", "E"],
+      pair: "外卖平台算法与风控（D） → 靠差评避坑的食客（E）",
+      title: "好评返现通胀，逼出只盯差评的防御选店法",
+      paras: [
+        "外卖评论区长期充斥“好评返现 2 元”小卡片与精修刷单图，普通食客在 4.8 分网红店频频踩雷后，对好评早已脱敏。",
+        "当正向评价贬值成噪音，消费者被迫把差评当作唯一没被收买的参考。评价生态双向污染的结果，是真实食安预警反被假恶评淹没，公共信任底座一起塌方。"
+      ],
+      boundary: "分析边界：消费者避坑心态引自《新京报》等媒体调研及海外虚假评论消费行为研究，不同城市与客群存在差异。"
+    },
+    {
+      idx: 5,
+      cat: "trust",
+      catLabel: "污名滞留",
+      nodes: ["E", "A"],
+      pair: "靠差评避坑的食客（E） → 背贷开店的小微店主（A）",
+      title: "算法能把分调回去，人脑却忘不掉“拉肚子”",
+      paras: [
+        "外卖消费看不见后厨，涉及饮食卫生的坏消息会瞬间触发人的核心厌恶与风险回避。在附近居民眼里，99 条好评也抵不过 1 条“吃坏肚子”。",
+        "即便宋先生靠品牌渠道让平台删掉了恶意扣分、分数一度回升，周边客群脑子里的污名记忆却清不掉。评分回来了，下单的人没有回来，60 万元投资最终画上句号。"
+      ],
+      boundary: "分析边界：本组分析依据宋先生访谈原声及饮食厌恶心理学实证文献，平台侧未公开复分后转化率对照数据。"
+    }
+  ];
+
+  var selectedIdx = 0;
+  var currentFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var cardsWrap = document.getElementById("edgeCards");
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    edges.forEach(function (e) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (e.idx === selectedIdx ? " is-selected" : "");
+      btn.setAttribute("data-edge", String(e.idx));
+      if (currentFilter !== "all" && e.cat !== currentFilter) {
+        btn.style.opacity = "0.42";
+      }
+      btn.innerHTML = '<div class="edge-card-top">' + e.catLabel + " · " + e.nodes[0] + " → " + e.nodes[1] + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function () { selectEdge(e.idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    selectedIdx = (idx + edges.length) % edges.length;
+    var cur = edges[selectedIdx];
+    document.getElementById("detailBadge").textContent = cur.catLabel;
+    document.getElementById("pagerCount").textContent = (selectedIdx + 1) + " / " + edges.length;
+    document.getElementById("detailTitle").textContent = cur.title;
+    document.getElementById("detailPair").textContent = cur.pair;
+    document.getElementById("detailBody").innerHTML = cur.paras.map(function (t) { return "<p>" + t + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = cur.boundary;
+
+    edgeGroups.forEach(function (g) {
+      var gi = Number(g.getAttribute("data-edge"));
+      var gc = g.getAttribute("data-cat");
+      g.classList.toggle("is-selected", gi === selectedIdx);
+      g.classList.toggle("is-dimmed", currentFilter !== "all" && gc !== currentFilter && gi !== selectedIdx);
+    });
+    nodeGroups.forEach(function (ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", cur.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function (g) {
+    g.addEventListener("click", function () { selectEdge(Number(g.getAttribute("data-edge"))); });
+  });
+  nodeGroups.forEach(function (ng) {
+    ng.addEventListener("click", function () {
+      var code = ng.getAttribute("data-node");
+      var found = edges.find(function (e) { return e.nodes.indexOf(code) !== -1; });
+      if (found) selectEdge(found.idx);
+    });
+  });
+  legendBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentFilter = btn.getAttribute("data-filter") || "all";
+      legendBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      if (currentFilter !== "all") {
+        var first = edges.find(function (e) { return e.cat === currentFilter; });
+        if (first) selectedIdx = first.idx;
+      }
+      selectEdge(selectedIdx);
+    });
+  });
+
+  var prevBtn = document.getElementById("prevEdge");
+  var nextBtn = document.getElementById("nextEdge");
+  if (prevBtn) prevBtn.addEventListener("click", function () { selectEdge(selectedIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { selectEdge(selectedIdx + 1); });
+  selectEdge(0);
+
+  /* 4. Back to Top */
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function () {
+      backTop.classList.toggle("is-visible", window.scrollY > 420);
+    }, { passive: true });
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W52-03", "kind": "event", "week": "2026-W52", "tags": ["平台算法治理", "小微商户生存", "网络黑灰产"], "title": "60万小店被5000元差评砸垮：评分回来，人没回来", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W52/03.html", "pdf_url": "./03.pdf"};</script>
+<script src="../../assets/reader_inject.js?v=4917142e2d"></script>
+</body>
+</html>
