@@ -1097,112 +1097,310 @@ footer.report-footer {
   color: #FFFFFF;
 }
 
-/* Editorial Print / Save-as-PDF Stylesheet */
-@media print {
-  :root,
-  :root[data-theme="dark"] {
-    --bg: #FFFFFF !important;
-    --surface: #FFFFFF !important;
-    --surface-muted: #F4F3EF !important;
-    --ink: #141413 !important;
-    --ink-soft: #33312E !important;
-    --ink-muted: #66625B !important;
-    --line: #DCD8D0 !important;
-    --accent: #C8322B !important;
-    --accent-soft: #FDF2F2 !important;
-    --navy: #1B365D !important;
-    --navy-soft: #EEF4FA !important;
-    --teal: #0F766E !important;
-    --amber: #B45309 !important;
-    --purple: #6D28D9 !important;
-    --slate: #475569 !important;
-  }
+.r-share-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+/* Long-Image Thumbnail Strip inside Share Sheet */
+.r-img-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
 
-  html, body {
-    background: #FFFFFF !important;
-    color: #141413 !important;
-    overflow: visible !important;
-  }
+.r-img-strip::-webkit-scrollbar {
+  display: none;
+}
 
-  .toc-bar,
-  .r-dock,
-  .r-progress-track,
-  .r-crumb-bar,
-  .r-zoom-btn,
-  .r-graph-hint,
-  .r-backdrop,
-  .r-sheet,
-  .r-toast,
-  .r-lightbox,
-  .back-top,
-  .dp-pager,
-  .legend-row {
-    display: none !important;
-  }
+.r-img-thumb {
+  flex: 0 0 74px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.15s;
+}
 
-  header.hero {
-    min-height: 300px !important;
-    max-height: 360px !important;
-    height: 330px !important;
-    break-after: avoid;
-  }
+.r-img-thumb:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
 
-  main {
-    max-width: 100% !important;
-    padding: 24px 16px 24px !important;
-  }
+.r-img-thumb img {
+  display: block;
+  width: 74px;
+  height: 102px;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--surface-muted);
+}
 
-  .prose-col {
-    max-width: 100% !important;
-  }
+.r-img-thumb span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 3px 4px;
+  border-top: 1px solid var(--line);
+}
 
-  .graph-stage {
-    position: static !important;
-    background: #F9F8F5 !important;
-  }
+/* Fullscreen Long-Image Preview & Export Modal */
+.r-img-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: rgba(16, 15, 13, 0.94);
+  display: flex;
+  flex-direction: column;
+  color: #F4F3EE;
+}
 
-  .chart-card,
-  .explorer-card,
-  .tl-card,
-  .stance-card,
-  .kpi-box,
-  .cliff-card,
-  .rel-mini,
-  .audit-item,
-  .v-tl-item,
-  .myth-item,
-  table.fact-table tr {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    box-shadow: none !important;
-  }
+.r-im-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
 
-  .v-timeline.has-js .v-tl-item {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+.r-im-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  .v-tl-dot {
-    background: var(--accent) !important;
-    border-color: var(--accent) !important;
-  }
+.r-im-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
-  .myth-panel {
-    grid-template-rows: 1fr !important;
-    transition: none !important;
-  }
+.r-im-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
 
-  .myth-icon {
-    display: none !important;
-  }
+.r-im-card {
+  width: 100%;
+  max-width: 440px;
+  background: #1C1B19;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
 
-  footer.report-footer {
-    padding: 16px 16px 8px !important;
-  }
+.r-im-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.r-im-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(244, 243, 238, 0.9);
+}
+
+.r-im-one-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 4px 11px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.r-im-one-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.r-im-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #F9F8F5;
+  -webkit-touch-callout: default;
+  user-select: none;
+}
+
+.r-im-foot {
+  flex-shrink: 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(20, 20, 19, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.r-im-foot-actions {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  gap: 8px;
+}
+
+.r-im-foot-actions .r-share-btn.primary {
+  background: #F7F6F2;
+  border-color: #F7F6F2;
+  color: #141413;
+}
+
+.r-im-tip {
+  font-size: 11.5px;
+  color: rgba(244, 243, 238, 0.65);
+  text-align: center;
+}
+
+/* Editorial Long-Image Capture Mode (?share_img=1) */
+html.r-share-capture,
+html.r-share-capture[data-theme="dark"] {
+  --bg: #F9F8F5 !important;
+  --surface: #FFFFFF !important;
+  --surface-muted: #F2F0EB !important;
+  --ink: #141413 !important;
+  --ink-soft: #3D3B37 !important;
+  --ink-muted: #76726A !important;
+  --line: #E4E1DA !important;
+  --accent: #C8322B !important;
+  --accent-soft: #FDF2F2 !important;
+  --navy: #1B365D !important;
+  --navy-soft: #EEF4FA !important;
+  --teal: #0F766E !important;
+  --teal-soft: #EFFCF9 !important;
+  --amber: #B45309 !important;
+  --amber-soft: #FEF8EC !important;
+  --purple: #6D28D9 !important;
+  --purple-soft: #F5F2FF !important;
+  --slate: #475569 !important;
+  --reader-scale: 1 !important;
+}
+
+html.r-share-capture,
+html.r-share-capture body {
+  background: #F9F8F5 !important;
+  color: #141413 !important;
+  overflow: visible !important;
+}
+
+html.r-share-capture .toc-bar,
+html.r-share-capture .r-dock,
+html.r-share-capture .r-progress-track,
+html.r-share-capture .r-crumb-bar,
+html.r-share-capture .r-zoom-btn,
+html.r-share-capture .r-graph-hint,
+html.r-share-capture .r-backdrop,
+html.r-share-capture .r-sheet,
+html.r-share-capture .r-toast,
+html.r-share-capture .r-lightbox,
+html.r-share-capture .r-img-modal,
+html.r-share-capture .back-top,
+html.r-share-capture .dp-pager,
+html.r-share-capture .legend-row,
+html.r-share-capture .wk-switcher-wrap,
+html.r-share-capture .wk-ov-actions,
+html.r-share-capture details.audit-drawer,
+html.r-share-capture footer.report-footer {
+  display: none !important;
+}
+
+html.r-share-capture header.hero {
+  min-height: 340px !important;
+  max-height: 430px !important;
+  height: auto !important;
+}
+
+html.r-share-capture .hero-content {
+  padding: 36px 20px 26px !important;
+}
+
+html.r-share-capture main {
+  max-width: 100% !important;
+  padding: 26px 18px 24px !important;
+}
+
+html.r-share-capture .prose-col {
+  max-width: 100% !important;
+}
+
+html.r-share-capture section.chapter {
+  margin-bottom: 42px !important;
+}
+
+html.r-share-capture p {
+  text-align: left !important;
+}
+
+html.r-share-capture .graph-stage {
+  position: static !important;
+  overflow: visible !important;
+  background: #F9F8F5 !important;
+  padding: 10px !important;
+}
+
+html.r-share-capture .graph-stage svg {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+
+html.r-share-capture .v-timeline.has-js .v-tl-item {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html.r-share-capture .v-tl-dot {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+html.r-share-capture .myth-panel {
+  grid-template-rows: 1fr !important;
+  transition: none !important;
+}
+
+html.r-share-capture .myth-icon {
+  display: none !important;
+}
+
+html.r-share-capture footer.report-footer {
+  padding: 16px 18px 10px !important;
 }

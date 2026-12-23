@@ -310,77 +310,95 @@
     }
   }
 
-  /* Expand collapsible appendices automatically when headless browser renders static PDF */
-  if (window.location.search && window.location.search.indexOf("print_render=1") !== -1) {
-    document.querySelectorAll("details.audit-drawer").forEach(function (d) { d.open = true; });
+  /* Long-image capture mode (?share_img=1): force clean light editorial layout & expand interactive content */
+  var isShareImgCapture = Boolean(window.location.search && window.location.search.indexOf("share_img=1") !== -1);
+  if (isShareImgCapture) {
+    document.documentElement.classList.add("r-share-capture");
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.style.setProperty("--reader-scale", "1");
+    document.querySelectorAll(".myth-item").forEach(function (item) {
+      item.classList.add("is-open");
+    });
+    /* Weekly reports: auto-switch to "全部 N 件" overview so all weekly stories render cleanly */
+    var wkTabs = document.querySelectorAll("#wkSwitcher .wk-tab");
+    for (var ti = 0; ti < wkTabs.length; ti++) {
+      var tabText = (wkTabs[ti].textContent || "").trim();
+      if (tabText.indexOf("全部") !== -1 || wkTabs[ti].getAttribute("data-key") === "all") {
+        wkTabs[ti].click();
+        break;
+      }
+    }
   }
-  window.addEventListener("beforeprint", function () {
-    document.querySelectorAll("details.audit-drawer").forEach(function (d) { d.open = true; });
-  });
 
-  /* Detect mobile / PWA / in-app WebView environment for PDF print handling */
-  function getPrintEnv() {
+  /* Detect mobile / in-app WebView environment for long-image sharing */
+  function getShareEnv() {
     var ua = navigator.userAgent || "";
     var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var isAndroid = /Android/i.test(ua);
     var isMobile = isIOS || isAndroid || /Mobile/i.test(ua);
-    var isStandalone = Boolean(window.navigator.standalone) ||
-      Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
     var isInAppWebView = /MicroMessenger|QQ\/|Weibo|DingTalk|Lark|Feishu|AliApp|XiaoHongShu|BytedanceWebview|Douyin|Toutiao|Line\//i.test(ua);
-    var isIOSNonSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua);
     return {
       isIOS: isIOS,
       isAndroid: isAndroid,
       isMobile: isMobile,
-      isStandalone: isStandalone,
-      isInAppWebView: isInAppWebView,
-      isIOSNonSafari: isIOSNonSafari
+      isInAppWebView: isInAppWebView
     };
   }
 
-  /* Static pre-rendered PDF helpers (works natively in iOS/Android Home Screen PWA & all browsers) */
-  var staticPdfUrl = meta.pdf_url ? safeUrl(meta.pdf_url, "") : "";
-  var cachedPdfFile = null;
-  var pdfFetchPromise = null;
+  /* Pre-rendered multi-long-image export helpers */
+  var shareImages = Array.isArray(meta.share_images)
+    ? meta.share_images.map(function (u) { return safeUrl(u, ""); }).filter(Boolean)
+    : [];
+  var cachedImageFiles = null;
+  var imageFetchPromise = null;
 
-  function buildPdfFilename() {
+  function buildShareImgFilename(idx, total) {
     var clean = String(articleTitle || "WhatNow_Report")
       .replace(/[\\/:*?"<>|\r\n]+/g, "_")
       .trim()
-      .slice(0, 80);
-    return (clean || "WhatNow_Report") + ".pdf";
+      .slice(0, 72);
+    var base = clean || "WhatNow_Report";
+    if (total <= 1) return base + ".jpg";
+    var pad = idx + 1 < 10 ? "0" + (idx + 1) : String(idx + 1);
+    return base + "_" + pad + "of" + total + ".jpg";
   }
 
-  function prefetchStaticPdf() {
-    if (!staticPdfUrl) return Promise.resolve(null);
-    if (cachedPdfFile) return Promise.resolve(cachedPdfFile);
-    if (pdfFetchPromise) return pdfFetchPromise;
-    pdfFetchPromise = fetch(staticPdfUrl, { credentials: "same-origin" })
-      .then(function (res) {
-        if (!res || !res.ok) throw new Error("PDF HTTP " + (res ? res.status : "err"));
-        return res.blob();
+  function prefetchShareImages() {
+    if (!shareImages.length) return Promise.resolve([]);
+    if (cachedImageFiles && cachedImageFiles.length === shareImages.length) {
+      return Promise.resolve(cachedImageFiles);
+    }
+    if (imageFetchPromise) return imageFetchPromise;
+    var total = shareImages.length;
+    imageFetchPromise = Promise.all(
+      shareImages.map(function (url, idx) {
+        return fetch(url, { credentials: "same-origin" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("Image HTTP " + (res ? res.status : "err"));
+            return res.blob();
+          })
+          .then(function (blob) {
+            if (!blob || blob.size === 0) throw new Error("Empty image");
+            var fname = buildShareImgFilename(idx, total);
+            try {
+              return new File([blob], fname, { type: "image/jpeg" });
+            } catch (e) {
+              blob.name = fname;
+              return blob;
+            }
+          });
       })
-      .then(function (blob) {
-        if (!blob || blob.size === 0) throw new Error("Empty PDF");
-        var fname = buildPdfFilename();
-        var file = null;
-        try {
-          file = new File([blob], fname, { type: "application/pdf" });
-        } catch (e) {
-          blob.name = fname;
-          file = blob;
-        }
-        cachedPdfFile = file;
-        return file;
-      })
-      .catch(function () {
-        pdfFetchPromise = null;
-        return null;
-      });
-    return pdfFetchPromise;
+    ).then(function (files) {
+      cachedImageFiles = files;
+      return files;
+    }).catch(function () {
+      imageFetchPromise = null;
+      return null;
+    });
+    return imageFetchPromise;
   }
 
-  function downloadPdfDirect(url, filename) {
+  function downloadFileDirect(url, filename) {
     var a = document.createElement("a");
     a.href = url;
     a.download = filename;
@@ -390,257 +408,266 @@
     document.body.removeChild(a);
   }
 
-  function canShareFile(file) {
-    if (!file || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+  function canShareFiles(files) {
+    if (!files || !files.length || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+      return false;
+    }
     try {
-      return navigator.canShare({ files: [file] });
+      return navigator.canShare({ files: files });
     } catch (e) {
       return false;
     }
   }
 
-  function triggerStaticPdfSave(btnEl) {
-    var env = getPrintEnv();
-    var fname = buildPdfFilename();
-
-    /* Desktop: instant 1-click file download */
-    if (!env.isMobile) {
-      downloadPdfDirect(staticPdfUrl, fname);
-      showToast("正在下载 PDF 文件…");
-      closeSheet();
-      return;
-    }
-
-    /* Mobile (including iOS/Android Home Screen PWA): native Share Sheet with real PDF File */
-    if (cachedPdfFile && canShareFile(cachedPdfFile)) {
-      navigator.share({ files: [cachedPdfFile], title: articleTitle }).then(function () {
-        closeSheet();
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        downloadPdfDirect(staticPdfUrl, fname);
-        closeSheet();
-      });
-      return;
-    }
-
-    /* If prefetch hasn't finished yet, load it first */
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = "正在准备 PDF…";
-    }
-    prefetchStaticPdf().then(function (file) {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = "下载 / 保存 PDF";
-      }
-      if (!file) {
-        downloadPdfDirect(staticPdfUrl, fname);
-        closeSheet();
-        return;
-      }
-      if (canShareFile(file)) {
-        navigator.share({ files: [file], title: articleTitle }).then(function () {
-          closeSheet();
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          if (err && err.name === "NotAllowedError") {
-            /* User gesture expired during network fetch; file is now cached so next tap is 0ms instant */
-            showToast("PDF 已就绪，请再点一次「下载 / 保存 PDF」");
-            return;
-          }
-          downloadPdfDirect(staticPdfUrl, fname);
-          closeSheet();
-        });
-      } else {
-        downloadPdfDirect(staticPdfUrl, fname);
-        closeSheet();
-      }
+  function downloadAllImagesSequentially() {
+    var total = shareImages.length;
+    shareImages.forEach(function (url, idx) {
+      setTimeout(function () {
+        downloadFileDirect(url, buildShareImgFilename(idx, total));
+      }, idx * 260);
     });
+    showToast(total > 1 ? ("正在依次下载 " + total + " 张长图…") : "正在下载长图…");
   }
 
-  function showManualPdfGuide(env) {
-    var url = safeUrl(meta.canonical_url, window.location.href);
-    var tip = "";
-    if (env.isIOS) {
-      tip = env.isIOSNonSafari
-        ? "当前 iOS 浏览器未响应自动打印。请点浏览器底部或右上角「分享」→「打印」→ 双指放大预览图后存储为 PDF；或复制链接到 Safari 打开导出。"
-        : "当前浏览器未响应自动打印。请点底部「分享」图标 → 选择「打印」→ 在预览页双指放大（或点右上角分享）→「存储到文件」即可保存 PDF。";
-    } else if (env.isAndroid) {
-      tip = "当前浏览器未响应自动打印。请点浏览器右上角菜单「⋮」→「分享」→「打印」（或直接点「打印」）→ 将打印机选为「另存为 PDF」即可保存。";
-    } else {
-      tip = "未检测到打印对话框，请直接使用快捷键 Ctrl+P（macOS 按 ⌘+P），并将目标设为「另存为 PDF」。";
-    }
+  function triggerSaveAllImages(btnEl) {
+    if (!shareImages.length) return;
+    var env = getShareEnv();
+    var total = shareImages.length;
 
-    var html =
-      '<div class="r-share-card">' +
-        '<div class="r-share-head">' +
-          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
-          '<span>手动导出 PDF 指引</span>' +
-        '</div>' +
-        '<p class="r-share-desc">' + esc(tip) + '</p>' +
-        '<div class="r-share-actions">' +
-          '<button type="button" class="r-share-btn primary" id="rManualCopyBtn">复制本文链接</button>' +
-          '<button type="button" class="r-share-btn" id="rManualRetryBtn">重试自动打印</button>' +
-        '</div>' +
-      '</div>';
-
-    openSheet("导出 PDF 指引", html);
-    var copyBtn = document.getElementById("rManualCopyBtn");
-    var retryBtn = document.getElementById("rManualRetryBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        copyTextReliable(url, null, function () {
-          showToast("已复制链接，可粘贴到 Safari / Chrome 打开导出");
-        });
-      });
-    }
-    if (retryBtn) {
-      retryBtn.addEventListener("click", function () {
-        triggerPdfExport();
-      });
-    }
-  }
-
-  /* Prepare editorial print view & trigger Save as PDF */
-  function triggerPdfExport() {
-    var env = getPrintEnv();
-    var inIframe = false;
-    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
-
-    var directUrl = safeUrl(meta.canonical_url, window.location.href);
-    if (inIframe || (env.isIOS && env.isStandalone)) {
-      var sep = directUrl.indexOf("?") === -1 ? "?" : "&";
-      var exportUrl = directUrl + sep + "export=pdf";
-      closeSheet();
-      var win = window.open(exportUrl, "_blank", "noopener");
-      if (!win) {
-        showToast("浏览器拦截了新窗口，请复制链接在 Safari / Chrome 中打开导出");
-      } else {
-        showToast(env.isMobile ? "已在浏览器中打开，请点击「导出 PDF」" : "已在新窗口打开打印导出视图");
-      }
+    if (!env.isMobile) {
+      downloadAllImagesSequentially();
       return;
     }
 
     if (env.isInAppWebView) {
-      copyTextReliable(directUrl, null, function () {
-        showToast("应用内浏览器不支持打印，已复制链接，请用 Safari / Chrome 打开");
+      openLongImageModal(0);
+      showToast("微信/应用内浏览请直接长按任意长图保存到相册");
+      return;
+    }
+
+    if (cachedImageFiles && cachedImageFiles.length === total && canShareFiles(cachedImageFiles)) {
+      navigator.share({ files: cachedImageFiles, title: articleTitle }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        openLongImageModal(0);
+        showToast("可直接长按任意图片保存到相册");
       });
       return;
     }
 
-    if (typeof window.print !== "function") {
-      showManualPdfGuide(env);
-      return;
+    var origText = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "正在准备长图…";
     }
-
-    closeSheet();
-    var drawers = Array.prototype.slice.call(document.querySelectorAll("details.audit-drawer"));
-    var prevStates = drawers.map(function (d) { return d.open; });
-    drawers.forEach(function (d) { d.open = true; });
-
-    var printTriggered = false;
-    var restored = false;
-
-    function onPrintSignal() {
-      printTriggered = true;
-    }
-
-    function onVisibilityChange() {
-      if (document.hidden) printTriggered = true;
-    }
-
-    function cleanupListeners() {
-      window.removeEventListener("beforeprint", onPrintSignal);
-      window.removeEventListener("blur", onPrintSignal);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    }
-
-    function restoreAfterPrint() {
-      if (restored) return;
-      restored = true;
-      printTriggered = true;
-      drawers.forEach(function (d, i) { d.open = prevStates[i]; });
-      window.removeEventListener("afterprint", restoreAfterPrint);
-      cleanupListeners();
-    }
-
-    window.addEventListener("beforeprint", onPrintSignal);
-    window.addEventListener("afterprint", restoreAfterPrint);
-    window.addEventListener("blur", onPrintSignal);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-
-    /* Call window.print() synchronously inside the user gesture so mobile browsers don't ignore it */
-    var t0 = Date.now();
-    var printError = false;
-    try {
-      window.print();
-    } catch (e) {
-      printError = true;
-    }
-    var elapsed = Date.now() - t0;
-    if (elapsed > 120) {
-      printTriggered = true;
-    }
-
-    if (printError) {
-      cleanupListeners();
-      drawers.forEach(function (d, i) { d.open = prevStates[i]; });
-      window.removeEventListener("afterprint", restoreAfterPrint);
-      showManualPdfGuide(env);
-      return;
-    }
-
-    /* Detect silent no-op on mobile browsers that ignore window.print() without throwing */
-    if (env.isMobile) {
-      setTimeout(function () {
-        if (!printTriggered) {
-          cleanupListeners();
-          drawers.forEach(function (d, i) { d.open = prevStates[i]; });
-          window.removeEventListener("afterprint", restoreAfterPrint);
-          showManualPdfGuide(env);
-        }
-      }, 700);
-    }
-
-    setTimeout(restoreAfterPrint, 1800);
+    prefetchShareImages().then(function (files) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+      if (files && canShareFiles(files)) {
+        navigator.share({ files: files, title: articleTitle }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (err && err.name === "NotAllowedError") {
+            showToast("长图已就绪，请再点一次「" + (origText || "分享全部") + "」");
+            return;
+          }
+          openLongImageModal(0);
+          showToast("可直接长按任意图片保存到相册");
+        });
+      } else {
+        openLongImageModal(0);
+        showToast("当前浏览器不支持批量分享，请长按图片逐张保存");
+      }
+    });
   }
 
-  /* Interactive Share & PDF Export Sheet */
+  function triggerSaveSingleImage(idx, btnEl) {
+    if (idx < 0 || idx >= shareImages.length) return;
+    var env = getShareEnv();
+    var url = shareImages[idx];
+    var total = shareImages.length;
+    var fname = buildShareImgFilename(idx, total);
+
+    if (!env.isMobile) {
+      downloadFileDirect(url, fname);
+      showToast("正在下载第 " + (idx + 1) + " 张长图…");
+      return;
+    }
+
+    if (env.isInAppWebView) {
+      showToast("请直接长按下方图片保存到相册");
+      return;
+    }
+
+    if (cachedImageFiles && cachedImageFiles[idx] && canShareFiles([cachedImageFiles[idx]])) {
+      navigator.share({ files: [cachedImageFiles[idx]], title: articleTitle }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadFileDirect(url, fname);
+      });
+      return;
+    }
+
+    var origText = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "准备中…";
+    }
+    prefetchShareImages().then(function (files) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+      var f = files && files[idx];
+      if (f && canShareFiles([f])) {
+        navigator.share({ files: [f], title: articleTitle }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (err && err.name === "NotAllowedError") {
+            showToast("图片已就绪，请再点一次保存或直接长按图片");
+            return;
+          }
+          downloadFileDirect(url, fname);
+        });
+      } else {
+        downloadFileDirect(url, fname);
+      }
+    });
+  }
+
+  /* Fullscreen Long-Image Preview & Export Modal */
+  var imgModal = document.createElement("div");
+  imgModal.className = "r-img-modal";
+  imgModal.hidden = true;
+  imgModal.innerHTML =
+    '<div class="r-im-bar">' +
+      '<div class="r-im-title" id="rImTitle">长图预览</div>' +
+      '<button type="button" class="r-im-close" id="rImClose" aria-label="关闭">&times;</button>' +
+    '</div>' +
+    '<div class="r-im-list" id="rImList"></div>' +
+    '<div class="r-im-foot">' +
+      '<div class="r-im-foot-actions">' +
+        '<button type="button" class="r-share-btn primary" id="rImSaveAllBtn"></button>' +
+      '</div>' +
+      '<div class="r-im-tip" id="rImTip"></div>' +
+    '</div>';
+  document.body.appendChild(imgModal);
+
+  var imTitle = document.getElementById("rImTitle");
+  var imList = document.getElementById("rImList");
+  var imSaveAllBtn = document.getElementById("rImSaveAllBtn");
+  var imTip = document.getElementById("rImTip");
+
+  function closeLongImageModal() {
+    imgModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("rImClose").addEventListener("click", closeLongImageModal);
+
+  function openLongImageModal(focusIdx) {
+    if (!shareImages.length) {
+      showToast("当前文章暂未生成分享长图");
+      return;
+    }
+    closeSheet();
+    prefetchShareImages();
+    var total = shareImages.length;
+    var env = getShareEnv();
+    imTitle.textContent = total > 1 ? ("阅读长图预览 · 共 " + total + " 张") : "阅读长图预览";
+    imSaveAllBtn.textContent = env.isMobile
+      ? (total > 1 ? ("一键分享 / 保存全部 " + total + " 张") : "分享 / 保存长图")
+      : (total > 1 ? ("下载全部长图（" + total + " 张）") : "下载长图");
+    imTip.textContent = env.isMobile
+      ? "提示：可直接长按任意长图保存到手机相册，或点上方按钮一键转发"
+      : "提示：可一键下载全部长图，或点击单张卡片右上角单独保存";
+
+    imList.innerHTML = shareImages.map(function (url, idx) {
+      var label = total > 1 ? ("第 " + (idx + 1) + " / " + total + " 张") : "完整阅读长图";
+      var btnLabel = env.isMobile ? "保存此张" : "下载此张";
+      return (
+        '<div class="r-im-card" data-im-idx="' + idx + '">' +
+          '<div class="r-im-card-head">' +
+            '<span class="r-im-badge">' + esc(label) + '</span>' +
+            '<button type="button" class="r-im-one-btn" data-save-one="' + idx + '">' + esc(btnLabel) + '</button>' +
+          '</div>' +
+          '<img class="r-im-img" src="' + esc(url) + '" alt="' + esc(articleTitle + " " + label) + '" loading="eager" />' +
+        '</div>'
+      );
+    }).join("");
+
+    imList.querySelectorAll("[data-save-one]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var i = parseInt(btn.getAttribute("data-save-one"), 10);
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_one", index: i + 1 });
+        triggerSaveSingleImage(i, btn);
+      });
+    });
+
+    imgModal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    if (typeof focusIdx === "number" && focusIdx > 0) {
+      var targetCard = imList.querySelector('[data-im-idx="' + focusIdx + '"]');
+      if (targetCard) {
+        setTimeout(function () {
+          targetCard.scrollIntoView({ behavior: "instant", block: "start" });
+        }, 30);
+      }
+    } else {
+      imList.scrollTop = 0;
+    }
+  }
+
+  imSaveAllBtn.addEventListener("click", function () {
+    trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_all", count: shareImages.length });
+    triggerSaveAllImages(imSaveAllBtn);
+  });
+
+  /* Interactive Share & Long-Image Export Sheet */
   function openShareSheet() {
     var url = safeUrl(meta.canonical_url, window.location.href);
     var title = meta.title || document.title;
-    var env = getPrintEnv();
+    var env = getShareEnv();
     var inIframe = false;
     try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     var canNativeShare = typeof navigator.share === "function" && !inIframe;
 
-    var pdfDesc = "";
-    var pdfActionHtml = "";
-    if (staticPdfUrl) {
-      prefetchStaticPdf();
-      if (env.isMobile) {
-        pdfDesc = "已预生成特稿排版 PDF（保留封面、彩色图表、时间线与全部引用信源）。点击后可直接保存到「文件」或转发给好友。";
-        pdfActionHtml = '<button type="button" class="r-share-btn primary" id="rStaticPdfBtn">下载 / 保存 PDF</button>';
-      } else {
-        pdfDesc = "已预生成特稿排版 PDF（保留封面、彩色图表、时间线与全部引用信源），点击即可直接下载。";
-        pdfActionHtml =
-          '<button type="button" class="r-share-btn primary" id="rStaticPdfBtn">下载 PDF</button>' +
-          '<button type="button" class="r-share-btn" id="rExportPdfBtn">浏览器打印…</button>';
-      }
-    } else if (env.isIOS && env.isStandalone) {
-      var sep = url.indexOf("?") === -1 ? "?" : "&";
-      var safariExportUrl = url + sep + "export=pdf";
-      pdfDesc = "主屏幕独立应用模式下 iOS 限制直接调用打印。请先在浏览器视图中打开本文，再点击「导出 / 下载 PDF」或使用底部「分享 → 打印 → 存储到文件」。";
-      pdfActionHtml = '<a class="r-share-btn primary" id="rOpenBrowserPdfBtn" href="' + esc(safariExportUrl) + '" target="_blank" rel="noopener">在浏览器中打开并导出 PDF ↗</a>';
-    } else if (env.isInAppWebView) {
-      pdfDesc = "当前在应用内浏览器中打开，系统不支持直接导出 PDF。请点右上角「⋯」选择「在默认浏览器中打开」（Safari / Chrome），再点击导出 PDF。";
-      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">复制链接，去浏览器导出 PDF</button>';
-    } else if (env.isIOS) {
-      pdfDesc = "已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印预览中双指放大或点右上角「分享 → 存储到文件」即可保存 PDF。";
-      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>';
-    } else {
-      pdfDesc = "已针对特稿打印排版优化（保留封面与彩色图表、自动展开文末附录）。在弹出的打印对话框中将目标选为「另存为 PDF」即可保存。";
-      pdfActionHtml = '<button type="button" class="r-share-btn" id="rExportPdfBtn">导出 / 下载 PDF</button>';
+    var imgCardHtml = "";
+    if (shareImages.length > 0) {
+      prefetchShareImages();
+      var count = shareImages.length;
+      var imgDesc = count > 1
+        ? ("已按章节与段落智能切分为 " + count + " 张手机阅读长图（保留封面、图表与完整排版），不截断文字与图表，适配微信与手机端分享。")
+        : "已生成手机阅读长图（保留封面、图表与完整排版），适配微信与手机端分享。";
+
+      var stripHtml =
+        '<div class="r-img-strip">' +
+          shareImages.map(function (imgUrl, idx) {
+            return (
+              '<button type="button" class="r-img-thumb" data-open-im="' + idx + '" aria-label="预览第 ' + (idx + 1) + ' 张长图">' +
+                '<img src="' + esc(imgUrl) + '" alt="第 ' + (idx + 1) + ' 张" loading="lazy" />' +
+                '<span>' + (count > 1 ? ("第 " + (idx + 1) + " 张") : "长图") + '</span>' +
+              '</button>'
+            );
+          }).join("") +
+        '</div>';
+
+      var quickAllLabel = env.isMobile
+        ? (count > 1 ? ("分享全部 " + count + " 张") : "保存长图")
+        : (count > 1 ? ("下载全部（" + count + " 张）") : "下载长图");
+
+      imgCardHtml =
+        '<div class="r-share-card">' +
+          '<div class="r-share-head">' +
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<span>导出阅读长图' + (count > 1 ? ('（' + count + ' 张）') : '') + '</span>' +
+          '</div>' +
+          '<p class="r-share-desc">' + esc(imgDesc) + '</p>' +
+          stripHtml +
+          '<div class="r-share-actions">' +
+            '<button type="button" class="r-share-btn primary" id="rPreviewImgBtn">预览并保存长图</button>' +
+            '<button type="button" class="r-share-btn" id="rSaveAllImgBtn">' + esc(quickAllLabel) + '</button>' +
+          '</div>' +
+        '</div>';
     }
 
     var html =
@@ -658,25 +685,15 @@
           (canNativeShare ? '<button type="button" class="r-share-btn" id="rNativeShareBtn">系统分享…</button>' : '') +
         '</div>' +
       '</div>' +
-      '<div class="r-share-card">' +
-        '<div class="r-share-head">' +
-          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>' +
-          '<span>下载为 PDF</span>' +
-        '</div>' +
-        '<p class="r-share-desc">' + esc(pdfDesc) + '</p>' +
-        '<div class="r-share-actions">' +
-          pdfActionHtml +
-        '</div>' +
-      '</div>';
+      imgCardHtml;
 
     openSheet("分享与导出", html);
 
     var urlInput = document.getElementById("rShareUrlInput");
     var copyBtn = document.getElementById("rCopyLinkBtn");
-    var staticPdfBtn = document.getElementById("rStaticPdfBtn");
-    var pdfBtn = document.getElementById("rExportPdfBtn");
-    var openBrowserPdfBtn = document.getElementById("rOpenBrowserPdfBtn");
     var nativeBtn = document.getElementById("rNativeShareBtn");
+    var previewImgBtn = document.getElementById("rPreviewImgBtn");
+    var saveAllImgBtn = document.getElementById("rSaveAllImgBtn");
 
     if (urlInput) {
       urlInput.addEventListener("click", function () { urlInput.select(); });
@@ -706,49 +723,29 @@
         });
       });
     }
-    if (staticPdfBtn) {
-      staticPdfBtn.addEventListener("click", function () {
-        trackEvent("share_action", { id: articleId, title: articleTitle, action: "download_pdf" });
-        triggerStaticPdfSave(staticPdfBtn);
+    if (previewImgBtn) {
+      previewImgBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "preview_long_image", count: shareImages.length });
+        openLongImageModal(0);
       });
     }
-    if (openBrowserPdfBtn) {
-      openBrowserPdfBtn.addEventListener("click", function () {
-        trackEvent("share_action", { id: articleId, title: articleTitle, action: "export_pdf_open_browser" });
-        closeSheet();
+    if (saveAllImgBtn) {
+      saveAllImgBtn.addEventListener("click", function () {
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_all", count: shareImages.length });
+        triggerSaveAllImages(saveAllImgBtn);
       });
     }
-    if (pdfBtn) {
-      pdfBtn.addEventListener("click", function () {
-        trackEvent("share_action", { id: articleId, title: articleTitle, action: "export_pdf" });
-        triggerPdfExport();
+    sheetBody.querySelectorAll("[data-open-im]").forEach(function (thumb) {
+      thumb.addEventListener("click", function () {
+        var idx = parseInt(thumb.getAttribute("data-open-im"), 10);
+        trackEvent("share_action", { id: articleId, title: articleTitle, action: "preview_long_image", index: idx + 1 });
+        openLongImageModal(isNaN(idx) ? 0 : idx);
       });
-    }
+    });
   }
 
   function shareArticle() {
     openShareSheet();
-  }
-
-  /* Auto-trigger print dialog (desktop) or open export sheet (mobile, needs user tap) if opened with ?export=pdf */
-  if (window.location.search && window.location.search.indexOf("export=pdf") !== -1) {
-    window.addEventListener("load", function () {
-      var env = getPrintEnv();
-      try {
-        var cleanUrl = window.location.pathname + window.location.hash;
-        window.history.replaceState(null, "", cleanUrl);
-      } catch (e) {}
-      if (env.isMobile) {
-        setTimeout(function () {
-          openShareSheet();
-          showToast("请点击「导出 / 下载 PDF」唤起打印");
-        }, 250);
-      } else {
-        setTimeout(function () {
-          triggerPdfExport();
-        }, 450);
-      }
-    });
   }
 
   /* Inject Desktop Utility Tools into Sticky TOC Bar (replaces bottom dock on desktop) */
@@ -1008,7 +1005,8 @@
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
-      if (!lb.hidden) closeLightbox();
+      if (!imgModal.hidden) closeLongImageModal();
+      else if (!lb.hidden) closeLightbox();
       else if (!sheet.hidden) closeSheet();
     }
   });
