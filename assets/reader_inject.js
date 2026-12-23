@@ -668,6 +668,18 @@
             '<button type="button" class="r-share-btn" id="rSaveAllImgBtn">' + esc(quickAllLabel) + '</button>' +
           '</div>' +
         '</div>';
+    } else {
+      imgCardHtml =
+        '<div class="r-share-card">' +
+          '<div class="r-share-head">' +
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+            '<span>导出阅读长图</span>' +
+          '</div>' +
+          '<p class="r-share-desc">当前页面来自旧版离线缓存，刷新后即可加载本文的分段阅读长图。</p>' +
+          '<div class="r-share-actions">' +
+            '<button type="button" class="r-share-btn primary" id="rReloadForImgBtn">刷新加载长图</button>' +
+          '</div>' +
+        '</div>';
     }
 
     var html =
@@ -694,6 +706,7 @@
     var nativeBtn = document.getElementById("rNativeShareBtn");
     var previewImgBtn = document.getElementById("rPreviewImgBtn");
     var saveAllImgBtn = document.getElementById("rSaveAllImgBtn");
+    var reloadForImgBtn = document.getElementById("rReloadForImgBtn");
 
     if (urlInput) {
       urlInput.addEventListener("click", function () { urlInput.select(); });
@@ -733,6 +746,11 @@
       saveAllImgBtn.addEventListener("click", function () {
         trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_all", count: shareImages.length });
         triggerSaveAllImages(saveAllImgBtn);
+      });
+    }
+    if (reloadForImgBtn) {
+      reloadForImgBtn.addEventListener("click", function () {
+        window.location.reload();
       });
     }
     sheetBody.querySelectorAll("[data-open-im]").forEach(function (thumb) {

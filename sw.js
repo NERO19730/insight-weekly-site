@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-eebc831047";
+const CACHE_NAME = "insight-weekly-2392130262";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -36,7 +36,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const acceptHeader = req.headers.get("accept") || "";
   const isDynamic =
+    req.mode === "navigate" ||
+    acceptHeader.includes("text/html") ||
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith(".json") ||
     url.pathname.endsWith(".js") ||
