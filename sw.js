@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-2392130262";
+const CACHE_NAME = "insight-weekly-21ae5c69c4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,14 +37,16 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const acceptHeader = req.headers.get("accept") || "";
-  const isDynamic =
+  const isNavOrHtml =
     req.mode === "navigate" ||
     acceptHeader.includes("text/html") ||
     url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/");
+  const isDynamic =
+    isNavOrHtml ||
     url.pathname.endsWith(".json") ||
     url.pathname.endsWith(".js") ||
-    url.pathname.endsWith(".css") ||
-    url.pathname.endsWith("/");
+    url.pathname.endsWith(".css");
   if (isDynamic) {
     event.respondWith(
       fetch(req, { cache: "no-cache" })
@@ -55,11 +57,17 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            if (isNavOrHtml) return caches.match("./index.html");
+            return new Response("", { status: 503, statusText: "Offline" });
+          })
+        )
     );
   } else {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
         if (res && res.ok) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));

@@ -58,6 +58,22 @@
     });
   }
 
+  if (window.matchMedia) {
+    try {
+      var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSysThemeChange = function () {
+        if (document.documentElement.classList.contains("r-share-capture")) return;
+        try {
+          if ((localStorage.getItem("insight_theme") || "light") === "system") {
+            applyTheme("system");
+          }
+        } catch (e) {}
+      };
+      if (darkMq.addEventListener) darkMq.addEventListener("change", onSysThemeChange);
+      else if (darkMq.addListener) darkMq.addListener(onSysThemeChange);
+    } catch (e) {}
+  }
+
   function applyScale(val) {
     try { localStorage.setItem("insight_font_scale", val); } catch (e) {}
     document.documentElement.style.setProperty("--reader-scale", val);
@@ -152,7 +168,7 @@
     var currentId = "";
     var scrollPos = window.scrollY + 120;
     chapters.forEach(function (sec) {
-      if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      if ((sec.getBoundingClientRect().top + window.scrollY) <= scrollPos) currentId = sec.id;
     });
     var items = chapters.map(function (sec, idx) {
       var h2 = sec.querySelector("h2.chapter-title, h2");
@@ -310,24 +326,148 @@
     }
   }
 
-  /* Long-image capture mode (?share_img=1): force clean light editorial layout & expand interactive content */
+  /* Long-image capture mode (?share_img=1): force clean light editorial layout & expand ALL interactive content */
   var isShareImgCapture = Boolean(window.location.search && window.location.search.indexOf("share_img=1") !== -1);
   if (isShareImgCapture) {
     document.documentElement.classList.add("r-share-capture");
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.style.setProperty("--reader-scale", "1");
+
+    /* 1. Expand all myth-busting accordions */
     document.querySelectorAll(".myth-item").forEach(function (item) {
       item.classList.add("is-open");
+      var trig = item.querySelector(".myth-trigger");
+      if (trig) trig.setAttribute("aria-expanded", "true");
     });
-    /* Weekly reports: auto-switch to "全部 N 件" overview so all weekly stories render cleanly */
-    var wkTabs = document.querySelectorAll("#wkSwitcher .wk-tab");
-    for (var ti = 0; ti < wkTabs.length; ti++) {
-      var tabText = (wkTabs[ti].textContent || "").trim();
-      if (tabText.indexOf("全部") !== -1 || wkTabs[ti].getAttribute("data-key") === "all") {
-        wkTabs[ti].click();
-        break;
+
+    /* 2. Feature reports: expand ALL relationship / stakeholder explorer cards */
+    (function expandExplorerCardsForShare() {
+      var detailEl = document.querySelector(".detail-panel, .detail-pane");
+      var cardsWrap = document.querySelector("#edgeCards, #relCards, #rel-cards, .edge-cards, .rel-cards");
+      if (!detailEl || !cardsWrap) return;
+
+      var getCardItems = function () {
+        return Array.prototype.slice.call(cardsWrap.children || []).filter(function (el) {
+          return el.nodeType === 1;
+        });
+      };
+
+      var count = getCardItems().length;
+      if (count <= 1) return;
+
+      var expandedList = document.createElement("div");
+      expandedList.className = "r-share-expanded-list";
+
+      for (var ci = 0; ci < count; ci++) {
+        var curItems = getCardItems();
+        if (!curItems[ci]) break;
+        try { curItems[ci].click(); } catch (e) {}
+
+        var clone = detailEl.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+        clone.querySelectorAll(".dp-pager, .detail-pager, .pager, .pager-btn").forEach(function (n) { n.remove(); });
+        clone.classList.add("r-share-exp-card");
+
+        /* Add a crisp 01 / N index pill if no counter remains */
+        if (!clone.querySelector(".dp-counter, .r-exp-counter")) {
+          var head = clone.querySelector(".dp-head, .detail-top");
+          if (head) {
+            var counterEl = document.createElement("span");
+            counterEl.className = "r-exp-counter";
+            counterEl.textContent = (ci + 1) + " / " + count;
+            head.appendChild(counterEl);
+          }
+        }
+        expandedList.appendChild(clone);
       }
-    }
+
+      if (expandedList.children.length > 0) {
+        var anchor = detailEl.parentNode;
+        if (anchor) {
+          anchor.insertBefore(expandedList, detailEl.nextSibling);
+        }
+        detailEl.classList.add("r-share-hide");
+        cardsWrap.classList.add("r-share-hide");
+        document.querySelectorAll(".rel-cards-heading").forEach(function (el) {
+          el.classList.add("r-share-hide");
+        });
+      }
+    })();
+
+    /* 3. Weekly reports (Option A): expand ALL 5 events + BOTH key evidences per event */
+    (function expandWeeklyForShare() {
+      var switcher = document.getElementById("wkSwitcher");
+      var board = document.getElementById("wkBoard");
+      if (!switcher || !board) return;
+
+      var evCount = switcher.querySelectorAll("[data-ev-select]").length;
+      if (evCount === 0) return;
+
+      var wkList = document.createElement("div");
+      wkList.className = "r-share-wk-list";
+
+      for (var ei = 0; ei < evCount; ei++) {
+        var tabBtn = switcher.querySelector('[data-ev-select="' + ei + '"]');
+        if (!tabBtn) continue;
+        try { tabBtn.click(); } catch (e) {}
+
+        var stage = board.querySelector(".wk-stage");
+        if (!stage) continue;
+
+        /* Collect all sub-evidence cards by clicking each [data-sub-ev] tab */
+        var subCount = board.querySelectorAll("[data-sub-ev]").length;
+        var evClones = [];
+        for (var si = 0; si < subCount; si++) {
+          var subBtn = board.querySelector('[data-sub-ev="' + si + '"]');
+          if (!subBtn) continue;
+          try { subBtn.click(); } catch (e) {}
+          var evCard = board.querySelector(".wk-ev-card");
+          if (evCard) {
+            var evClone = evCard.cloneNode(true);
+            evClone.removeAttribute("id");
+            evClones.push(evClone);
+          }
+        }
+
+        var stageClone = board.querySelector(".wk-stage");
+        if (!stageClone) continue;
+        stageClone = stageClone.cloneNode(true);
+        stageClone.removeAttribute("id");
+        stageClone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+        stageClone.querySelectorAll(".wk-stage-foot, .wk-pager").forEach(function (n) { n.remove(); });
+
+        /* Clean interactive hint text "关键证据（点击切换）" -> "关键证据" */
+        stageClone.querySelectorAll(".wk-flow-label span").forEach(function (sp) {
+          if (sp.textContent && sp.textContent.indexOf("点击切换") !== -1) {
+            sp.textContent = sp.textContent.replace(/[（(][^）)]*点击[^）)]*[）)]/g, "").trim() || "关键证据";
+          }
+        });
+
+        /* Replace single evidence tab+card with stacked dual evidence cards */
+        if (evClones.length > 0) {
+          var tabsEl = stageClone.querySelector(".wk-ev-tabs");
+          var singleCardEl = stageClone.querySelector(".wk-ev-card");
+          var stack = document.createElement("div");
+          stack.className = "r-share-wk-ev-stack";
+          evClones.forEach(function (c) { stack.appendChild(c); });
+          if (singleCardEl && singleCardEl.parentNode) {
+            singleCardEl.parentNode.replaceChild(stack, singleCardEl);
+          }
+          if (tabsEl) tabsEl.remove();
+        }
+
+        stageClone.classList.add("r-share-wk-stage");
+        wkList.appendChild(stageClone);
+      }
+
+      if (wkList.children.length > 0) {
+        board.innerHTML = "";
+        board.appendChild(wkList);
+        var briefSub = document.querySelector("#brief .chapter-sub");
+        if (briefSub) briefSub.classList.add("r-share-hide");
+      }
+    })();
   }
 
   /* Detect mobile / in-app WebView environment for long-image sharing */
@@ -750,7 +890,22 @@
     }
     if (reloadForImgBtn) {
       reloadForImgBtn.addEventListener("click", function () {
-        window.location.reload();
+        reloadForImgBtn.disabled = true;
+        reloadForImgBtn.textContent = "正在更新缓存…";
+        var reloaded = false;
+        var doReload = function () {
+          if (reloaded) return;
+          reloaded = true;
+          window.location.reload();
+        };
+        setTimeout(doReload, 1200);
+        if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistration) {
+          navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (reg && reg.update) return reg.update();
+          }).catch(function () {}).finally(doReload);
+        } else {
+          doReload();
+        }
       });
     }
     sheetBody.querySelectorAll("[data-open-im]").forEach(function (thumb) {
@@ -807,11 +962,16 @@
   document.getElementById("rDockShare").addEventListener("click", shareArticle);
 
   /* Mobile visual flash on detailPanel when tapping SVG node/edge */
-  var detailPanel = document.getElementById("detailPanel");
+  var detailPanel = document.getElementById("detailPanel") || document.getElementById("detailPane") || document.querySelector(".detail-panel, .detail-pane");
   if (detailPanel) {
-    document.querySelectorAll(".svg-node, .svg-edge").forEach(function (el) {
+    document.querySelectorAll(".svg-node, .svg-edge, .node-g, .edge-group").forEach(function (el) {
       el.addEventListener("click", function () {
-        var nodeLabel = el.getAttribute("data-label") || el.getAttribute("data-id") || (el.textContent || "").trim().slice(0, 40);
+        var nodeLabel =
+          el.getAttribute("data-label") ||
+          el.getAttribute("data-id") ||
+          el.getAttribute("data-node") ||
+          el.getAttribute("data-edge") ||
+          (el.textContent || "").trim().slice(0, 40);
         if (nodeLabel) {
           trackEvent("graph_interact", { id: articleId, node: nodeLabel });
         }
@@ -879,12 +1039,16 @@
     if (ev.target === document.getElementById("rLbStage")) closeLightbox();
   });
 
-  /* Place Zoom Button cleanly inside .chart-header (never overlaps SVG nodes!) */
-  document.querySelectorAll(".chart-card svg, .explorer-card .graph-stage svg").forEach(function (svg) {
-    var card = svg.closest(".explorer-card, .chart-card");
+  /* Place Zoom Button cleanly inside .chart-header or .graph-canvas-wrap toolbar (never overlaps SVG nodes!) */
+  document.querySelectorAll(".chart-card svg, .explorer-card .graph-stage svg, .graph-shell svg, .viz-card svg").forEach(function (svg) {
+    var card = svg.closest(".explorer-card, .chart-card, .graph-shell, .viz-card");
     if (!card || card.querySelector(".r-zoom-btn")) return;
     var header = card.querySelector(".chart-header");
-    var titleEl = card.querySelector(".chart-title");
+    var titleEl = card.querySelector(".chart-title, .viz-title");
+    if (!titleEl) {
+      var chSec = card.closest("section.chapter");
+      if (chSec) titleEl = chSec.querySelector("h2.chapter-title, h2");
+    }
     var titleText = titleEl ? titleEl.textContent.trim() : "图表放大检视";
 
     var btn = document.createElement("button");
@@ -908,11 +1072,19 @@
         wrap.appendChild(btn);
         header.appendChild(wrap);
       }
+    } else {
+      var host = svg.closest(".graph-canvas-wrap") || svg.parentNode;
+      if (host && !host.querySelector(".r-graph-toolbar")) {
+        var bar = document.createElement("div");
+        bar.className = "r-graph-toolbar";
+        bar.appendChild(btn);
+        host.insertBefore(bar, host.firstChild);
+      }
     }
 
-    /* Mobile scroll hint below interactive graph stage */
-    var stage = svg.closest(".graph-stage");
-    if (stage && !stage.nextElementSibling?.classList.contains("r-graph-hint")) {
+    /* Mobile scroll hint below W50 explorer-card graph stage */
+    var stage = svg.closest(".explorer-card .graph-stage");
+    if (stage && (!stage.nextElementSibling || !stage.nextElementSibling.classList.contains("r-graph-hint"))) {
       var hint = document.createElement("div");
       hint.className = "r-graph-hint";
       hint.textContent = "← 左右滑动查看完整关系网 · 点击节点或下方卡片切换解读 →";
@@ -996,7 +1168,7 @@
     var pos = window.scrollY + 120;
     var activeId = chapters[0].id;
     chapters.forEach(function (sec) {
-      if (sec.offsetTop <= pos) activeId = sec.id;
+      if ((sec.getBoundingClientRect().top + window.scrollY) <= pos) activeId = sec.id;
     });
     tocLinks.forEach(function (a) {
       a.classList.toggle("r-toc-active", a.getAttribute("href") === "#" + activeId);

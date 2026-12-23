@@ -213,6 +213,21 @@
     });
   }
 
+  if (window.matchMedia) {
+    try {
+      var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSysThemeChange = function () {
+        try {
+          if ((localStorage.getItem("insight_theme") || "light") === "system") {
+            applyTheme("system");
+          }
+        } catch (e) {}
+      };
+      if (darkMq.addEventListener) darkMq.addEventListener("change", onSysThemeChange);
+      else if (darkMq.addListener) darkMq.addListener(onSysThemeChange);
+    } catch (e) {}
+  }
+
   function applyScale(val) {
     try { localStorage.setItem("insight_font_scale", val); } catch (e) {}
     document.documentElement.style.setProperty("--reader-scale", val);
@@ -447,6 +462,7 @@
 
   /* Render Tab 1: Features (Single-Event Reports) */
   function renderFeatureFilters() {
+    if (!catalog) return;
     var weeks = ["all"].concat(catalog.weeks || []);
     els.weekFilterRow.innerHTML = weeks.map(function (w) {
       var label = w === "all" ? "全部周次" : w;
@@ -484,6 +500,7 @@
   }
 
   function renderFeatures() {
+    if (!catalog) return;
     var weeks = catalog.weeks || [];
     var latestWeek = weeks[0] || "-";
     var allEvents = (catalog.articles || []).filter(function (a) { return a.kind === "event"; });
@@ -511,6 +528,7 @@
 
   /* Render Tab 2: Weekly TL;DR Briefings */
   function renderWeekly() {
+    if (!catalog) return;
     var weeklyReports = (catalog.articles || []).filter(function (a) { return a.kind === "weekly"; });
     var latestWeek = (weeklyReports[0] && weeklyReports[0].week) || ((catalog.weeks || [])[0] || "-");
 
@@ -535,6 +553,7 @@
       setTab(activeTab, false);
       return;
     }
+    if (!catalog) return;
     var ql = q.toLowerCase();
     var hits = (catalog.articles || []).filter(function (a) {
       var hay = [a.title, a.short_title, a.dek, a.week, (a.tags || []).join(" "), a.search_text || ""].join(" ").toLowerCase();
@@ -807,6 +826,7 @@
       }
       var wf = ev.target.closest("[data-filter-week]");
       if (wf) {
+        if (!catalog) return;
         filterWeek = wf.getAttribute("data-filter-week");
         renderFeatureFilters();
         renderFeatures();
@@ -815,6 +835,7 @@
       }
       var tf = ev.target.closest("[data-filter-tag]");
       if (tf) {
+        if (!catalog) return;
         filterTag = tf.getAttribute("data-filter-tag");
         renderFeatureFilters();
         renderFeatures();
@@ -822,18 +843,21 @@
         return;
       }
       if (ev.target.closest("[data-clear-week]")) {
+        if (!catalog) return;
         filterWeek = "all";
         renderFeatureFilters();
         renderFeatures();
         return;
       }
       if (ev.target.closest("[data-clear-tag]")) {
+        if (!catalog) return;
         filterTag = "all";
         renderFeatureFilters();
         renderFeatures();
         return;
       }
       if (ev.target.closest("[data-clear-all]")) {
+        if (!catalog) return;
         filterWeek = "all";
         filterTag = "all";
         renderFeatureFilters();
@@ -910,7 +934,10 @@
     bindEvents();
 
     fetch("data/catalog.json", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
       .then(function (data) {
         lastFetchedAt = Date.now();
         applyCatalog(data);
