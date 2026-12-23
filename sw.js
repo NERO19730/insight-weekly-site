@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-21ae5c69c4";
+const CACHE_NAME = "insight-weekly-4a8ffc850e";
 const CORE_ASSETS = [
   "./",
   "./index.html",
