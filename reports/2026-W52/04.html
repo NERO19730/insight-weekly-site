@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>滑梯还在，住客白了头：幼改老热潮谁在硬扛？｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.88;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Inline reference links */
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.38);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Full-bleed WhyNot-style Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    max-height: 680px;
+    height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: contrast(1.03) brightness(0.86);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.16) 0%,
+      rgba(12, 14, 17, 0.42) 44%,
+      rgba(12, 14, 17, 0.88) 76%,
+      rgba(12, 14, 17, 0.97) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 40px 28px 34px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(25px, 4.3vw, 43px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(15px, 2vw, 17.8px);
+    line-height: 1.68;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 20px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-credit {
+    font-size: 11.5px;
+    color: rgba(240, 238, 233, 0.66);
+  }
+
+  /* Sticky Editorial Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  /* Main Layout */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 28px 84px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(23px, 3.6vw, 31px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: justify;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive HTML/CSS Data Visualizations */
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 20px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc {
+    font-size: 12.6px;
+    line-height: 1.54;
+    color: var(--ink-soft);
+  }
+
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .contrast-col {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .contrast-col.blind { border-top: 3px solid var(--accent); }
+  .contrast-col.claim { border-top: 3px solid var(--navy); }
+  .contrast-head {
+    font-size: 13.8px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .contrast-item {
+    padding: 9px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 13.2px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .contrast-item:first-of-type { border-top: none; padding-top: 0; }
+  .contrast-item strong { color: var(--ink); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.64;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Chapter 2: Vertical Scroll-Reveal Timeline & Single-Open Accordion */
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 21px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Single-Open Interactive Myth Accordion */
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim {
+    font-size: 15.2px;
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon {
+    background: var(--accent-soft);
+    transform: rotate(45deg);
+  }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .myth-block-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .myth-why,
+  .myth-proof {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .myth-why { color: var(--ink); }
+
+  /* Chapter 3: Mode B Interactive Cross-Group Transmission Graph */
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 22;
+    cursor: pointer;
+  }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line {
+    opacity: 1;
+    stroke-width: 4.2;
+  }
+  .edge-group.is-dimmed .edge-line { opacity: 0.1; }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: #FFFFFF;
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle {
+    fill: var(--navy);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .node-code {
+    font-size: 11px;
+    font-weight: 800;
+    fill: var(--navy);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  .node-label {
+    font-size: 11.8px;
+    font-weight: 700;
+    fill: var(--ink);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pager-btn:hover { background: var(--surface-muted); border-color: var(--ink-muted); }
+  .pager-count {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+  }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: -4px 0 2px;
+  }
+  .detail-body p {
+    font-size: 14.4px;
+    line-height: 1.76;
+    margin: 0 0 11px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .edge-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+
+  /* Chapter 4: Audit Drawer */
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+  .source-group-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 16px 0 8px;
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.4px;
+    line-height: 1.55;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clean Public Footer */
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Back to Top */
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .back-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 860px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 440px; height: auto; }
+    .hero-content { padding: 110px 18px 26px; }
+    .toc-inner { padding: 8px 16px; }
+    main { padding: 30px 18px 68px; }
+    p { text-align: left; font-size: 15.8px; line-height: 1.84; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 20px 18px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v-timeline.has-js .v-tl-item { opacity: 1; transform: none; transition: none; }
+    .v-tl-progress, .myth-panel, .myth-icon { transition: none; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=68ce367bc5" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=68ce367bc5" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=68ce367bc5" />
+<script src="../../assets/analytics.js?v=68ce367bc5"></script>
+
+</head>
+<body data-pub-date="2026-12-25">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_04.jpg" alt="老城区红砖小院里褪色的幼儿园低矮窗户、新装的木质无障碍坡道扶手，以及午后坐在长椅上的独居老人" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">滑梯还在，住客白了头：幼改老热潮谁在硬扛？</h1>
+    <p class="hero-dek">老年抚养比首次反超少儿抚养比，一年逾两万所幼儿园退场。老旧小区里的校舍正忙着装扶手、换护理床，但把育幼院变成养老院，远比温情新闻里的镜头沉重得多。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-25</span>
+        <span>人口结构 · 老龄化 · 存量空间</span>
+        <span>阅读约 9 分钟</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">滑梯与护理床之间</a>
+    <a href="#ch2">时间线与话术核查</a>
+    <a href="#ch3">六方隐性传导链</a>
+    <a href="#ch4">下一波中小学过峰</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section class="chapter" id="ch1">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01</div>
+      <h2 class="chapter-title">滑梯还在，住客白了头：一栋老校舍里的时代账本</h2>
+
+      <p>每天早上出门前，浙江金华北苑小区的 89 岁住户李婆婆都会走到老伴遗像前念叨一句：“老伴，我去上幼儿园了！”她要去的地方叫<a class="ref" href="https://www.cztv.com/" target="_blank" rel="noopener">“润年之家”社区养老院</a>。院子还是那个院子，室外的滑梯、攀爬架和钢琴都留着，教室却被隔成了双人间和三人间，墙面装上了扶手，床头连着应急呼叫器。</p>
+
+      <p>三年前，这里是办了 25 年的北苑第一幼儿园。最红火的时候，9 个班挤着 280 个孩子。2022 年秋招第一天，门口冷清得只来了寥寥几个家长。原园长庄艳芳熬到最后一届，凑齐两个班都费尽气力。推倒重来，成了她保住这座院子的最后办法。</p>
+
+      <p>在千里之外的山东济南天桥区，同样的转身发生在办了三十多年的民办铁程幼儿园。闭园前的最后一场家长会，副园长张艳主持到一半就扛不住了，退到教室外失声痛哭。几个月后，平房四合院铺平了落差，员工宿舍改成了长者食堂。张艳留了下来，从站在门口嘱咐孩子“慢点走”的张老师，变成了对家属说“交给我们放心”的<a class="ref" href="https://www.xinhuanet.com/" target="_blank" rel="noopener">张护理员</a>。</p>
+
+      <blockquote class="pull">
+        “我的青春可能真的就一直在这个幼儿园里边儿……从‘张老师’变成了‘张护理员’。”
+        <cite>—— 张艳，原济南铁程幼儿园副园长、现三角线综合养老服务中心护理员（据凤凰网与公开媒体访谈）</cite>
+      </blockquote>
+
+      <p>2026 年下半年，国家统计局发布的<a class="ref" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">《中国统计年鉴 2026》</a>把这种街坊间的直观感受落成了数字。2025 年末，全国 65 岁及以上老年人口达到 2.2365 亿，占总人口 15.9%。这一数字超过了 0–14 岁少儿人口的 2.1276 亿（占比 15.1%）。老年抚养比升至 23.1%，历史性反超 22.0% 的少儿抚养比。</p>
+
+      <p>数字的另一端是学前教育的剧烈退潮。教育部<a class="ref" href="https://www.moe.gov.cn/" target="_blank" rel="noopener">《2025 年全国教育事业发展统计公报》</a>显示，2025 年全国幼儿园净减 2.14 万所，降至 23.19 万所。在园幼儿减少 358.47 万人，学前教育专任教师单年净减 21.93 万人。过去二十年顺着出生高峰铺开的托幼基建，正在迎头撞上人口结构的拐点。</p>
+    </div>
+
+    <!-- VIZ CARD 1: Population Crossover & Preschool Contraction -->
+    <div class="viz-card">
+      <div class="viz-title">人口剪刀差与学前教育退潮（2025 年末口径）</div>
+      <p class="viz-sub">当老年抚养比历史性反超少儿抚养比，托幼园所与师资的缩减直接撞上老城区养老床位与护理人力的长期缺口。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>人口结构历史性交叉</span>
+            <span>占比 / 抚养比</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">65 岁及以上人口（2.2365 亿人）</span>
+              <span class="bar-val">15.9%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 79.5%;"></div></div>
+            <div class="bar-note">比 0–14 岁少儿人口多出 1,089 万人</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">0–14 岁少儿人口（2.1276 亿人）</span>
+              <span class="bar-val">15.1%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 75.5%;"></div></div>
+            <div class="bar-note">持续受近年出生人口走低传导</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">老年抚养比（首次反超）</span>
+              <span class="bar-val">23.1%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 92.4%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">少儿抚养比</span>
+              <span class="bar-val">22.0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 88%;"></div></div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>2025 年学前教育单年收缩</span>
+            <span>同比变动</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">全国幼儿园总数（23.19 万所）</span>
+              <span class="bar-val">-2.14 万所</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 84.5%;"></div></div>
+            <div class="bar-note">较 2024 年（25.33 万所）缩减 8.45%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">在园幼儿（3,225.52 万人）</span>
+              <span class="bar-val">-358.47 万人</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 100%;"></div></div>
+            <div class="bar-note">单年减幅达 10.0%，民办园首当其冲</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line">
+              <span class="bar-name">学前专任教师（261.26 万人）</span>
+              <span class="bar-val">-21.93 万人</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 77.4%;"></div></div>
+            <div class="bar-note">其中专科及以上学历占比达 96.05%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">失能与照护依赖老人</div>
+          <div class="kpi-num">超 4,000 万</div>
+          <div class="kpi-desc">老城区居家照护难、郊区大院探视远，催生社区床位刚需</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">养老护理员供给缺口</div>
+          <div class="kpi-num">500–550 万</div>
+          <div class="kpi-desc">30 岁以下年轻人占比不足 2%，新增人员流失率达 40%–50%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-tag">全国养老机构平均入住率</div>
+          <div class="kpi-num">45%–50%</div>
+          <div class="kpi-desc">远低于 60%–80% 的盈亏平衡线，部分区域空置率超 60%</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">行业稳定盈利机构占比</div>
+          <div class="kpi-num">不足 5%</div>
+          <div class="kpi-desc">全国养老机构亏损面超三成，纯市场化慢账极难靠涨价跑通</div>
+        </div>
+      </div>
+      <div class="viz-source">数据依据：国家统计局《中国统计年鉴 2026》；教育部《2025 年全国教育事业发展统计公报》；民政部公开数据、新华社及人民网养老行业调研汇总。注：全国“幼改老”项目全量台账与满一年存续率目前缺乏官方统一统计，属明确数据缺口。</div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">把幼儿园改成养老院，到底要花多少钱？</h3>
+
+      <p>在短视频和地方报道里，“幼改老”常被讲成一个一举两得的好故事：孩子少了，老人多了，老旧小区里现成的院子拆掉滑梯、装上扶手就能开业。可真掏钱动工的人，算出来的完全是另一笔账。</p>
+
+      <p>金华“润年之家”只有 33 张床位，整体改造却花掉约 <a class="ref" href="https://www.cztv.com/" target="_blank" rel="noopener">400 万元</a>。庄艳芳说，光消防系统改造就占了大头；当地政府补贴了 50%，用她的话说，“减轻了一部分成本压力”。济南原铁程幼儿园是平房四合院，省去了加装电梯的巨款，动工后还是发现原有儿童尺度的上下水管太细、化粪池不够大、电路没有双路备用。隐蔽工程和消防全线重做，前后砸进去<a class="ref" href="https://www.bjd.com.cn/" target="_blank" rel="noopener">超过 200 万元</a>。</p>
+
+      <p>消防规范上的硬杠杠，决定了“幼改老”几乎等同于毛坯重建。按照全文强制的<a class="ref" href="https://www.mohurd.gov.cn/" target="_blank" rel="noopener">《建筑防火通用规范》（GB 55037-2022）</a>和《老年人照料设施建筑设计标准》（JGJ 450-2018）。既有建筑一旦改作 20 床以上的老年人照料设施，就要执行现行国家标准，不得降级。不管面积多小，全楼都要配齐自动喷淋和火灾报警。只要上了二层，就必须装无障碍电梯，且至少一台能推进医用担架。如果达到三层且超过 3,000 平方米，还要逐层切出净面积不小于 12 平方米的避难间。</p>
+
+      <p>钱砸进去只是第一关，更熬人的是开业后的现金流。传统幼儿园按学期预收学费，招生季一过钱就进账，师生比大约 1 比 7 到 1 比 10。养老院则是 24 小时三班倒，照护失能老人需要 1 比 3 到 1 比 5 的护工配比，人工支出直接吃掉总运营成本的 40% 到 60%。</p>
+
+      <p>据人民网与中国人民大学课题组引述的行业数据，全国养老机构平均入住率常年停在 <a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">45% 到 50%</a>。盈亏平衡线普遍在 60% 到 80% 之间，真正稳定盈利的机构不到 5%。《南华早报》追踪中国商业养老热潮时，把这门生意的利润形容为<a class="ref" href="https://www.scmp.com/" target="_blank" rel="noopener">“难以捉摸的盈利能力（elusive profits）”</a>。</p>
+
+      <p>济南三角线中心之所以能跑通八成以上的入住率，除了平房结构省下电梯钱，背后还站着街道的真金白银。运营方负责人巩成坤向《北京日报》算过这笔政策账。街道给了接近 40 万元建设补贴，评上三星级每年再补 10 万元，水电按民用标准结算，外加税费减免。离开了这些财政托底，只靠 4,000 到 5,000 元的月费，很多中小机构收住的重度失能老人越多，单床亏损反而越大。还要看到，金华、济南都是撑下来的样本。外界报道里也有因消防验收或资质卡住而停摆的改造项目，但全国没有公开统计。</p>
+
+      <p>把视线从单店挪到居民口袋里，那道更硬的墙就会浮现出来。按人社部<a class="ref" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">《2025 年度统计公报》</a>测算：全国 1.882 亿人领取城乡居民养老保险，全年基金支出 6,223 亿元。折合每人每月约 275.5 元。2026 年全国城乡居民基础养老金最低标准也仅 163 元。城镇职工月均养老金约 3,962 元，勉强够得着社区普惠养老院 4,000 至 6,000 元的全托门槛。老人一旦失能、需要更高等级护理，就得动用积蓄，或由中年子女每月倒贴。</p>
+
+      <p>12 月中下旬，中央财办副主任韩文秀在第 18 届中国经济年会上表示，<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">2027 年将适当提高城乡居民基础养老金和退休人员基本养老金</a>。他还提到要向待遇较低群体倾斜。这是官方释放的政策信号，具体幅度尚未公布。国际货币基金组织（IMF）与经合组织（OECD）的<a class="ref" href="https://www.imf.org/" target="_blank" rel="noopener">多份评估</a>都指出，城乡双轨养老金的落差抬高了居民的预防性储蓄。劳动人口萎缩也在加重公共养老金的长期财政压力。照这个约束看，单靠提标很难在短期内填平数千元的月费差距。</p>
+    </div>
+
+    <!-- VIZ CARD 2: Pension Chasm & Claim vs Blindspot -->
+    <div class="viz-card">
+      <div class="viz-title">养老金“双轨现实”与社区全托月费剪刀差</div>
+      <p class="viz-sub">对比 2025–2026 年两类基本养老金实际水平与典型“幼改老”社区全托收费，可见“老人付不起、机构赚不到”的现实天花板。</p>
+
+      <div class="viz-panel">
+        <div class="viz-panel-head">
+          <span>月均养老收入 vs 社区养老院月费（元/月）</span>
+          <span>横轴基准：8,000 元/月</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line">
+            <span class="bar-name">城乡居民基础养老金全国最低标准（2026 年）</span>
+            <span class="bar-val">163 元</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill slate" style="width: 2.0%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line">
+            <span class="bar-name">城乡居民养老保险全国月均实际领取（1.882 亿人）</span>
+            <span class="bar-val">约 275.5 元</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill amber" style="width: 3.4%;"></div></div>
+          <div class="bar-note">尚不及社区嵌入式养老院全托月费的十分之一，仅靠这笔钱无法独立负担机构照护</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line">
+            <span class="bar-name">城镇职工基本养老金全国月人均（2025 年全口径）</span>
+            <span class="bar-val">约 3,962 元</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 49.5%;"></div></div>
+          <div class="bar-note">勉强贴近普惠机构自理/轻度护理下限，失能后需动用存款或子女倒贴</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line">
+            <span class="bar-name">社区“幼改老”全托典型月费（金华 / 济南样本）</span>
+            <span class="bar-val">4,000–6,000 元</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill navy" style="width: 62.5%;"></div></div>
+          <div class="bar-note">日托约 2,800 元/月；济南样本全托 4,000–5,000 元/月，金华样本 4,000–6,000 元/月</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line">
+            <span class="bar-name">居家请住家保姆月费（参照）</span>
+            <span class="bar-val">6,000–8,000 元</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill accent" style="width: 87.5%;"></div></div>
+          <div class="bar-note">据公开报道口径，且多数住家保姆缺乏专业护理能力（条宽按区间中值绘制）</div>
+        </div>
+      </div>
+
+      <div class="contrast-grid">
+        <div class="contrast-col claim">
+          <div class="contrast-head">地方宣传与行业推介常强调的画面</div>
+          <div class="contrast-item"><strong>空间复用：</strong>老城区幼儿园地段好、日照足，装上扶手就能变“一刻钟养老圈”。</div>
+          <div class="contrast-item"><strong>师资转化：</strong>21.93 万流出幼师经培训考证，正好补齐 500 万养老护理员缺口。</div>
+          <div class="contrast-item"><strong>土地破冰：</strong>自然资发〔2025〕216 号给足“五年过渡期”，不改性质、不补地价。</div>
+        </div>
+        <div class="contrast-col blind">
+          <div class="contrast-head">公开报道常省略的基层账本与盲区</div>
+          <div class="contrast-item"><strong>重资本门槛：</strong>喷淋报警不设面积门槛，济南、金华两个样本分别投入超 200 万元和约 400 万元，没有补贴很难回本。</div>
+          <div class="contrast-item"><strong>高损耗流失：</strong>一线护理员到手多为 4,000–7,000 元、需夜班翻身，新增流失率高达 40%–50%。</div>
+          <div class="contrast-item"><strong>五年后悬念：</strong>过渡期满后经营性项目是否补缴出让金或收回场地，多地仍无量化细则。</div>
+        </div>
+      </div>
+      <div class="viz-source">数据依据：人社部《2025 年度人力资源和社会保障事业发展统计公报》（6,223 亿元 ÷ 1.882 亿人 ÷ 12 个月折算）；财政部 2026 年基础养老金最低标准；金华“润年之家”与济南三角线中心公开收费；自然资发〔2025〕216 号及住建部消防国标核查。</div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">“我以为转过去会很顺，现实不是这样”</h3>
+
+      <p>账本之外，更难跨越的门槛藏在人的身体和情绪里。舆论场常把幼师转岗养老护理说成“哄孩子变成哄老人”，听起来温情脉脉，却抹掉了两种照护劳动之间最残酷的落差。</p>
+
+      <p>在幼儿园工作了 27 年的王友敏，2023 年主动转行进入长者照护之家，从头考证并一路做到院长。2026 年 11 月接受<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>采访时，她干脆地拆掉了自己入行前的滤镜：“我以为转过去会很顺。现实不是这样。”入行后，她第一次直面老人离世，也第一次在走廊里紧急施救被食物噎住的老人。在幼儿园，老师面对的是学会自己吃饭、背起书包长大的生命增量；在养老院，护理员每天面对的却是不可逆的功能衰退和突然降临的告别。</p>
+
+      <blockquote class="pull">
+        “正式入行之前，我对养老院是有想象的：阳光明媚，老人们开开心心……主要工作就是陪着唱歌、跳舞、做手工。这些都是我在幼儿园擅长的事，我以为转过去会很顺。现实不是这样。”
+        <cite>—— 王友敏，原资深幼儿园园长、现养老机构院长（据澎湃新闻 2026 年 11 月报道）</cite>
+      </blockquote>
+
+      <p>像王友敏、庄艳芳、张爱东这样带着管理资历转做院长或社工的，只是少数幸存者。绝大多数从民办园流出的年轻女幼师，如果进入一线床位护理，首先要过的就是家人和熟人圈的眼光。多位转行受访者在澎湃新闻与<a class="ref" href="https://www.huxiu.com/" target="_blank" rel="noopener">虎嗅</a>的调查里转述过同一句刺耳的反问：“好好的老师不当，为什么要去养老院‘端屎端尿’？”</p>
+
+      <p>身体负荷同样超出想象。替失能老人翻身、拍背、清理大小便，加上 24 小时两班倒或三班倒的夜班，让很多刚入行的年轻姑娘“第一周几乎吃不下饭”。一项针对<a class="ref" href="https://doi.org/10.1007/s10823-022-09452-4" target="_blank" rel="noopener">中国养老院护理员情感劳动的质性研究</a>发现，一线护工面对排泄物气味和老人无故指责时，常常只能压住真实情绪。研究者认为，这种长期的情绪失调与倦怠、离职密切相关。另一项覆盖长期失智照护机构的<a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/31414475/" target="_blank" rel="noopener">国际系统综述</a>也发现，面对失智老人的激越行为，缺少人手和组织支持的照护人员更容易陷入耗竭。</p>
+
+      <p>薪酬更没有培训广告吹嘘的“月薪过万”那么动人。一二线城市普通养老机构一线护理员扣除社保后，实际到手大多在 4,000 到 7,000 元之间。行业统计显示，我国养老护理员中 30 岁以下占比不到 2%，新增人员流失率高达 40% 到 50%，离职高度集中在头两个月的“试水期”。至于 2025 年流出的 21.93 万学前专任教师里，究竟有多少人真的转入养老、一年后还留着多少，目前全国尚无大样本追踪数据。</p>
+
+      <h3 class="subhead">小区里的拉锯：从“死人院滚出去”到“十分钟轮椅路程”</h3>
+
+      <p>如果把镜头拉出院墙，社区居民对“幼改老”的态度也远没有宣传片里那么齐心。在传统社区观念里，幼儿园连着生机和学区溢价，养老院则容易让人联想到救护车、病痛和临终。</p>
+
+      <p>在上海杨浦区心仪雅苑小区，周边旧楼拟改建近 300 张床位养老院时，部分业主挂出了<a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">“死人院滚出小区”</a>的极端横幅。有反对居民直言“无法承受每天看到失能或濒死的老人”，更担心房子因此贬值。在湖南长沙怡海星城、东岸城邦小区，运营方未充分征求业主同意就拟租用楼栋建老年公寓。业主连续多日在出入口拉横幅抵制，质疑外来车辆挤占本就紧张的停车位。</p>
+
+      <p>耐人寻味的是，相比次新商品房小区的激烈抗议，成熟老城区的“幼改老”反而更容易被街坊接受。原因很实在：老城区居民自己和父母都已步入高龄，养老从“别人的晦气事”变成了自家眼前的难题。济南三角线中心一位入住老人家属的话很有代表性：“住进来不是被‘送走’，而是从一个没人照应的家，搬到了一个有人管、又离自己家只有十分钟轮椅路程的地方。”离家够近，悄悄卸掉了独生子女送父母进机构时的道德愧疚。</p>
+
+      <p>当设施进一步做成“老幼共托”综合体时，实用红利更直接地松动了戒心。在北京西城区展览路全龄友好服务中心，居民宗女士给<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>算了一笔时间账：“过去照看孙女和上自己的课，得两头跑；现在把孙女送进托育班，我转身就能去上课，一趟把两头都顾上了。”同楼的社区食堂祖孙吃一顿不到 30 元，普惠托育每月 3,600 元，托育和老年活动各有专职人员、分层隔离。</p>
+
+      <p>国际老年学与环境心理学的<a class="ref" href="https://doi.org/10.1016/j.socscimed.2020.113374" target="_blank" rel="noopener">系统综述</a>与<a class="ref" href="https://doi.org/10.1080/15350770.2024.2413627" target="_blank" rel="noopener">共享空间代际照护研究</a>都发现，有组织的代际互动有助于缓解老人孤独感、培养幼儿同理心。两项研究也划了边界：把老人和孩子塞进同一个院子，益处不会自动出现。缺少动静分区和防疫隔离，年轻家长就会担心交叉感染、意外碰撞和师资被稀释。</p>
+
+      <p>少子化与老龄化撞车，导致托幼学位过剩、养老床位告急，这是不可逆的人口结构变化。另一些问题则属于治理短板和经营失误。社区养老设施长期欠账，改造审批条块分割；护理员缺乏体面薪资与哀伤支持；部分民办园长不顾区位和现金流借债转型。把所有阵痛都推给“人口大势”，或者把所有风险都压给台前自救的民办园长和转岗幼师，都遮住了真正该补的制度漏洞。</p>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section class="chapter" id="ch2">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02</div>
+      <h2 class="chapter-title">时间线与话术核查：热潮怎么起，盲区藏在哪？</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part A · Timeline</span>
+        <h3>从存量土地松绑到抚养比倒挂</h3>
+        <p class="sub-hint">下滑阅读，逐条回溯政策松绑与人口拐点如何交汇。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2019 年</span>
+          <p class="v-tl-body">自然资源部印发<a class="ref" href="https://www.mnr.gov.cn/" target="_blank" rel="noopener">自然资规〔2019〕3 号</a>，首次确立利用存量房屋举办养老机构的“五年过渡期”制度，为后续闲置建筑转养老埋下政策伏笔。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2023–2024 年</span>
+          <p class="v-tl-body">出生人口下行全面传导至学前阶段。浙江金华北苑第一幼儿园（25 年园龄）、山东济南铁程幼儿园（30 余年园龄）等一批老城区民办园相继停办，被迫摸索“幼改老”自救。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2025 年 2 月</span>
+          <p class="v-tl-body">民政部、自然资源部等八部门联合印发<a class="ref" href="https://www.mca.gov.cn/" target="_blank" rel="noopener">《促进普惠养老服务高质量发展的若干措施》</a>，首次在国家层面明确“统筹利用学校等存量资产改建普惠养老设施”。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2025 年 12 月 – 2026 年 1 月</span>
+          <p class="v-tl-body">自然资源部、民政部、国家卫健委联合印发<a class="ref" href="https://www.mnr.gov.cn/" target="_blank" rel="noopener">自然资发〔2025〕216 号</a>，明确闲置校舍改造养老设施在五年内不改变用地性质、不增收土地价款。但五年期满后的续期与补地价细则仍待地方落地。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 7 月 30 日</span>
+          <p class="v-tl-body">江苏常州新北区薛家镇<a class="ref" href="https://www.xhby.net/" target="_blank" rel="noopener">顺园二村幼儿园</a>闲置校舍改造养老机构项目签约。当地报道称其为常州首个公办园闲置校舍转养老案例：镇政府统筹教育、民政移交，引入北京健康控股集团投资运营，规划约 100 张护理床位。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年下半年</span>
+          <p class="v-tl-body">《中国统计年鉴 2026》与教育部 2025 年统计公报先后印证双拐点：老年抚养比（23.1%）首超少儿抚养比（22.0%）。全国幼儿园一年净减 2.14 万所，学前专任教师净减 21.93 万人。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 12 月中下旬</span>
+          <p class="v-tl-body">中央经济工作会议提出按学龄人口变化优化幼儿园和小学布局；第 18 届中国经济年会明确 2027 年适当提高两类基本养老金。常州、济南、金华等地“幼改老”与幼师转岗冲上岁末公共讨论焦点。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part B · Fact &amp; Rhetoric Check</span>
+        <h3>五句最常听见的说法，哪句漏掉了关键事实？</h3>
+        <p class="sub-hint">点击任意一条展开核查，兼顾官方/宣传话术盲区与民间误传，支持单开切换。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <!-- Myth 1: Official/PR Rhetoric -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“幼儿园空间天然适合养老，拆掉滑梯、装上扶手就能低成本开业。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">漏了什么</span>
+                    <span class="verdict-pill">严重低估工程成本</span>
+                  </div>
+                  <p class="myth-why">幼儿园只省下了老城区昂贵的土地和日照条件，并不省施工和消防改造费。按现行强制国标，托幼用房改为老年人照料设施属于功能变更，消防等级全面抬升，隐蔽管网、水电与无障碍设施往往要推倒重做。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">住建部<a class="ref" href="https://www.mohurd.gov.cn/" target="_blank" rel="noopener">GB 55037-2022</a> 规定老年人照料设施的自动喷淋与火灾报警不设面积门槛。JGJ 450 要求二层及以上必设可容纳医用担架的无障碍电梯。金华 33 床“润年之家”改造耗资约 400 万元，济南平房院落重做地下管网与消防仍投入超 200 万元。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 2: Policy Rhetoric -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“国家已经给了‘五年过渡期’，土地性质变更的政策障碍彻底清零了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">漏了什么</span>
+                    <span class="verdict-pill nuance">只管前五年，期满有悬念</span>
+                  </div>
+                  <p class="myth-why">政策确实解决了“先干起来”的准入门槛，却没有消除中长期资本的顾虑。普惠型“幼改老”投入数百万元，回本周期往往需要 5 到 8 年，刚好撞上五年过渡期的终点线。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.mnr.gov.cn/" target="_blank" rel="noopener">自然资发〔2025〕216 号</a>规定闲置校舍转养老五年内按原用途使用、免收土地价款。但依据自然资源存量过渡期规则，期满后经营性项目原则上须按新用途评估并补缴出让金。目前多数地市尚未出台量化续期与免补细则。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 3: Labor Rhetoric -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“全国少了 21.93 万幼师，正好去补 500 万养老护理员缺口，两边无缝衔接。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">抹平职业与心理鸿沟</span>
+                  </div>
+                  <p class="myth-why">把失业幼师直接当作一线护理员蓄水池，忽略了劳动强度、社会体面度与情感方向的巨大断层。幼师的才艺与沟通优势主要适配轻度自理老人的康乐社工岗，直接顶替失能一线护理极易触发高离职率。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">行业统计显示，我国养老护理员 30 岁以下占比不足 2%，新增人员流失率达 40%–50%。一二线实际到手月薪多为 4,000–7,000 元且需 24 小时轮班。转型院长王友敏在<a class="ref" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a>访谈中坦言，直面老人离世与急救远超幼教经验；学界对<a class="ref" href="https://doi.org/10.1007/s10823-022-09452-4" target="_blank" rel="noopener">中国养老护工情绪劳动的研究</a>亦证实高压压抑导致严重倦怠。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 4: Commercial Hype -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“老龄化是大趋势，银发经济是万亿蓝海，幼儿园改养老院肯定稳赚不赔。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对</span>
+                    <span class="verdict-pill">混淆人口基数与有效支付力</span>
+                  </div>
+                  <p class="myth-why">老人数量多，不等于能负担起每月四五千元的商业机构收费。能跑通的标杆案例大多集中在老龄化率高、退休金相对稳定的大城市老城区，且高度依赖政府建设与运营补贴；新城区和农村盲目跟风极易陷入二次闲置。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">民政与行业调研显示，全国养老机构平均入住率仅 <a class="ref" href="https://www.people.com.cn/" target="_blank" rel="noopener">45%–50%</a>，低于 60%–80% 盈亏线，稳定盈利机构不足 5%。人社部 2025 公报折算，1.882 亿城乡居民养老金领取者月均仅 275.5 元。天津城建大学副教授张晟在<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">《第一财经》</a>警示行业“正在挑最容易改的做，而不是挑最需要做的做”。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 5: Public/Community Misconception -->
+        <div class="myth-item">
+          <button class="myth-trigger" type="button" aria-expanded="false">
+            <span class="myth-claim">“小区里开养老院一定会拉低房价、天天闹救护车；或者把老人孩子放一起就自然和谐。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么片面</span>
+                    <span class="verdict-pill nuance">两端都忽略了治理边界</span>
+                  </div>
+                  <p class="myth-why">社区邻避冲突往往由“先斩后奏”、侵占车位和缺乏医疗隔离引爆。在老城区，明确日间照料与轻中度康养定位、用长者食堂反哺本小区居民后，抵触情绪明显缓和。反过来，把老人和孩子简单拼在一起也不会自动生出温情，必须守住防疫、防碰撞与专职师资三条底线。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">上海心仪雅苑与长沙怡海星城冲突均涉及前置公示不足与公共空间挤压；而北京展览路全龄中心与济南三角线通过独立分区、长者食堂与就近托底获得社区认可。<a class="ref" href="https://doi.org/10.1080/15350770.2024.2413627" target="_blank" rel="noopener">共享空间代际照护综述</a>强调，代际互益高度依赖结构化活动与物理分区，而非物理拼凑。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <section class="chapter" id="ch3">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03</div>
+      <h2 class="chapter-title">一根隐性传导链：六个群体如何被绑进同一座院子？</h2>
+      <p>这场“幼改老”热潮里，并没有互骂对立的两大阵营，却有六个表面隔得很远的群体，被同一条人口拐点悄悄拴在了同一本账上。点击图中的连线、节点或下方卡片，逐组查看成本、风险与情绪如何在他们之间传导。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="group" aria-label="关系类型筛选">
+        <button class="legend-btn is-active" type="button" data-filter="all">全部 6 组传导</button>
+        <button class="legend-btn" type="button" data-filter="transfer"><span class="legend-swatch" style="background:#C8322B;"></span>成本与风险转嫁</button>
+        <button class="legend-btn" type="button" data-filter="squeeze"><span class="legend-swatch" style="background:#B45309;"></span>规则与财政挤压</button>
+        <button class="legend-btn" type="button" data-filter="tension"><span class="legend-swatch" style="background:#0F766E;"></span>空间互益与拉锯</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 360" role="img" aria-label="人口抚养比倒挂与幼改老六群体隐性传导图谱">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="transfer">
+              <path class="edge-hit" d="M 96 76 Q 230 34 364 76" />
+              <path class="edge-line" d="M 96 76 Q 230 34 364 76" stroke="#C8322B" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="squeeze">
+              <path class="edge-hit" d="M 364 76 L 402 184" />
+              <path class="edge-line" d="M 364 76 L 402 184" stroke="#B45309" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="squeeze">
+              <path class="edge-hit" d="M 364 76 Q 312 184 364 286" />
+              <path class="edge-line" d="M 364 76 Q 312 184 364 286" stroke="#B45309" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="transfer">
+              <path class="edge-hit" d="M 96 76 Q 148 184 96 286" />
+              <path class="edge-line" d="M 96 76 Q 148 184 96 286" stroke="#C8322B" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="tension">
+              <path class="edge-hit" d="M 96 286 L 58 184" />
+              <path class="edge-line" d="M 96 286 L 58 184" stroke="#0F766E" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="tension">
+              <path class="edge-hit" d="M 364 286 Q 230 326 96 286" />
+              <path class="edge-line" d="M 364 286 Q 230 326 96 286" stroke="#0F766E" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="A" transform="translate(96, 76)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">A</text>
+              <text class="node-label" y="-30">转岗民办幼师</text>
+            </g>
+            <g class="node-g is-active" data-node="B" transform="translate(364, 76)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">B</text>
+              <text class="node-label" y="-30">转型民办园长</text>
+            </g>
+            <g class="node-g" data-node="F" transform="translate(402, 184)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">F</text>
+              <text class="node-label" y="38">住建与消防审批</text>
+            </g>
+            <g class="node-g" data-node="E" transform="translate(364, 286)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">E</text>
+              <text class="node-label" y="38">地方财政与民政教育</text>
+            </g>
+            <g class="node-g" data-node="C" transform="translate(96, 286)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">C</text>
+              <text class="node-label" y="38">老城区失能家庭</text>
+            </g>
+            <g class="node-g" data-node="D" transform="translate(58, 184)">
+              <circle class="node-circle" r="22"></circle>
+              <text class="node-code" y="4">D</text>
+              <text class="node-label" y="38">邻避商品房业主</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane" aria-live="polite">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">成本与风险转嫁</span>
+            <div class="detail-pager">
+              <button class="pager-btn" id="prevEdge" type="button">← 上一组</button>
+              <span class="pager-count" id="pagerCount">1 / 6</span>
+              <button class="pager-btn" id="nextEdge" type="button">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <section class="chapter" id="ch4">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04</div>
+      <h2 class="chapter-title">尾声：幼儿园只是第一道浪，中小学校舍正在排着队过来</h2>
+
+      <p>回头看 2026 年岁末的这场“幼改老”热潮，它其实只是一次预演。按教育与人口监测给出的梯次过峰时间表，幼儿园和小学的入学高峰已经过去。<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">初中学龄人口就在 2026 年达峰</a>，高中与大学则分别在 2029 年和 2032 年前后迎来拐点。未来五到十年，空出来的不再只是零散的民办幼儿园，而是体量数倍于幼儿园、产权高度集中在教育与国资系统的公办中小学校舍。</p>
+
+      <p>那将是比“幼改老”难上数倍的治理考题。普通中小学教学楼多为三到五层，单栋面积动辄超过 3,000 平方米。一旦整体改作老年人照料设施，会同时触发避难间、担架电梯乃至消防电梯、全楼喷淋等要求。按政策研究估算，单校改造费用可能突破千万元。更现实的卡点还在部门之间：教育部门怕无偿划出后背上国有资产流失的责任，也怕未来局部学位回流无房可用。民政部门背着床位指标却没有房产支配权；街道乡镇守着安全底线却批不了资产划转。</p>
+
+      <p>常州薛家镇由镇政府出面打通公办园移交，引入北京健康控股集团投资运营。青岛则在义务教育阶段探索跨学段腾挪的<a class="ref" href="https://www.yicai.com/" target="_blank" rel="noopener">“潮汐学校”</a>和小班化。这些地方样板能不能走向全国，要看三件事。一是国家与省级层面会不会出台清晰的过渡期满续期规则。二是长期护理保险能不能从试点走向全国统筹，托住失能家庭的支付力。三是地方财政在紧平衡下，能否让运营补贴按期兑付。</p>
+
+      <p>如果这些制度迟迟不到位，滑梯旁的扶手就只能靠少数财政宽裕的老城区撑着。剩下的，是一批咬牙硬扛的民办园长和转岗女护工，在微利和疲惫里往前挪。天亮后，金华北苑小区的李婆婆还会推开门，笑着对老伴的相框说一声“我去上幼儿园了”。对她来说，那是离家不远的体面晚年。这样的晚年能在多少街巷里复制、撑多久，还要看上面那三件事能不能落地。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 18 项）</summary>
+        <div class="audit-body">
+          <div class="source-group-title">一、官方公报、统计数据与建筑消防国标</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://www.stats.gov.cn/" target="_blank" rel="noopener">国家统计局：《中国统计年鉴 2026》（2025 年末老年人口 2.2365 亿、老年抚养比 23.1% 首超少儿抚养比 22.0%）</a>
+              <span class="source-host">stats.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.moe.gov.cn/" target="_blank" rel="noopener">中华人民共和国教育部：《2025 年全国教育事业发展统计公报》（幼儿园净减 2.14 万所、专任教师净减 21.93 万人）</a>
+              <span class="source-host">moe.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.mohrss.gov.cn/" target="_blank" rel="noopener">人社部：《2025 年度人力资源和社会保障事业发展统计公报》（城乡居民养老保险 1.882 亿领取者与基金支出数据）</a>
+              <span class="source-host">mohrss.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部 / 民政部 / 国家卫健委：自然资发〔2025〕216 号与自然资规〔2019〕3 号（闲置校舍转养老“五年过渡期”）</a>
+              <span class="source-host">mnr.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.mca.gov.cn/" target="_blank" rel="noopener">民政部等八部门：《关于促进普惠养老服务高质量发展的若干措施》（2025-02）</a>
+              <span class="source-host">mca.gov.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.mohurd.gov.cn/" target="_blank" rel="noopener">住房和城乡建设部：《建筑防火通用规范》（GB 55037-2022）、GB 50016-2014（2018 版）与 JGJ 450-2018</a>
+              <span class="source-host">mohurd.gov.cn</span>
+            </li>
+          </ul>
+
+          <div class="source-group-title">二、媒体深度报道、地方试点追踪与海外观察</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻：《从幼儿园到养老院：一个园长经历的时代变化与转行考验》（王友敏专访，2026-11）及北京西城展览路探访</a>
+              <span class="source-host">thepaper.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.bjd.com.cn/" target="_blank" rel="noopener">北京日报客户端 / 新华网：济南天桥区三角线综合养老服务中心（原铁程幼儿园，张爱东、张艳、巩成坤采访）</a>
+              <span class="source-host">bjd.com.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.cztv.com/" target="_blank" rel="noopener">浙江广电中国蓝新闻：金华婺城区“润年之家”（原北苑第一幼儿园 400 万改造与 50% 补贴，庄艳芳、李婆婆访谈）</a>
+              <span class="source-host">cztv.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.xhby.net/" target="_blank" rel="noopener">新华报业网：常州新北区薛家镇顺园二村幼儿园闲置校舍转养老签约报道（2026-07-30）</a>
+              <span class="source-host">xhby.net</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.yicai.com/" target="_blank" rel="noopener">第一财经：第 18 届中国经济年会 2027 养老金提标报道、学龄人口达峰与青岛“潮汐学校”报道及天津城建大学副教授张晟专访（2026-12）</a>
+              <span class="source-host">yicai.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.people.com.cn/" target="_blank" rel="noopener">人民网 / 新华网 / 虎嗅：全国养老机构入住率与盈利面调查、护理员流失率统计、上海与长沙小区邻避事件报道</a>
+              <span class="source-host">people.com.cn</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.scmp.com/" target="_blank" rel="noopener">South China Morning Post: 中国幼儿园改养老院、商业养老低利润率（elusive profits）与教师裁员专题</a>
+              <span class="source-host">scmp.com</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://www.imf.org/" target="_blank" rel="noopener">IMF / OECD：中国老龄化、城乡双轨养老金差距与长期财政可持续性评估研究</a>
+              <span class="source-host">imf.org</span>
+            </li>
+          </ul>
+
+          <div class="source-group-title">三、学术论文与实证研究</div>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="https://doi.org/10.1007/s10823-022-09452-4" target="_blank" rel="noopener">Yan, Z. (2022): “I tried to control my emotions”: Nursing Home Care Workers’ Experiences of Emotional Labor in China, Journal of Cross-Cultural Gerontology</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/31414475/" target="_blank" rel="noopener">Costello et al. (2019): Stress and burnout among staff in long-term care facilities for people with dementia, International Psychogeriatrics</a>
+              <span class="source-host">pubmed.ncbi.nlm.nih.gov</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1016/j.socscimed.2020.113374" target="_blank" rel="noopener">Zhong et al. (2020): Intergenerational communities and older adults' health-related outcomes, Social Science &amp; Medicine</a>
+              <span class="source-host">doi.org</span>
+            </li>
+            <li>
+              <a class="source-link" href="https://doi.org/10.1080/15350770.2024.2413627" target="_blank" rel="noopener">Rawlings-Way et al. (2024/2026): Shared Site Intergenerational Care Programs with Older Adults and Young Children: A Scoping Review</a>
+              <span class="source-host">doi.org</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now 深度特稿 · 独立调查与多学科核查</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function () {
+  /* 1. Vertical Scroll-Reveal Timeline */
+  var tl = document.getElementById("vTimeline");
+  var tlProg = document.getElementById("vTlProgress");
+  if (tl) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      tl.classList.add("has-js");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+    }
+
+    function updateProgress() {
+      if (!tlProg) return;
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var pct = Math.max(0, Math.min(100, ((vh * 0.62 - rect.top) / Math.max(1, rect.height)) * 100));
+      tlProg.style.height = pct.toFixed(1) + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* 2. Single-Open Myth Accordion */
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function (item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function (other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* 3. Mode B Cross-Group Transmission Graph */
+  var edges = [
+    {
+      idx: 0,
+      cat: "transfer",
+      catLabel: "成本与风险转嫁",
+      nodes: ["B", "A"],
+      pair: "转型民办园长（B） → 转岗民办幼师（A）",
+      title: "租约与亏损下压，女幼师遭遇体面落差与高流失",
+      paras: [
+        "生源腰斩后，背着长租约的民办园长急于自救，往往希望把原有幼师直接转化为养老护理团队。可一线床位照护需要 24 小时轮班、翻身拍背和清理排泄物，扣除社保后实际到手多在 4,000 到 7,000 元。",
+        "少数带管理资历的园长和老教师转成了院长或社工，大多数年轻幼师进入一线后却面临亲友偏见与情绪耗竭。一旦新院入住爬坡慢、现金流吃紧，最先承压的往往是基层员工的薪资与留存。"
+      ],
+      boundary: "分析边界：2025 年学前专任教师净减 21.93 万人，养老护理新增人员流失率达 40%–50%；但幼师转岗养老满一年的留存率缺乏全国大样本统计，属明确数据缺口。"
+    },
+    {
+      idx: 1,
+      cat: "squeeze",
+      catLabel: "规则与财政挤压",
+      nodes: ["F", "B"],
+      pair: "住建与消防审批（F） → 转型民办园长（B）",
+      title: "消防国标全面升维，平房与多层走上两条命运线",
+      paras: [
+        "从托幼建筑转为 20 床以上的老年人照料设施，消防审验不能降级。GB 55037-2022 要求全楼配置自动喷淋与火灾报警，JGJ 450 强制二层及以上配齐能进医用担架的无障碍电梯，地下管网与双路电源也常须重铺。",
+        "这直接把民办园长切成两类：拥有平房院落的机构避开了电梯死结，而多层园舍动辄面对 200 万到 400 万元重改造。少数无力承担合规成本的小园转而挂牌“日间照料”打擦边球，埋下夜间滞留的安全隐患。"
+      ],
+      boundary: "分析边界：消防高标准守的是失能老人生命底线，但部分地方沿用新建标准审查既有旧楼改造，客观上抬高了合规门槛。"
+    },
+    {
+      idx: 2,
+      cat: "squeeze",
+      catLabel: "规则与财政挤压",
+      nodes: ["E", "B"],
+      pair: "地方财政与民政教育（E） → 转型民办园长（B）",
+      title: "没有补贴很难盈利，五年过渡期满后悬念未解",
+      paras: [
+        "全国养老机构平均入住率仅 45%–50%，稳定盈利比例不到 5%。金华“润年之家”拿到 50% 改造补贴，济南三角线拿到近 40 万元建设补贴、每年 10 万元星级运营补贴及民水民电，才把普惠账本勉强拉平。",
+        "眼下地方财政普遍紧平衡，部分区县存在重建设、轻运维甚至补贴延期兑付的问题。更关键的是，自然资发〔2025〕216 号的土地优惠只管五年，经营性项目期满后是否补缴出让金，让长线投入始终悬着一颗心。"
+      ],
+      boundary: "分析边界：全国各省市养老运营补贴按期兑付率与五年过渡期满后续期细则，目前均无公开统一统计或量化文件。"
+    },
+    {
+      idx: 3,
+      cat: "transfer",
+      catLabel: "成本与风险转嫁",
+      nodes: ["A", "C"],
+      pair: "转岗民办幼师（A） → 老城区失能家庭（C）",
+      title: "低薪高流失的护理供给，直接决定床边照护质量",
+      paras: [
+        "老城区失能老人家庭把父母送进步行十分钟的社区养老院，最看重的是专业看护与稳定熟面孔。像济南张艳这样带大过小区孩子的老幼师留任，能立刻建立起街坊间的信任。",
+        "但当一线护理员长期处于低薪、夜班和缺乏哀伤支持的耗竭状态，40%–50% 的高频流失会让失能老人反复面对陌生面孔，甚至引发照护降级与跌倒、噎食等安全风险。"
+      ],
+      boundary: "分析边界：依据中国养老院护工情绪劳动质性研究及失智照护倦怠元分析，不同城市与机构配比存在个体差异。"
+    },
+    {
+      idx: 4,
+      cat: "tension",
+      catLabel: "空间互益与拉锯",
+      nodes: ["C", "D"],
+      pair: "老城区失能家庭（C） ↔ 邻避商品房业主（D）",
+      title: "一墙之隔的心理裂谷：救命刚需撞上房价与生死忌讳",
+      paras: [
+        "对老城区高龄家庭而言，家门口有床位能把“送走父母”的愧疚降到最低；但对部分次新商品房业主来说，养老院仍与救护车、临终气息、停车位被占和二手房贬值绑定在一起。",
+        "上海心仪雅苑与长沙怡海星城的横幅抵制说明，只要项目走“先斩后奏”的老路，冲突就会爆发。唯有提前透明公示、做好出入口物理隔离，并向本小区开放长者食堂与日间照料，才能把对立拉回互利。"
+      ],
+      boundary: "分析边界：老旧小区与次新商品房业主对嵌入式养老的接受度差异，目前尚缺全国代表性大样本社会心理调查。"
+    },
+    {
+      idx: 5,
+      cat: "tension",
+      catLabel: "空间互益与拉锯",
+      nodes: ["E", "C"],
+      pair: "地方财政与民政教育（E） → 老城区失能家庭（C）",
+      title: "275.5 元与 4,000 元的鸿沟，呼唤长护险补位",
+      paras: [
+        "2026 年底官方释放 2027 年继续适当提高两类基本养老金的信号，但这块增量主要发挥防贫兜底作用。全国 1.882 亿城乡居民养老金月均约 275.5 元，城镇职工月均约 3,962 元，面对失能全护理月费依然捉襟见肘。",
+        "地方政府把闲置教育房产低租移交给养老机构，替老城区省下了巨额征地成本；但要让普通退休家庭真正住得起、机构撑得住，最终仍绕不开长期护理保险的全国统筹与稳定支付。"
+      ],
+      boundary: "分析边界：养老金数据据人社部 2025 公报及财政部公开标准测算；2027 年具体上调幅度与长护险扩面细则有待正式公布。"
+    }
+  ];
+
+  var selectedIdx = 0;
+  var currentFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var cardsWrap = document.getElementById("edgeCards");
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    edges.forEach(function (e) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (e.idx === selectedIdx ? " is-selected" : "");
+      btn.setAttribute("data-edge", String(e.idx));
+      if (currentFilter !== "all" && e.cat !== currentFilter) {
+        btn.style.opacity = "0.42";
+      }
+      btn.innerHTML = '<div class="edge-card-top">' + e.catLabel + " · " + e.nodes[0] + " → " + e.nodes[1] + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function () { selectEdge(e.idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    selectedIdx = (idx + edges.length) % edges.length;
+    var cur = edges[selectedIdx];
+    document.getElementById("detailBadge").textContent = cur.catLabel;
+    document.getElementById("pagerCount").textContent = (selectedIdx + 1) + " / " + edges.length;
+    document.getElementById("detailTitle").textContent = cur.title;
+    document.getElementById("detailPair").textContent = cur.pair;
+    document.getElementById("detailBody").innerHTML = cur.paras.map(function (t) { return "<p>" + t + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = cur.boundary;
+
+    edgeGroups.forEach(function (g) {
+      var gi = Number(g.getAttribute("data-edge"));
+      var gc = g.getAttribute("data-cat");
+      g.classList.toggle("is-selected", gi === selectedIdx);
+      g.classList.toggle("is-dimmed", currentFilter !== "all" && gc !== currentFilter && gi !== selectedIdx);
+    });
+    nodeGroups.forEach(function (ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", cur.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function (g) {
+    g.addEventListener("click", function () { selectEdge(Number(g.getAttribute("data-edge"))); });
+  });
+  nodeGroups.forEach(function (ng) {
+    ng.addEventListener("click", function () {
+      var code = ng.getAttribute("data-node");
+      var found = edges.find(function (e) { return e.nodes.indexOf(code) !== -1; });
+      if (found) selectEdge(found.idx);
+    });
+  });
+  legendBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentFilter = btn.getAttribute("data-filter") || "all";
+      legendBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      if (currentFilter !== "all") {
+        var first = edges.find(function (e) { return e.cat === currentFilter; });
+        if (first) selectedIdx = first.idx;
+      }
+      selectEdge(selectedIdx);
+    });
+  });
+
+  var prevBtn = document.getElementById("prevEdge");
+  var nextBtn = document.getElementById("nextEdge");
+  if (prevBtn) prevBtn.addEventListener("click", function () { selectEdge(selectedIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { selectEdge(selectedIdx + 1); });
+  selectEdge(0);
+
+  /* 4. Back to Top */
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function () {
+      backTop.classList.toggle("is-visible", window.scrollY > 420);
+    }, { passive: true });
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W52-04", "kind": "event", "week": "2026-W52", "tags": ["人口结构转型", "老龄化与少子化", "存量空间治理"], "title": "滑梯还在，住客白了头：幼改老热潮谁在硬扛？", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W52/04.html", "share_images": ["assets/share_04_01.jpg", "assets/share_04_02.jpg", "assets/share_04_03.jpg", "assets/share_04_04.jpg", "assets/share_04_05.jpg", "assets/share_04_06.jpg", "assets/share_04_07.jpg", "assets/share_04_08.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=68ce367bc5"></script>
+</body>
+</html>
