@@ -53,6 +53,18 @@
 [hidden] { display: none !important; }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -505,6 +517,14 @@ html, body {
   border-radius: 3px;
   background: var(--ink);
   color: var(--bg);
+  border: 1px solid var(--ink);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.sp-badge.is-archive {
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  border-color: var(--line);
 }
 
 .sp-range {
@@ -515,10 +535,80 @@ html, body {
   letter-spacing: -0.01em;
 }
 
+.sp-today-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sp-today-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.sp-today-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .sp-head-right {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.sp-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sp-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sp-nav-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+}
+
+.sp-nav-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface-muted);
+}
+
+.sp-nav-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.sp-nav-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
 }
 
 .sp-progress {
@@ -539,6 +629,7 @@ html, body {
   font-weight: 600;
   cursor: pointer;
   min-height: 28px;
+  touch-action: manipulation;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
@@ -548,12 +639,137 @@ html, body {
   background: var(--surface-muted);
 }
 
+.sp-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.sp-body {
+  margin-top: 13px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sp-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sp-track:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-track.is-ready {
+    scroll-behavior: smooth;
+  }
+}
+
+.sp-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+}
+
 .sp-list {
   margin-top: 13px;
   padding-top: 6px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
+}
+
+.sp-slide .sp-list {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.sp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.sp-markers {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sp-markers::-webkit-scrollbar {
+  display: none;
+}
+
+.sp-marker {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.sp-marker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-muted);
+  opacity: 0.45;
+  transition: width 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.sp-marker:hover::before {
+  opacity: 0.8;
+}
+
+.sp-marker[aria-current="true"]::before {
+  width: 18px;
+  background: var(--ink);
+  opacity: 1;
+}
+
+.sp-marker:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.sp-swipe-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .sp-row {
@@ -1405,6 +1621,12 @@ mark.hl {
   .sp-head-right {
     width: 100%;
     justify-content: space-between;
+  }
+  .sp-footer {
+    gap: 8px;
+  }
+  .sp-swipe-hint {
+    font-size: 10.5px;
   }
   .filter-panel .chip-row {
     flex-wrap: wrap;

@@ -7,6 +7,9 @@
   var filterWeek = "all";
   var filterTag = "all";
   var deferredPrompt = null;
+  var activeSpotlightWeek = null;
+  var syncSpotlightScroll = null;
+  var cleanupSpotlight = null;
 
   var els = {
     brandHome: document.getElementById("brandHome"),
@@ -108,8 +111,9 @@
     if (!data) return "";
     var arts = data.articles || [];
     var sp = data.spotlight || {};
+    var sps = data.spotlights || [];
     var firstId = arts[0] ? arts[0].id : "";
-    return [data.built_at || "", arts.length, sp.week || "", sp.published_count || 0, firstId].join("|");
+    return [data.built_at || "", arts.length, sp.week || "", sp.published_count || 0, sps.length, firstId].join("|");
   }
 
   function applyCatalog(data) {
@@ -283,6 +287,9 @@
     els.viewSearch.hidden = true;
     els.viewFeatures.hidden = tab !== "features";
     els.viewWeekly.hidden = tab !== "weekly";
+    if (tab === "features" && typeof syncSpotlightScroll === "function") {
+      syncSpotlightScroll();
+    }
 
     document.querySelectorAll(".nav-tab").forEach(function (btn) {
       var isCurrent = btn.getAttribute("data-tab") === tab;
@@ -374,21 +381,9 @@
     );
   }
 
-  /* Render Current-Week Spotlight (Strictly Current Week Only, Never Next Week) */
-  function renderSpotlight() {
-    var sp = catalog && catalog.spotlight;
-    if (!els.weeklySpotlightSlot) return;
-    if (!sp || !Array.isArray(sp.items) || sp.items.length === 0) {
-      els.weeklySpotlightSlot.innerHTML = "";
-      return;
-    }
-
-    var collapsed = false;
-    try {
-      collapsed = sessionStorage.getItem("insight_spotlight_collapsed") === "1";
-    } catch (e) {}
-
-    var rowsHtml = sp.items.map(function (it) {
+  /* Render Weekly Spotlight Carousel (Defaults to Current Week, Swipe Left/Right for Past Weeks) */
+  function buildSlideRowsHtml(sp) {
+    var rowsHtml = (sp.items || []).map(function (it) {
       var isLive = it.status === "published" && it.url;
       var scheduleLabel = it.planned_date || it.date_label || "排期中";
       var statusHtml = isLive
@@ -421,41 +416,404 @@
         : '<div class="sp-row sp-row-weekly is-planned">' + wiInner + "</div>";
     }
 
-    var progText = sp.published_count >= sp.total_count
-      ? (sp.total_count + " / " + sp.total_count + " 已上线")
-      : (sp.published_count + " / " + sp.total_count + " 已上线 · 其余排期中");
+    return rowsHtml + wkRowHtml;
+  }
+
+  function formatSpotlightProgress(sp) {
+    if (!sp) return "";
+    if (sp.published_count >= sp.total_count) {
+      return sp.total_count + " / " + sp.total_count + " 已上线";
+    }
+    if (sp.is_current !== false) {
+      return sp.published_count + " / " + sp.total_count + " 已上线 · 其余排期中";
+    }
+    return sp.published_count + " / " + sp.total_count + " 已收录";
+  }
+
+  function renderSpotlight() {
+    if (typeof cleanupSpotlight === "function") {
+      cleanupSpotlight();
+      cleanupSpotlight = null;
+    }
+    syncSpotlightScroll = null;
+
+    if (!els.weeklySpotlightSlot) return;
+
+    var rawList = (catalog && Array.isArray(catalog.spotlights) && catalog.spotlights.length)
+      ? catalog.spotlights
+      : (catalog && catalog.spotlight ? [catalog.spotlight] : []);
+    rawList = rawList.filter(function (s) {
+      return s && Array.isArray(s.items) && s.items.length > 0;
+    });
+
+    if (rawList.length === 0) {
+      els.weeklySpotlightSlot.innerHTML = "";
+      return;
+    }
+
+    // Chronological track order: oldest on the left -> current week on the right
+    var slidesData = rawList.slice().reverse();
+    var currentWeekIdx = slidesData.length - 1;
+    for (var i = 0; i < slidesData.length; i++) {
+      if (slidesData[i].is_current) {
+        currentWeekIdx = i;
+        break;
+      }
+    }
+
+    var initialIdx = currentWeekIdx;
+    if (activeSpotlightWeek) {
+      for (var j = 0; j < slidesData.length; j++) {
+        if (slidesData[j].week === activeSpotlightWeek) {
+          initialIdx = j;
+          break;
+        }
+      }
+    }
+    var initialSp = slidesData[initialIdx];
+    activeSpotlightWeek = initialSp.week;
+
+    var hasMulti = slidesData.length > 1;
+    var collapsed = false;
+    try {
+      collapsed = sessionStorage.getItem("insight_spotlight_collapsed") === "1";
+    } catch (e) {}
+
+    var slidesHtml = slidesData.map(function (sp, idx) {
+      var slideTitle = (sp.is_current ? "本周看点" : "往期看点") + " " + sp.week + "（" + sp.date_range + "）";
+      var slideLabel = "第 " + (idx + 1) + " / " + slidesData.length + " 周：" + slideTitle;
+      return (
+        '<div class="sp-slide" role="group" aria-roledescription="slide" aria-label="' + esc(slideLabel) + '">' +
+          '<div class="sp-list">' +
+            buildSlideRowsHtml(sp) +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var navControlsHtml = hasMulti
+      ? (
+        '<div class="sp-nav-controls">' +
+          '<button type="button" class="sp-nav-btn" id="spPrevBtn" aria-label="上一周看点" title="上一周">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>' +
+          "</button>" +
+          '<button type="button" class="sp-nav-btn" id="spNextBtn" aria-label="下一周看点" title="下一周">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>' +
+          "</button>" +
+        "</div>"
+      )
+      : "";
+
+    var markersHtml = hasMulti
+      ? slidesData.map(function (sp, idx) {
+          var markerTitle = sp.is_current ? ("本周 · " + sp.week) : ("往期 · " + sp.week);
+          return (
+            '<button type="button" class="sp-marker" data-slide-idx="' + idx + '"' +
+              ' aria-label="查看 ' + esc(markerTitle + "（" + sp.date_range + "）") + '"' +
+              ' title="' + esc(markerTitle) + '"' +
+              (idx === initialIdx ? ' aria-current="true"' : "") +
+            "></button>"
+          );
+        }).join("")
+      : "";
+
+    var footerHtml = hasMulti
+      ? (
+        '<div class="sp-footer">' +
+          '<nav class="sp-markers" id="spMarkers" aria-label="选择周次">' +
+            markersHtml +
+          "</nav>" +
+          '<span class="sp-swipe-hint" id="spSwipeHint"></span>' +
+        "</div>"
+      )
+      : "";
 
     els.weeklySpotlightSlot.innerHTML =
-      '<div class="spotlight-card' + (collapsed ? " is-collapsed" : "") + '" id="spotlightCard">' +
+      '<section class="spotlight-card' + (collapsed ? " is-collapsed" : "") + '" id="spotlightCard"' +
+        (hasMulti ? ' aria-roledescription="carousel" aria-label="每周看点"' : "") + ">" +
         '<div class="sp-head">' +
           '<div class="sp-head-left">' +
-            '<span class="sp-badge">本周看点</span>' +
-            '<span class="sp-range">' + esc(sp.date_range) + " · " + esc(sp.week) + "</span>" +
+            '<span class="sp-badge' + (initialSp.is_current === false ? " is-archive" : "") + '" id="spBadge">' +
+              (initialSp.is_current === false ? "往期看点" : "本周看点") +
+            "</span>" +
+            '<span class="sp-range" id="spRange">' + esc(initialSp.date_range) + " · " + esc(initialSp.week) + "</span>" +
+            (hasMulti ? '<button type="button" class="sp-today-btn" id="spTodayBtn"' + (initialIdx === currentWeekIdx ? " hidden" : "") + ">回到本周</button>" : "") +
           "</div>" +
           '<div class="sp-head-right">' +
-            '<span class="sp-progress">' + esc(progText) + "</span>" +
-            '<button type="button" class="sp-toggle" id="spToggleBtn" aria-expanded="' + (collapsed ? "false" : "true") + '">' +
-              (collapsed ? "展开 ▾" : "收起 ▴") +
-            "</button>" +
+            '<span class="sp-progress" id="spProgress">' + esc(formatSpotlightProgress(initialSp)) + "</span>" +
+            '<div class="sp-head-actions">' +
+              navControlsHtml +
+              '<button type="button" class="sp-toggle" id="spToggleBtn" aria-expanded="' + (collapsed ? "false" : "true") + '" aria-controls="spBody">' +
+                (collapsed ? "展开 ▾" : "收起 ▴") +
+              "</button>" +
+            "</div>" +
           "</div>" +
         "</div>" +
-        '<div class="sp-list" id="spList"' + (collapsed ? " hidden" : "") + ">" +
-          rowsHtml +
-          wkRowHtml +
+        '<div class="sp-body" id="spBody"' + (collapsed ? " hidden" : "") + ">" +
+          '<div class="sp-track" id="spTrack" tabindex="0" role="group" aria-label="各周看点列表">' +
+            slidesHtml +
+          "</div>" +
+          '<p class="sr-only" id="spLiveStatus" role="status" aria-live="polite"></p>' +
+          footerHtml +
         "</div>" +
-      "</div>";
+      "</section>";
 
-    var toggleBtn = document.getElementById("spToggleBtn");
-    var spList = document.getElementById("spList");
     var spCard = document.getElementById("spotlightCard");
-    if (toggleBtn && spList && spCard) {
+    var spBody = document.getElementById("spBody");
+    var toggleBtn = document.getElementById("spToggleBtn");
+    var track = document.getElementById("spTrack");
+    var badgeEl = document.getElementById("spBadge");
+    var rangeEl = document.getElementById("spRange");
+    var progressEl = document.getElementById("spProgress");
+    var todayBtn = document.getElementById("spTodayBtn");
+    var prevBtn = document.getElementById("spPrevBtn");
+    var nextBtn = document.getElementById("spNextBtn");
+    var markersNav = document.getElementById("spMarkers");
+    var swipeHintEl = document.getElementById("spSwipeHint");
+    var liveStatusEl = document.getElementById("spLiveStatus");
+
+    var settledIdx = initialIdx;
+    var activeVisualIdx = initialIdx;
+    var pendingTargetIdx = null;
+    var pendingFromScrollLeft = null;
+    var scrollRafId = null;
+    var scrollFallbackTimer = null;
+    var resizeTimer = null;
+    var slides = track ? Array.prototype.slice.call(track.querySelectorAll(".sp-slide")) : [];
+    var markerBtns = markersNav ? Array.prototype.slice.call(markersNav.querySelectorAll(".sp-marker")) : [];
+
+    function updateHeaderAndMarkers(idx, force) {
+      if (!force && idx === activeVisualIdx) return;
+      activeVisualIdx = idx;
+      var sp = slidesData[idx];
+      if (!sp) return;
+      var isArchive = sp.is_current === false;
+      if (badgeEl) {
+        badgeEl.textContent = isArchive ? "往期看点" : "本周看点";
+        badgeEl.classList.toggle("is-archive", isArchive);
+      }
+      if (rangeEl) {
+        rangeEl.textContent = sp.date_range + " · " + sp.week;
+      }
+      if (progressEl) {
+        progressEl.textContent = formatSpotlightProgress(sp);
+      }
+      if (todayBtn) {
+        todayBtn.hidden = idx === currentWeekIdx;
+      }
+      if (swipeHintEl) {
+        if (idx === slidesData.length - 1) {
+          swipeHintEl.textContent = "← 左滑回看往期";
+        } else if (idx === 0) {
+          swipeHintEl.textContent = "已是最早一期 · 右滑返回";
+        } else {
+          swipeHintEl.textContent = "左右滑动切换周次";
+        }
+      }
+      for (var k = 0; k < markerBtns.length; k++) {
+        if (k === idx) {
+          markerBtns[k].setAttribute("aria-current", "true");
+        } else {
+          markerBtns[k].removeAttribute("aria-current");
+        }
+      }
+    }
+
+    function updateNavButtons(idx) {
+      if (!prevBtn || !nextBtn) return;
+      var prevDisabled = idx <= 0;
+      var nextDisabled = idx >= slides.length - 1;
+      var activeEl = document.activeElement;
+      if (prevDisabled && activeEl === prevBtn && !nextDisabled) {
+        nextBtn.focus();
+      } else if (nextDisabled && activeEl === nextBtn && !prevDisabled) {
+        prevBtn.focus();
+      }
+      prevBtn.disabled = prevDisabled;
+      nextBtn.disabled = nextDisabled;
+    }
+
+    function nearestSlideIndex() {
+      if (!track || slides.length === 0) return 0;
+      var center = track.scrollLeft + track.clientWidth / 2;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      for (var k = 0; k < slides.length; k++) {
+        var slideCenter = slides[k].offsetLeft + slides[k].offsetWidth / 2;
+        var dist = Math.abs(slideCenter - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = k;
+        }
+      }
+      return bestIdx;
+    }
+
+    function snapToSlideInstant(idx) {
+      if (!track || !slides[idx] || track.clientWidth <= 0) return;
+      track.classList.remove("is-ready");
+      track.scrollLeft = slides[idx].offsetLeft;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (track) track.classList.add("is-ready");
+        });
+      });
+    }
+
+    function handleSettle() {
+      if (!track || slides.length === 0) return;
+      if (
+        pendingTargetIdx !== null &&
+        pendingTargetIdx !== settledIdx &&
+        pendingFromScrollLeft !== null &&
+        Math.abs(track.scrollLeft - pendingFromScrollLeft) < 1
+      ) {
+        return;
+      }
+      pendingTargetIdx = null;
+      pendingFromScrollLeft = null;
+
+      var idx = nearestSlideIndex();
+      updateHeaderAndMarkers(idx, true);
+      updateNavButtons(idx);
+
+      if (idx !== settledIdx) {
+        settledIdx = idx;
+        var sp = slidesData[idx];
+        activeSpotlightWeek = sp.week;
+        if (liveStatusEl) {
+          liveStatusEl.textContent =
+            "已切换至" + (sp.is_current === false ? "往期看点" : "本周看点") +
+            "：" + sp.date_range + "，" + sp.week +
+            "（第 " + (idx + 1) + " / " + slidesData.length + " 周）";
+        }
+        trackEvent("spotlight_week_switch", {
+          week: sp.week,
+          is_current: sp.is_current !== false,
+          index: idx + 1,
+          total: slidesData.length
+        });
+      }
+    }
+
+    function goToSlide(targetIdx) {
+      if (!track || slides.length === 0) return;
+      var clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+      var targetSlide = slides[clamped];
+      if (!targetSlide) return;
+
+      pendingTargetIdx = clamped;
+      pendingFromScrollLeft = track.scrollLeft;
+      updateHeaderAndMarkers(clamped, true);
+      updateNavButtons(clamped);
+
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var delta = Math.abs(targetSlide.offsetLeft - track.scrollLeft);
+      if (reducedMotion || delta < 1) {
+        track.scrollLeft = targetSlide.offsetLeft;
+        handleSettle();
+        return;
+      }
+      track.scrollTo({ left: targetSlide.offsetLeft, behavior: "smooth" });
+    }
+
+    if (hasMulti && track) {
+      var supportsScrollEnd = "onscrollend" in window;
+
+      track.addEventListener("scroll", function () {
+        if (pendingTargetIdx === null) {
+          if (scrollRafId === null) {
+            scrollRafId = window.requestAnimationFrame(function () {
+              scrollRafId = null;
+              if (pendingTargetIdx === null) {
+                updateHeaderAndMarkers(nearestSlideIndex(), false);
+              }
+            });
+          }
+        }
+        if (!supportsScrollEnd) {
+          clearTimeout(scrollFallbackTimer);
+          scrollFallbackTimer = setTimeout(handleSettle, 140);
+        }
+      }, { passive: true });
+
+      if (supportsScrollEnd) {
+        track.addEventListener("scrollend", handleSettle, { passive: true });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          var base = pendingTargetIdx !== null ? pendingTargetIdx : nearestSlideIndex();
+          goToSlide(base - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          var base = pendingTargetIdx !== null ? pendingTargetIdx : nearestSlideIndex();
+          goToSlide(base + 1);
+        });
+      }
+
+      if (todayBtn) {
+        todayBtn.addEventListener("click", function () {
+          goToSlide(currentWeekIdx);
+        });
+      }
+
+      if (markersNav) {
+        markersNav.addEventListener("click", function (ev) {
+          var btn = ev.target.closest(".sp-marker[data-slide-idx]");
+          if (!btn) return;
+          var idx = parseInt(btn.getAttribute("data-slide-idx"), 10);
+          if (!isNaN(idx)) {
+            goToSlide(idx);
+          }
+        });
+      }
+
+      function onResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (!spBody || spBody.hidden) return;
+          snapToSlideInstant(settledIdx);
+        }, 120);
+      }
+
+      window.addEventListener("resize", onResize);
+      cleanupSpotlight = function () {
+        window.removeEventListener("resize", onResize);
+        clearTimeout(scrollFallbackTimer);
+        clearTimeout(resizeTimer);
+        if (scrollRafId !== null) {
+          window.cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+      };
+
+      syncSpotlightScroll = function () {
+        if (!spBody || spBody.hidden) return;
+        snapToSlideInstant(settledIdx);
+      };
+
+      updateHeaderAndMarkers(initialIdx, true);
+      updateNavButtons(initialIdx);
+      if (!collapsed) {
+        snapToSlideInstant(initialIdx);
+      }
+    }
+
+    if (toggleBtn && spBody && spCard) {
       toggleBtn.addEventListener("click", function () {
-        var nowHidden = !spList.hidden;
-        spList.hidden = nowHidden;
+        var nowHidden = !spBody.hidden;
+        spBody.hidden = nowHidden;
         spCard.classList.toggle("is-collapsed", nowHidden);
         toggleBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
         toggleBtn.textContent = nowHidden ? "展开 ▾" : "收起 ▴";
         try { sessionStorage.setItem("insight_spotlight_collapsed", nowHidden ? "1" : "0"); } catch (e) {}
+        if (!nowHidden && hasMulti) {
+          snapToSlideInstant(settledIdx);
+        }
       });
     }
   }
@@ -664,11 +1022,11 @@
           if (ptrDist > 0) resetPtr();
           return;
         }
-        if (Math.abs(dx) > Math.abs(dy) && ptrDist === 0) {
+        if (Math.abs(dx) >= Math.abs(dy) && ptrDist === 0) {
           ptrPulling = false;
           return;
         }
-        if (dy > 8) {
+        if (dy > 12 && (ptrDist > 0 || dy > Math.abs(dx) * 1.5)) {
           ev.preventDefault();
           ptrDist = Math.min(PTR_MAX, (dy - 8) * 0.48);
           els.ptrIndicator.classList.add("is-active");

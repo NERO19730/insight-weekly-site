@@ -642,7 +642,12 @@ html, body {
   overflow-x: clip;
 }
 
-.back-top {
+.back-top,
+#backToTop,
+#backTop,
+button[id*="backToTop" i],
+button[id*="backTop" i],
+[class*="back-top" i] {
   display: none !important;
 }
 
@@ -771,6 +776,8 @@ footer.report-footer {
   z-index: 70;
   background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .r-sheet {
@@ -790,6 +797,7 @@ footer.report-footer {
   display: flex;
   flex-direction: column;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  overscroll-behavior: contain;
 }
 
 .r-sheet-handle {
@@ -830,6 +838,7 @@ footer.report-footer {
 .r-sheet-body {
   padding: 14px 18px 24px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .r-toc-list {
@@ -1168,7 +1177,8 @@ footer.report-footer {
   opacity: 0.88;
 }
 
-.r-share-btn.copied {
+.r-share-btn.copied,
+.r-share-btn.is-ready {
   background: var(--teal);
   border-color: var(--teal);
   color: #FFFFFF;
@@ -1240,6 +1250,7 @@ footer.report-footer {
   display: flex;
   flex-direction: column;
   color: #F4F3EE;
+  overscroll-behavior: contain;
 }
 
 .r-im-bar {
@@ -1278,6 +1289,7 @@ footer.report-footer {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 16px 14px 24px;
   display: flex;
   flex-direction: column;
@@ -1333,7 +1345,6 @@ footer.report-footer {
   height: auto;
   background: #F9F8F5;
   -webkit-touch-callout: default;
-  user-select: none;
 }
 
 .r-im-foot {
@@ -1410,6 +1421,9 @@ html.r-share-capture .r-toast,
 html.r-share-capture .r-lightbox,
 html.r-share-capture .r-img-modal,
 html.r-share-capture .back-top,
+html.r-share-capture #backToTop,
+html.r-share-capture #backTop,
+html.r-share-capture .ch2-subhead .sub-hint,
 html.r-share-capture .dp-pager,
 html.r-share-capture .detail-pager,
 html.r-share-capture .pager,
@@ -1525,4 +1539,9 @@ html.r-share-capture .myth-panel {
 
 html.r-share-capture .myth-icon {
   display: none !important;
+}
+
+html.r-share-capture .edge-group.is-dimmed,
+html.r-share-capture .svg-edge.dimmed {
+  opacity: 1 !important;
 }

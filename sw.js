@@ -1,5 +1,5 @@
 /* Service Worker for offline mobile reading (Network-First for reports & catalog) */
-const CACHE_NAME = "insight-weekly-4b266cac2e";
+const CACHE_NAME = "insight-weekly-c8eafc74f5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -48,10 +48,15 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith(".js") ||
     url.pathname.endsWith(".css");
   if (isDynamic) {
+    // WebKit/Safari throws TypeError if RequestInit is passed with a 'navigate' mode Request
+    const networkFetch = req.mode === "navigate"
+      ? fetch(req)
+      : fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
+
     event.respondWith(
-      fetch(req, { cache: "no-cache" })
+      networkFetch
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && res.status === 200 && res.type === "basic") {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           }
@@ -60,15 +65,21 @@ self.addEventListener("fetch", (event) => {
         .catch(() =>
           caches.match(req, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
-            if (isNavOrHtml) return caches.match("./index.html");
-            return new Response("", { status: 503, statusText: "Offline" });
+            if (url.pathname === "/" || url.pathname.endsWith("/index.html")) {
+              return caches.match("./index.html");
+            }
+            return new Response("当前处于离线状态，且本文尚未缓存。", {
+              status: 503,
+              statusText: "Offline",
+              headers: { "Content-Type": "text/plain; charset=utf-8" }
+            });
           })
         )
     );
   } else {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
-        if (res && res.ok) {
+        if (res && res.ok && res.status === 200 && res.type === "basic") {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }

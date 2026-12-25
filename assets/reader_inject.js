@@ -93,11 +93,11 @@
   toastEl.hidden = true;
   document.body.appendChild(toastEl);
 
-  function showToast(msg) {
+  function showToast(msg, durationMs) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { toastEl.hidden = true; }, 2200);
+    showToast._t = setTimeout(function () { toastEl.hidden = true; }, durationMs || 2500);
   }
 
   /* Reading Progress Bar */
@@ -383,6 +383,11 @@
       }
 
       if (expandedList.children.length > 0) {
+        /* Reset interactive graph highlight back to item 0 after cloning all cards */
+        var resetItems = getCardItems();
+        if (resetItems[0]) {
+          try { resetItems[0].click(); } catch (e) {}
+        }
         var anchor = detailEl.parentNode;
         if (anchor) {
           anchor.insertBefore(expandedList, detailEl.nextSibling);
@@ -468,6 +473,36 @@
         if (briefSub) briefSub.classList.add("r-share-hide");
       }
     })();
+
+    /* 4. Strip web-only click/tap interaction hints so static long-images read cleanly */
+    (function cleanInteractiveHintsForShare() {
+      document.querySelectorAll(".ch2-subhead .sub-hint, .sub-hint").forEach(function (el) {
+        el.classList.add("r-share-hide");
+      });
+      document.querySelectorAll("main p, .chapter-sub, .viz-sub, .chart-sub").forEach(function (el) {
+        if (el.children && el.children.length > 0) return;
+        var txt = (el.textContent || "").trim();
+        if (!txt) return;
+        if (/^(?:点击任意|点选下方|下滑阅读)/.test(txt)) {
+          el.classList.add("r-share-hide");
+          return;
+        }
+        if (/点击(?:图中|下方)[^。！？\n]*(?:查看|展开|细看|切换)/.test(txt)) {
+          el.textContent = txt
+            .replace(/点击(?:图中|下方)[^，。！？\n]*[，、]\s*(?:逐组)?(?:查看|展开细看|细看|了解)/g, "以下逐组拆解")
+            .replace(/点击(?:图中|下方)[^。！？\n]*[。！？]?$/g, "")
+            .trim();
+        }
+      });
+    })();
+  }
+
+  function isInIframe() {
+    try {
+      return window.self !== window.top;
+    } catch (e) {
+      return true;
+    }
   }
 
   /* Detect mobile / in-app WebView environment for long-image sharing */
@@ -476,40 +511,157 @@
     var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var isAndroid = /Android/i.test(ua);
     var isMobile = isIOS || isAndroid || /Mobile/i.test(ua);
-    var isInAppWebView = /MicroMessenger|QQ\/|Weibo|DingTalk|Lark|Feishu|AliApp|XiaoHongShu|BytedanceWebview|Douyin|Toutiao|Line\//i.test(ua);
+    var isWeChat = /MicroMessenger/i.test(ua);
+    var isInAppWebView = /MicroMessenger|QQ\/|TIM\/|Weibo|DingTalk|Lark|Feishu|AliApp|xhsdiscover|XiaoHongShu|BytedanceWebview|Douyin|Toutiao|baiduboxapp|Quark|UCBrowser|Instagram|FBAN|FBAV|Line\//i.test(ua);
     return {
       isIOS: isIOS,
       isAndroid: isAndroid,
       isMobile: isMobile,
-      isInAppWebView: isInAppWebView
+      isWeChat: isWeChat,
+      isInAppWebView: isInAppWebView,
+      inIframe: isInIframe()
     };
+  }
+
+  /* Resolve share image URLs robustly across .html, Cloudflare Pages extensionless URLs, and trailing slashes */
+  function getSitePaths() {
+    var locPath = window.location.pathname || "";
+    var m = locPath.match(/^(.*\/)reports\/([^\/]+)(?:\/|$)/);
+    if (m) {
+      return {
+        siteRoot: m[1],
+        weekDir: m[1] + "reports/" + m[2] + "/"
+      };
+    }
+    if (articleWeek && window.location.protocol !== "file:") {
+      return {
+        siteRoot: "/",
+        weekDir: "/reports/" + articleWeek + "/"
+      };
+    }
+    return null;
+  }
+
+  function resolveShareImgUrl(raw) {
+    var clean = safeUrl(raw, "");
+    if (!clean) return "";
+    if (/^https?:\/\//i.test(clean) || window.location.protocol === "file:") {
+      return clean;
+    }
+    var paths = getSitePaths();
+    if (!paths) return clean;
+    var stripped = clean.replace(/^\.\//, "");
+    if (/^reports\//i.test(stripped)) {
+      return paths.siteRoot + stripped;
+    }
+    if (/^assets\//i.test(stripped)) {
+      return paths.weekDir + stripped;
+    }
+    return clean;
+  }
+
+  function toAbsoluteUrl(u) {
+    try {
+      return new URL(u, window.location.href).href;
+    } catch (e) {
+      return u;
+    }
   }
 
   /* Pre-rendered multi-long-image export helpers */
   var shareImages = Array.isArray(meta.share_images)
-    ? meta.share_images.map(function (u) { return safeUrl(u, ""); }).filter(Boolean)
+    ? meta.share_images.map(resolveShareImgUrl).filter(Boolean)
     : [];
+  var cachedImageBlobs = null;
   var cachedImageFiles = null;
   var imageFetchPromise = null;
+  var catalogRecoverPromise = null;
+  var prefetchListeners = [];
 
-  function buildShareImgFilename(idx, total) {
+  function notifyPrefetchProgress(done, total) {
+    for (var i = 0; i < prefetchListeners.length; i++) {
+      try { prefetchListeners[i](done, total); } catch (e) {}
+    }
+  }
+
+  /* Hot-recover share_images from catalog.json if page HTML came from a stale offline/CDN cache */
+  function recoverShareImagesFromCatalog() {
+    if (isShareImgCapture || shareImages.length > 0) return Promise.resolve(shareImages);
+    if (catalogRecoverPromise) return catalogRecoverPromise;
+    var paths = getSitePaths();
+    var catUrl = (paths ? (paths.siteRoot + "data/catalog.json") : "../../data/catalog.json") + "?t=" + Date.now();
+    catalogRecoverPromise = fetch(catUrl, { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error("Catalog HTTP " + (r ? r.status : "err"));
+        return r.json();
+      })
+      .then(function (cat) {
+        var list = (cat && Array.isArray(cat.articles)) ? cat.articles : [];
+        var hit = null;
+        for (var i = 0; i < list.length; i++) {
+          var a = list[i];
+          if (meta.id && a.id === meta.id) {
+            hit = a;
+            break;
+          }
+          if (articleWeek && a.week === articleWeek && a.kind === articleKind && articleTitle && a.title === articleTitle) {
+            hit = a;
+            break;
+          }
+        }
+        if (hit && Array.isArray(hit.share_images) && hit.share_images.length > 0) {
+          shareImages = hit.share_images.map(resolveShareImgUrl).filter(Boolean);
+          if (!sheet.hidden && document.getElementById("rReloadForImgBtn")) {
+            openShareSheet();
+          }
+        }
+        return shareImages;
+      })
+      .catch(function () {
+        catalogRecoverPromise = null;
+        return shareImages;
+      });
+    return catalogRecoverPromise;
+  }
+
+  if (!isShareImgCapture && shareImages.length === 0 && window.location.protocol !== "file:") {
+    recoverShareImagesFromCatalog();
+  }
+
+  function cleanTitleBase() {
     var clean = String(articleTitle || "WhatNow_Report")
       .replace(/[\\/:*?"<>|\r\n]+/g, "_")
       .trim()
-      .slice(0, 72);
-    var base = clean || "WhatNow_Report";
+      .slice(0, 68);
+    return clean || "WhatNow_Report";
+  }
+
+  function buildShareImgFilename(idx, total) {
+    var base = cleanTitleBase();
     if (total <= 1) return base + ".jpg";
     var pad = idx + 1 < 10 ? "0" + (idx + 1) : String(idx + 1);
     return base + "_" + pad + "of" + total + ".jpg";
   }
 
-  function prefetchShareImages() {
-    if (!shareImages.length) return Promise.resolve([]);
-    if (cachedImageFiles && cachedImageFiles.length === shareImages.length) {
+  function buildShareZipFilename(total) {
+    return cleanTitleBase() + "_阅读长图_" + total + "张.zip";
+  }
+
+  function prefetchShareImages(onProgress) {
+    if (!shareImages.length) return Promise.resolve(null);
+    if (cachedImageFiles && cachedImageBlobs && cachedImageFiles.length === shareImages.length) {
+      if (onProgress) onProgress(shareImages.length, shareImages.length);
       return Promise.resolve(cachedImageFiles);
     }
+    if (onProgress) prefetchListeners.push(onProgress);
     if (imageFetchPromise) return imageFetchPromise;
+
     var total = shareImages.length;
+    var doneCount = 0;
+    var blobs = new Array(total);
+    var files = new Array(total);
+    notifyPrefetchProgress(0, total);
+
     imageFetchPromise = Promise.all(
       shareImages.map(function (url, idx) {
         return fetch(url, { credentials: "same-origin" })
@@ -519,36 +671,192 @@
           })
           .then(function (blob) {
             if (!blob || blob.size === 0) throw new Error("Empty image");
+            var jpegBlob = blob.type === "image/jpeg" ? blob : new Blob([blob], { type: "image/jpeg" });
+            blobs[idx] = jpegBlob;
             var fname = buildShareImgFilename(idx, total);
             try {
-              return new File([blob], fname, { type: "image/jpeg" });
+              files[idx] = new File([jpegBlob], fname, { type: "image/jpeg", lastModified: Date.now() });
             } catch (e) {
-              blob.name = fname;
-              return blob;
+              jpegBlob.name = fname;
+              files[idx] = jpegBlob;
             }
+            doneCount++;
+            notifyPrefetchProgress(doneCount, total);
           });
       })
-    ).then(function (files) {
+    ).then(function () {
+      cachedImageBlobs = blobs;
       cachedImageFiles = files;
+      prefetchListeners = [];
       return files;
     }).catch(function () {
       imageFetchPromise = null;
+      prefetchListeners = [];
       return null;
     });
     return imageFetchPromise;
   }
 
-  function downloadFileDirect(url, filename) {
+  /* Zero-dependency Stored ZIP builder (method 0, UTF-8 filenames, zero JPEG recompression) */
+  var crcTable = null;
+  function getCrc32Table() {
+    if (crcTable) return crcTable;
+    crcTable = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      crcTable[n] = c >>> 0;
+    }
+    return crcTable;
+  }
+
+  function computeCrc32(u8) {
+    var table = getCrc32Table();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) {
+      crc = table[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function encodeUtf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    var utf8 = unescape(encodeURIComponent(str));
+    var arr = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) arr[i] = utf8.charCodeAt(i);
+    return arr;
+  }
+
+  function buildStoredZipBlob(blobs, total) {
+    return Promise.all(
+      blobs.map(function (b) {
+        if (b.arrayBuffer) return b.arrayBuffer();
+        return new Response(b).arrayBuffer();
+      })
+    ).then(function (buffers) {
+      var localParts = [];
+      var centralParts = [];
+      var offset = 0;
+      var now = new Date();
+      var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+      var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+      for (var i = 0; i < buffers.length; i++) {
+        var data = new Uint8Array(buffers[i]);
+        var nameBytes = encodeUtf8Bytes(buildShareImgFilename(i, total));
+        var crc = computeCrc32(data);
+        var size = data.length;
+
+        var lh = new Uint8Array(30 + nameBytes.length);
+        var lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true);      // Store (no recompression)
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, data);
+
+        var ch = new Uint8Array(46 + nameBytes.length);
+        var cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + size;
+      }
+
+      var centralSize = 0;
+      for (var c = 0; c < centralParts.length; c++) centralSize += centralParts[c].length;
+
+      var eocd = new Uint8Array(22);
+      var ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, buffers.length, true);
+      ev.setUint16(10, buffers.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(localParts.concat(centralParts, [eocd]), { type: "application/zip" });
+    });
+  }
+
+  function triggerBrowserDownload(href, filename) {
     var a = document.createElement("a");
-    a.href = url;
+    a.href = href;
     a.download = filename;
     a.rel = "noopener";
+    a.style.display = "none";
     document.body.appendChild(a);
     a.click();
-    document.body.removeChild(a);
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 200);
+  }
+
+  function downloadBlobWithFallback(blob, fallbackUrl, filename) {
+    if (blob && typeof URL !== "undefined" && URL.createObjectURL) {
+      var objUrl = URL.createObjectURL(blob);
+      triggerBrowserDownload(objUrl, filename);
+      setTimeout(function () {
+        try { URL.revokeObjectURL(objUrl); } catch (e) {}
+      }, 15000);
+      return;
+    }
+    if (fallbackUrl) {
+      triggerBrowserDownload(fallbackUrl, filename);
+    }
+  }
+
+  function tryWeChatImagePreview(startIdx) {
+    if (typeof window.WeixinJSBridge === "object" && window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+      var absUrls = shareImages.map(toAbsoluteUrl);
+      var cur = absUrls[startIdx] || absUrls[0];
+      if (cur && absUrls.length) {
+        try {
+          window.WeixinJSBridge.invoke("imagePreview", {
+            current: cur,
+            urls: absUrls
+          });
+          return true;
+        } catch (e) {}
+      }
+    }
+    return false;
   }
 
   function canShareFiles(files) {
+    if (isInIframe()) return false;
     if (!files || !files.length || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
       return false;
     }
@@ -559,14 +867,61 @@
     }
   }
 
+  function triggerZipDownload(btnEl) {
+    if (!shareImages.length) return;
+    var total = shareImages.length;
+    if (total === 1) {
+      triggerSaveSingleImage(0, btnEl);
+      return;
+    }
+    if (isInIframe()) {
+      var standaloneUrl = safeUrl(meta.canonical_url, window.location.href);
+      window.open(standaloneUrl, "_blank", "noopener");
+      showToast("当前嵌入视图受沙箱下载限制，已在新窗口打开本文", 3600);
+      return;
+    }
+    var origText = btnEl ? btnEl.textContent : "";
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.classList.remove("is-ready");
+      btnEl.textContent = "正在打包 (0/" + total + ")…";
+    }
+    prefetchShareImages(function (done, count) {
+      if (btnEl && btnEl.disabled) {
+        btnEl.textContent = done < count
+          ? ("正在准备 (" + done + "/" + count + ")…")
+          : "正在生成 ZIP…";
+      }
+    }).then(function () {
+      if (!cachedImageBlobs || cachedImageBlobs.length !== total) {
+        throw new Error("图片加载未完成");
+      }
+      return buildStoredZipBlob(cachedImageBlobs, total);
+    }).then(function (zipBlob) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+      downloadBlobWithFallback(zipBlob, "", buildShareZipFilename(total));
+      showToast("已打包下载全部 " + total + " 张高清长图（ZIP）", 3200);
+    }).catch(function () {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+      showToast("打包失败，请检查网络或点击单张下载", 3200);
+    });
+  }
+
   function downloadAllImagesSequentially() {
     var total = shareImages.length;
     shareImages.forEach(function (url, idx) {
       setTimeout(function () {
-        downloadFileDirect(url, buildShareImgFilename(idx, total));
-      }, idx * 260);
+        var blob = cachedImageBlobs && cachedImageBlobs[idx];
+        downloadBlobWithFallback(blob, url, buildShareImgFilename(idx, total));
+      }, idx * 280);
     });
-    showToast(total > 1 ? ("正在依次下载 " + total + " 张长图…") : "正在下载长图…");
+    showToast(total > 1 ? ("正在依次下载 " + total + " 张长图（若浏览器拦截多文件，请用 ZIP 打包下载）") : "正在下载长图…", 3600);
   }
 
   function triggerSaveAllImages(btnEl) {
@@ -575,48 +930,97 @@
     var total = shareImages.length;
 
     if (!env.isMobile) {
-      downloadAllImagesSequentially();
+      if (total > 1) {
+        triggerZipDownload(btnEl);
+      } else {
+        triggerSaveSingleImage(0, btnEl);
+      }
+      return;
+    }
+
+    if (env.inIframe) {
+      if (imgModal.hidden) openLongImageModal(0);
+      showToast("嵌入视图内请直接长按图片保存，或前往独立窗口分享", 3600);
+      return;
+    }
+
+    if (env.isWeChat) {
+      if (tryWeChatImagePreview(0)) return;
+      if (imgModal.hidden) openLongImageModal(0);
+      showToast("微信内请直接长按任意长图保存到手机相册", 3600);
       return;
     }
 
     if (env.isInAppWebView) {
-      openLongImageModal(0);
-      showToast("微信/应用内浏览请直接长按任意长图保存到相册");
+      if (imgModal.hidden) openLongImageModal(0);
+      showToast("应用内浏览请直接长按下方任意长图保存到相册", 3600);
       return;
     }
 
+    /* Fast synchronous path: preserves browser transient user activation!
+       Pass ONLY { files } (omitting title fixes iOS Safari 'Save N Images' & WeChat multi-image share). */
     if (cachedImageFiles && cachedImageFiles.length === total && canShareFiles(cachedImageFiles)) {
-      navigator.share({ files: cachedImageFiles, title: articleTitle }).catch(function (err) {
+      if (btnEl) btnEl.classList.remove("is-ready");
+      navigator.share({ files: cachedImageFiles }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        openLongImageModal(0);
-        showToast("可直接长按任意图片保存到相册");
+        /* Fallback if multi-file share rejected by OS target: try single or open modal */
+        if (imgModal.hidden) openLongImageModal(0);
+        showToast("当前系统面板不支持一次转发 " + total + " 张，可点单张「保存此张」或长按图片保存", 4000);
       });
       return;
     }
 
-    var origText = btnEl ? btnEl.textContent : "";
+    var origText = btnEl ? (btnEl.getAttribute("data-orig-label") || btnEl.textContent) : "";
     if (btnEl) {
+      btnEl.setAttribute("data-orig-label", origText);
       btnEl.disabled = true;
-      btnEl.textContent = "正在准备长图…";
+      btnEl.textContent = "正在准备 (0/" + total + ")…";
     }
-    prefetchShareImages().then(function (files) {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = origText;
+    prefetchShareImages(function (done, count) {
+      if (btnEl && btnEl.disabled) {
+        btnEl.textContent = "正在准备 (" + done + "/" + count + ")…";
       }
-      if (files && canShareFiles(files)) {
-        navigator.share({ files: files, title: articleTitle }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          if (err && err.name === "NotAllowedError") {
-            showToast("长图已就绪，请再点一次「" + (origText || "分享全部") + "」");
+    }).then(function (files) {
+      if (!files || !files.length) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+        showToast("长图加载失败，请检查网络连接后重试", 3400);
+        return;
+      }
+      if (canShareFiles(files)) {
+        navigator.share({ files: files }).then(function () {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.classList.remove("is-ready");
+            btnEl.textContent = origText;
+          }
+        }).catch(function (err) {
+          if (btnEl) btnEl.disabled = false;
+          if (err && err.name === "AbortError") {
+            if (btnEl) btnEl.textContent = origText;
             return;
           }
-          openLongImageModal(0);
-          showToast("可直接长按任意图片保存到相册");
+          if (err && err.name === "NotAllowedError") {
+            if (btnEl) {
+              btnEl.classList.add("is-ready");
+              btnEl.textContent = "✓ 已就绪，点此立即分享";
+            }
+            showToast("全部长图已准备就绪，请再点一次绿色按钮即可分享", 4200);
+            return;
+          }
+          if (btnEl) btnEl.textContent = origText;
+          if (imgModal.hidden) openLongImageModal(0);
+          showToast("可直接点单张「保存此张」或长按图片保存到相册", 3800);
         });
       } else {
-        openLongImageModal(0);
-        showToast("当前浏览器不支持批量分享，请长按图片逐张保存");
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+        if (imgModal.hidden) openLongImageModal(0);
+        showToast("当前浏览器不支持批量调用系统分享，请长按图片或逐张保存", 3800);
       }
     });
   }
@@ -629,46 +1033,80 @@
     var fname = buildShareImgFilename(idx, total);
 
     if (!env.isMobile) {
-      downloadFileDirect(url, fname);
+      if (env.inIframe) {
+        window.open(toAbsoluteUrl(url), "_blank", "noopener");
+        showToast("已在新标签页打开高清原图，右键另存为即可", 3400);
+        return;
+      }
+      var cachedBlob = cachedImageBlobs && cachedImageBlobs[idx];
+      if (cachedBlob) {
+        downloadBlobWithFallback(cachedBlob, url, fname);
+        showToast("已下载第 " + (idx + 1) + " 张长图");
+        return;
+      }
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) { return r && r.ok ? r.blob() : null; })
+        .then(function (b) { downloadBlobWithFallback(b, url, fname); })
+        .catch(function () { triggerBrowserDownload(url, fname); });
       showToast("正在下载第 " + (idx + 1) + " 张长图…");
       return;
     }
 
-    if (env.isInAppWebView) {
-      showToast("请直接长按下方图片保存到相册");
+    if (env.isWeChat) {
+      if (tryWeChatImagePreview(idx)) return;
+      showToast("请直接长按下方图片保存到手机相册", 3200);
+      return;
+    }
+
+    if (env.isInAppWebView || env.inIframe) {
+      showToast("请直接长按下方图片保存到手机相册", 3200);
       return;
     }
 
     if (cachedImageFiles && cachedImageFiles[idx] && canShareFiles([cachedImageFiles[idx]])) {
-      navigator.share({ files: [cachedImageFiles[idx]], title: articleTitle }).catch(function (err) {
+      if (btnEl) btnEl.classList.remove("is-ready");
+      navigator.share({ files: [cachedImageFiles[idx]] }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        downloadFileDirect(url, fname);
+        downloadBlobWithFallback(cachedImageBlobs && cachedImageBlobs[idx], url, fname);
       });
       return;
     }
 
-    var origText = btnEl ? btnEl.textContent : "";
+    var origText = btnEl ? (btnEl.getAttribute("data-orig-label") || btnEl.textContent) : "";
     if (btnEl) {
+      btnEl.setAttribute("data-orig-label", origText);
       btnEl.disabled = true;
       btnEl.textContent = "准备中…";
     }
     prefetchShareImages().then(function (files) {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = origText;
-      }
+      if (btnEl) btnEl.disabled = false;
       var f = files && files[idx];
+      var b = cachedImageBlobs && cachedImageBlobs[idx];
       if (f && canShareFiles([f])) {
-        navigator.share({ files: [f], title: articleTitle }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          if (err && err.name === "NotAllowedError") {
-            showToast("图片已就绪，请再点一次保存或直接长按图片");
+        navigator.share({ files: [f] }).then(function () {
+          if (btnEl) {
+            btnEl.classList.remove("is-ready");
+            btnEl.textContent = origText;
+          }
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") {
+            if (btnEl) btnEl.textContent = origText;
             return;
           }
-          downloadFileDirect(url, fname);
+          if (err && err.name === "NotAllowedError") {
+            if (btnEl) {
+              btnEl.classList.add("is-ready");
+              btnEl.textContent = "✓ 点此保存";
+            }
+            showToast("图片已就绪，请再点一次「✓ 点此保存」或直接长按图片", 3800);
+            return;
+          }
+          if (btnEl) btnEl.textContent = origText;
+          downloadBlobWithFallback(b, url, fname);
         });
       } else {
-        downloadFileDirect(url, fname);
+        if (btnEl) btnEl.textContent = origText;
+        downloadBlobWithFallback(b, url, fname);
       }
     });
   }
@@ -686,6 +1124,7 @@
     '<div class="r-im-foot">' +
       '<div class="r-im-foot-actions">' +
         '<button type="button" class="r-share-btn primary" id="rImSaveAllBtn"></button>' +
+        '<button type="button" class="r-share-btn" id="rImSeqBtn" hidden></button>' +
       '</div>' +
       '<div class="r-im-tip" id="rImTip"></div>' +
     '</div>';
@@ -694,6 +1133,7 @@
   var imTitle = document.getElementById("rImTitle");
   var imList = document.getElementById("rImList");
   var imSaveAllBtn = document.getElementById("rImSaveAllBtn");
+  var imSeqBtn = document.getElementById("rImSeqBtn");
   var imTip = document.getElementById("rImTip");
 
   function closeLongImageModal() {
@@ -705,7 +1145,10 @@
 
   function openLongImageModal(focusIdx) {
     if (!shareImages.length) {
-      showToast("当前文章暂未生成分享长图");
+      showToast("正在同步最新长图列表，请稍候重试…");
+      recoverShareImagesFromCatalog().then(function (imgs) {
+        if (imgs && imgs.length) openLongImageModal(focusIdx);
+      });
       return;
     }
     closeSheet();
@@ -713,23 +1156,54 @@
     var total = shareImages.length;
     var env = getShareEnv();
     imTitle.textContent = total > 1 ? ("阅读长图预览 · 共 " + total + " 张") : "阅读长图预览";
-    imSaveAllBtn.textContent = env.isMobile
-      ? (total > 1 ? ("一键分享 / 保存全部 " + total + " 张") : "分享 / 保存长图")
-      : (total > 1 ? ("下载全部长图（" + total + " 张）") : "下载长图");
-    imTip.textContent = env.isMobile
-      ? "提示：可直接长按任意长图保存到手机相册，或点上方按钮一键转发"
-      : "提示：可一键下载全部长图，或点击单张卡片右上角单独保存";
 
+    imSaveAllBtn.classList.remove("is-ready");
+    imSaveAllBtn.disabled = false;
+    imSeqBtn.hidden = true;
+
+    if (env.isWeChat) {
+      imSaveAllBtn.hidden = false;
+      imSaveAllBtn.textContent = "微信全屏看图（左右滑动保存）";
+      imTip.textContent = "提示：直接长按上方任意长图即可保存到手机相册或发给朋友";
+    } else if (env.isMobile && (env.isInAppWebView || env.inIframe)) {
+      imSaveAllBtn.hidden = true;
+      imTip.textContent = "提示：请直接长按任意长图保存到手机相册";
+    } else if (env.isMobile) {
+      imSaveAllBtn.hidden = false;
+      imSaveAllBtn.textContent = total > 1 ? ("系统分享 / 保存全部 " + total + " 张") : "分享 / 保存长图";
+      imTip.textContent = "提示：可直接长按任意图片保存到相册，或点上方按钮调用系统分享";
+    } else {
+      imSaveAllBtn.hidden = false;
+      imSaveAllBtn.textContent = total > 1 ? ("打包下载 ZIP（共 " + total + " 张）") : "下载高清长图";
+      if (total > 1 && !env.inIframe) {
+        imSeqBtn.hidden = false;
+        imSeqBtn.textContent = "逐张下载 JPG";
+      }
+      imTip.textContent = env.inIframe
+        ? "提示：点击单张右上角可在新标签页打开高清原图另存为"
+        : "提示：推荐一键打包下载 ZIP（不被浏览器拦截），或点单张右上角单独保存 JPG";
+    }
+    imSaveAllBtn.setAttribute("data-orig-label", imSaveAllBtn.textContent);
+
+    var showOneBtn = !env.isMobile || (!env.isInAppWebView && !env.inIframe) || env.isWeChat;
     imList.innerHTML = shareImages.map(function (url, idx) {
       var label = total > 1 ? ("第 " + (idx + 1) + " / " + total + " 张") : "完整阅读长图";
-      var btnLabel = env.isMobile ? "保存此张" : "下载此张";
+      var btnHtml = "";
+      if (showOneBtn) {
+        var btnLabel = env.isWeChat
+          ? "全屏看图"
+          : (env.isMobile ? "保存此张" : (env.inIframe ? "打开原图 ↗" : "下载此张"));
+        btnHtml = '<button type="button" class="r-im-one-btn" data-save-one="' + idx + '">' + esc(btnLabel) + '</button>';
+      } else {
+        btnHtml = '<span class="r-im-badge">长按图片保存</span>';
+      }
       return (
         '<div class="r-im-card" data-im-idx="' + idx + '">' +
           '<div class="r-im-card-head">' +
             '<span class="r-im-badge">' + esc(label) + '</span>' +
-            '<button type="button" class="r-im-one-btn" data-save-one="' + idx + '">' + esc(btnLabel) + '</button>' +
+            btnHtml +
           '</div>' +
-          '<img class="r-im-img" src="' + esc(url) + '" alt="' + esc(articleTitle + " " + label) + '" loading="eager" />' +
+          '<img class="r-im-img" data-im-tap="' + idx + '" src="' + esc(url) + '" alt="' + esc(articleTitle + " " + label) + '" loading="eager" />' +
         '</div>'
       );
     }).join("");
@@ -741,6 +1215,15 @@
         triggerSaveSingleImage(i, btn);
       });
     });
+
+    if (env.isWeChat) {
+      imList.querySelectorAll("[data-im-tap]").forEach(function (imgEl) {
+        imgEl.addEventListener("click", function () {
+          var i = parseInt(imgEl.getAttribute("data-im-tap"), 10);
+          tryWeChatImagePreview(isNaN(i) ? 0 : i);
+        });
+      });
+    }
 
     imgModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -762,14 +1245,17 @@
     triggerSaveAllImages(imSaveAllBtn);
   });
 
+  imSeqBtn.addEventListener("click", function () {
+    trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_seq", count: shareImages.length });
+    downloadAllImagesSequentially();
+  });
+
   /* Interactive Share & Long-Image Export Sheet */
   function openShareSheet() {
     var url = safeUrl(meta.canonical_url, window.location.href);
     var title = meta.title || document.title;
     var env = getShareEnv();
-    var inIframe = false;
-    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
-    var canNativeShare = typeof navigator.share === "function" && !inIframe;
+    var canNativeShare = typeof navigator.share === "function" && !env.inIframe;
 
     var imgCardHtml = "";
     if (shareImages.length > 0) {
@@ -791,9 +1277,10 @@
           }).join("") +
         '</div>';
 
+      var showSecondarySaveAll = !(env.isMobile && (env.isInAppWebView || env.inIframe));
       var quickAllLabel = env.isMobile
         ? (count > 1 ? ("分享全部 " + count + " 张") : "保存长图")
-        : (count > 1 ? ("下载全部（" + count + " 张）") : "下载长图");
+        : (count > 1 ? ("打包下载 ZIP（" + count + " 张）") : "下载长图");
 
       imgCardHtml =
         '<div class="r-share-card">' +
@@ -804,18 +1291,19 @@
           '<p class="r-share-desc">' + esc(imgDesc) + '</p>' +
           stripHtml +
           '<div class="r-share-actions">' +
-            '<button type="button" class="r-share-btn primary" id="rPreviewImgBtn">预览并保存长图</button>' +
-            '<button type="button" class="r-share-btn" id="rSaveAllImgBtn">' + esc(quickAllLabel) + '</button>' +
+            '<button type="button" class="r-share-btn primary" id="rPreviewImgBtn">' + (env.isMobile && (env.isInAppWebView || env.inIframe) ? "打开长图（长按保存）" : "预览并保存长图") + '</button>' +
+            (showSecondarySaveAll ? ('<button type="button" class="r-share-btn" id="rSaveAllImgBtn">' + esc(quickAllLabel) + '</button>') : '') +
           '</div>' +
         '</div>';
     } else {
+      recoverShareImagesFromCatalog();
       imgCardHtml =
         '<div class="r-share-card">' +
           '<div class="r-share-head">' +
             '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
             '<span>导出阅读长图</span>' +
           '</div>' +
-          '<p class="r-share-desc">当前页面来自旧版离线缓存，刷新后即可加载本文的分段阅读长图。</p>' +
+          '<p class="r-share-desc">正在从最新目录加载本文阅读长图；若当前处于旧版离线缓存，点击下方按钮即可强制刷新缓存。</p>' +
           '<div class="r-share-actions">' +
             '<button type="button" class="r-share-btn primary" id="rReloadForImgBtn">刷新加载长图</button>' +
           '</div>' +
@@ -883,6 +1371,7 @@
       });
     }
     if (saveAllImgBtn) {
+      saveAllImgBtn.setAttribute("data-orig-label", saveAllImgBtn.textContent);
       saveAllImgBtn.addEventListener("click", function () {
         trackEvent("share_action", { id: articleId, title: articleTitle, action: "save_long_image_all", count: shareImages.length });
         triggerSaveAllImages(saveAllImgBtn);
@@ -892,20 +1381,25 @@
       reloadForImgBtn.addEventListener("click", function () {
         reloadForImgBtn.disabled = true;
         reloadForImgBtn.textContent = "正在更新缓存…";
-        var reloaded = false;
-        var doReload = function () {
-          if (reloaded) return;
-          reloaded = true;
-          window.location.reload();
-        };
-        setTimeout(doReload, 1200);
-        if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistration) {
-          navigator.serviceWorker.getRegistration().then(function (reg) {
-            if (reg && reg.update) return reg.update();
-          }).catch(function () {}).finally(doReload);
-        } else {
-          doReload();
-        }
+        recoverShareImagesFromCatalog().then(function (imgs) {
+          if (imgs && imgs.length > 0) return;
+          var reloaded = false;
+          var forceHardReload = function () {
+            if (reloaded) return;
+            reloaded = true;
+            var cleanHref = window.location.href.split("#")[0].replace(/([?&])_r=\d+&?/, "$1").replace(/[?&]$/, "");
+            var sep = cleanHref.indexOf("?") === -1 ? "?" : "&";
+            window.location.replace(cleanHref + sep + "_r=" + Date.now() + (window.location.hash || ""));
+          };
+          setTimeout(forceHardReload, 1500);
+          var clearCaches = ("caches" in window && caches.keys)
+            ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+            : Promise.resolve();
+          var updateSw = ("serviceWorker" in navigator && navigator.serviceWorker.getRegistration)
+            ? navigator.serviceWorker.getRegistration().then(function (reg) { if (reg && reg.update) return reg.update(); })
+            : Promise.resolve();
+          Promise.all([clearCaches, updateSw]).catch(function () {}).finally(forceHardReload);
+        });
       });
     }
     sheetBody.querySelectorAll("[data-open-im]").forEach(function (thumb) {
