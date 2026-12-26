@@ -8,6 +8,7 @@
   var filterTag = "all";
   var deferredPrompt = null;
   var activeSpotlightWeek = null;
+  var lastCurrentSpotlightWeek = null;
   var syncSpotlightScroll = null;
   var cleanupSpotlight = null;
 
@@ -468,6 +469,18 @@
         break;
       }
     }
+
+    var nextCurrentWeek = slidesData[currentWeekIdx] ? slidesData[currentWeekIdx].week : null;
+    if (
+      activeSpotlightWeek &&
+      lastCurrentSpotlightWeek &&
+      activeSpotlightWeek === lastCurrentSpotlightWeek &&
+      nextCurrentWeek &&
+      nextCurrentWeek !== lastCurrentSpotlightWeek
+    ) {
+      activeSpotlightWeek = nextCurrentWeek;
+    }
+    lastCurrentSpotlightWeek = nextCurrentWeek;
 
     var initialIdx = currentWeekIdx;
     if (activeSpotlightWeek) {
