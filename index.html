@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>What Now</title>
-<meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每日一篇结构性社会议题多学科深度特稿，周日奉上全周 TL;DR 交互式周报。" />
+<meta name="description" content="What Now — 天天大事看累了，挑几件拆开细看。每日一篇结构性社会议题多学科深度特稿，周一先导导读立住问题意识，周日周报速览呈现关键事实。" />
 <meta name="theme-color" content="#F7F6F2" id="metaThemeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="What Now" />
-<link rel="manifest" href="manifest.json?v=b31c12c626" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=b31c12c626" />
+<link rel="manifest" href="manifest.json?v=c358c51f9f" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=c358c51f9f" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192-v2.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png" />
@@ -29,8 +29,8 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/portal.css?v=b31c12c626" />
-<script src="assets/analytics.js?v=b31c12c626"></script>
+<link rel="stylesheet" href="assets/portal.css?v=c358c51f9f" />
+<script src="assets/analytics.js?v=c358c51f9f"></script>
 </head>
 <body>
 
@@ -52,7 +52,7 @@
 
     <nav class="desktop-nav" aria-label="主导航">
       <button class="nav-tab active" type="button" data-tab="features" aria-current="page">深度特稿</button>
-      <button class="nav-tab" type="button" data-tab="weekly">周报速览</button>
+      <button class="nav-tab" type="button" data-tab="weekly">导读与周报</button>
     </nav>
 
     <div class="header-actions">
@@ -129,14 +129,15 @@
     <div class="card-list mag-grid" id="featuresList"></div>
   </section>
 
-  <!-- TAB 2: Weekly TL;DR Briefings -->
+  <!-- TAB 2: Weekly Editorial Previews & TL;DR Briefings -->
   <section class="view-section" id="viewWeekly" hidden>
     <div class="issue-banner" id="weeklyBanner"></div>
     <div class="section-head">
-      <h2 class="section-title">周报速览 · TL;DR</h2>
+      <h2 class="section-title">先导导读与周报速览</h2>
       <span class="section-meta" id="weeklyCount"></span>
     </div>
-    <p class="tab-intro">三分钟补齐本周热点：先看大家为什么关注，再看最关键的两条证据。</p>
+    <p class="tab-intro">一前一后看懂全周：周一先导导读立住问题意识，周日周报速览呈现关键事实与核查证据。</p>
+    <div class="chip-row weekly-kind-filter" id="weeklyKindFilter"></div>
     <div class="card-list mag-grid" id="weeklyList"></div>
   </section>
 
@@ -233,6 +234,6 @@
 <script>
 window.__SITE_CONFIG__ = {"site_title": "What Now", "site_subtitle": "天天大事看累了，挑几件拆开细看", "site_short_name": "What Now", "theme_color_light": "#F7F6F2", "theme_color_dark": "#121211", "canonical_base_url": "https://watnow.pages.dev/"};
 </script>
-<script src="assets/portal.js?v=b31c12c626"></script>
+<script src="assets/portal.js?v=c358c51f9f"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
   var activeTab = "features";
   var filterWeek = "all";
   var filterTag = "all";
+  var filterWeeklyKind = "all";
   var deferredPrompt = null;
   var activeSpotlightWeek = null;
   var lastCurrentSpotlightWeek = null;
@@ -40,6 +41,7 @@
     featuresList: document.getElementById("featuresList"),
     weeklyBanner: document.getElementById("weeklyBanner"),
     weeklyCount: document.getElementById("weeklyCount"),
+    weeklyKindFilter: document.getElementById("weeklyKindFilter"),
     weeklyList: document.getElementById("weeklyList"),
     settingsBackdrop: document.getElementById("settingsBackdrop"),
     settingsSheet: document.getElementById("settingsSheet"),
@@ -120,8 +122,12 @@
   function applyCatalog(data) {
     catalog = data;
     var evCount = (data.articles || []).filter(function (a) { return a.kind === "event"; }).length;
+    var prevCount = (data.articles || []).filter(function (a) { return a.kind === "preview"; }).length;
     var wkCount = (data.articles || []).filter(function (a) { return a.kind === "weekly"; }).length;
-    els.buildMetaFoot.textContent = "最近同步：" + (data.built_at || "-") + " · " + evCount + " 篇特稿 / " + wkCount + " 期周报";
+    var summaryParts = [evCount + " 篇特稿"];
+    if (prevCount > 0) summaryParts.push(prevCount + " 期导读");
+    summaryParts.push(wkCount + " 期周报");
+    els.buildMetaFoot.textContent = "最近同步：" + (data.built_at || "-") + " · " + summaryParts.join(" / ");
     renderSpotlight();
     renderFeatureFilters();
     renderFeatures();
@@ -315,13 +321,14 @@
   /* Article Card Renderer */
   function renderArticleCard(item, query, isLead, showKindPill, source, pos) {
     var isWeekly = item.kind === "weekly";
+    var isPreview = item.kind === "preview";
     var kindBadge = "";
-    if (showKindPill) {
-      kindBadge = isWeekly
-        ? '<span class="kind-pill weekly">周报速览</span>'
-        : '<span class="kind-pill">深度特稿</span>';
+    if (isPreview) {
+      kindBadge = '<span class="kind-pill preview">先导导读</span>';
     } else if (isWeekly) {
       kindBadge = '<span class="kind-pill weekly">周报速览</span>';
+    } else if (showKindPill) {
+      kindBadge = '<span class="kind-pill">深度特稿</span>';
     }
 
     var tagsHtml = (item.tags || []).map(function (t) {
@@ -337,11 +344,17 @@
     }
 
     var readLabel = item.read_minutes
-      ? (isWeekly ? ("约 " + item.read_minutes + " 分钟速览") : ("约 " + item.read_minutes + " 分钟"))
+      ? (isPreview
+          ? ("约 " + item.read_minutes + " 分钟导读")
+          : (isWeekly ? ("约 " + item.read_minutes + " 分钟速览") : ("约 " + item.read_minutes + " 分钟")))
       : "";
     var metaText = [item.date || "", readLabel].filter(Boolean).join(" · ");
-    var weekLabel = isWeekly ? (item.week + " · 每周 TL;DR") : (item.week + " · #" + item.event_no);
-    var ctaText = isWeekly ? "打开交互周报 →" : "阅读特稿 →";
+    var weekLabel = isPreview
+      ? (item.week + " · 问题导读")
+      : (isWeekly ? (item.week + " · 关键事实") : (item.week + " · #" + item.event_no));
+    var ctaText = isPreview
+      ? "打开先导导读 →"
+      : (isWeekly ? "打开交互周报 →" : "阅读特稿 →");
 
     var safeItemUrl = safeUrl(item.url, "#");
     var coverHtml = item.cover
@@ -351,7 +364,8 @@
     var cls = "article-card"
       + (coverHtml ? " has-cover" : "")
       + (isLead && coverHtml ? " lead-card" : "")
-      + (isWeekly ? " weekly-card" : "");
+      + (isWeekly ? " weekly-card" : "")
+      + (isPreview ? " preview-card" : "");
 
     return (
       '<article class="' + cls + '"' +
@@ -389,6 +403,23 @@
   }
 
   function buildSlideRowsHtml(sp) {
+    var prevRowHtml = "";
+    if (sp.preview_item) {
+      var pi = sp.preview_item;
+      var piLive = pi.status === "published" && pi.url;
+      var piSchedule = pi.date_label || "周一";
+      var piStatus = piLive
+        ? '<span class="sp-status live">立即阅读 →</span>'
+        : '<span class="sp-status planned">' + esc(piSchedule) + "</span>";
+      var piInner =
+        '<span class="sp-day is-preview">导读</span>' +
+        '<span class="sp-topic">' + esc(pi.topic) + "</span>" +
+        piStatus;
+      prevRowHtml = piLive
+        ? '<a class="sp-row sp-row-preview is-live" href="' + esc(safeUrl(pi.url, "#")) + '" data-sp-week="' + esc(sp.week || "") + '" data-sp-kind="preview" data-sp-no="preview" data-sp-topic="' + esc(pi.topic) + '">' + piInner + "</a>"
+        : '<div class="sp-row sp-row-preview is-planned">' + piInner + "</div>";
+    }
+
     var rowsHtml = (sp.items || []).map(function (it) {
       var isLive = it.status === "published" && it.url;
       var scheduleLabel = it.planned_date || it.date_label || "排期中";
@@ -425,7 +456,7 @@
         : '<div class="sp-row sp-row-weekly is-planned">' + wiInner + "</div>";
     }
 
-    return rowsHtml + wkRowHtml;
+    return prevRowHtml + rowsHtml + wkRowHtml;
   }
 
   function formatSpotlightProgress(sp) {
@@ -905,22 +936,48 @@
     }
   }
 
-  /* Render Tab 2: Weekly TL;DR Briefings */
+  /* Render Tab 2: Weekly Editorial Previews & TL;DR Briefings */
   function renderWeekly() {
     if (!catalog) return;
-    var weeklyReports = (catalog.articles || []).filter(function (a) { return a.kind === "weekly"; });
-    var latestWeek = (weeklyReports[0] && weeklyReports[0].week) || ((catalog.weeks || [])[0] || "-");
+    var allWeeklyDocs = (catalog.articles || []).filter(function (a) {
+      return a.kind === "weekly" || a.kind === "preview";
+    });
+    var prevTotal = allWeeklyDocs.filter(function (a) { return a.kind === "preview"; }).length;
+    var wkTotal = allWeeklyDocs.filter(function (a) { return a.kind === "weekly"; }).length;
+    var latestWeek = (allWeeklyDocs[0] && allWeeklyDocs[0].week) || ((catalog.weeks || [])[0] || "-");
 
+    var bannerDesc = prevTotal > 0
+      ? ("已归档 " + prevTotal + " 期先导导读 · " + wkTotal + " 期周报速览")
+      : ("已归档 " + wkTotal + " 期交互周报 · 周一起同步上线先导导读");
     els.weeklyBanner.innerHTML =
-      '<span class="issue-pill">WEEKLY TL;DR · ' + esc(latestWeek) + "</span>" +
-      "<span>已归档 " + weeklyReports.length + " 期交互周报</span>";
+      '<span class="issue-pill">WEEKLY · ' + esc(latestWeek) + "</span>" +
+      "<span>" + esc(bannerDesc) + "</span>";
 
-    els.weeklyCount.textContent = weeklyReports.length + " 期";
-    if (weeklyReports.length === 0) {
-      els.weeklyList.innerHTML = '<div class="empty-state">本周 TL;DR 周报将于周日 09:00 生成上线，敬请稍候。</div>';
+    if (els.weeklyKindFilter) {
+      var kindTabs = [
+        { key: "all", label: "全部 (" + allWeeklyDocs.length + ")" },
+        { key: "preview", label: "先导导读 (" + prevTotal + ")" },
+        { key: "weekly", label: "周报速览 (" + wkTotal + ")" }
+      ];
+      els.weeklyKindFilter.innerHTML = kindTabs.map(function (t) {
+        return '<button type="button" class="filter-chip ' + (filterWeeklyKind === t.key ? "active" : "") + '" data-weekly-kind="' + esc(t.key) + '">' + esc(t.label) + "</button>";
+      }).join("");
+    }
+
+    var filtered = allWeeklyDocs.filter(function (a) {
+      return filterWeeklyKind === "all" || a.kind === filterWeeklyKind;
+    });
+
+    els.weeklyCount.textContent = filtered.length + " 期";
+    if (filtered.length === 0) {
+      var emptyMsg = filterWeeklyKind === "preview"
+        ? "新一期先导导读将于周一清晨上线，聚焦本周 7 题的问题意识与核心追问。"
+        : "本周 TL;DR 周报速览将于周日 09:00 生成上线，敬请稍候。";
+      els.weeklyList.innerHTML = '<div class="empty-state">' + esc(emptyMsg) + "</div>";
     } else {
-      els.weeklyList.innerHTML = weeklyReports.map(function (a, idx) {
-        return renderArticleCard(a, "", idx === 0, false, "weekly", idx + 1);
+      els.weeklyList.innerHTML = filtered.map(function (a, idx) {
+        var useLead = idx === 0 && (filtered.length % 2 === 1);
+        return renderArticleCard(a, "", useLead, true, "weekly", idx + 1);
       }).join("");
     }
   }
@@ -1201,6 +1258,14 @@
           event_no: spLink.getAttribute("data-sp-no") || "",
           topic: spLink.getAttribute("data-sp-topic") || ""
         });
+        return;
+      }
+      var wkKindBtn = ev.target.closest("[data-weekly-kind]");
+      if (wkKindBtn) {
+        if (!catalog) return;
+        filterWeeklyKind = wkKindBtn.getAttribute("data-weekly-kind") || "all";
+        renderWeekly();
+        trackEvent("filter_change", { type: "weekly_kind", value: filterWeeklyKind });
         return;
       }
       var wf = ev.target.closest("[data-filter-week]");

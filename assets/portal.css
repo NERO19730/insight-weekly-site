@@ -14,6 +14,8 @@
   --accent-soft: #EAE8E0;
   --live: #157347;         /* Restrained live status indicator */
   --live-soft: #EAF5EE;
+  --preview: #1B365D;      /* Editorial deep navy for weekly preview guides */
+  --preview-soft: #EEF4FA;
   --hl-bg: #F3E5AB;
   --radius: 6px;
   --radius-sm: 4px;
@@ -42,6 +44,8 @@
   --accent-soft: rgba(244, 243, 238, 0.1);
   --live: #4ADE80;
   --live-soft: rgba(74, 222, 128, 0.12);
+  --preview: #93C5FD;
+  --preview-soft: rgba(147, 197, 253, 0.14);
   --hl-bg: rgba(243, 229, 171, 0.24);
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
   --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.42);
@@ -793,6 +797,18 @@ html, body {
   background: var(--surface-muted);
 }
 
+.sp-row-preview {
+  background: var(--preview-soft);
+  margin-bottom: 6px;
+  padding: 9px 10px;
+  border-bottom: none;
+  border: 1px solid rgba(27, 54, 93, 0.22);
+}
+
+:root[data-theme="dark"] .sp-row-preview {
+  border-color: rgba(147, 197, 253, 0.26);
+}
+
 .sp-row-weekly {
   background: var(--bg);
   margin-top: 6px;
@@ -817,6 +833,15 @@ html, body {
   line-height: 1.35;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.sp-day.is-preview {
+  background: var(--preview);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .sp-day.is-preview {
+  color: #121211;
 }
 
 .sp-day.is-weekly {
@@ -1087,6 +1112,10 @@ html, body {
   border-top: 2.5px solid var(--line-strong);
 }
 
+.article-card.preview-card {
+  border-top: 2.5px solid var(--preview);
+}
+
 .ac-cover-wrap {
   display: block;
   aspect-ratio: 16 / 9;
@@ -1144,6 +1173,20 @@ html, body {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+
+.kind-pill.preview {
+  background: var(--preview);
+  color: #FFFFFF;
+  border-color: var(--preview);
+}
+
+:root[data-theme="dark"] .kind-pill.preview {
+  color: #121211;
+}
+
+.weekly-kind-filter {
+  margin: -6px 0 18px;
 }
 
 .tab-intro {
@@ -1660,6 +1703,7 @@ mark.hl {
     gap: 8px;
     padding: 8px 4px;
   }
+  .sp-row-preview,
   .sp-row-weekly {
     padding: 8px 8px;
   }
