@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>2026年12月21日–27日周报｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --purple: #6D28D9;
+    --purple-soft: #F5F2FF;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 8px 22px rgba(20, 20, 19, 0.04);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --purple: #C4B5FD;
+    --purple-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.42);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  /* Mobile-Safe Auto-Height Hero */
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 290px;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    filter: contrast(1.04) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12,14,17,0.34) 0%, rgba(12,14,17,0.62) 45%, rgba(12,14,17,0.92) 85%, rgba(12,14,17,0.98) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 26px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.4vw, 38px);
+    line-height: 1.22;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+  p.hero-dek {
+    font-size: clamp(14px, 1.8vw, 15.8px);
+    line-height: 1.62;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 16px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12.2px;
+    color: rgba(240, 238, 233, 0.8);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .hero-credit { font-size: 11px; color: rgba(240, 238, 233, 0.58); }
+
+  /* Sticky Quick Nav */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 26px 24px 76px;
+  }
+
+  section.chapter {
+    margin-bottom: 44px;
+    scroll-margin-top: 58px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.32;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .chapter-sub {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Event Switcher Strip (Mobile-Friendly Horizontal Scroll) */
+  .wk-switcher-wrap {
+    margin: 0 0 16px;
+  }
+  .wk-switcher {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wk-switcher::-webkit-scrollbar { display: none; }
+  .wk-tab {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .wk-tab:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .wk-tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .wk-tab .tab-num {
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0.72;
+  }
+  .wk-tab.all-tab {
+    border-style: dashed;
+  }
+  .wk-tab.all-tab.active {
+    border-style: solid;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* Single-Event Focused Vertical Causal Flow Card */
+  .wk-stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .wk-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .wk-topic-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .wk-step-counter {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .wk-event-title {
+    margin: 0 0 16px;
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18.5px, 2.8vw, 22px);
+    line-height: 1.36;
+    color: var(--ink);
+  }
+
+  /* Vertical Flow */
+  .wk-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .wk-flow-box {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: var(--bg);
+  }
+  .wk-flow-box.emo-box {
+    background: var(--accent-soft);
+    border-color: rgba(200, 50, 43, 0.28);
+  }
+  .wk-flow-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .wk-flow-step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .wk-emo-headline {
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .wk-flow-text {
+    margin: 0;
+    font-size: 14.4px;
+    line-height: 1.66;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Crisp Vertical Flow Connector Arrow */
+  .wk-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  /* Focused 2-Evidence Interactive Switcher */
+  .wk-ev-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .wk-ev-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    transition: all 0.15s ease;
+  }
+  .wk-ev-tab:hover { border-color: var(--ink-muted); }
+  .wk-ev-tab.active {
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .ev-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ev-dot.confirm { background: var(--accent); }
+  .ev-dot.correct { background: var(--purple); }
+  .ev-dot.gap { background: var(--teal); }
+
+  .wk-ev-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 13px 14px;
+  }
+  .wk-ev-card.tone-correct { border-left-color: var(--purple); }
+  .wk-ev-card.tone-gap { border-left-color: var(--teal); }
+
+  .wk-ev-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .wk-ev-card.tone-correct .wk-ev-badge {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+  .wk-ev-card.tone-gap .wk-ev-badge {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .wk-ev-anchor {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .wk-ev-desc {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.64;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  /* Takeaway + Direct Link + Pager */
+  .wk-takeaway {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .wk-stage-foot {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-read-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.15s;
+  }
+  .wk-read-btn:hover { opacity: 0.92; }
+
+  .wk-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wk-pager-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 7px;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 12.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wk-pager-btn:hover { background: var(--surface-muted); }
+
+  /* All-5 Quick Scan View */
+  .wk-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-overview-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 9px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wk-ov-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wk-ov-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .wk-ov-title {
+    margin: 0;
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .wk-ov-desc {
+    margin: 0;
+    font-size: 13.6px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+  .wk-ov-emo {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wk-ov-actions {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wk-ov-inspect {
+    border: 1px solid var(--line);
+    background: var(--surface-muted);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .wk-ov-inspect:hover { border-color: var(--accent); color: var(--accent); }
+  .wk-ov-read {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* Module 2: Clean 2-Card Recap (Commonalities + Key Fact-Checks) */
+  .wk-cross-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .wk-cross-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .wk-cross-card.diff-card {
+    border-top-color: var(--amber);
+  }
+  .wk-cross-pair {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .wk-cross-card.diff-card .wk-cross-pair {
+    color: var(--amber);
+  }
+  .wk-cross-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wk-cross-list li {
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .wk-cross-list li:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .wk-cross-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14.2px;
+    margin-bottom: 2px;
+  }
+
+  footer.report-footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 24px 68px;
+    border-top: 1px solid var(--line);
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.show { display: inline-flex; }
+
+  @media (max-width: 640px) {
+    header.hero {
+      min-height: 240px;
+      height: auto;
+    }
+    .hero-content {
+      padding: 22px 16px 20px;
+    }
+    main {
+      padding: 20px 16px 56px;
+    }
+    section.chapter {
+      margin-bottom: 36px;
+    }
+    .wk-stage {
+      padding: 16px 14px 15px;
+    }
+    .wk-flow-box {
+      padding: 12px 12px;
+    }
+    .wk-ev-tabs {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    footer.report-footer {
+      padding: 16px 16px 64px;
+    }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=c54db65366" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=c54db65366" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=c54db65366" />
+<script src="../../assets/analytics.js?v=c54db65366"></script>
+
+</head>
+<body data-read-min="3" data-pub-date="2026-12-27">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_weekly.jpg" alt="十二月暮色中的城市街区、高架车流与远处输电塔和工业机房轮廓" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">2026年12月21日–27日周报</h1>
+    <p class="hero-dek">本周 5 件热点：民航充电宝新规征求意见、尊界刹车踏板召回 2.5 万辆、3 元外卖恶意差评拖垮小店、老年抚养比首超少儿与多地“幼改老”、印度塔那居民抗议 AI 机房抢水电。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-W52</span>
+        <span>约 3 分钟速览</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="周报导航">
+  <div class="toc-inner">
+    <a href="#brief">一、本周 5 件事</a>
+    <a href="#cross">二、一周横看</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== MODULE 1: SINGLE-EVENT FOCUSED INTERACTIVE BOARD ==================== -->
+  <section id="brief" class="chapter">
+    <div class="chapter-kicker">本周速报</div>
+    <h2 class="chapter-title">本周 5 件事速览</h2>
+    <p class="chapter-sub">点选下方任意事件逐件看清来龙去脉与两条关键证据；点「全部 5 件」可一屏扫完。</p>
+
+    <div class="wk-switcher-wrap">
+      <div class="wk-switcher" id="wkSwitcher" role="tablist" aria-label="切换本周事件"></div>
+    </div>
+
+    <div id="wkBoard"></div>
+  </section>
+
+  <!-- ==================== MODULE 2: WEEKLY RECAP (COMMONALITIES + KEY FACT-CHECKS) ==================== -->
+  <section id="cross" class="chapter">
+    <h2 class="chapter-title">一周横看</h2>
+
+    <div class="wk-cross-grid">
+      <article class="wk-cross-card">
+        <div class="wk-cross-pair">共通之处</div>
+        <ul class="wk-cross-list">
+          <li><strong>升级与扩张的隐性账单，常先摊到普通人桌上</strong>充电宝强标升级若缺存量过渡期，置换支出会落在守规矩的旅客身上；AI 算力预期推高美国电网预订价，全网家庭提前为机房多交电费；外卖平台补贴战压薄利润，街边小店抗不住几百条假差评。</li>
+          <li><strong>纸面“合规”与真实风险之间，总有标准盲区</strong>尊界踏板过得了 3,000 牛静态台架，却在 1,612 牛实车重刹时连断三台；外卖系统只对一星差评弹窗，让“四五星写拉肚子”拖垮门店四个月；印度把巨型 AI 机房归入普通商业建筑，合法绕开了公众听证。</li>
+          <li><strong>旧规则挡不住新玩法，事后补救往往太晚</strong>真人众包空包单穿透了防机器刷评防线，无挂链车评避开了广告标明红线，幼儿园改养老院卡在五年过渡期满后的续期空白。每一件都在倒逼前置核验与权责连带尽快补齐。</li>
+        </ul>
+      </article>
+
+      <article class="wk-cross-card diff-card">
+        <div class="wk-cross-pair">本周重点辟谣</div>
+        <ul class="wk-cross-list">
+          <li><strong>“充电宝新国标马上禁用旧 3C，2027 年 4 月一刀切”</strong>12 月发布的只是公开征求意见稿，现行机场安检政策没有任何变化。2027 年 4 月 1 日是生产销售端强标实施日，并非存量 3C 登机大限。</li>
+          <li><strong>“尊界刹车断裂是测试员踩出 4,589 牛暴力踩踏所致”</strong>网传 4,589 牛是高速摄像屏幕残影误读，实车峰值仅约 1,612 牛。三部门联合通报已认定为同平台改型评估不足引发的瞬时过载断裂。</li>
+          <li><strong>“外卖恶意差评申诉删掉、评分恢复，小店就能缓过来”</strong>郑州烧烤店删评后分数一度回升，订单却依然归零。冷启动期流量中断叠加食客“怕吃坏肚子”的心理印象，造成的损伤往往不可逆。</li>
+          <li><strong>“塔那 AI 机房用闭环风冷不抽社区水，就没有水电负担”</strong>高温下风冷更费电，印度约三分之二电力来自煤电，耗水只转嫁给了围墙外电厂。且马哈拉施特拉邦目前仅暂缓最终许可，并非全面禁建。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div>What Now 编辑部 · 2026年12月21日–27日周报</div>
+  <div>点击卡片底部按钮可直达对应完整特稿</div>
+</footer>
+
+<button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script>
+(function () {
+  var events = [
+    {
+      no: "01",
+      shortTab: "充电宝新规",
+      category: "公共安全 · 消费合规",
+      title: "刚换 3C 又推新国标，充电宝存量旧电池怎么处理",
+      url: "01.html",
+      trigger: "民航局就充电宝乘机新规征求意见，拟自 2027 年起挂钩新强标 GB 47372—2026。",
+      emoHeadline: "去年刚按规矩花百余元换上 3C，没用两年又要变成年抛品",
+      emoDetail: "2025 年 6 月“两天急刹车”让不少旅客把旧电池丢进机场自弃筐。这次征求意见稿第六条没写明存量 3C 的宽限年限，新国标同规格又贵出约百元，守规矩的人最怕再当冤大头。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 隐患与灰产",
+          badge: "现实依据",
+          anchor: "上半年机上起火 15 起 · 机场自弃品 9,000 元/吨流回地面",
+          desc: "2025 年上半年民航机上发生 15 起充电宝起火冒烟，两大品牌在华召回超 120 万台。<a class=\"ref\" href=\"https://www.news.cn/\" target=\"_blank\" rel=\"noopener\">央视财经暗访</a>发现，本该销毁的机场拦截旧电池正以每吨约 9,000 元流向二手与县城地摊。"
+        },
+        {
+          tone: "correct",
+          tabLabel: "常见误传 · 现行安检未变",
+          badge: "常见误传",
+          anchor: "现行 3C 照常登机 · 2027 年 4 月不是登机大限",
+          desc: "12 月发布的只是<a class=\"ref\" href=\"https://www.caac.gov.cn/\" target=\"_blank\" rel=\"noopener\">民航局征求意见稿</a>，2027 年 4 月 1 日是生产销售端强标实施日。航科院专家与<a class=\"ref\" href=\"https://www.news.cn/\" target=\"_blank\" rel=\"noopener\">新华社</a>均明确，目前安检政策未变，正式稿将为存量预留合理过渡期。"
+        }
+      ],
+      takeaway: "一句话：提高电芯安全底线势在必行，但正式稿必须写清存量 3C 宽限年限，并接上机场正规回收与物理销毁的断头路。"
+    },
+    {
+      no: "02",
+      shortTab: "尊界召回",
+      category: "汽车品控 · 车评背书",
+      title: "尊界召回 2.5 万辆背后：刹车断裂与车评人背书风波",
+      url: "02.html",
+      trigger: "三台尊界新车实测踩断刹车 72 天后，三部门通报定性设计缺陷，江淮召回 25,321 辆。",
+      emoHeadline: "冲着大品牌与车评人背书买百万新车，刹车断了却先等来“串黑”指责",
+      emoDetail: "三台全新 V800 在销轴孔同一位置折断。前期车企强调台架达标，多位车评大 V 指责测评方“暴力踩踏”。直到三部门查出改型评估不足，此前站台的博主才发文致歉。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 权责与刊例",
+          badge: "现实依据",
+          anchor: "全系召回 25,321 辆 · 头部车评单条视频报价 80 万",
+          desc: "召回由生产资质方江淮独自备案，通报未提及品牌主导方鸿蒙智行，<a class=\"ref\" href=\"https://www.scmp.com/\" target=\"_blank\" rel=\"noopener\">江淮股价开盘跌超 7%</a>。<a class=\"ref\" href=\"https://36kr.com/\" target=\"_blank\" rel=\"noopener\">36 氪</a>披露头部车评定制视频报价达 80 万元，无挂链软广又难触发广告标明义务。"
+        },
+        {
+          tone: "correct",
+          tabLabel: "常见误传 · 暴力踩踏说",
+          badge: "常见误传",
+          anchor: "实测峰值仅 1,612 牛 · 静载台架替代不了实车重刹",
+          desc: "网传“4,589 牛暴力踩踏”是高速摄像屏幕残影，实车峰值约 1,612 牛属正常急刹力道。<a class=\"ref\" href=\"https://www.people.com.cn/\" target=\"_blank\" rel=\"noopener\">三部门通报</a>认定断口属常温瞬时过载断裂，主因是同平台改型未充分评估支架承载。"
+        }
+      ],
+      takeaway: "一句话：免费换件和终身质保兜住了这批车的物理隐患，但智选车权责割裂与无挂链车评的利益披露空白仍未补上。"
+    },
+    {
+      no: "03",
+      shortTab: "3元恶意差评",
+      category: "平台算法 · 小微商户",
+      title: "3 元一条的恶意差评，如何拖垮一家 60 万的餐馆",
+      url: "03.html",
+      trigger: "郑州一家投资 60 万元的烧烤外卖店，4 个月内遭近千条虚假食安差评拖垮停业。",
+      emoHeadline: "同行只花 5,000 块雇人刷假差评，就把背贷 60 万的小店拖死",
+      emoDetail: "对手先打一星恶评，被申诉后改打四五星好评、文字照写“吃了拉肚子”，绕过商家提醒却悄悄扣光食安分。哪怕事后恢复评分，食客的戒心和冷启动流量也回不来了。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 微利与黑产价",
+          badge: "现实依据",
+          anchor: "50 元外卖单纯利仅 1–3 元 · 羊毛群差评 3–5 元一条",
+          desc: "平台补贴战把外卖净利率压至约 3.5%，小店全靠高单量摊房租，评分一断立刻净失血。<a class=\"ref\" href=\"https://www.yicai.com/\" target=\"_blank\" rel=\"noopener\">《第一财经》</a>与警方披露，黑产在“羊毛群”雇真人用正常号下空包单，单条仅 3 至 5 元。"
+        },
+        {
+          tone: "gap",
+          tabLabel: "现实卡点 · 拦截与维权",
+          badge: "现实卡点",
+          anchor: "平台月拦 60 万条未公开漏网率 · 小店取证常卡死循环",
+          desc: "<a class=\"ref\" href=\"https://www.meituan.com/\" target=\"_blank\" rel=\"noopener\">美团</a>称月均拦截恶意差评超 60 万条，但未披露独立小店申诉通过率与复权规则。学者向<a class=\"ref\" href=\"https://www.thepaper.cn/\" target=\"_blank\" rel=\"noopener\">澎湃新闻</a>指出，“一单一结”拉长举证链，多数小馆很难复制刑拘破局。"
+        }
+      ],
+      takeaway: "一句话：对空号、无人取餐和“高星写拉肚子”的异常食安差评设前置核验缓冲，比等小店关门后再抓人更管用。"
+    },
+    {
+      no: "04",
+      shortTab: "多地幼改老",
+      category: "人口结构 · 社区养老",
+      title: "两万所幼儿园空出来后，“幼改老”为何难落地",
+      url: "04.html",
+      trigger: "我国老年抚养比首超少儿，一年净减 2.14 万所幼儿园，多地试水闲置校舍改养老院。",
+      emoHeadline: "老旧小区闲院子改养老院听起来一举两得，真动工才发现钱和人都卡死",
+      emoDetail: "拆掉滑梯装上扶手远不是刷层漆的事。消防与电梯强制国标让改造近乎重建，民办园长回本周期撞上五年土地过渡期，转岗幼师面对 24 小时失能照护和熟人眼光也流失极快。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 造价与支付力",
+          badge: "现实依据",
+          anchor: "33 床改造花 400 万 · 全国养老院稳定盈利不足 5%",
+          desc: "按住建部 <a class=\"ref\" href=\"https://www.mohurd.gov.cn/\" target=\"_blank\" rel=\"noopener\">GB 55037-2022</a>，改建 20 床以上养老设施须全楼喷淋，上二层必配担架电梯。<a class=\"ref\" href=\"https://www.people.com.cn/\" target=\"_blank\" rel=\"noopener\">行业数据</a>显示全国养老院平均入住率仅 45%–50%，且 1.882 亿城乡居民月均养老金约 275.5 元。"
+        },
+        {
+          tone: "gap",
+          tabLabel: "现实卡点 · 土地与护工",
+          badge: "现实卡点",
+          anchor: "五年过渡期满存补地价悬念 · 护理员流失率 40%–50%",
+          desc: "<a class=\"ref\" href=\"https://www.mnr.gov.cn/\" target=\"_blank\" rel=\"noopener\">自然资发〔2025〕216 号</a>免前五年土地价款，但多地未出期满续期细则。另据<a class=\"ref\" href=\"https://www.thepaper.cn/\" target=\"_blank\" rel=\"noopener\">澎湃新闻</a>与行业统计，养老护理员 30 岁以下不足 2%，一二线到手月薪多在 4,000–7,000 元。"
+        }
+      ],
+      takeaway: "一句话：“幼改老”只是预演，接下来中小学校舍即将梯次过峰，必须先补齐续期细则、长期护理险与护理员待遇。"
+    },
+    {
+      no: "05",
+      shortTab: "AI机房抗议",
+      category: "算力基建 · 资源分配",
+      title: "AI 机房扩张遇社区水电抗议，印度一邦暂停审批",
+      url: "05.html",
+      trigger: "居民抗议缺水区建巨型 AI 机房后，印度马哈拉施特拉邦宣布暂缓亚马逊等项目审批。",
+      emoHeadline: "居民每天靠水罐车买水，家门口却要建用电堪比百万户的 AI 机房",
+      emoDetail: "孟买卫星城塔那每天缺水 3,000 万升，422 兆瓦机房选址 1 公里内有 5 所学校和 3 家医院，还配近 200 台柴油机。当地事先没有公众听证，抗议者打出“我们不喝数据，我们需要水”。",
+      evidences: [
+        {
+          tone: "confirm",
+          tabLabel: "现实依据 · 错配与电费单",
+          badge: "现实依据",
+          anchor: "印度 75%–80% 机房挤在缺水区 · 美国 PJM 电价预期多出近 300 亿美元",
+          desc: "<a class=\"ref\" href=\"https://www.downtoearth.org.in/water/cooling-water-demand-in-india-s-data-centres-to-surge-139-by-2030-97305\" target=\"_blank\" rel=\"noopener\">印度水—能白皮书</a>指出近八成机房落在高度缺水区。美国 <a class=\"ref\" href=\"https://www.monitoringanalytics.com/\" target=\"_blank\" rel=\"noopener\">PJM 电网</a>备用发电预订价因 AI 预期暴涨超十倍，成本摊到 6,700 万人口电费单，2026 年全美超 2,600 亿美元项目受阻。"
+        },
+        {
+          tone: "correct",
+          tabLabel: "常见误传 · 风冷与岗位数",
+          badge: "常见误传",
+          anchor: "机房用风冷反而推高煤电厂耗水 · 运营常驻仅 25–150 人",
+          desc: "<a class=\"ref\" href=\"https://doi.org/10.48550/arXiv.2304.03271\" target=\"_blank\" rel=\"noopener\">AI 水足迹研究</a>指出，高温下风冷更费电，印度三分之二靠煤电，耗水只转嫁给了外部电厂。<a class=\"ref\" href=\"https://goodjobsfirst.org/\" target=\"_blank\" rel=\"noopener\">Good Jobs First</a>追踪显示，超大型园区运营期常驻仅 25–150 人，远非招商口径里的十几万岗位。"
+        }
+      ],
+      takeaway: "一句话：马邦目前只是暂缓许可而非禁建，印度若不补上把超大型机房当普通写字楼免听证的环评漏洞，同样冲突还会重演。"
+    }
+  ];
+
+  var mode = "single";
+  var activeEventIdx = 0;
+  var activeEvIdx = 0;
+
+  var switcherEl = document.getElementById("wkSwitcher");
+  var boardEl = document.getElementById("wkBoard");
+
+  function renderSwitcher() {
+    var html = events.map(function (ev, idx) {
+      var isAct = mode === "single" && idx === activeEventIdx;
+      return (
+        '<button type="button" class="wk-tab ' + (isAct ? "active" : "") + '" data-ev-select="' + idx + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+          '<span class="tab-num">' + ev.no + "</span>" +
+          "<span>" + ev.shortTab + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    html +=
+      '<button type="button" class="wk-tab all-tab ' + (mode === "all" ? "active" : "") + '" data-mode-all="1" role="tab" aria-selected="' + (mode === "all" ? "true" : "false") + '">' +
+        "<span>全部 5 件</span>" +
+      "</button>";
+
+    switcherEl.innerHTML = html;
+
+    switcherEl.querySelectorAll("[data-ev-select]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = "single";
+        activeEventIdx = Number(btn.getAttribute("data-ev-select"));
+        activeEvIdx = 0;
+        render();
+      });
+    });
+    var allBtn = switcherEl.querySelector("[data-mode-all]");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        mode = "all";
+        render();
+      });
+    }
+  }
+
+  function renderSingle() {
+    var ev = events[activeEventIdx];
+    var curEvidence = ev.evidences[activeEvIdx] || ev.evidences[0];
+
+    var evTabsHtml = ev.evidences.map(function (item, idx) {
+      var dotCls = item.tone === "correct" ? "correct" : (item.tone === "gap" ? "gap" : "confirm");
+      return (
+        '<button type="button" class="wk-ev-tab ' + (idx === activeEvIdx ? "active" : "") + '" data-sub-ev="' + idx + '">' +
+          '<span class="ev-dot ' + dotCls + '"></span>' +
+          "<span>" + item.tabLabel + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    var cardToneCls = curEvidence.tone === "correct" ? "tone-correct" : (curEvidence.tone === "gap" ? "tone-gap" : "");
+
+    boardEl.innerHTML =
+      '<div class="wk-stage">' +
+        '<div class="wk-stage-head">' +
+          '<span class="wk-topic-tag">事件 ' + ev.no + " · " + ev.category + "</span>" +
+          '<span class="wk-step-counter">' + (activeEventIdx + 1) + " / " + events.length + "</span>" +
+        "</div>" +
+        '<h3 class="wk-event-title">' + ev.title + "</h3>" +
+
+        '<div class="wk-flow">' +
+          '<div class="wk-flow-box">' +
+            '<div class="wk-flow-label"><span class="wk-flow-step-no">1</span><span>发生了什么</span></div>' +
+            '<p class="wk-flow-text">' + ev.trigger + "</p>" +
+          "</div>" +
+
+          '<div class="wk-arrow" aria-hidden="true">↓</div>' +
+
+          '<div class="wk-flow-box emo-box">' +
+            '<div class="wk-emo-headline">' + ev.emoHeadline + "</div>" +
+            '<p class="wk-flow-text">' + ev.emoDetail + "</p>" +
+          "</div>" +
+
+          '<div class="wk-arrow" aria-hidden="true">↓</div>' +
+
+          '<div class="wk-flow-box">' +
+            '<div class="wk-flow-label"><span class="wk-flow-step-no">2</span><span>关键证据（点击切换）</span></div>' +
+            '<div class="wk-ev-tabs">' + evTabsHtml + "</div>" +
+            '<div class="wk-ev-card ' + cardToneCls + '">' +
+              '<span class="wk-ev-badge">' + curEvidence.badge + "</span>" +
+              '<div class="wk-ev-anchor">' + curEvidence.anchor + "</div>" +
+              '<p class="wk-ev-desc">' + curEvidence.desc + "</p>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="wk-takeaway">' + ev.takeaway + "</div>" +
+
+        '<div class="wk-stage-foot">' +
+          '<a class="wk-read-btn" href="' + ev.url + '">读完整特稿：《' + ev.title + "》 →</a>" +
+          '<div class="wk-pager">' +
+            '<button type="button" class="wk-pager-btn" id="wkPrevBtn">← 上一件事</button>' +
+            '<button type="button" class="wk-pager-btn" id="wkNextBtn">下一件事 →</button>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    boardEl.querySelectorAll("[data-sub-ev]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeEvIdx = Number(btn.getAttribute("data-sub-ev"));
+        renderSingle();
+      });
+    });
+
+    document.getElementById("wkPrevBtn").addEventListener("click", function () {
+      activeEventIdx = (activeEventIdx - 1 + events.length) % events.length;
+      activeEvIdx = 0;
+      render();
+      scrollTabIntoView();
+    });
+    document.getElementById("wkNextBtn").addEventListener("click", function () {
+      activeEventIdx = (activeEventIdx + 1) % events.length;
+      activeEvIdx = 0;
+      render();
+      scrollTabIntoView();
+    });
+  }
+
+  function renderAllOverview() {
+    boardEl.innerHTML =
+      '<div class="wk-overview-list">' +
+      events.map(function (ev, idx) {
+        return (
+          '<article class="wk-overview-card">' +
+            '<div class="wk-ov-top">' +
+              '<span class="wk-ov-num">' + ev.no + " · " + ev.category + "</span>" +
+            "</div>" +
+            '<h3 class="wk-ov-title">' + ev.title + "</h3>" +
+            '<p class="wk-ov-desc">' + ev.trigger + "</p>" +
+            '<div class="wk-ov-emo">' + ev.emoHeadline + "</div>" +
+            '<p class="wk-ov-desc"><strong>关键证据：</strong>' + ev.evidences[0].anchor + "</p>" +
+            '<div class="wk-ov-actions">' +
+              '<button type="button" class="wk-ov-inspect" data-open-ev="' + idx + '">查看证据拆解</button>' +
+              '<a class="wk-ov-read" href="' + ev.url + '">读特稿 →</a>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("") +
+      "</div>";
+
+    boardEl.querySelectorAll("[data-open-ev]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        mode = "single";
+        activeEventIdx = Number(btn.getAttribute("data-open-ev"));
+        activeEvIdx = 0;
+        render();
+        scrollTabIntoView();
+        var sec = document.getElementById("brief");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function scrollTabIntoView() {
+    var activeTabEl = switcherEl.querySelector(".wk-tab.active");
+    if (activeTabEl && activeTabEl.scrollIntoView) {
+      activeTabEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+
+  function render() {
+    renderSwitcher();
+    if (mode === "all") renderAllOverview();
+    else renderSingle();
+  }
+
+  render();
+
+  var backTop = document.getElementById("back-top");
+  window.addEventListener("scroll", function () {
+    backTop.classList.toggle("show", window.scrollY > 340);
+  }, { passive: true });
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W52-weekly", "kind": "weekly", "week": "2026-W52", "tags": ["周报速览"], "title": "2026年12月21日–27日周报", "home_url": "../../index.html#weekly", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W52/weekly.html", "share_images": ["assets/share_weekly_01.jpg", "assets/share_weekly_02.jpg", "assets/share_weekly_03.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=c54db65366"></script>
+</body>
+</html>
