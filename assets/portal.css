@@ -774,10 +774,10 @@ html, body {
 
 .sp-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 10px 8px;
+  gap: 10px;
+  padding: 8.5px 8px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: inherit;
@@ -796,9 +796,32 @@ html, body {
 .sp-row-weekly {
   background: var(--bg);
   margin-top: 6px;
-  padding: 10px 10px;
+  padding: 9px 10px;
   border-bottom: none;
   border: 1px solid var(--line);
+}
+
+.sp-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sp-day.is-weekly {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .sp-topic {
@@ -1633,12 +1656,17 @@ mark.hl {
     overflow-x: visible;
   }
   .sp-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 9px 4px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px 4px;
   }
   .sp-row-weekly {
-    padding: 9px 8px;
+    padding: 8px 8px;
+  }
+  .sp-day {
+    min-width: 32px;
+    padding: 2px 5px;
+    font-size: 10.5px;
   }
   .sp-topic {
     font-size: calc(13.6px * var(--reader-scale));

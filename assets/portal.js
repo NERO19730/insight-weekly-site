@@ -382,15 +382,22 @@
   }
 
   /* Render Weekly Spotlight Carousel (Defaults to Current Week, Swipe Left/Right for Past Weeks) */
+  function extractWeekdayChip(label, fallback) {
+    var m = String(label || "").match(/周[一二三四五六日]/);
+    return m ? m[0] : (fallback || "");
+  }
+
   function buildSlideRowsHtml(sp) {
     var rowsHtml = (sp.items || []).map(function (it) {
       var isLive = it.status === "published" && it.url;
       var scheduleLabel = it.planned_date || it.date_label || "排期中";
+      var dayChip = extractWeekdayChip(scheduleLabel, "#" + (it.event_no || ""));
       var statusHtml = isLive
         ? '<span class="sp-status live">立即阅读 →</span>'
         : '<span class="sp-status planned">' + esc(scheduleLabel) + "</span>";
       var displayTopic = it.topic || it.title;
       var inner =
+        '<span class="sp-day">' + esc(dayChip) + "</span>" +
         '<span class="sp-topic">' + esc(displayTopic) + "</span>" +
         statusHtml;
 
@@ -409,6 +416,7 @@
         ? '<span class="sp-status live">立即阅读 →</span>'
         : '<span class="sp-status planned">' + esc(wiSchedule) + "</span>";
       var wiInner =
+        '<span class="sp-day is-weekly">周报</span>' +
         '<span class="sp-topic">' + esc(wi.topic) + "</span>" +
         wiStatus;
       wkRowHtml = wiLive
@@ -425,7 +433,7 @@
       return sp.total_count + " / " + sp.total_count + " 已上线";
     }
     if (sp.is_current !== false) {
-      return sp.published_count + " / " + sp.total_count + " 已上线 · 其余排期中";
+      return sp.published_count + " / " + sp.total_count + " 已上线 · " + (sp.total_count >= 7 ? "每日早 8 点更新" : "其余排期中");
     }
     return sp.published_count + " / " + sp.total_count + " 已收录";
   }
@@ -865,7 +873,7 @@
 
     els.issueBanner.innerHTML =
       '<span class="issue-pill">最新刊期 ' + esc(latestWeek) + "</span>" +
-      "<span>共收录 " + allEvents.length + " 篇深度特稿</span>";
+      "<span>每日早 8 点更新 · 共收录 " + allEvents.length + " 篇特稿</span>";
 
     var list = allEvents.filter(function (a) {
       var okWeek = filterWeek === "all" || a.week === filterWeek;

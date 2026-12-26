@@ -400,7 +400,7 @@
       }
     })();
 
-    /* 3. Weekly reports (Option A): expand ALL 5 events + BOTH key evidences per event */
+    /* 3. Weekly reports (Option A): expand ALL events (5 or 7) + BOTH key evidences per event */
     (function expandWeeklyForShare() {
       var switcher = document.getElementById("wkSwitcher");
       var board = document.getElementById("wkBoard");

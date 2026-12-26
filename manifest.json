@@ -1,7 +1,7 @@
 {
   "name": "What Now",
   "short_name": "What Now",
-  "description": "What Now — 天天大事看累了，挑几件拆开细看。每周聚焦结构性社会议题的多学科深度报告与长尾追踪。",
+  "description": "What Now — 天天大事看累了，挑几件拆开细看。每日一篇结构性社会议题深度特稿与周日 TL;DR 交互式周报。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
