@@ -1,6 +1,6 @@
 {
   "site_title": "What Now",
-  "built_at": "2026-12-27 11:11",
+  "built_at": "2026-12-28 02:11",
   "weeks": [
     "2026-W52",
     "2026-W51",
@@ -54,104 +54,272 @@
     "食品安全"
   ],
   "spotlight": {
-    "week": "2026-W52",
-    "date_range": "12月21日–27日",
+    "week": "2026-W53",
+    "date_range": "12月28日–1月3日",
     "is_current": true,
-    "published_count": 5,
-    "total_count": 5,
-    "preview_item": null,
+    "published_count": 0,
+    "total_count": 7,
+    "preview_item": {
+      "event_no": "导读",
+      "kind": "preview",
+      "topic": "12月28日–1月3日先导导读",
+      "title": "2026年12月28日–1月3日先导导读",
+      "date_label": "12月28日 周一",
+      "status": "scheduled",
+      "url": null
+    },
     "items": [
       {
         "event_no": "01",
         "kind": "event",
-        "topic": "民航充电宝新规与消费年抛焦虑",
-        "title": "刚换 3C 又推新国标，充电宝存量旧电池怎么处理",
+        "topic": "假海外直邮骗局与中通快递被约谈",
+        "title": "假海外直邮骗局与中通快递被约谈",
         "tags": [
-          "公共安全标准",
-          "消费合规成本",
-          "政策迭代治理"
+          "消费维权",
+          "跨境电商规则套利",
+          "加盟制物流监管"
         ],
-        "date_label": "12月22日 周二",
-        "planned_date": "12月22日 周二",
-        "status": "published",
-        "url": "reports/2026-W52/01.html"
+        "date_label": "12月28日 周一",
+        "planned_date": "12月28日 周一",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "02",
         "kind": "event",
-        "topic": "尊界刹车踏板召回与车评人背书风波",
-        "title": "尊界召回 2.5 万辆背后：刹车断裂与车评人背书风波",
+        "topic": "湖北公安丹水河污染提级问责",
+        "title": "湖北公安丹水河污染提级问责",
         "tags": [
-          "工业品控监管",
-          "新能源汽车",
-          "KOL 商业背书"
+          "生态环保",
+          "地方招商引资",
+          "基层监管失灵"
         ],
-        "date_label": "12月23日 周三",
-        "planned_date": "12月23日 周三",
-        "status": "published",
-        "url": "reports/2026-W52/02.html"
+        "date_label": "12月29日 周二",
+        "planned_date": "12月29日 周二",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "03",
         "kind": "event",
-        "topic": "3元外卖恶意差评黑灰产逼停小店",
-        "title": "3 元一条的恶意差评，如何拖垮一家 60 万的餐馆",
+        "topic": "中央文件首提探索延长义务教育年限",
+        "title": "中央文件首提探索延长义务教育年限",
         "tags": [
-          "平台算法治理",
-          "小微商户生存",
-          "网络黑灰产"
+          "基础教育政策",
+          "中考分流",
+          "学龄人口与地方财政"
         ],
-        "date_label": "12月24日 周四",
-        "planned_date": "12月24日 周四",
-        "status": "published",
-        "url": "reports/2026-W52/03.html"
+        "date_label": "12月30日 周三",
+        "planned_date": "12月30日 周三",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "04",
         "kind": "event",
-        "topic": "人口抚养比倒挂与多地幼改老潮",
-        "title": "两万所幼儿园空出来后，“幼改老”为何难落地",
+        "topic": "AI仿冒医学专家围猎老年人黑产",
+        "title": "AI仿冒医学专家围猎老年人黑产",
         "tags": [
-          "人口结构转型",
-          "老龄化与少子化",
-          "存量空间治理"
+          "AI 深度伪造与银发消费",
+          "短视频投流与私域直播监管"
         ],
-        "date_label": "12月25日 周五",
-        "planned_date": "12月25日 周五",
-        "status": "published",
-        "url": "reports/2026-W52/04.html"
+        "date_label": "12月31日 周四",
+        "planned_date": "12月31日 周四",
+        "status": "scheduled",
+        "url": null
       },
       {
         "event_no": "05",
         "kind": "event",
-        "topic": "全球AI数据中心扩张与社区水电抗议",
-        "title": "AI 机房扩张遇社区水电抗议，印度一邦暂停审批",
+        "topic": "Anthropic限研风波与MITNC开源反制",
+        "title": "Anthropic限研风波与MITNC开源反制",
         "tags": [
-          "AI 算力基建",
-          "环境正义",
-          "跨境水电资源分配"
+          "全球 AI 治理",
+          "闭源垄断与数据抓取",
+          "开源生态分裂"
         ],
-        "date_label": "12月26日 周六",
-        "planned_date": "12月26日 周六",
-        "status": "published",
-        "url": "reports/2026-W52/05.html"
+        "date_label": "1月1日 周五",
+        "planned_date": "1月1日 周五",
+        "status": "scheduled",
+        "url": null
+      },
+      {
+        "event_no": "06",
+        "kind": "event",
+        "topic": "韩国大法院院长遭弹劾与学生街头抗议",
+        "title": "韩国大法院院长遭弹劾与学生街头抗议",
+        "tags": [
+          "东亚宪政与司法独立",
+          "政党极化",
+          "青年去中心化动员"
+        ],
+        "date_label": "1月2日 周六",
+        "planned_date": "1月2日 周六",
+        "status": "scheduled",
+        "url": null
+      },
+      {
+        "event_no": "07",
+        "kind": "event",
+        "topic": "美国下令驱逐4400名索马里难民与联邦诉讼",
+        "title": "美国下令驱逐4400名索马里难民与联邦诉讼",
+        "tags": [
+          "跨国移民法治",
+          "行政权边界",
+          "合法难民社群生存"
+        ],
+        "date_label": "1月3日 周日",
+        "planned_date": "1月3日 周日",
+        "status": "scheduled",
+        "url": null
       }
     ],
     "weekly_item": {
       "event_no": "周报",
       "kind": "weekly",
-      "topic": "12月21日–27日周报速览",
-      "title": "2026年12月21日–27日周报",
-      "date_label": "12月27日 周日",
-      "status": "published",
-      "url": "reports/2026-W52/weekly.html"
+      "topic": "12月28日–1月3日周报速览",
+      "title": "2026年12月28日–1月3日周报",
+      "date_label": "1月3日 周日",
+      "status": "scheduled",
+      "url": null
     }
   },
   "spotlights": [
     {
+      "week": "2026-W53",
+      "date_range": "12月28日–1月3日",
+      "is_current": true,
+      "published_count": 0,
+      "total_count": 7,
+      "preview_item": {
+        "event_no": "导读",
+        "kind": "preview",
+        "topic": "12月28日–1月3日先导导读",
+        "title": "2026年12月28日–1月3日先导导读",
+        "date_label": "12月28日 周一",
+        "status": "scheduled",
+        "url": null
+      },
+      "items": [
+        {
+          "event_no": "01",
+          "kind": "event",
+          "topic": "假海外直邮骗局与中通快递被约谈",
+          "title": "假海外直邮骗局与中通快递被约谈",
+          "tags": [
+            "消费维权",
+            "跨境电商规则套利",
+            "加盟制物流监管"
+          ],
+          "date_label": "12月28日 周一",
+          "planned_date": "12月28日 周一",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "02",
+          "kind": "event",
+          "topic": "湖北公安丹水河污染提级问责",
+          "title": "湖北公安丹水河污染提级问责",
+          "tags": [
+            "生态环保",
+            "地方招商引资",
+            "基层监管失灵"
+          ],
+          "date_label": "12月29日 周二",
+          "planned_date": "12月29日 周二",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "03",
+          "kind": "event",
+          "topic": "中央文件首提探索延长义务教育年限",
+          "title": "中央文件首提探索延长义务教育年限",
+          "tags": [
+            "基础教育政策",
+            "中考分流",
+            "学龄人口与地方财政"
+          ],
+          "date_label": "12月30日 周三",
+          "planned_date": "12月30日 周三",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "04",
+          "kind": "event",
+          "topic": "AI仿冒医学专家围猎老年人黑产",
+          "title": "AI仿冒医学专家围猎老年人黑产",
+          "tags": [
+            "AI 深度伪造与银发消费",
+            "短视频投流与私域直播监管"
+          ],
+          "date_label": "12月31日 周四",
+          "planned_date": "12月31日 周四",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "05",
+          "kind": "event",
+          "topic": "Anthropic限研风波与MITNC开源反制",
+          "title": "Anthropic限研风波与MITNC开源反制",
+          "tags": [
+            "全球 AI 治理",
+            "闭源垄断与数据抓取",
+            "开源生态分裂"
+          ],
+          "date_label": "1月1日 周五",
+          "planned_date": "1月1日 周五",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "06",
+          "kind": "event",
+          "topic": "韩国大法院院长遭弹劾与学生街头抗议",
+          "title": "韩国大法院院长遭弹劾与学生街头抗议",
+          "tags": [
+            "东亚宪政与司法独立",
+            "政党极化",
+            "青年去中心化动员"
+          ],
+          "date_label": "1月2日 周六",
+          "planned_date": "1月2日 周六",
+          "status": "scheduled",
+          "url": null
+        },
+        {
+          "event_no": "07",
+          "kind": "event",
+          "topic": "美国下令驱逐4400名索马里难民与联邦诉讼",
+          "title": "美国下令驱逐4400名索马里难民与联邦诉讼",
+          "tags": [
+            "跨国移民法治",
+            "行政权边界",
+            "合法难民社群生存"
+          ],
+          "date_label": "1月3日 周日",
+          "planned_date": "1月3日 周日",
+          "status": "scheduled",
+          "url": null
+        }
+      ],
+      "weekly_item": {
+        "event_no": "周报",
+        "kind": "weekly",
+        "topic": "12月28日–1月3日周报速览",
+        "title": "2026年12月28日–1月3日周报",
+        "date_label": "1月3日 周日",
+        "status": "scheduled",
+        "url": null
+      }
+    },
+    {
       "week": "2026-W52",
       "date_range": "12月21日–27日",
-      "is_current": true,
+      "is_current": false,
       "published_count": 5,
       "total_count": 5,
       "preview_item": null,
