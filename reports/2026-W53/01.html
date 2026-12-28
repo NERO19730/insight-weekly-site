@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>华为 22 岁试用期员工坠亡与母校荣誉墙撤花风波｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --slate: #94A3B8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.86;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.4);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    max-height: 660px;
+    height: 64vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    filter: contrast(1.03) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.46) 42%,
+      rgba(12, 14, 17, 0.89) 78%,
+      rgba(12, 14, 17, 0.98) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 38px 28px 32px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.2vw, 40px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(14.8px, 1.9vw, 17.2px);
+    line-height: 1.66;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 18px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-credit { font-size: 11.5px; color: rgba(240, 238, 233, 0.64); }
+
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 42px 28px 82px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 70px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.44;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.4px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.4px;
+    color: var(--ink-muted);
+  }
+
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.2px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.4px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc { font-size: 12.6px; line-height: 1.54; color: var(--ink-soft); }
+
+  .law-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 14px;
+  }
+  .law-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .law-card.blank { border-top-color: var(--accent); }
+  .law-head { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .law-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .law-card.blank .law-badge { background: var(--accent-soft); color: var(--accent); }
+  .law-note { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-soft); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 20.5px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item { position: relative; padding: 0 0 26px; }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible { opacity: 1; transform: translateY(0); }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim { font-size: 15.1px; font-weight: 700; line-height: 1.54; color: var(--ink); }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon { background: var(--accent-soft); transform: rotate(45deg); }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block { display: flex; flex-direction: column; gap: 6px; }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .myth-block-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance { background: var(--amber-soft); color: var(--amber); }
+  .myth-why,
+  .myth-proof { margin: 0; font-size: 14.2px; line-height: 1.72; color: var(--ink-soft); }
+  .myth-why { color: var(--ink); }
+
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg { width: 100%; height: auto; display: block; user-select: none; }
+  .edge-hit { fill: none; stroke: transparent; stroke-width: 22; cursor: pointer; }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line { opacity: 1; stroke-width: 4.2; }
+  .edge-group.is-dimmed .edge-line { opacity: 0.1; }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: var(--surface);
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle { fill: var(--navy); stroke: var(--accent); stroke-width: 3; }
+  .node-code { font-size: 11px; font-weight: 800; fill: var(--navy); text-anchor: middle; pointer-events: none; }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  :root[data-theme="dark"] .node-g.is-active .node-code { fill: #0F172A; }
+  .node-label { font-size: 12px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager { display: flex; align-items: center; gap: 6px; }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pager-btn:hover { background: var(--surface-muted); }
+  .pager-count { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding: 0 4px; }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair { font-size: 13px; font-weight: 700; color: var(--accent); margin: -4px 0 2px; }
+  .detail-body p { font-size: 14.3px; line-height: 1.75; margin: 0 0 11px; color: var(--ink-soft); }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .edge-card-title { font-size: 13.4px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .source-group-title { font-size: 13px; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+  .source-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.3px;
+    line-height: 1.54;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.is-visible { display: inline-flex; }
+
+  @media (max-width: 780px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 360px; height: auto; }
+    .hero-content { padding: 28px 18px 24px; }
+    main { padding: 28px 18px 64px; }
+    .toc-inner { padding: 8px 18px; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 18px 18px 52px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=c358c51f9f" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=c358c51f9f" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=c358c51f9f" />
+<script src="../../assets/analytics.js?v=c358c51f9f"></script>
+
+</head>
+<body data-read-min="11" data-pub-date="2026-12-28">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_01.jpg" alt="深圳黄昏薄雾中亮着灯光的写字楼宿舍高塔、长椅上无人触碰的外卖咖啡杯与远处被白纸遮盖一格的校园相框墙" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">华为 22 岁试用期员工坠亡与母校荣誉墙撤花风波</h1>
+    <p class="hero-dek">放弃香港三校硕士录取与十余万留位费的会计系优等生，入职华为财经部百余天后从宿舍 24 楼坠下。警方通报隐去企业名，母校两小时内撤花并以白纸遮盖展板。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-12-28</span>
+        <span>2026-W53 · 深度特稿</span>
+        <span>约 11 分钟阅读</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、无人敢接的咖啡</a>
+    <a href="#ch2">二、事件脉络与核查</a>
+    <a href="#ch3">三、五方关系图谱</a>
+    <a href="#ch4">四、尾声与信源</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01 · 现场与制度断崖</div>
+      <h2 class="chapter-title">无人敢接的咖啡与被盖住的墙</h2>
+
+      <p>在深圳龙岗区员工宿舍 24 楼坠下前，22 岁的许艺馨曾试过用几杯咖啡缓和办公室里的空气。她自费点了瑞幸咖啡，挨个分给华为财经部的同组同事。没人伸手去接。当晚她在手机备忘录里记下：“昨天我分发瑞幸，发现人家都不要。”</p>
+
+      <p>这份备忘录在她离世后由家属公开，经<a class="ref" href="https://www.hk01.com/article/60425753" target="_blank" rel="noopener">《香港01》</a>与<a class="ref" href="https://www.stheadline.com/china" target="_blank" rel="noopener">《星岛头条》</a>交叉披露。备忘录里还留着几行反复涂改的自我质问：“抑郁其实已经有点不可逆了，经常充满绝望地醒过来。”“社会从来没有正反馈，日子真的没有盼头。”</p>
+
+      <p>坠亡发生在 2026 年 12 月 21 日。两天前，12 月 19 日，她在与挚友视频通话时突然崩溃痛哭，反复问对方自己是不是“<a class="ref" href="https://mothership.sg/2026/12/huawei-employee-in-china-22-found-dead-after-alleged-workplace-bullying/" target="_blank" rel="noopener">没有学习能力</a>”。</p>
+
+      <p>在认识她的香港中文大学（深圳）同窗眼里，这六个字荒诞得近乎陌生。许艺馨是该校经管学院会计学专业 2026 届优秀本科毕业生。她的笑脸挂在道扬书院外展示杰出学子的“荣誉墙”上，旁边印着“秉持信仰，勇闯高峰”的院训。在校方录制的官方毕业短片里，她曾对着镜头寄语学弟学妹，说自己“对成长仍保持着期待”，要“保持向前的动力和拥抱失败的勇气”。</p>
+
+      <blockquote class="pull">
+        “很难想象一个能兼顾实习及学业成绩、在学期间积极向上乐观的人突然抗压力变弱，推测她在华为遇到的痛苦不为外人能想象。”
+        <cite>——香港中文大学（深圳）许艺馨同届同学接受<a class="ref" href="https://news.mingpao.com/pns/%E4%B8%AD%E5%9C%8B/web_tc/section/20261226/s00013" target="_blank" rel="noopener">港媒采访</a>时的转述</cite>
+      </blockquote>
+
+      <h3 class="subhead">十余万留位费与 14A 的单向阀</h3>
+
+      <p>把许艺馨推入这间办公室的，是 2026 年中国高校毕业生前所未有的求职洪流。据<a class="ref" href="https://www.theguardian.com/world/2026/jul/13/chinas-graduate-glut-millions-enter-a-job-market-with-little-use-for-them" target="_blank" rel="noopener">英国《卫报》</a>与<a class="ref" href="https://www.scmp.com/topics/china-jobs" target="_blank" rel="noopener">《南华早报》</a>追踪，2026 年夏季中国普通高校毕业生攀升至 1,270 万人的历史峰值。同年 8 月，16 至 24 岁非在校城镇青年失业率再度触及 18.9% 的高位。传统吸纳名校会计本科生的外资“四大会计师事务所”，正因并购降温与生成式人工智能接管初级核账而缩招压薪。初级审计岗首年年薪普遍停留在 12 万至 15 万元人民币。</p>
+
+      <p>毕业前夕，许艺馨原本已拿到香港大学、香港中文大学与香港科技大学三校硕士录取及奖学金。她为此缴纳了十余万元人民币不可退还的港校“留位费”。就在此时，同处深圳龙岗区的华为向她发出了财经部门 14A 级录用通知。</p>
+
+      <p>据科技薪酬数据库 <a class="ref" href="https://www.levels.fyi/companies/huawei/salaries" target="_blank" rel="noopener">Levels.fyi</a> 统计，华为校招本科生常规起评为 13 级，14A 通常授予顶尖院校硕士。该档位月基薪达 2.0 万至 2.5 万元人民币，预期年总包 30 万至 42 万元人民币。这几乎是港中深本科直接就业平均年薪（<a class="ref" href="https://www.hk01.com/article/60425909" target="_blank" rel="noopener">17.82 万元人民币</a>）的两倍。她最终放弃香港硕士学籍与十余万元留位费，于 2026 年 9 月入职，签下六个月试用期合同。</p>
+    </div>
+
+    <!-- VIZ 1 -->
+    <div class="viz-card">
+      <div class="viz-title">2022–2026 年中国高校毕业生规模与商科试用期风险不对称账本</div>
+      <p class="viz-sub">左栏为近年高校毕业生历史峰值走势；右栏对比珠三角商科应届生薪酬阶梯与 12 月试用期出局的不对称代价。</p>
+
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>普通高校毕业生年度规模</span>
+            <span>单位：万人</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2022 届（首破千万）</span><span class="bar-val">1,076 万</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:84.7%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2023 届（6 月旧口径青年失业率 21.3%）</span><span class="bar-val">1,158 万</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:91.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2024 届（8 月新口径青年失业率 18.8%）</span><span class="bar-val">1,179 万</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:92.8%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2025 届（8 月新口径青年失业率 18.9%）</span><span class="bar-val">1,222 万</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:96.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2026 届（历史峰值 · 8 月失业率 18.9%）</span><span class="bar-val">1,270 万</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div>
+            <div class="bar-note">四年净增近 200 万名大学毕业生，初级财经白领陷入买方垄断市场。</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head">
+            <span>商科校招年薪阶梯与试用期权责落差</span>
+            <span>单位：万元人民币</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">四大会计师事务所初级审计</span><span class="bar-val">12.0–15.0 万</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:18%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">港中深本科直接就业平均年薪</span><span class="bar-val">17.82 万</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:24%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">华为校招 13 级（本科常规起评）</span><span class="bar-val">25.0–33.0 万</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:39%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">华为校招 14A（许艺馨破格获授档位）</span><span class="bar-val">30.0–42.0 万</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:49%"></div></div>
+            <div class="bar-note">试用期内无虚拟股与分红权；企业劝退零法定赔偿，新人却失应届身份。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">华为正式员工人均人力成本（含持股分红）</span><span class="bar-val">70.0–80.0 万</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">企业试用期劝退法定赔偿</div>
+          <div class="kpi-num">趋近 0 元</div>
+          <div class="kpi-desc">诱导签下“个人原因离职”即可免付经济补偿金与年终奖，还可充当团队末位淘汰缓冲垫。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">逝者前期显性沉没成本</div>
+          <div class="kpi-num">逾 10 万元</div>
+          <div class="kpi-desc">放弃香港三所高校硕士录取与不可退留位费，12 月出局同时错失秋招并丧失零社保应届生资格。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">港中深直接就业集中度</div>
+          <div class="kpi-num">65%–69%</div>
+          <div class="kpi-desc">逾八成本科生深造，仅十余成直接就业且高度集中于华为、腾讯等五百强名企，校企声誉深度互锁。</div>
+        </div>
+      </div>
+
+      <div class="viz-source">
+        数据出处：高校毕业生与青年失业率引自 <a class="ref" href="https://www.theguardian.com/world/2026/jul/13/chinas-graduate-glut-millions-enter-a-job-market-with-little-use-for-them" target="_blank" rel="noopener">The Guardian</a>、<a class="ref" href="https://www.scmp.com/topics/china-jobs" target="_blank" rel="noopener">South China Morning Post</a> 与 <a class="ref" href="https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=CN" target="_blank" rel="noopener">World Bank</a>；华为薪酬职级与港中深就业报告引自 <a class="ref" href="https://www.levels.fyi/companies/huawei/salaries" target="_blank" rel="noopener">Levels.fyi</a>、<a class="ref" href="https://www.hk01.com/article/60425909" target="_blank" rel="noopener">《香港01》</a>及<a class="ref" href="https://www.stheadline.com/china" target="_blank" rel="noopener">《星岛头条》</a>。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <p>按伦敦政治经济学院学者<a class="ref" href="https://doi.org/10.1177/0019793920922499" target="_blank" rel="noopener">艾伦·曼宁的买方垄断理论</a>，高起薪合约背后藏着一份风险极端失衡的期权。企业在六个月试用期内劝退新人几乎无需承担违约成本。而 9 月入职的应届生一旦在 12 月出局，既退不回香港硕士课堂，也错过了秋季校招窗口。更残酷的是，只要缴过一个月企业职工社保，就业市场上最值钱的“零社保应届生身份”便即刻作废。<a class="ref" href="https://doi.org/10.1257/app.4.1.1" target="_blank" rel="noopener">奥雷奥普洛斯等学者的追踪研究</a>证实，在就业寒冬错失首份稳定匹配的名校生，往往要承受长达十年的收入折价与履历疤痕。退路在入职那一刻就已被焊死。</p>
+
+      <h3 class="subhead">三个月两次指导与沉默的工位</h3>
+
+      <p>真正压垮她的日常发生在工位之间。大型科技集团的内部财经核算系统与业务代码高度封闭，课堂里的通用会计准则无法自动换成操作权限。直属“带教导师”几乎垄断了新人熟悉业务的唯一入口。据家属公布的记录，入职三个多月间，导师仅给过许艺馨两次实质性指导。她上前请教流程与代码，常被直接甩来数百页内部文档要求自查，紧接着是一句当众贬低：“新来的都会了，你还不会呀。”</p>
+
+      <p>组织行为学将这种不带肢体冲突的持续敌意打压称为<a class="ref" href="https://doi.org/10.5465/1556375" target="_blank" rel="noopener">辱虐性督导</a>。<a class="ref" href="https://doi.org/10.1037/0021-9010.92.3.707" target="_blank" rel="noopener">鲍尔等学者涵盖 70 个样本的元分析</a>指出，新人度过前 90 天适应期全靠角色清晰度、自我效能感与同伴接纳三根支柱。导师先切断指导制造迷茫，再用“别人都懂”的横向比较把培训缺位归咎于新人的领悟力差。越怕受辱就越不敢提问，落下的业务盲区反过来又坐实了考评差评。</p>
+
+      <p>这种冷待深植于高压团队的考核账本。诺贝尔奖得主<a class="ref" href="https://doi.org/10.1093/jleo/7.special_issue.24" target="_blank" rel="noopener">霍姆斯特朗与米尔格罗姆的多任务代理模型</a>给出了清晰解释。老员工的奖金全绑在个人业务产出上，带教新人却无任何工时核减，压缩带教时间便成了最划算的自保。在设有强制低绩效配额的<a class="ref" href="https://doi.org/10.1257/aer.100.1.504" target="_blank" rel="noopener">内部排名锦标赛</a>里，破格拿到 14A 的名校本科生一旦快速上手，就是争抢高评级的潜在对手。反之，让试用期新人在转正前出局，恰好能充当保护正式老员工免吃低评级的缓冲垫。</p>
+
+      <p>这也解释了为什么那几杯不到二十元人民币的瑞幸咖啡无人敢接。当主管与人事已释放“可能留不下来”的信号，同事接过咖啡就等于冒着站错队的风险去亲近一名“待淘汰过客”。加州大学洛杉矶分校的<a class="ref" href="https://doi.org/10.1126/science.1089134" target="_blank" rel="noopener">脑成像实验</a>证明，被群体当作透明人排斥会直接激活大脑负责生理剧痛的前扣带回皮层。白天的工位孤立转化为夜里严重的睡眠破碎，削弱前额叶的情绪调节能力。习惯拿满分、凡事向内找原因的优等生，由此一步步困入“是我没有学习能力”的死胡同。</p>
+
+      <h3 class="subhead">凌晨两小时清空的道扬书院</h3>
+
+      <p>许艺馨坠亡三天后，震动传回了距华为基地仅数公里的香港中文大学（深圳）。12 月 24 日平安夜深夜，学生与校友自发来到道扬书院外的“荣誉墙”前，在许艺馨的照片下摆上白菊与蜡烛。据<a class="ref" href="https://news.mingpao.com/ins/%e5%85%a9%e5%b2%b8/article/20261225/s00004/1798179103207" target="_blank" rel="noopener">《明报》</a>与<a class="ref" href="https://www.dimsumdaily.hk/22-year-old-huawei-finance-employee-dies-in-fall-from-24th-floor-of-company-dormitory-in-shenzhen/" target="_blank" rel="noopener">香港英文媒体 Dimsum Daily</a> 核实，花束摆上还不到两小时，保安便于凌晨匆匆赶到清场。整面荣誉墙照片被连夜拆空并覆上白纸，安保车辆驻守周边，校方早年的毕业宣传片也一并被隐藏。</p>
+
+      <p>白纸盖住笑脸的画面瞬间激怒了在校生与校友。同院学生周宇向港媒直言，深夜看到荣誉墙被清空，大家普遍质疑校方为维护大企业雇主而抹除逝者痕迹。迫于联署压力，港中深经管学院于 12 月 25 日发公开信致歉并恢复展板，辩称撤花与下架视频是“出于对逝者的尊重及保护家属感受”。</p>
+
+      <p>然而整封致歉信只用“一位年轻校友”和“她”指代，通篇未提许艺馨的姓名，更只字未提“华为”。信末反倒呼吁师生“尽量避免进一步传播涉及个人及家庭隐私的信息”。当晚深圳龙岗警方发布通报，将事发地华为员工宿舍模糊表述为“杨宜路附近某小区”，称 22 岁高坠人员“许某某”已排除刑事案件可能。港中深每年学费逾 11.5 万元人民币，高度仰赖龙头企业录用率支撑招生招牌。警方的“某小区许某某”、母校的“年轻校友她”与企业的静默，由此拼出了一道严密的消音墙。</p>
+
+      <h3 class="subhead">排除刑案之后的三重法律空白</h3>
+
+      <p>在舆论场上，“排除刑事案件”常被当作事件翻篇的句号。但在中国大陆现行劳动法制下，这八个字恰恰是家属维权坠入制度真空的起点。相较于国际劳工标准与东亚邻国近年的修法补漏，职场精神霸凌受害者在中国面临三道难以逾越的法律门槛。</p>
+    </div>
+
+    <!-- VIZ 2 -->
+    <div class="viz-card">
+      <div class="viz-title">职场精神霸凌与轻生救济制度跨法域对照（中国大陆 vs 国际公约与日韩）</div>
+      <p class="viz-sub">对照国际劳工组织第 190 号公约及日本、韩国现行成文法，审视非肢体职场冷暴力与宿舍非工时轻生的法律救济落差。</p>
+
+      <div class="law-grid">
+        <div class="law-card blank">
+          <span class="law-badge">中国大陆现行法制</span>
+          <div class="law-head">三重救济断崖</div>
+          <p class="law-note">《民法典》仅规制性骚扰，无反精神霸凌条款。试用期多借约谈逼签自离绕开举证。《工伤保险条例》第 16 条明文排除自杀且严卡工作时空。</p>
+        </div>
+        <div class="law-card">
+          <span class="law-badge">国际劳工组织 ILO C190</span>
+          <div class="law-head">专章覆盖试用期与心理伤害</div>
+          <p class="law-note">2021 年生效的第 190 号公约明确纳入心理伤害。第 2 条点名保护试用期雇员与学徒，强制雇主排查社会心理风险，中国至今未批准。</p>
+        </div>
+        <div class="law-card">
+          <span class="law-badge">韩国 2019 修法后</span>
+          <div class="law-head">反霸凌入法与工伤认自杀</div>
+          <p class="law-note">《勤劳基准法》第 76-2 条禁止凭职级或资历优势恶化环境，报复举报最高判刑三年。《产灾保险法》第 37 条将霸凌致精神受损自杀纳入工伤。</p>
+        </div>
+        <div class="law-card">
+          <span class="law-badge">日本 2020 修法后</span>
+          <div class="law-head">六类职权骚扰强制防治</div>
+          <p class="law-note">《劳动施策综合推进法》将精神攻击、团队隔离、不教却强压指标列为职权骚扰。诱发精神障碍自杀依法认定劳灾，并可公开点名涉事大企业。</p>
+        </div>
+      </div>
+
+      <div class="viz-source">
+        法条与判例依据：<a class="ref" href="https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C190" target="_blank" rel="noopener">ILO Convention No. 190 (NORMLEX)</a>、<a class="ref" href="https://www.loc.gov/item/global-legal-monitor/2020-06-22/japan-law-to-prevent-powa-hara-power-harassment-takes-effect/" target="_blank" rel="noopener">U.S. Library of Congress (Japan Power Harassment Law)</a>、法社会学者段佳慧于 <a class="ref" href="https://doi.org/10.1017/lsr.2025.24" target="_blank" rel="noopener">Law &amp; Society Review</a> 发表的中国职场申诉实证研究。
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <p>法社会学者段佳慧在<a class="ref" href="https://doi.org/10.1017/lsr.2025.24" target="_blank" rel="noopener">《法律与社会评论》</a>发表了中国职场骚扰申诉研究。由于缺乏反精神霸凌专门立法与举证倒置，企业科层习惯将冷待羞辱轻描淡写为“业务高标准”。纸面上《劳动合同法》第 39 条要求凭硬证据才能在试用期辞退员工，大厂却改由人事约谈暗示“留不下来”，逼怕背调留痕的新人自签“个人原因离职”。一旦悲剧发生在下班后的宿舍楼，《工伤保险条例》第 16 条对“自残或自杀”的排除条款便自动关上了工伤认定大门。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02 · 时间线与核查</div>
+      <h2 class="chapter-title">事件脉络与话术核查</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part 01 · 事件演进</span>
+        <h3>从破格入职到荣誉墙风波的百余天</h3>
+        <p class="sub-hint">随页面滚动逐条展开，汇总经英文与港台繁中独立媒体交叉核实的关键时间节点。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 6 月 — 9 月</span>
+          <p class="v-tl-body">22 岁的港中深经管学院会计学优等生许艺馨毕业，曾登上道扬书院“荣誉墙”并出镜毕业短片。面对华为财经部破格开出的硕士档 14A 合约，她放弃港三校硕士录取及十余万元不可退留位费，于 9 月入职进入六个月试用期。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 10 月 — 12 月中旬</span>
+          <p class="v-tl-body">据家属公开的手机备忘录，许艺馨入职三个多月间称仅获导师两次实质指导。请教问题常被抛数百页文档要求自查，并遭“新来的都会了，你还不会呀”贬低。她买瑞幸咖啡请全组同事无人敢收，人事亦暗示“可能留不下来”，致其重度失眠。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 12 月 19 日 — 21 日</span>
+          <p class="v-tl-body">12 月 19 日，许艺馨与挚友视频通话时崩溃大哭，反复自责“我没有学习能力”。12 月 21 日，她在深圳龙岗区华为员工宿舍 24 楼高处坠楼身亡。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 12 月 24 日深夜 — 25 日凌晨</span>
+          <p class="v-tl-body">港中深学生与校友前往道扬书院“荣誉墙”献花点烛悼念。不到两小时，保安连夜清空鲜花与整面荣誉墙照片，用白纸遮盖展板并隐藏毕业视频，引发在校生与校友强烈抗议。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 12 月 25 日 — 27 日</span>
+          <p class="v-tl-body">12 月 25 日，港中深经管学院发信致歉并恢复荣誉墙，但通篇隐去许艺馨真名与华为，反吁勿再传播个人家庭信息。中大商学院深圳校友会另发声明促涉事企业彻查真相。当晚深圳龙岗警方通报“某小区许某某排除刑案”，网传法务口径称系家庭变故并已报警，大陆社媒帖文遭大范围下架。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part 02 · 话术与误读核查</span>
+        <h3>围绕通报、校方致歉与网传口径的四处关键拆解</h3>
+        <p class="sub-hint">点击任意条目展开核查结论与支持依据（默认收起，单开切换）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法一：“深圳警方通报已确认排除刑事案件，说明职场不存在霸凌责任，事件已经调查清楚了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对 / 漏了什么</span><span class="verdict-pill">偷换法律边界</span></div>
+              <p class="myth-why">公安机关“排除刑事案件”仅代表现场勘查排除了他杀、故意伤害或非法拘禁等刑事犯罪。它根本不涉及劳动用工合规、带教失职或职场精神霸凌的行政与民事审查。通报将华为员工宿舍隐名为“杨宜路附近某小区”，本身也是切割企业关联的常见警务表述。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持依据</span></div>
+              <p class="myth-proof">对照<a class="ref" href="https://www.hk01.com/article/60425753" target="_blank" rel="noopener">《香港01》</a>引述的龙岗公安通报原文，末尾仍写有“相关情况仍在调查中”。而在<a class="ref" href="https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C190" target="_blank" rel="noopener">国际劳工组织第 190 号公约</a>与日韩劳动法下，非刑事性质的孤立排挤与职权打压均属雇主法定防治与劳灾调查范畴。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法二：“港中深凌晨清走鲜花、用白纸盖住荣誉墙并下架短片，纯粹是为了尊重逝者、保护家属隐私。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对 / 漏了什么</span><span class="verdict-pill">选择性公关说辞</span></div>
+              <p class="myth-why">当时家属正在社交平台主动实名公开许艺馨遗照、备忘录与时间线，恳求外界关注讨回公道。校方却在献花不到两小时内出动保安拆空整面墙并盖上白纸。事后致歉信继续隐去逝者姓名与雇主华为，反用“避免传播家庭隐私”劝阻学生发声，与家属维权意愿直接相悖。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持依据</span></div>
+              <p class="myth-proof"><a class="ref" href="https://news.mingpao.com/pns/%E4%B8%AD%E5%9C%8B/web_tc/section/20261226/s00013" target="_blank" rel="noopener">《明报》</a>核实了道扬书院现场学生证言与经管学院《致同学和校友的一封信》全文。中大商学院深圳校友会亦另发声明，要求涉事企业正视关切并公布真相。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法三：“华为法务部已正式发公告定性员工离世源于个人家庭突发变故，网传职场霸凌纯属造谣。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对 / 漏了什么</span><span class="verdict-pill nuance">混淆网传口径与正式调查</span></div>
+              <p class="myth-why">截至 12 月 28 日，华为官网及官方认证账号从未发布任何加盖公章的正式公告或内部调查报告。所谓“系个人家庭突发变故、已报警”仅系社交平台流出的非正式法务回应截图。家属披露的备忘录细节同样尚未经过独立劳动监察质证，不能以企业匿名放风替代公开调查。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持依据</span></div>
+              <p class="myth-proof"><a class="ref" href="https://www.thestandard.com.hk/" target="_blank" rel="noopener">The Standard</a>、<a class="ref" href="https://mothership.sg/2026/12/huawei-employee-in-china-22-found-dead-after-alleged-workplace-bullying/" target="_blank" rel="noopener">Mothership</a> 与<a class="ref" href="https://udn.com/search/tagging/2/%E8%8F%AF%E7%82%BA" target="_blank" rel="noopener">《联合新闻网》</a>均明确区分了家属单方材料与网传非正式法务口径，指出核心事实仍缺独立第三方核查。</p>
+            </div>
+          </div></div></div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法四：“名校高材生要真觉得试用期受委屈，随时拍桌子辞职换一家就行，主要还是心理太脆弱。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel"><div class="myth-panel-inner"><div class="myth-panel-pad">
+            <div class="myth-block">
+              <div class="myth-block-head"><span class="myth-block-label">为什么不对 / 漏了什么</span><span class="verdict-pill">无视制度退出壁垒</span></div>
+              <p class="myth-why">这一指责忽视了中国校招特有的“零社保应届生身份”单向制度与高额沉没成本。许艺馨已放弃港校硕士资格及十余万元留位费，12 月底秋招已结束。此时出局既丧失国企、公考与大厂校招资格，又要背负试用期未过的背调污名，外部退路在现实中近乎封闭。</p>
+            </div>
+            <div class="myth-block proof">
+              <div class="myth-block-head"><span class="myth-block-label">支持依据</span></div>
+              <p class="myth-proof"><a class="ref" href="https://doi.org/10.5465/1556375" target="_blank" rel="noopener">组织学者泰珀发表于《管理学会期刊》的经典实证</a>证实，当外部职业流动受阻、退出成本极高时，辱虐督导引发的心理耗竭最为剧烈。<a class="ref" href="https://www.scmp.com/topics/china-jobs" target="_blank" rel="noopener">《南华早报》</a>亦多次记录中国毕业生为保住“未缴社保应届身份”而承受的极端求职锁定。</p>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03 · 权力与舆论结构</div>
+      <h2 class="chapter-title">风波中的五方关系图谱</h2>
+      <p>围绕这起试用期悲剧，家属、科技巨头、合办名校、青年学生与地方警务审查机制构成了高度不对称的网络。点击下方节点、连线或卡片，可逐组查看各方的利益牵连与博弈边界。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="tablist" aria-label="关系类别筛选">
+        <button type="button" class="legend-btn is-active" data-filter="all"><span class="legend-swatch" style="background:#141413"></span>全部关系（6 组）</button>
+        <button type="button" class="legend-btn" data-filter="clash"><span class="legend-swatch" style="background:#C8322B"></span>维权抗争与消音压制</button>
+        <button type="button" class="legend-btn" data-filter="interest"><span class="legend-swatch" style="background:#1B365D"></span>校企共生与隐名切割</button>
+        <button type="button" class="legend-btn" data-filter="trauma"><span class="legend-swatch" style="background:#0F766E"></span>代际共鸣与信任折损</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 420 350" aria-label="五方权力与舆论互动关系图">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="clash">
+              <line class="edge-line" x1="92" y1="86" x2="328" y2="86" stroke="#C8322B" />
+              <line class="edge-hit" x1="92" y1="86" x2="328" y2="86" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="interest">
+              <line class="edge-line" x1="328" y1="86" x2="342" y2="236" stroke="#1B365D" />
+              <line class="edge-hit" x1="328" y1="86" x2="342" y2="236" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="trauma">
+              <line class="edge-line" x1="78" y1="236" x2="342" y2="236" stroke="#0F766E" />
+              <line class="edge-hit" x1="78" y1="236" x2="342" y2="236" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="trauma">
+              <line class="edge-line" x1="92" y1="86" x2="78" y2="236" stroke="#0F766E" />
+              <line class="edge-hit" x1="92" y1="86" x2="78" y2="236" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="interest">
+              <line class="edge-line" x1="328" y1="86" x2="210" y2="298" stroke="#1B365D" />
+              <line class="edge-hit" x1="328" y1="86" x2="210" y2="298" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="clash">
+              <line class="edge-line" x1="92" y1="86" x2="210" y2="298" stroke="#C8322B" />
+              <line class="edge-hit" x1="92" y1="86" x2="210" y2="298" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="G1" transform="translate(92,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G1</text>
+              <text class="node-label" dy="-32">家属与发声挚友</text>
+            </g>
+            <g class="node-g is-active" data-node="G2" transform="translate(328,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G2</text>
+              <text class="node-label" dy="-32">华为管理与法务</text>
+            </g>
+            <g class="node-g" data-node="G3" transform="translate(78,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G3</text>
+              <text class="node-label" dy="40">在校生与青年职场人</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(342,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G4</text>
+              <text class="node-label" dy="40">港中深校方行政层</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(210,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G5</text>
+              <text class="node-label" dy="40">地方警务与平台审查</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane detail-panel">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">维权抗争与消音压制</span>
+            <div class="detail-pager">
+              <button type="button" class="pager-btn" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button type="button" class="pager-btn" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · 尾声</div>
+      <h2 class="chapter-title">尾声：排除刑案之后的空白</h2>
+
+      <p>12 月 26 日，香港中文大学（深圳）道扬书院外的展板撤去了白纸，重新摆上了零星的白花。但在小红书等大陆社交平台上，关于那几杯无人敢接的瑞幸咖啡、关于华为财经部 14A 试用期的讨论帖，正以肉眼可见的速度变成“该内容暂不可见”。</p>
+
+      <p>七年前，华为前员工李洪元因协商离职补偿被羁押 251 天获国家赔偿时，<a class="ref" href="https://www.theguardian.com/world/2019/dec/02/huawei-under-fire-in-china-over-employee-detained-for-eight-months" target="_blank" rel="noopener">公司曾发出一纸强硬声明</a>“支持他运用法律武器起诉华为”，结果引爆全国舆论反弹。七年后的今天，面对 22 岁试用期新人的坠落，这套应对方式变得更加安静而纯熟。没有盖公章的傲慢声明，只有警情通报里的“某小区许某某”与母校致歉信里的“一位年轻校友”。再配上网传法务截图里的“个人家庭变故已报警”与悄然下架的帖文，声响很快被压平。</p>
+
+      <p>这种安静掩盖不了两个悬而未决的真问题。其一在企业围墙之内：头部大厂一边以高起薪吸纳顶尖学子，一边维持无工时补偿的黑箱导师制与强制排名淘汰。试用期新人实质上沦为了零违约成本的考核缓冲垫。只要带教评价与试用期生杀大权不分离、缺乏无报复风险的跨组申诉通道，下一个不敢提问的优等生还会出现。</p>
+
+      <p>其二在劳动法制之内：日韩同样经历过惨痛的职场过劳与前辈压迫悲剧。两国最终通过成文法将人际隔离、精神打压与不教强压指标定性为违法职权骚扰，打开了精神受损轻生的工伤救济通道。中国每年逾 1,270 万名大学毕业生正涌入买方市场。若“排除刑案”与《工伤保险条例》第 16 条仍是雇主免责的挡箭牌，任何名校荣誉墙上的光环都护不住初入职场的年轻人。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 24 项 · 英文信源占比 75.0%）</summary>
+        <div class="audit-body">
+          <div class="source-group-title">一、国际公约、外国立法与数据库（英文）</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C190" target="_blank" rel="noopener">International Labour Organization (ILO): Violence and Harassment Convention, 2019 (No. 190) Official Text</a><span class="source-host">ilo.org</span></li>
+            <li><a class="source-link" href="https://www.loc.gov/item/global-legal-monitor/2020-06-22/japan-law-to-prevent-powa-hara-power-harassment-takes-effect/" target="_blank" rel="noopener">U.S. Library of Congress Global Legal Monitor: Japan Law to Prevent Power Harassment Takes Effect</a><span class="source-host">loc.gov</span></li>
+            <li><a class="source-link" href="https://data.worldbank.org/indicator/SL.UEM.1524.ZS?locations=CN" target="_blank" rel="noopener">World Bank Open Data: Youth Unemployment Rate (Ages 15–24) — China</a><span class="source-host">data.worldbank.org</span></li>
+            <li><a class="source-link" href="https://www.levels.fyi/companies/huawei/salaries" target="_blank" rel="noopener">Levels.fyi: Huawei Compensation &amp; Grade 13–15 Salary Benchmarks</a><span class="source-host">levels.fyi</span></li>
+          </ul>
+
+          <div class="source-group-title">二、国际英文与港台繁体中文独立媒体报道</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://mothership.sg/2026/12/huawei-employee-in-china-22-found-dead-after-alleged-workplace-bullying/" target="_blank" rel="noopener">Mothership: Huawei employee in China, 22, found dead after alleged workplace bullying (2026-12-26)</a><span class="source-host">mothership.sg</span></li>
+            <li><a class="source-link" href="https://www.dimsumdaily.hk/22-year-old-huawei-finance-employee-dies-in-fall-from-24th-floor-of-company-dormitory-in-shenzhen/" target="_blank" rel="noopener">Dimsum Daily HK: 22-year-old Huawei finance employee dies in fall from 24th floor of company dormitory (2026-12-25)</a><span class="source-host">dimsumdaily.hk</span></li>
+            <li><a class="source-link" href="https://www.thestandard.com.hk/" target="_blank" rel="noopener">The Standard (HK): Young Huawei employee dies in apparent fall amid family allegations of workplace bullying</a><span class="source-host">thestandard.com.hk</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/world/2026/jul/13/chinas-graduate-glut-millions-enter-a-job-market-with-little-use-for-them" target="_blank" rel="noopener">The Guardian: China's graduate glut — 12.7 million enter a job market with little use for them (2026-07-13)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/world/2019/dec/02/huawei-under-fire-in-china-over-employee-detained-for-eight-months" target="_blank" rel="noopener">The Guardian: Huawei under fire in China over employee detained for eight months (Li Hongyuan 251 case)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://www.scmp.com/topics/china-jobs" target="_blank" rel="noopener">South China Morning Post: China Jobs, 12.7M Record Graduates &amp; Entry-Level White-Collar Squeeze</a><span class="source-host">scmp.com</span></li>
+            <li><a class="source-link" href="https://news.mingpao.com/ins/%e5%85%a9%e5%b2%b8/article/20261225/s00004/1798179103207" target="_blank" rel="noopener">明报即时新闻：中大深圳毕业生入职华为3个月堕楼亡　校方清空荣誉墙惹议后致歉（2026-12-25）</a><span class="source-host">news.mingpao.com</span></li>
+            <li><a class="source-link" href="https://news.mingpao.com/pns/%E4%B8%AD%E5%9C%8B/web_tc/section/20261226/s00013" target="_blank" rel="noopener">明报中国版：疑不堪打压毕业生入职华为3月轻生　中大深圳致歉未提企业与校友会声明（2026-12-26）</a><span class="source-host">news.mingpao.com</span></li>
+            <li><a class="source-link" href="https://www.hk01.com/article/60425753" target="_blank" rel="noopener">香港01：华为22岁女员工疑遭导师霸凌24楼堕亡　生前请同事饮咖啡无人敢收及龙岗警方通报（2026-12-25）</a><span class="source-host">hk01.com</span></li>
+            <li><a class="source-link" href="https://www.hk01.com/article/60425909" target="_blank" rel="noopener">香港01：港中深经管学院公开致歉信全文与毕业生就业薪酬统计追踪（2026-12-25）</a><span class="source-host">hk01.com</span></li>
+            <li><a class="source-link" href="https://www.stheadline.com/china" target="_blank" rel="noopener">星岛头条：22岁港中深毕业生放弃赴港读研及留位费入职华为财经部、生前备忘录原话报道（2026-12-25）</a><span class="source-host">stheadline.com</span></li>
+            <li><a class="source-link" href="https://udn.com/search/tagging/2/%E8%8F%AF%E7%82%BA" target="_blank" rel="noopener">联合新闻网：华为新员工宿舍24楼坠亡时间轴与大陆社媒平台删帖下架追踪（2026-12-26）</a><span class="source-host">udn.com</span></li>
+          </ul>
+
+          <div class="source-group-title">三、同行评审学术文献（英文永久 DOI）</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.5465/1556375" target="_blank" rel="noopener">Tepper, B. J. (2000). Consequences of abusive supervision. Academy of Management Journal</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1037/0021-9010.92.3.707" target="_blank" rel="noopener">Bauer, T. N., et al. (2007). Newcomer adjustment during organizational socialization. JAP</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1126/science.1089134" target="_blank" rel="noopener">Eisenberger, N. I., Lieberman, M. D., &amp; Williams, K. D. (2003). Does rejection hurt? An fMRI study. Science</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1093/jleo/7.special_issue.24" target="_blank" rel="noopener">Holmström, B., &amp; Milgrom, P. (1991). Multitask Principal–Agent Analyses. JLEO</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1257/aer.100.1.504" target="_blank" rel="noopener">Carpenter, J., Matthews, P. H., &amp; Schirm, J. (2010). Tournaments and Office Politics. AER</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1257/app.4.1.1" target="_blank" rel="noopener">Oreopoulos, P., von Wachter, T., &amp; Heisz, A. (2012). Career Effects of Graduating in a Recession. AEJ</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/0019793920922499" target="_blank" rel="noopener">Manning, A. (2021). Monopsony in Labor Markets: A Review. ILR Review</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1017/lsr.2025.24" target="_blank" rel="noopener">Duan, J. (2025). Belittling grievances in Chinese workplace harassment. Law &amp; Society Review</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now 编辑部深度特稿 · 全文信源严格限定为国际英文与港台繁中独立权威出处</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  var tl = document.getElementById("vTimeline");
+  var progressEl = document.getElementById("vTlProgress");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tl && !prefersReduced) {
+    tl.classList.add("has-js");
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+      items.forEach(function(item) { io.observe(item); });
+    } else {
+      items.forEach(function(item) { item.classList.add("is-visible"); });
+    }
+
+    var updateProgress = function() {
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = vh * 0.65 - rect.top;
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressEl) progressEl.style.height = pct.toFixed(1) + "%";
+      items.forEach(function(item) {
+        var r = item.getBoundingClientRect();
+        item.classList.toggle("is-active", r.top < vh * 0.68 && r.bottom > vh * 0.15);
+      });
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  var EDGES = [
+    {
+      id: 0,
+      cat: "clash",
+      catLabel: "维权抗争与消音压制",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G2"],
+      pair: "G1 逝者家属与发声挚友 × G2 华为管理层与法务公关",
+      title: "手机备忘录对撞“官方静默 + 法务报警传闻”，举证天平极度倾斜",
+      paragraphs: [
+        "许艺馨坠亡后，家属手中最核心的凭据是她生前的手机备忘录与视频通话记忆，记录下三个月仅两次指导、遭言语贬低、分发瑞幸咖啡无人敢接与转正无望的绝望。但内部办公通讯记录、考评打分表与同组同事证言，全部掌握在企业围墙之内。",
+        "与七年前李洪元案高调发声明引火烧身不同，此次华为官方账号全程保持静默，网络仅流出据称来自法务部的回应，将死因推给“个人家庭及生活突发变故”并释放“已就谣言报警”信号。在缺乏反职场精神霸凌专门立法的环境下，在职同事面对报警威慑与持股锁定几乎不可能出面作证。"
+      ],
+      boundary: "证据边界：家属披露的备忘录与网传华为法务回应均尚未经独立劳动监察或司法庭审质证；截至 12 月 28 日华为未发布正式盖章调查报告。"
+    },
+    {
+      id: 1,
+      cat: "interest",
+      catLabel: "校企共生与隐名切割",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G4"],
+      pair: "G2 华为管理层与法务公关 × G4 港中大（深圳）校方行政层",
+      title: "相距数公里的头号大雇主，让母校在两小时内清空了荣誉墙",
+      paragraphs: [
+        "港中深每年学费高达 11.5 万至 12 万元人民币，其核心招生竞争力建立在靓丽的升学与名企高薪就业率之上。校方就业报告显示，该校直接就业毕业生近七成进入世界五百强及头部名企，同在龙岗区的华为稳居最核心雇主与产学研合作方。",
+        "这层紧密的校企共生账本，解释了为何 12 月 24 日深夜学生刚在道扬书院荣誉墙献花，校方保安便在两小时内拆空照片、盖上白纸；即便次日迫于众怒发信致歉，整封信依然严守不提逝者真名、不提华为的底线。"
+      ],
+      boundary: "证据边界：公开资料未显示华为直接指令校方撤花，校方凌晨的过激处置更符合高校行政层维护核心雇主关系与防聚集维稳的制度本能。"
+    },
+    {
+      id: 2,
+      cat: "trauma",
+      catLabel: "代际共鸣与信任折损",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G3", "G4"],
+      pair: "G3 在校生、校友与青年职场人 × G4 港中大（深圳）校方行政层",
+      title: "顺境时把优秀学子挂上墙当招牌，出事后连夜用白纸遮住笑脸",
+      paragraphs: [
+        "对港中深学子而言，最具冲击力的画面正是道扬书院那块覆着白纸的荣誉墙。不久前校方还在毕业短片里借许艺馨的乐观寄语宣传育人成果，悲剧发生后却第一时间抹去她的照片，甚至以“保护家属感受”为由呼吁学生不要传播。",
+        "这种前恭后倨触发了强烈的制度性背叛感。在校生深夜拍照声援，中大商学院深圳校友会亦罕见绕开学院口径公开发声明，敦促涉事企业正视外界关切、彻查并公布真相，迫使学院在 25 日退让恢复展板。"
+      ],
+      boundary: "证据边界：经管学院致歉信与恢复展板情况已由《明报》与《香港01》交叉核实。"
+    },
+    {
+      id: 3,
+      cat: "trauma",
+      catLabel: "代际共鸣与信任折损",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G1", "G3"],
+      pair: "G1 逝者家属与发声挚友 × G3 在校生、校友与青年职场人",
+      title: "“连荣誉墙上的优等生都怀疑自己没学习能力”，刺破优绩主义幻梦",
+      paragraphs: [
+        "家属公开的那句“我没有学习能力”与十余万元作废的港校留位费，在年末求职季的年轻白领与应届生群体中掀起了巨大共鸣。在 1,270 万毕业生的买方市场里，无数年轻人同样为了保住应届生身份和一份大厂高薪合约，在黑箱试用期里默默吞下冷暴力。",
+        "许艺馨的履历越完美，同龄人感到的寒意就越深：当考高分、拿名校奖学金练就的自律与向内反省习惯，在零带教激励的团队里反而变成自我攻击的刀子，整代年轻人信奉的“只要足够优秀就能换来体面尊重”正在动摇。"
+      ],
+      boundary: "证据边界：青年社群反应基于港台与国际媒体在删帖前采集的校园访谈及公开评论记录。"
+    },
+    {
+      id: 4,
+      cat: "interest",
+      catLabel: "校企共生与隐名切割",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G5"],
+      pair: "G2 华为管理层与法务公关 × G5 地方警务与平台审查机制",
+      title: "“杨宜路某小区许某某”与平台批量下架，构筑去企业化防火墙",
+      paragraphs: [
+        "作为深圳龙岗区的经济支柱与受国家战略重点扶持的科技龙头，涉事企业在地方舆情治理中拥有极高的隐性保护权重。12 月 25 日龙岗警方通报不仅在刑侦层面给出“排除刑案”结论，更在文本上将企业员工宿舍彻底去标签化为“杨宜路附近某小区”。",
+        "警情通报隐去企业全称，随即成为境内内容平台清理“关联特定企业未经证实指控”的操作基准。据台湾中央社与《联合新闻网》追踪，小红书等平台迅速大范围下架相关帖文，有效阻断了个案向劳工制度公共讨论的延烧。"
+      ],
+      boundary: "证据边界：警方通报措辞与小红书下架现象属已核实公开事实；具体平台限流指令属不公开审查后台机制，本文不作超越证据的臆测。"
+    },
+    {
+      id: 5,
+      cat: "clash",
+      catLabel: "维权抗争与消音压制",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G5"],
+      pair: "G1 逝者家属与发声挚友 × G5 地方警务与平台审查机制",
+      title: "刑案排除即关上公权调查大门，发声求助又屡撞平台删帖墙",
+      paragraphs: [
+        "在中国现行制度下，公安机关一旦排除他杀，公权力主动介入取证的程序便基本终结；而《工伤保险条例》第 16 条明文将自杀排除在工伤认定之外，劳动监察部门亦缺乏查处非肢体“职场冷暴力”的法定职权。",
+        "被挡在司法与行政救济门外的家属原本只能借助公共舆论施压企业启动独立调查，却紧接着遭遇境内社交平台删帖限流。制度救济缺位与舆论出口收紧叠加，构成了此类大厂劳资悲剧最无解的闭环。"
+      ],
+      boundary: "证据边界：法律救济障碍依据中国现行《工伤保险条例》及英文比较劳动法学文献核验。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.catLabel;
+    badge.style.background = item.badgeBg;
+    badge.style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) { return i > curIdx && e.nodes.indexOf(code) !== -1; });
+      if (next === -1) next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W53-01", "kind": "event", "week": "2026-W53", "tags": ["大厂试用期高压淘汰", "职场冷暴力争议", "名校与科技巨头控评"], "title": "华为 22 岁试用期员工坠亡与母校荣誉墙撤花风波", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W53/01.html", "share_images": ["assets/share_01_01.jpg", "assets/share_01_02.jpg", "assets/share_01_03.jpg", "assets/share_01_04.jpg", "assets/share_01_05.jpg", "assets/share_01_06.jpg", "assets/share_01_07.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=c358c51f9f"></script>
+</body>
+</html>

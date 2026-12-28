@@ -1,8 +1,10 @@
 {
-  "built_at": "2026-12-28 11:22",
+  "built_at": "2026-12-28 11:42",
   "latest_week": "2026-W53",
   "spotlight_week": "2026-W53",
-  "published_events": [],
+  "published_events": [
+    "01"
+  ],
   "preview_published": true,
   "weekly_published": false
 }
