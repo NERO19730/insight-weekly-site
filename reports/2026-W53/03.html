@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>多地取消跨年夜活动，促消费为何在街头遇冷｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --slate: #94A3B8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.86;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.4);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    max-height: 660px;
+    height: 64vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    filter: contrast(1.03) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.46) 42%,
+      rgba(12, 14, 17, 0.89) 78%,
+      rgba(12, 14, 17, 0.98) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 38px 28px 32px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.2vw, 40px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(14.8px, 1.9vw, 17.2px);
+    line-height: 1.66;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 18px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-credit { font-size: 11.5px; color: rgba(240, 238, 233, 0.64); }
+
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 42px 28px 82px;
+  }
+  .prose-col {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 70px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.44;
+    color: var(--ink);
+    margin: 34px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.pull {
+    margin: 26px 0;
+    padding: 15px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.4px;
+    line-height: 1.76;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.4px;
+    color: var(--ink-muted);
+  }
+
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 34px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.2px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.4px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc { font-size: 12.6px; line-height: 1.54; color: var(--ink-soft); }
+
+  .law-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 14px;
+  }
+  .law-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .law-card.blank { border-top-color: var(--accent); }
+  .law-card.teal { border-top-color: var(--teal); }
+  .law-card.amber { border-top-color: var(--amber); }
+  .law-head { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .law-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .law-card.blank .law-badge { background: var(--accent-soft); color: var(--accent); }
+  .law-card.teal .law-badge { background: var(--teal-soft); color: var(--teal); }
+  .law-card.amber .law-badge { background: var(--amber-soft); color: var(--amber); }
+  .law-note { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-soft); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 20.5px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item { position: relative; padding: 0 0 26px; }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible { opacity: 1; transform: translateY(0); }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim { font-size: 15.1px; font-weight: 700; line-height: 1.54; color: var(--ink); }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon { background: var(--accent-soft); transform: rotate(45deg); }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block { display: flex; flex-direction: column; gap: 6px; }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .myth-block-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance { background: var(--amber-soft); color: var(--amber); }
+  .myth-why,
+  .myth-proof { margin: 0; font-size: 14.2px; line-height: 1.72; color: var(--ink-soft); }
+  .myth-why { color: var(--ink); }
+
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg { width: 100%; height: auto; display: block; user-select: none; }
+  .edge-hit { fill: none; stroke: transparent; stroke-width: 22; cursor: pointer; }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line { opacity: 1; stroke-width: 4.2; }
+  .edge-group.is-dimmed .edge-line { opacity: 0.1; }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: var(--surface);
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle { fill: var(--navy); stroke: var(--accent); stroke-width: 3; }
+  .node-code { font-size: 11px; font-weight: 800; fill: var(--navy); text-anchor: middle; pointer-events: none; }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  :root[data-theme="dark"] .node-g.is-active .node-code { fill: #0F172A; }
+  .node-label { font-size: 11.8px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager { display: flex; align-items: center; gap: 6px; }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pager-btn:hover { background: var(--surface-muted); }
+  .pager-count { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding: 0 4px; }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair { font-size: 13px; font-weight: 700; color: var(--accent); margin: -4px 0 2px; }
+  .detail-body p { font-size: 14.3px; line-height: 1.75; margin: 0 0 11px; color: var(--ink-soft); }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .edge-card-title { font-size: 13.4px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .source-group-title { font-size: 13px; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+  .source-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.3px;
+    line-height: 1.54;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.is-visible { display: inline-flex; }
+
+  @media (max-width: 780px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 360px; height: auto; }
+    .hero-content { padding: 28px 18px 24px; }
+    main { padding: 28px 18px 64px; }
+    .toc-inner { padding: 8px 18px; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 18px 18px 52px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=c358c51f9f" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=c358c51f9f" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=c358c51f9f" />
+<script src="../../assets/analytics.js?v=c358c51f9f"></script>
+
+</head>
+<body data-read-min="11" data-pub-date="2026-12-30">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_03.jpg" alt="暮色中南方历史骑楼步行街拉起金属护栏，暖光餐馆门前空无一人" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">多地取消跨年夜活动，促消费为何在街头遇冷</h1>
+    <p class="hero-dek">2026 年 12 月下旬，广州、泉州、西安、开封、苏州等多座城市密集宣布跨年夜不办倒数与灯光秀，核心商圈准备拉起铁马、预警地铁飞站。就在两周前，北京刚把扩大内需与提振消费列为 2027 年首要经济任务。顶层急着让钱转起来，基层却选择用清场换取零风险。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-W53 · 深度特稿</span>
+        <span>发布日期：2026-12-30</span>
+        <span>约 11 分钟阅读</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、铁马围起的跨年夜</a>
+    <a href="#ch2">二、事件脉络与事实核查</a>
+    <a href="#ch3">三、各方利益与关系图谱</a>
+    <a href="#ch4">四、接下来看什么</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01 · 现场与账本</div>
+      <h2 class="chapter-title">铁马围起的跨年夜</h2>
+
+      <p>2026 年 12 月 25 日前后，离跨年还有不到一周，中国多座城市的警方与商圈管委会陆续挂出相似的通告。据台湾<a class="ref" href="https://www.cna.com.tw/news/acn/202612250117.aspx" target="_blank" rel="noopener">中央社</a>与<a class="ref" href="https://www.taipeitimes.com/News/world/archives/2026/12/30/2003850389" target="_blank" rel="noopener">《台北时报》</a>梳理的公开通告，12 月 31 日跨年夜“不组织、不举办”倒计时、灯光秀或祈福集会的名单不短。广州有北京路步行街、广州塔和花城广场，福建泉州有古城钟楼，陕西西安有城墙与钟鼓楼，河南开封有鼓楼广场，安徽合肥、宿州、蚌埠等地也在其列。江苏苏州的苏州中心商场取消跨年倒数并提前打烊，安徽宿州的跨年音乐狂欢夜则以“不可抗力”叫停。</p>
+
+      <p>伴随通告落地的，是一套熟悉的街头工具箱。广州地铁宣布当晚延长运营 1.5 小时。但它同时预警，北京路、广州塔、珠江新城和体育西路等核心站点随时可能封闭出入口，或列车不停站通过。西安钟鼓楼一带划出远端截流区，实行“只出不进”，禁止携带和贩卖气球、孔明灯与无人机。按往年做法，不少商圈会在傍晚前架起金属护栏，安保用高音喇叭循环劝返行人。</p>
+
+      <p>对沿街餐饮店和酒吧来说，这纸通告来得太晚。不少小店已经备好生鲜、订好酒水、排好晚班人力，指望全年最旺的一夜翻台回血。部分城市的商场在圣诞到跨年期间，还被要求提前撤掉节庆装饰。据港台媒体整理，社交平台上不少网友语带讽刺：一边喊提振消费，一边把人劝回家，消费从哪里来。</p>
+
+      <h3 class="subhead">从防踩踏到常态清场</h3>
+
+      <p>街头跨年一步步收紧，走了十二年。起点是 2014 年 12 月 31 日的上海外滩陈毅广场。据英国<a class="ref" href="https://www.theguardian.com/world/2014/dec/31/shanghai-dozens-killed-injured-stampede-new-year-celebrations" target="_blank" rel="noopener">《卫报》</a>当年报道，约三十万人自发涌向江边迎新，双向人流在台阶处对冲，造成 36 人遇难、49 人受伤。事后上海处分了 11 名官员，黄浦区委书记、区长、公安局长等 4 名主官被撤职。此后外滩停办官方跨年灯光秀，大型自发人流在各地官员眼里开始等同于高危风险。</p>
+
+      <p>真正的转折发生在 2022 年底之后。乌鲁木齐中路等地的街头抗议之后，非组织化的青年聚集在基层治理中的敏感度大幅上升。2023 年万圣节，上海年轻人在巨鹿路装扮成监控探头、核酸采样员和跌停股市，用玩笑宣泄就业压力，<a class="ref" href="https://www.theguardian.com/world/2023/nov/02/halloween-costumes-in-shanghai-poke-fun-at-chinese-authorities" target="_blank" rel="noopener">《卫报》</a>记录了这场短暂的狂欢。仅一年后，2024 年 10 月末，上海警方提前在中山公园和巨鹿路布满铁马和警力，强制驱离变装青年。据外媒现场记录，有人询问驱离理由，执勤警员只回了一句：“没有为什么。”</p>
+
+      <blockquote class="pull">
+        “离开公园时，我们被要求摘掉所有头饰……他们说从那个出口出去的所有人都不能穿着奇装异服。”
+        <cite>—— 亲历上海中山公园清场的本地居民，引自 BBC News 2024 年 10 月 28 日报道</cite>
+      </blockquote>
+
+      <p>那次清场很快波及商户。据<a class="ref" href="https://www.reuters.com/world/china/shanghai-police-stifle-celebrations-halloween-2024-10-29/" target="_blank" rel="noopener">路透社</a>报道，上海静安区一家酒吧餐厅老板被要求签下书面承诺书，保证不办变装派对，理由是“维护良好的社会秩序与公共形象”。另一位上海居民向 <a class="ref" href="https://www.bbc.com/news/articles/c4g5y7gw5xwo" target="_blank" rel="noopener">BBC News</a> 感叹：“上海本不该是这样的……这里一向非常包容。”到了 2025 至 2026 年末，这套做法从敏感的万圣节扩散到了本无政治色彩的公历跨年夜，也从一线城市蔓延至泉州、开封、宿州和蚌埠。</p>
+
+      <h3 class="subhead">顶层促消费，基层算另一笔账</h3>
+
+      <p>把日历往前翻两周，反差更加刺眼。2026 年 12 月 9 日至 10 日，北京召开中央经济工作会议。据<a class="ref" href="https://www.scmp.com/economy/china-economy/article/3358055/china-focuses-domestic-demand-security-amid-global-shifts-key-meeting" target="_blank" rel="noopener">《南华早报》</a>报道，会议明确将“扩大内需、提振消费”列为 2027 年首要经济任务。宏观数据解释了这份紧迫感。2026 年 11 月，全国社会消费品零售总额同比仅增 0.5%，餐饮收入同比仅增 0.8%；前 11 个月累计增 1.0%。居民消费价格指数同比只涨 0.6%，环比下跌 0.2%。<a class="ref" href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">国际货币基金组织</a>与<a class="ref" href="https://hdl.handle.net/10986/46016" target="_blank" rel="noopener">世界银行</a>在 2026 年底的报告中均将中国当年经济增速预测定在 4.5%，共同警示内需疲软。</p>
+
+      <p>对餐饮小店而言，日子早已绷到极限。台湾<a class="ref" href="https://www.ltn.com.tw" target="_blank" rel="noopener">《自由时报》</a>综合行业统计指出，2025 至 2026 年全国餐饮人均消费回落到约 33 元人民币。一线城市餐饮闭店率约 35%，全国口径逼近 48%。四川绵阳餐馆老板秦思年向<a class="ref" href="https://www.reuters.com/world/china/china-faces-pivotal-welfare-reform-test-court-ruling-hits-jobs-small-firms-2025-08-22/" target="_blank" rel="noopener">路透社</a>算过一笔细账：全年营收 70 万元，房租、人工和食材吃掉 50 万元。社保合规收紧再拿走 12 万元，税前只剩 8 万元。他说：“感觉就像被压在一座大山底下。”北京一家烘焙连锁门店经理因扛不住每月 5 万元房租关了店，他对<a class="ref" href="https://www.reuters.com/world/china/chinas-restaurants-race-bottom-deflation-hit-economy-2025-03-21/" target="_blank" rel="noopener">路透社</a>说：“隔壁卖的便宜 10 元，普通人就会选便宜的。大家就是没钱了，就算有钱也不敢花。”北京二手厨具回收商安大伟的生意缩水超两成，他直言：“对普通人来说，开餐馆几乎注定失败。”</p>
+
+      <p>官方没有公布广州、泉州等地取消跨年活动造成的具体营收损失，这是公开数据的空白。但横向对比其他城市，跨年夜对服务业的分量一目了然。</p>
+    </div>
+
+    <!-- VIZ CARD 1 -->
+    <div class="viz-card">
+      <div class="viz-title">国际城市跨年夜财政投入与消费拉动对照及中国地方财政背景</div>
+      <div class="viz-sub">跨年夜本是公共财政兜底安保运力、小微商户变现客流的黄金节点；但在中国地方卖地收入跌至峰值约 35% 的约束下，基层倾向用禁令把治理成本归零。</div>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>标杆城市跨年夜经济拉动与投入</span><span>公私双向合约</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">悉尼海港烟火（投入约 750 万澳元）</span><span class="bar-val">产出 2.8 亿澳元</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:100%"></div></div>
+            <div class="bar-note">投入产出比约 37:1，吸引 110 万至 160 万现场观众（1 澳元约合 4.6 元人民币）。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">纽约时报广场（政企分担安保运营）</span><span class="bar-val">产出 5,700 万–6,000 万美元</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:76%"></div></div>
+            <div class="bar-note">约 100 万人现场倒数，带动中城酒店与餐饮消费（约合 4.1 亿–4.3 亿元人民币）。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">伦敦泰晤士河烟火（运营约 385 万–450 万英镑）</span><span class="bar-val">消费 1,600 万–2,500 万英镑</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:52%"></div></div>
+            <div class="bar-note">门票回收 130 万–310 万英镑，净财政杠杆率超 5:1（约合 1.5 亿–2.3 亿元人民币）。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">台北 101 跨年（北捷 42 小时不收班）</span><span class="bar-val">酒店入住 90%–100%</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:68%"></div></div>
+            <div class="bar-note">捷运单日运量破 270 万人次，信义区超商单店单日冲刺 100 万新台币（约 22 万元人民币）。</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>中国地方土地财政萎缩（2021–2026）</span><span>承担全国约 85% 公共支出</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2021 年国有土地出让收入（历史峰值）</span><span class="bar-val">8.70 万亿元</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2025 年全年土地出让收入</span><span class="bar-val">4.15 万亿元</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:47.7%"></div></div>
+            <div class="bar-note">荣鼎集团测算广义政府赤字扩至 GDP 的约 9%。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">2026 年预计土地收入（较峰值）</span><span class="bar-val">仅剩约 35%</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:35%"></div></div>
+            <div class="bar-note">惠誉报告显示 2026 年前 8 个月同比再跌近 29%；布鲁盖尔估算地方含融资平台债务超 12 万亿美元。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">2026 年 11 月社零同比</div>
+          <div class="kpi-num">+0.5%</div>
+          <div class="kpi-desc">前 11 个月累计仅增 1.0%，餐饮收入同比仅增 0.8%，终端消费仍在低位。</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-tag">2026 年 11 月 CPI 同比</div>
+          <div class="kpi-num">+0.6%</div>
+          <div class="kpi-desc">环比下跌 0.2%，食品价格同比跌 3.7%，服务业持续受低价竞争挤压。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">中国餐饮人均消费</div>
+          <div class="kpi-num">约 33 元</div>
+          <div class="kpi-desc">回落至十年前水平，一线城市餐饮闭店率约 35%，全国逼近 48%。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">公共管理者防御决策</div>
+          <div class="kpi-num">80% 承认</div>
+          <div class="kpi-desc">德国 950 名公职人员调研显示，八成人做过自保决策，平均每 10 项占 2.5 项。</div>
+        </div>
+      </div>
+      <div class="viz-source">数据出处：<a class="ref" href="https://sydneynewyearseve.com/vantage-points" target="_blank" rel="noopener">悉尼市政府</a>、<a class="ref" href="https://www.london.gov.uk" target="_blank" rel="noopener">大伦敦市政府</a>、<a class="ref" href="https://www.timessquarenyc.org/new-years-eve/nye-faq" target="_blank" rel="noopener">时报广场联盟</a>、<a class="ref" href="https://www.cna.com.tw/news/ahel/202612240313.aspx" target="_blank" rel="noopener">中央社</a>、<a class="ref" href="https://www.scmp.com/economy/china-economy/article/3358055/china-focuses-domestic-demand-security-amid-global-shifts-key-meeting" target="_blank" rel="noopener">SCMP</a>、<a class="ref" href="https://rhg.com" target="_blank" rel="noopener">Rhodium Group</a>、<a class="ref" href="https://www.fitchratings.com" target="_blank" rel="noopener">Fitch Ratings</a>、<a class="ref" href="https://www.bruegel.org/analysis/chinas-local-governments-engine-industrial-policy-fiscal-strain" target="_blank" rel="noopener">Bruegel</a>、<a class="ref" href="https://www.ltn.com.tw" target="_blank" rel="noopener">自由时报</a>及 <a class="ref" href="https://doi.org/10.1007/s40685-018-0074-2" target="_blank" rel="noopener">Artinger 等 (2019)</a>。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>既然跨年夜对消费拉动如此明显，地方政府为何还要踩刹车？答案藏在两本账里：一本是财政账，另一本是仕途账。</p>
+
+      <p>先看财政账。据欧洲智库<a class="ref" href="https://www.bruegel.org/analysis/chinas-local-governments-engine-industrial-policy-fiscal-strain" target="_blank" rel="noopener">布鲁盖尔研究所</a> 2026 年 11 月的报告，中国地方政府承担了全国约 85% 的公共支出。含融资平台在内，地方债务已超 12 万亿美元。<a class="ref" href="https://rhg.com" target="_blank" rel="noopener">荣鼎集团</a>与<a class="ref" href="https://www.fitchratings.com" target="_blank" rel="noopener">惠誉评级</a>追踪显示，地方土地出让收入从 2021 年 8.7 万亿元的峰值腰斩至 2025 年的 4.15 万亿元。2026 年前 8 个月又同比下跌近 29%，全年预计只剩峰值的约 35%。办一场安全有序的跨年活动，地方财政要真金白银掏钱补贴地铁通宵运营、警力加班和应急医疗。钱袋子收紧后，这笔账在基层变得极不划算。</p>
+
+      <p>再看仕途账。政治社会学关于<a class="ref" href="https://doi.org/10.2307/422143" target="_blank" rel="noopener">选择性政策执行</a>和<a class="ref" href="https://doi.org/10.1177/0097700409347970" target="_blank" rel="noopener">地方政府共谋逻辑</a>的研究早已指出，基层官员会把上级目标按考核刚性排序。提振消费属于软指标，跨年夜商圈营收翻倍，辖区公安局长和街道书记很少因此获得提拔。安全事故和群体性事件则是硬性的<a class="ref" href="https://doi.org/10.1017/S0305741015000430" target="_blank" rel="noopener">一票否决项</a>，一旦发生踩踏或失控口号，全年政绩立刻清零。行为经济学所说的<a class="ref" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">损失厌恶</a>在问责体制里被放到最大。台湾大学政治学系副教授陈世民此前接受<a class="ref" href="https://www.rti.org.tw/news/view/id/2234032" target="_blank" rel="noopener">中央广播电台</a>采访时说得很直白：“部分地方官员宁可选择‘不办活动’，以免节外生枝。”</p>
+
+      <p>这种自保心理并非中国独有。德国一项覆盖 950 名公共管理者的<a class="ref" href="https://doi.org/10.1007/s40685-018-0074-2" target="_blank" rel="noopener">实证调查</a>发现，80% 的受访者承认做过明知次优、但能免责的防御性决策。区别在于，当财政缺钱叠加一票否决，再遇上基层对辅警和第三方安保的<a class="ref" href="https://doi.org/10.1093/oso/9780197628768.001.0001" target="_blank" rel="noopener">外包依赖</a>，拉铁马、喊喇叭劝返就成了门槛最低的方案。公共部门省下了安保和运力预算，把客流断崖的损失悄悄转给了交着刚性房租的小店主和夜间零工。</p>
+
+      <h3 class="subhead">绕开审查的软性清场</h3>
+
+      <p>从行政法看，各地通告的措辞也颇有讲究。按国务院《大型群众性活动安全管理条例》，单场预计超过 1,000 人的公开活动须提前 20 天向公安申请安全许可。2026 年 1 月 1 日施行的<a class="ref" href="https://www.chinalawtranslate.com/en/public-security-administration-punishments-law-2025/" target="_blank" rel="noopener">新版《治安管理处罚法》</a>扩充至 144 条，增加了无人机管控与执法记录要求。它同样没有授权地方政府对开放式商圈实施无差别清场。</p>
+
+      <p>因此，多地通告避开了“禁止前往”这类强硬命令，只陈述“不组织、不举办”，再附上“请勿盲目前往”的柔性提醒。按通告安排和往年惯例，当晚的清场靠铁马围堵、地铁临时飞站和口头劝返完成，通常不出具书面处罚或强制决定书。在法学上，这属于非正式行政指导与行政事实行为。尽管 2015 年修订的<a class="ref" href="https://www.chinalawtranslate.com/administrative-litigation-law-2015/" target="_blank" rel="noopener">《行政诉讼法》</a>扩大了受案范围，但商圈商户很难拿着一纸“安全提示”去立案索赔。牛津大学《国际宪法学杂志》刊发的<a class="ref" href="https://doi.org/10.1093/icon/moad051" target="_blank" rel="noopener">实证研究</a>指出，中国法院审查行政行为是否过度时，普遍站在国家一方。法院往往顺从“公共安全”一类笼统目标，很少追问政府为何不选侵害更小的手段。</p>
+
+      <h3 class="subhead">海外城市怎么做</h3>
+
+      <p>批评一刀切清场，并不意味着海外大都市对跨年人流放任不管。面对百万级客流，东京、悉尼、台北、首尔和纽约同样管得很严。分水岭在于两点：管制有没有经过公开立法授权，以及围栏和限流究竟是为了安全承接人群，还是为了把人挡在街头之外。</p>
+    </div>
+
+    <!-- VIZ CARD 2 -->
+    <div class="viz-card">
+      <div class="viz-title">五座高密度城市跨年管控机制与法治程序对比</div>
+      <div class="viz-sub">海外城市并非“完全放开”。东京涩谷同样取消街头倒数，但通过区议会修法明确边界；悉尼、台北与首尔则靠运力兜底与技术预警承接公共聚集。</div>
+      <div class="law-grid">
+        <div class="law-card teal">
+          <div class="law-head">悉尼海港（Sydney）</div>
+          <span class="law-badge">实时容量 + 运力兜底</span>
+          <p class="law-note">开放 <strong>49 处</strong>观景点并上线实时容量地图。核心站环形码头 15:00 封闭、米尔森斯角 18:00 过站不停，但外围地铁通宵每 <strong>4–5 分钟</strong>一班兜底疏散。</p>
+        </div>
+        <div class="law-card teal">
+          <div class="law-head">台北 101 / 信义区</div>
+          <span class="law-badge">42 小时捷运 + 免费分流</span>
+          <p class="law-note">台北捷运连续 <strong>42 小时</strong>不收班，17:00 起 2–3 分钟发车。地面 19:00/20:00/22:00 三阶段交管；元旦 <strong>00:00–06:00</strong> 外围南京三民、台北小巨蛋两站进站免费引导步行分流。</p>
+        </div>
+        <div class="law-card">
+          <div class="law-head">东京涩谷（Shibuya）</div>
+          <span class="law-badge">议会修法 + 有限禁令</span>
+          <p class="law-note">因防梨泰院式踩踏，连续多年取消官方街头倒数并围挡忠犬八公像。2024 年 6 月经<strong>区议会表决</strong>实施全年夜间（18:00–05:00）街头禁酒条例，<strong>不设罚款</strong>，引导分流至神社初诣。</p>
+        </div>
+        <div class="law-card amber">
+          <div class="law-head">首尔普信阁（梨泰院后）</div>
+          <span class="law-badge">AI 密度预警 + 保留仪式</span>
+          <p class="law-note">2022 年梨泰院踩踏造成 159 人遇难后，首尔未永久取缔跨年。保留普信阁敲钟（常态约 10 万人），部署约 <strong>1,000–1,100 台 AI 人流密度监测镜头</strong>，配合单向通行与高峰跳站。</p>
+        </div>
+        <div class="law-card blank">
+          <div class="law-head">广州、泉州、西安等多城</div>
+          <span class="law-badge">行政提示 + 物理清场</span>
+          <p class="law-note">无针对性地方立法。密集发布“不组织、不举办”通告，以铁马围堵开放式街区、核心地铁站视情飞站、大喇叭劝返，商户备货损失无行政补偿通道。</p>
+        </div>
+      </div>
+      <div class="viz-source">依据：<a class="ref" href="https://sydneynewyearseve.com/vantage-points" target="_blank" rel="noopener">City of Sydney</a>、<a class="ref" href="https://www.cna.com.tw/news/ahel/202612240313.aspx" target="_blank" rel="noopener">中央社台北跨年疏运报道</a>、<a class="ref" href="https://japantoday.com/category/features/lifestyle/shibuya%E2%80%99s-hachiko-statue-will-be-covered-up-for-new-year%E2%80%99s-eve-pedestrian-barricades-installed" target="_blank" rel="noopener">Japan Today</a>、<a class="ref" href="https://www.timessquarenyc.org/new-years-eve/nye-faq" target="_blank" rel="noopener">Times Square Alliance</a> 及 <a class="ref" href="https://www.cna.com.tw/news/acn/202612250117.aspx" target="_blank" rel="noopener">中央社 2026-12-25 报道</a>。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>其中，上海与首尔的路径分叉最值得琢磨。2014 年外滩踩踏夺去 36 条生命后，中国多地逐渐把“零聚集”等同于“零风险”。2022 年首尔梨泰院踩踏造成 159 人遇难，事后同样严厉追责。但首尔市政府没有顺势取消户外跨年，仍保留普信阁敲钟。精力被投向约 1,000 至 1,100 台实时测算人流密度的智能监测镜头，以及单向通道和地铁跳站。纽约时报广场的铁马围栏以严苛著称，离场不能再进，但背后是纽约警方与商业联盟分担成本，把约 100 万人的现场倒数留在可控边界内。</p>
+
+      <h3 class="subhead">被拿走的公共减压阀</h3>
+
+      <p>取消跨年倒数带走的，不止是餐馆一晚上的流水。行为心理学一项发表于《管理科学》的<a class="ref" href="https://doi.org/10.1287/mnsc.2014.1901" target="_blank" rel="noopener">经典研究</a>发现，公历新年是一年中效应最强的“时间地标”。它帮普通人在心理上把过去一年的疲惫和挫败切开，重新找回对生活的掌控感。社会心理学关于<a class="ref" href="https://doi.org/10.1037/pspi0000014" target="_blank" rel="noopener">群体情绪同步</a>与<a class="ref" href="https://doi.org/10.1177/1088868317734944" target="_blank" rel="noopener">集体仪式功能</a>的实证研究也表明，陌生人在广场上齐声倒数，能增强彼此的联结感、缓冲孤立情绪。这是独自刷手机替代不了的。</p>
+
+      <p>当然，取消一场户外倒数不会直接制造个体心理疾病，也不该夸大其词。但在 2025 至 2026 年青年就业承压、流行低成本“搭子”社交的氛围下，城市广场的免费倒数原本是门槛最低的情绪出口。如今，开放式步行街和钟楼被铁马拉起，能照常办跨年派对的，只剩下需要实名购票的主题乐园、高价酒店宴会厅和私密酒馆。公共空间在预防性管控与付费私域化的夹击下，正悄悄按消费能力分层。</p>
+
+      <blockquote class="pull">
+        “我实在怀疑，一个坚持‘一切都在变好’叙事、不愿听见异议声音的国家，如何能够识别并回应中国社会中正在浮现的这类声音。”
+        <cite>—— 美国外交关系委员会（CFR）高级研究员明克胜（Carl Minzner），引自英国《卫报》关于中国城市青年节庆表达的报道</cite>
+      </blockquote>
+
+      <p>需要厘清的是因果边界。2014 年外滩惨剧的教训、地方卖地收入塌缩导致的警力预算吃紧，以及“一票否决”的问责架构，构成了基层高度厌恶风险的客观约束。但客观约束并不等于只有“全面取消”一条路。面对同样的高密度客流，是用公开规则和运力投入去承接，还是用铁马和大喇叭把整条街清空，最终仍是一种治理选择。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02 · 脉络与核查</div>
+      <h2 class="chapter-title">事件脉络与事实核查</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>关键节点时间线</h3>
+        <p class="sub-hint">向下滑动阅读，梳理从 2014 年上海外滩踩踏到 2026 年末多城密集停办跨年活动的十二年演进。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2014 年 12 月 31 日</span>
+          <p class="v-tl-body">上海外滩陈毅广场跨年夜发生严重踩踏，36 人遇难、49 人受伤。事后 11 名官员受处分，黄浦区 4 名主官被撤职。外滩此后长期停办官方跨年灯光秀，“防踩踏”从此成为各地官员最深的顾虑。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2022 年 11 月 – 2023 年 10 月</span>
+          <p class="v-tl-body">2022 年底多地出现“白纸运动”街头聚集，非组织化青年聚集的维稳敏感度骤升。2023 年万圣节，上海年轻人在巨鹿路以幽默装扮宣泄就业与生活压力，引发海内外广泛关注。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2024 年 10 月下旬</span>
+          <p class="v-tl-body">上海警方在万圣节周末提前封控中山公园与巨鹿路，要求离场市民摘除头饰、约谈静安区酒吧签署不办变装活动承诺书，预防性清场模式正式成型。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 1 月 1 日</span>
+          <p class="v-tl-body">修订后的新版《治安管理处罚法》正式施行，强化无人机管控与执法程序要求，但并未授权对开放式商圈自发跨年人流实施无差别预防性清场。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 12 月 9 日 – 15 日</span>
+          <p class="v-tl-body">中央经济工作会议把“扩大内需、提振消费”列为 2027 年首要经济任务。数日后公布的 11 月社零同比仅增 0.5%，CPI 同比仅 0.6%，显示消费复苏依然乏力。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 12 月 25 日 – 30 日</span>
+          <p class="v-tl-body">广州、泉州、西安、开封、苏州、合肥、宿州、蚌埠等多地相继通告 12 月 31 日不组织、不举办跨年倒数与灯光秀。配套措施包括铁马围挡、地铁视情飞站与“只出不进”限流，引发商户与市民热议。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact Check</span>
+        <h3>常见误传与话术核查</h3>
+        <p class="sub-hint">点击任意条目展开核查结论与支持证据（单开互斥，再次点击可收起）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法一：“多地取消跨年倒数纯粹是为了防范踩踏、保障交通顺畅，没有其他考量。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么漏了关键背景</span><span class="verdict-pill nuance">单方技术化叙述</span></div>
+                  <p class="myth-why">防踩踏确是真实存在的安全需求，但并非全部动因。如果只是为了安全，高密度城市完全可以通过分区分流、实时容量公示和地铁延时来承接。多地选择“不办活动加铁马劝返”，背后叠加了安全一票否决的问责压力、2022 年后对街头青年自发聚集的戒心，以及地方财政吃紧下的低预算考量。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://doi.org/10.1017/S0305741015000430" target="_blank" rel="noopener">《中国季刊》关于安全国家与一票否决的研究</a>及 <a class="ref" href="https://www.bruegel.org/analysis/chinas-local-governments-engine-industrial-policy-fiscal-strain" target="_blank" rel="noopener">Bruegel 2026 年 11 月报告</a>分别说明了一票否决的考核逻辑与地方财政吃紧的背景。地方政府承担约 85% 公共支出，卖地收入大跌。两者叠加，可以解释基层为何不愿为高风险的免费公共活动兜底，但报告本身并未直接讨论跨年活动。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法二：“通告只是说官方不组织活动，并没有禁止商场营业或市民逛街，不影响消费。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">回避实际清场效应</span></div>
+                  <p class="myth-why">文字上虽未下达书面停业令，但配套落地的远端截流、铁马围堵、核心地铁站随时飞站、大喇叭劝返，以及要求部分商场提前打烊或取消促销，实际上切断了商圈最核心的客流入口。门店照常付房租和水电，顾客却进不来，备好的食材和排班人力直接变成沉没成本。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.cna.com.tw/news/acn/202612250117.aspx" target="_blank" rel="noopener">中央社</a>与<a class="ref" href="https://www.taipeitimes.com/News/world/archives/2026/12/30/2003850389" target="_blank" rel="noopener">《台北时报》</a>核实，苏州中心商场取消跨年倒数并提前打烊，西安钟鼓楼实行只出不进，广州地铁预警北京路、广州塔等站随时飞站，多地餐饮与零售客流受直接冲击。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法三：“海外大城市从不取消跨年活动，也不设铁马和地铁封站。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">过度理想化海外</span></div>
+                  <p class="myth-why">高密度城市都会采取强力人流管控。东京涩谷同样连续多年取消官方街头倒数并围挡忠犬八公像；悉尼海港在 15:00 就封闭环形码头站；纽约时报广场则用联锁铁马把人群锁在围栏区里。真正的差别在于规则是否经议会或公开程序授权，以及外围是否用高频公共交通和替代场地承接人群。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://japantoday.com/category/features/lifestyle/shibuya%E2%80%99s-hachiko-statue-will-be-covered-up-for-new-year%E2%80%99s-eve-pedestrian-barricades-installed" target="_blank" rel="noopener">Japan Today</a> 报道涩谷经区议会修法实施夜间禁酒但不设罚款；<a class="ref" href="https://sydneynewyearseve.com/vantage-points" target="_blank" rel="noopener">悉尼市政府</a>封闭核心站的同时提供 49 处观景点实时容量地图和 4–5 分钟通宵地铁。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法四：“2026 年底所有跨年庆祝活动都被一刀切禁止，城市完全没有跨年消费。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill nuance">说法过头</span></div>
+                  <p class="myth-why">被清场的主要是免费开放的城市广场、历史步行街和街头地标。经过单独审批、封闭可控、需要实名购票的主题乐园、室内演唱会、高档酒店宴会厅和私密酒馆仍可照常营业。真正消失的是普通市民特别是低预算青年免费共享城市公共节日的空间。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.cna.com.tw/news/acn/202612250117.aspx" target="_blank" rel="noopener">中央社</a>报道指出，各地通告针对的是开放式地标与自发聚集；持票的封闭场馆和室内商业演出按另行审批的安保方案举办，并未一概叫停。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法五：“如果商圈商户因临时封路和劝返遭受备货损失，可以通过行政诉讼要求政府赔偿。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">现实救济渠道缺位</span></div>
+                  <p class="myth-why">各地发布的只是“安全提示”，现场劝返和拉铁马也不出具书面行政强制决定书，在司法实践中极易被归为不可诉的行政指导或临时交通疏导。即便勉强立案，法院在审查比例原则时也高度顺从“公共安全”目标，小微商户几乎不可能拿到行政补偿。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.chinalawtranslate.com/administrative-litigation-law-2015/" target="_blank" rel="noopener">《行政诉讼法》</a>文本及 <a class="ref" href="https://doi.org/10.1093/icon/moad051" target="_blank" rel="noopener">2023 年刊于《国际宪法学杂志》的实证研究</a>表明，非正式清场行为在立案门槛与国家中心主义比例审查下，难以触发对商业损失的实质救济。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03 · 群体关系图谱</div>
+      <h2 class="chapter-title">各方利益与关系图谱</h2>
+      <p>一场跨年夜的“三不”通告，把五个看似相距甚远的群体拉进了同一条利益链：承担房租与备货风险的商圈小微商户与夜间零工、被挡在铁马外的都市青年、在财政吃紧与一票否决间自保的地方基层部门、高喊提振内需的宏观经济部门，以及承接溢流客群的封闭付费消费场所。点击下方节点、连线或卡片，可查看任意两方之间的传导逻辑与证据边界。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="group" aria-label="关系类型筛选">
+        <button type="button" class="legend-btn is-active" data-filter="all">全部关系（6）</button>
+        <button type="button" class="legend-btn" data-filter="policy"><span class="legend-swatch" style="background:#C8322B"></span>治理激励与政策阻滞</button>
+        <button type="button" class="legend-btn" data-filter="cost"><span class="legend-swatch" style="background:#1B365D"></span>成本转嫁与生计承压</button>
+        <button type="button" class="legend-btn" data-filter="space"><span class="legend-swatch" style="background:#0F766E"></span>空间收缩与消费分层</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 420 350" aria-label="跨年零风险管控五方传导图谱">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="policy">
+              <path class="edge-hit" d="M 92 86 L 328 86" />
+              <path class="edge-line" stroke="#C8322B" d="M 92 86 L 328 86" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="cost">
+              <path class="edge-hit" d="M 92 86 L 78 236" />
+              <path class="edge-line" stroke="#1B365D" d="M 92 86 L 78 236" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="space">
+              <path class="edge-hit" d="M 92 86 L 342 236" />
+              <path class="edge-line" stroke="#0F766E" d="M 92 86 L 342 236" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="cost">
+              <path class="edge-hit" d="M 78 236 L 342 236" />
+              <path class="edge-line" stroke="#1B365D" d="M 78 236 L 342 236" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="space">
+              <path class="edge-hit" d="M 342 236 L 210 298" />
+              <path class="edge-line" stroke="#0F766E" d="M 342 236 L 210 298" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="policy">
+              <path class="edge-hit" d="M 328 86 L 78 236" />
+              <path class="edge-line" stroke="#C8322B" d="M 328 86 L 78 236" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="G1" transform="translate(92,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G1</text>
+              <text class="node-label" dy="-32">地方公安与街道基层</text>
+            </g>
+            <g class="node-g is-active" data-node="G2" transform="translate(328,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G2</text>
+              <text class="node-label" dy="-32">中央宏观促消费部门</text>
+            </g>
+            <g class="node-g" data-node="G3" transform="translate(78,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G3</text>
+              <text class="node-label" dy="40">商圈小微商户与零工</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(342,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G4</text>
+              <text class="node-label" dy="40">城市青年与普通市民</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(210,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G5</text>
+              <text class="node-label" dy="40">封闭付费消费场所</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane detail-panel">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">治理激励与政策阻滞</span>
+            <div class="detail-pager">
+              <button type="button" class="pager-btn" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button type="button" class="pager-btn" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · 尾声</div>
+      <h2 class="chapter-title">接下来看什么</h2>
+
+      <p>12 月 31 日的夜晚终究会过去。护栏会在元旦清早撤走，北京路、泉州钟楼和西安城墙下又会恢复白天的通勤与游客。但留在账本和人心里的印记不会马上消散。对靠春节前这两个月回血的餐饮和零售小店来说，一个被截断的跨年夜，意味着少了一笔最确定的现金流，也多了一份对下次节庆会不会突然限流的顾虑。</p>
+
+      <p>如果把视野放到 2027 年一季度，真正要观察的是三件事。第一，看春节庙会、灯会和元宵节。各地会延续“不组织、拉铁马、劝返人流”的省事做法，还是像台北或悉尼那样提前公示容量与运力。第二，看 2027 年初的服务业与餐饮零售数据能否走出 0.5% 至 0.8% 的低位。卖地收入大幅萎缩后，地方财政能否腾出夜间经济与公共安全的专项预算，同样关键。第三，看考核机制。上级是否继续把“零事故”当作唯一硬尺，还是把压抑城市公共生活和商业活力的代价也算进去。</p>
+
+      <p>年末想走出家门、和陌生人一起数完最后十秒的人，在管理者眼里是需要服务的市民，还是需要提前清空的风险，决定了一座城市怎样过跨年夜。</p>
+
+      <details class="audit-drawer">
+        <summary>本文引用信源（共 33 项 · 英文信源占比 87.9%）</summary>
+        <div class="audit-body">
+          <div class="source-group-title">一、国际组织、官方公开框架与法律文本（英文 · 10 项）</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">International Monetary Fund (IMF): World Economic Outlook, October 2026</a><span class="source-host">imf.org</span></li>
+            <li><a class="source-link" href="https://hdl.handle.net/10986/46016" target="_blank" rel="noopener">World Bank: China Economic Update, December 2026 — Bridging Divides, Building Demand</a><span class="source-host">hdl.handle.net</span></li>
+            <li><a class="source-link" href="https://www.bruegel.org/analysis/chinas-local-governments-engine-industrial-policy-fiscal-strain" target="_blank" rel="noopener">Bruegel (Alicia García-Herrero): China's local governments: from engine of industrial policy to fiscal strain (2026-11-02)</a><span class="source-host">bruegel.org</span></li>
+            <li><a class="source-link" href="https://www.fitchratings.com" target="_blank" rel="noopener">Fitch Ratings: China's Tighter Land and Development Rules to Curb LRGs' Land Revenue (2026-10-05)</a><span class="source-host">fitchratings.com</span></li>
+            <li><a class="source-link" href="https://rhg.com" target="_blank" rel="noopener">Rhodium Group (Logan Wright et al.): China's Financial and Fiscal Decay (2026-03-03)</a><span class="source-host">rhg.com</span></li>
+            <li><a class="source-link" href="https://sydneynewyearseve.com/vantage-points" target="_blank" rel="noopener">City of Sydney: Sydney New Year's Eve — Official Vantage Points &amp; Live Capacity Map (2026-12)</a><span class="source-host">sydneynewyearseve.com</span></li>
+            <li><a class="source-link" href="https://www.london.gov.uk" target="_blank" rel="noopener">Greater London Authority (GLA): London New Year's Eve Fireworks Operations &amp; Economic Impact Disclosures</a><span class="source-host">london.gov.uk</span></li>
+            <li><a class="source-link" href="https://www.timessquarenyc.org/new-years-eve/nye-faq" target="_blank" rel="noopener">Times Square Alliance: New Year's Eve Official FAQ &amp; Crowd Management Guidelines (2026-12)</a><span class="source-host">timessquarenyc.org</span></li>
+            <li><a class="source-link" href="https://www.chinalawtranslate.com/en/public-security-administration-punishments-law-2025/" target="_blank" rel="noopener">China Law Translate: Public Security Administration Punishments Law of the PRC (2025 Revision)</a><span class="source-host">chinalawtranslate.com</span></li>
+            <li><a class="source-link" href="https://www.chinalawtranslate.com/administrative-litigation-law-2015/" target="_blank" rel="noopener">China Law Translate: Administrative Litigation Law of the PRC (2015)</a><span class="source-host">chinalawtranslate.com</span></li>
+          </ul>
+
+          <div class="source-group-title">二、国际英文与港台繁体中文独立媒体报道（13 项）</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.reuters.com/world/china/china-faces-pivotal-welfare-reform-test-court-ruling-hits-jobs-small-firms-2025-08-22/" target="_blank" rel="noopener">Reuters: China faces pivotal welfare reform test as court ruling hits jobs and small firms (2025-08-22)</a><span class="source-host">reuters.com</span></li>
+            <li><a class="source-link" href="https://www.reuters.com/world/china/chinas-restaurants-race-bottom-deflation-hit-economy-2025-03-21/" target="_blank" rel="noopener">Reuters: China's restaurants race to the bottom in deflation-hit economy (2025-03-21)</a><span class="source-host">reuters.com</span></li>
+            <li><a class="source-link" href="https://www.reuters.com/world/china/shanghai-police-stifle-celebrations-halloween-2024-10-29/" target="_blank" rel="noopener">Reuters: Shanghai police stifle celebrations for Halloween (2024-10-29)</a><span class="source-host">reuters.com</span></li>
+            <li><a class="source-link" href="https://www.bbc.com/news/articles/c4g5y7gw5xwo" target="_blank" rel="noopener">BBC News: Chinese police target Halloween revellers in Shanghai (2024-10-28)</a><span class="source-host">bbc.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/world/2023/nov/02/halloween-costumes-in-shanghai-poke-fun-at-chinese-authorities" target="_blank" rel="noopener">The Guardian: Halloween costumes in Shanghai poke fun at Chinese authorities (2023-11-02)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/world/2014/dec/31/shanghai-dozens-killed-injured-stampede-new-year-celebrations" target="_blank" rel="noopener">The Guardian: Shanghai: dozens killed and injured in stampede at New Year celebrations (2014-12-31)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://www.scmp.com/economy/china-economy/article/3358055/china-focuses-domestic-demand-security-amid-global-shifts-key-meeting" target="_blank" rel="noopener">South China Morning Post: China focuses on domestic demand, security amid 'global shifts' at key meeting (2026-12-10)</a><span class="source-host">scmp.com</span></li>
+            <li><a class="source-link" href="https://www.taipeitimes.com/News/world/archives/2026/12/30/2003850389" target="_blank" rel="noopener">Taipei Times: Chinese cities are clamping down on year-end festivities (2026-12-30)</a><span class="source-host">taipeitimes.com</span></li>
+            <li><a class="source-link" href="https://japantoday.com/category/features/lifestyle/shibuya%E2%80%99s-hachiko-statue-will-be-covered-up-for-new-year%E2%80%99s-eve-pedestrian-barricades-installed" target="_blank" rel="noopener">Japan Today: Shibuya's Hachiko statue will be covered up for New Year's Eve, pedestrian barricades installed (2024-12)</a><span class="source-host">japantoday.com</span></li>
+            <li><a class="source-link" href="https://www.cna.com.tw/news/acn/202612250117.aspx" target="_blank" rel="noopener">中央社（CNA）：考量交通及安全，中国多个城市今年不办跨年庆祝活动（2026-12-25）</a><span class="source-host">cna.com.tw</span></li>
+            <li><a class="source-link" href="https://www.cna.com.tw/news/ahel/202612240313.aspx" target="_blank" rel="noopener">中央社（CNA）：台北 101 跨年北捷 42 小时不收班、信义区三阶段交管与免费进站分流（2026-12-24）</a><span class="source-host">cna.com.tw</span></li>
+            <li><a class="source-link" href="https://www.rti.org.tw/news/view/id/2234032" target="_blank" rel="noopener">中央广播电台（RTI）：中国多地取消跨年倒数活动，学者解析维稳考量与民间反弹</a><span class="source-host">rti.org.tw</span></li>
+            <li><a class="source-link" href="https://www.ltn.com.tw" target="_blank" rel="noopener">自由时报（LTN）：中国餐饮业闭店潮与客单价回落至十年前水平报道</a><span class="source-host">ltn.com.tw</span></li>
+          </ul>
+
+          <div class="source-group-title">三、同行评审学术文献（英文永久 DOI · 10 项）</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.1287/mnsc.2014.1901" target="_blank" rel="noopener">Dai, H., Milkman, K. L., &amp; Riis, J. (2014). The Fresh Start Effect: Temporal Landmarks Motivate Aspirational Behavior. Management Science</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1037/pspi0000014" target="_blank" rel="noopener">Páez, D., Rimé, B., et al. (2015). Psychosocial effects of perceived emotional synchrony in collective gatherings. JPSP</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/1088868317734944" target="_blank" rel="noopener">Hobson, N. M., et al. (2018). The Psychology of Rituals: An Integrative Review and Process-Based Framework. PSPR</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1007/s40685-018-0074-2" target="_blank" rel="noopener">Artinger, F. M., Artinger, S., &amp; Gigerenzer, G. (2019). C. Y. A.: frequency and causes of defensive decisions in public administration. Business Research</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">Kahneman, D., &amp; Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.2307/422143" target="_blank" rel="noopener">O'Brien, K. J., &amp; Li, L. (1999). Selective Policy Implementation in Rural China. Comparative Politics</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/0097700409347970" target="_blank" rel="noopener">Zhou, X. (2010). The Institutional Logic of Collusion among Local Governments in China. Modern China</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1017/S0305741015000430" target="_blank" rel="noopener">Wang, Y., &amp; Minzner, C. (2015). The Rise of the Chinese Security State. The China Quarterly</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1093/oso/9780197628768.001.0001" target="_blank" rel="noopener">Ong, L. H. (2022). Outsourcing Repression: Everyday State Power in Contemporary China. Oxford University Press</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1093/icon/moad051" target="_blank" rel="noopener">Xiao, S. (2023). State-centric proportionality analysis in Chinese administrative litigation. I•CON</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now 编辑部深度特稿 · 全文信源严格限定为国际英文与港台繁中独立权威出处</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  var tl = document.getElementById("vTimeline");
+  var progressEl = document.getElementById("vTlProgress");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tl && !prefersReduced) {
+    tl.classList.add("has-js");
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+      items.forEach(function(item) { io.observe(item); });
+    } else {
+      items.forEach(function(item) { item.classList.add("is-visible"); });
+    }
+
+    var updateProgress = function() {
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var total = rect.height;
+      if (total <= 0) return;
+      var passed = vh * 0.65 - rect.top;
+      var pct = Math.max(0, Math.min(100, (passed / total) * 100));
+      if (progressEl) progressEl.style.height = pct.toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var mythItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    mythItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        mythItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  var EDGES = [
+    {
+      id: 0,
+      cat: "policy",
+      catLabel: "治理激励与政策阻滞",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G2"],
+      pair: "G1 地方公安与街道基层 × G2 中央宏观促消费部门",
+      title: "扩内需软指标撞上安全一票否决，基层选择先保不出事",
+      paragraphs: [
+        "2026 年 12 月上中旬，中央经济工作会议把提振消费列为 2027 年首要经济任务。但在基层干部的考核账本里，促成跨年夜商圈营收翻倍只是软指标，极少带来破格提拔；一旦数万人聚集发生踩踏或失控口号，安全一票否决会立刻让主官丢官。",
+        "叠加卖地收入跌至历史峰值约 35% 的财政约束，基层既无财力补贴地铁通宵运营与专业疏导，也不愿承担组织风险。发一纸“不组织、不举办”通告并拉起铁马，成了成本最低的自保策略。"
+      ],
+      boundary: "证据边界：基层考核激励错配依据 O'Brien & Li (1999)、Wang & Minzner (2015) 及 Artinger 等 (2019) 同行评审文献；具体城市内部警力预算未公开。"
+    },
+    {
+      id: 1,
+      cat: "cost",
+      catLabel: "成本转嫁与生计承压",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G1", "G3"],
+      pair: "G1 地方公安与街道基层 × G3 商圈小微商户与夜间零工",
+      title: "公共安保预算归零，备货与客流损失转嫁给街边小店",
+      paragraphs: [
+        "举办高密度跨年活动需要公共财政承担警力加班、动态监测与运力延时。基层选择远端截流、铁马封锁、地铁视情飞站甚至要求部分商场提前打烊后，公共部门的边际支出大幅压低，商圈小微商户提前备好的生鲜酒水、晚班人力与节庆装饰却瞬间成了沉没成本。",
+        "由于现场清场多以“安全提示”和口头劝返完成，不出具书面行政强制决定书，商户与夜间网约车司机既无法申请行政补偿，也很难通过行政诉讼获得救济。"
+      ],
+      boundary: "证据边界：广州、泉州等地尚无官方公布的跨年夜单日营收损失统计；餐饮业低利生态与成本结构依据路透社 2025 年实地访谈及自由时报行业统计。"
+    },
+    {
+      id: 2,
+      cat: "space",
+      catLabel: "空间收缩与消费分层",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G1", "G4"],
+      pair: "G1 地方公安与街道基层 × G4 城市青年与普通市民",
+      title: "免费广场变受控通道，青年岁末集体告别仪式被抽空",
+      paragraphs: [
+        "从 2014 年上海外滩踩踏到 2024 年上海万圣节清场，再到 2026 年底广州、泉州、西安、开封等地停办跨年倒数，基层对街头自发聚集的容忍阈值一再下移。北京路、钟鼓楼这类开放式地标在岁末被铁马和大喇叭接管，不再承载自由停留与齐声倒数。",
+        "行为与社会心理学研究表明，跨年是全年最强的时间地标，线下同步倒数能提供手机屏幕替代不了的归属感与减压效应。在就业承压的年末，取消公共仪式加剧了都市青年对城市空间的疏离感。"
+      ],
+      boundary: "证据边界：心理机制依据 Dai 等 (2014)、Páez 等 (2015) 及 Hobson 等 (2018) 实证研究，仅用于解释群体情绪氛围，不作个体临床诊断。"
+    },
+    {
+      id: 3,
+      cat: "cost",
+      catLabel: "成本转嫁与生计承压",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G3", "G4"],
+      pair: "G3 商圈小微商户与夜间零工 × G4 城市青年与普通市民",
+      title: "想花钱的人进不去街区，等客的门店守着空桌过零点",
+      paragraphs: [
+        "跨年夜本是核心商圈消费弹性最高的夜晚。年轻人习惯在广场倒数前后顺道吃顿宵夜、喝杯热饮、打车回家，把一次免费公共聚会转化成周边餐馆、酒吧、便利店和网约车司机的密集流水。",
+        "当核心地铁站预警飞站、步行街只出不进，不少市民可能干脆放弃进城，或在护栏外拍张照就离开。原本脆弱的街头消费链条在最容易起量的夜晚被迫断档。"
+      ],
+      boundary: "证据边界：商圈消费联动规律参照悉尼、伦敦与台北 101 跨年公开统计；中国具体商圈当晚客流降幅缺乏公开高频交易数据。"
+    },
+    {
+      id: 4,
+      cat: "space",
+      catLabel: "空间收缩与消费分层",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G4", "G5"],
+      pair: "G4 城市青年与普通市民 × G5 封闭付费消费场所",
+      title: "免费街头清场后，跨年仪式向高门槛私域空间转移",
+      paragraphs: [
+        "多地取消跨年并非消灭所有庆祝，而是改变了谁能参与的门槛。需要实名购票的主题乐园、室内演出、高星酒店宴会厅和预约制私密酒馆，因人员可控、责任主体明确，仍可在审批后照常举办倒数派对。",
+        "结果是城市节日出现清晰分层：消费能力充裕的人群转向高溢价室内消费，而预算有限的普通市民与二十岁出头的城市青年，失去了免费共享城市广场的公共舞台。"
+      ],
+      boundary: "证据边界：空间分层现象依据中央社对多地开放地标与持票封闭场馆差异化管控的报道整理，不代表全国所有景区均完全一致。"
+    },
+    {
+      id: 5,
+      cat: "policy",
+      catLabel: "治理激励与政策阻滞",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G2", "G3"],
+      pair: "G2 中央宏观促消费部门 × G3 商圈小微商户与夜间零工",
+      title: "宏观刺激停在文件里，小微门店在终端遭遇反向减速",
+      paragraphs: [
+        "2026 年 11 月社零增速跌至 0.5%、餐饮同比仅增 0.8%，顶层亟需靠文旅和夜间经济把消费热度带起来。但宏观政策落地要经过省、市、区、街道层层传导，每一层都在做风险过滤。",
+        "到了街边餐馆老板手里，补贴与利好尚未兑现，先等来的却是旺季限流和提前打烊。顶层喊消费与基层忙清场之间的反差，进一步削弱了小微经营者对来年扩店和备货的信心。"
+      ],
+      boundary: "证据边界：2026 年 11 月社零与 CPI 数据引自 SCMP 转引的国家统计局月报；IMF 与世界银行 2026 年底报告亦提示消费刺激边际效应递减。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.catLabel;
+    badge.style.background = item.badgeBg;
+    badge.style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) { return i > curIdx && e.nodes.indexOf(code) !== -1; });
+      if (next === -1) next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W53-03", "kind": "event", "week": "2026-W53", "tags": ["基层零风险维稳治理", "城市公共生活收缩", "促消费与防聚集悖论"], "title": "多地取消跨年夜活动，促消费为何在街头遇冷", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W53/03.html", "share_images": ["assets/share_03_01.jpg", "assets/share_03_02.jpg", "assets/share_03_03.jpg", "assets/share_03_04.jpg", "assets/share_03_05.jpg", "assets/share_03_06.jpg", "assets/share_03_07.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=c358c51f9f"></script>
+</body>
+</html>
