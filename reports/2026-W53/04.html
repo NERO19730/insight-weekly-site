@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>高校严查个人翻墙，180天日志专网难解科研困局｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --slate: #94A3B8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.94;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.4);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    max-height: 660px;
+    height: 64vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: contrast(1.03) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.46) 42%,
+      rgba(12, 14, 17, 0.89) 78%,
+      rgba(12, 14, 17, 0.98) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 38px 28px 32px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.2vw, 40px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(14.8px, 1.9vw, 17.2px);
+    line-height: 1.66;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 18px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-credit { font-size: 11.5px; color: rgba(240, 238, 233, 0.64); }
+
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 46px 28px 88px;
+  }
+  .prose-col {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 76px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.44;
+    color: var(--ink);
+    margin: 46px 0 16px;
+  }
+  p {
+    margin: 0 0 22px;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.pull {
+    margin: 32px 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.4px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.4px;
+    color: var(--ink-muted);
+  }
+
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 42px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.2px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.4px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc { font-size: 12.6px; line-height: 1.54; color: var(--ink-soft); }
+
+  .law-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 14px;
+  }
+  .law-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .law-card.blank { border-top-color: var(--accent); }
+  .law-card.teal { border-top-color: var(--teal); }
+  .law-card.amber { border-top-color: var(--amber); }
+  .law-head { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .law-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .law-card.blank .law-badge { background: var(--accent-soft); color: var(--accent); }
+  .law-card.teal .law-badge { background: var(--teal-soft); color: var(--teal); }
+  .law-card.amber .law-badge { background: var(--amber-soft); color: var(--amber); }
+  .law-note { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-soft); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 20.5px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item { position: relative; padding: 0 0 26px; }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible { opacity: 1; transform: translateY(0); }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim { font-size: 15.1px; font-weight: 700; line-height: 1.54; color: var(--ink); }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon { background: var(--accent-soft); transform: rotate(45deg); }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block { display: flex; flex-direction: column; gap: 6px; }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .myth-block-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance { background: var(--amber-soft); color: var(--amber); }
+  .myth-why,
+  .myth-proof { margin: 0; font-size: 14.2px; line-height: 1.72; color: var(--ink-soft); }
+  .myth-why { color: var(--ink); }
+
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg { width: 100%; height: auto; display: block; user-select: none; }
+  .edge-hit { fill: none; stroke: transparent; stroke-width: 22; cursor: pointer; }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line { opacity: 1; stroke-width: 4.2; }
+  .edge-group.is-dimmed .edge-line { opacity: 0.1; }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: var(--surface);
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle { fill: var(--navy); stroke: var(--accent); stroke-width: 3; }
+  .node-code { font-size: 11px; font-weight: 800; fill: var(--navy); text-anchor: middle; pointer-events: none; }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  :root[data-theme="dark"] .node-g.is-active .node-code { fill: #0F172A; }
+  .node-label { font-size: 11.8px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager { display: flex; align-items: center; gap: 6px; }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pager-btn:hover { background: var(--surface-muted); }
+  .pager-count { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding: 0 4px; }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair { font-size: 13px; font-weight: 700; color: var(--accent); margin: -4px 0 2px; }
+  .detail-body p { font-size: 14.3px; line-height: 1.75; margin: 0 0 11px; color: var(--ink-soft); }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .edge-card-title { font-size: 13.4px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .source-group-title { font-size: 13px; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+  .source-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.3px;
+    line-height: 1.54;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.is-visible { display: inline-flex; }
+
+  @media (max-width: 780px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 360px; height: auto; }
+    .hero-content { padding: 28px 18px 24px; }
+    main { padding: 28px 18px 64px; }
+    .toc-inner { padding: 8px 18px; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 18px 18px 52px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=c358c51f9f" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=c358c51f9f" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=c358c51f9f" />
+<script src="../../assets/analytics.js?v=c358c51f9f"></script>
+
+</head>
+<body data-read-min="8" data-pub-date="2026-12-31">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_04.jpg" alt="深夜高校图书馆内，研究生伏案面对笔记本电脑，百叶窗在书桌与地面投下网格状阴影" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">高校严查个人翻墙，180天日志专网难解科研困局</h1>
+    <p class="hero-dek">2026 年底，西安公安将研究生查文献中勒索病毒与国安案件并列通报，哈尔滨工程大学等校接连处分翻墙学生。与此同时，一批高校上线审批制学术专网，要求留存半年完整访问日志。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-W53 · 深度特稿</span>
+        <span>发布日期：2026-12-31</span>
+        <span>约 8 分钟阅读</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、查文献的研究生与留校察看</a>
+    <a href="#ch2">二、事件脉络与事实核查</a>
+    <a href="#ch3">三、各方利益与关系图谱</a>
+    <a href="#ch4">四、接下来看什么</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01 · 现场与账本</div>
+      <h2 class="chapter-title">查文献的研究生与留校察看</h2>
+
+      <p>12 月 9 日，西安公安发出一组高校学生违规“翻墙”的典型案例。几桩性质截然不同的事，被排进了同一份警示通报里。</p>
+
+      <p>据<a class="ref" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网</a>与<a class="ref" href="https://www.worldjournal.com/" target="_blank" rel="noopener">世界日报</a>转引，通报里既有新闻系学生因勾结境外人员被国安抓捕的刑案，也有两起贴近校园日常的案例。一名学生把翻墙浏览的截图发到宿舍微信群，先遭公安谈话，随后被学校处以 12 个月留校察看，记入个人档案并向用人单位反馈。</p>
+
+      <p>另一位当事人只是一名普通研究生。为了查阅外文学术文献，他下载了免费翻墙软件，电脑随之中了勒索病毒。毕业论文和实验数据全被加密，黑客索要 1 枚比特币，他最终被迫延期毕业。</p>
+
+      <p>在这之前，校园里的风向早已收紧。9 月 20 日，哈尔滨工程大学数学科学学院一次通报处分 20 名本硕学生。据台湾<a class="ref" href="https://www.cna.com.tw/list/acn.aspx" target="_blank" rel="noopener">中央社</a>报道，他们在 9 月 18 日至 19 日用实名校园网账号翻墙，被系统完整记录。这些学生属初犯，也未传播任何信息，仍全员领到书面警告。一名大陆高校教师在 11 月向中央社证实，自己也签了“不得违法翻墙通知单”。</p>
+
+      <p>公安通报拿研究生延期毕业当反面教材，却跳过了一个最朴素的追问：一个正常读研的学生，为什么要去冒着中毒的风险，下载来路不明的免费软件查公开论文？</p>
+
+      <p>答案不在学生贪便宜，而在防火墙对全球科研工具的长期阻断。2010 年谷歌与北京对峙、酝酿撤出时，<a class="ref" href="https://doi.org/10.1038/4631012a" target="_blank" rel="noopener">《自然》杂志调查了 784 名中国科学家</a>，84% 的人表示失去谷歌会妨碍自己的研究。清华大学西班牙籍生物学家何塞·帕斯托-帕雷哈（José Pastor-Pareja）的感受更直接。2017 年 VPN 整顿期间，他对<a class="ref" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">《南华早报》</a>说，自己做研究“每 10 分钟就要用一次谷歌”。</p>
+
+      <blockquote class="pull">
+        “在一流竞争水平的科研中，如果研究人员与外界隔绝，工作根本无法继续。这简直难以想象。”
+        <cite>—— 清华大学西班牙籍生物学家 José Pastor-Pareja，引自 <a class="ref" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">《南华早报》</a> 2017 年报道</cite>
+      </blockquote>
+
+      <h3 class="subhead">三十年前的旧规与双重惩戒</h3>
+
+      <p>如今高校师生面对的麻烦，在于翻墙的代价正从技术折腾变成档案污点。</p>
+
+      <p>公安处罚个人翻墙，依据的仍是 1997 年修订的《计算机信息网络国际联网管理暂行规定》。那部拨号上网时代的行政规章写着，不得自行建立或使用“其他信道”进行国际联网，最高罚款 1.5 万元。法律学者长期质疑，个人加密软件跑在三大运营商的合法宽带上，本就不是私拉物理信道。</p>
+
+      <p>即便如此，2026 年 1 月施行的新版<a class="ref" href="https://www.chinalawtranslate.com/en/public-security-administration-punishments-law-2025/" target="_blank" rel="noopener">《治安管理处罚法》</a>，仍未把个人用 VPN 写进正条。基层执法继续握着 1997 年旧规的宽泛裁量权。2023 年，河北承德一名程序员因翻墙接入 GitHub 为海外公司写代码，被罚 200 元，却被没收三年合法劳务收入 105.8 万元。英国<a class="ref" href="https://www.theguardian.com/world/2023/oct/09/chinese-programmer-ordered-to-pay-1m-yuan-for-using-virtual-private-network" target="_blank" rel="noopener">《卫报》</a>报道，此案引发清华大学刑法教授劳东燕等学者公开批评，直指其任意扩张“违法所得”。</p>
+
+      <p>到了大学校园，惩戒又多了一道更重的闸门。香港中文大学法学院副教授李治安（Jyh-An Lee）此前评论个人翻墙罚款案时指出，公开处罚个人用户意在“以一儆百”。对学生来说，几百元罚款未必伤筋动骨。学校按校纪开出的警告或留校察看，却直接挂钩保研、奖学金、学位证和考公政审。这类校纪处分几乎没有外部司法救济渠道。</p>
+
+      <h3 class="subhead">三笔重复花的钱</h3>
+
+      <p>一边严惩学生自费翻墙，一边又要保住高校的国际顶刊产出。为了填平这道裂缝，多所高校在 2026 年底推出了官方审批制学术专网。</p>
+
+      <p>从账本上看，这套“严打加专网”的双轨做法并不省钱。普通学生过去买一个民间代理节点，每月只需约 12 元人民币。一旦廉价工具被清剿，高校和教育财政就要连续掏出两笔大钱。</p>
+
+      <p>第一笔花在抓翻墙上。台湾<a class="ref" href="https://indsr.org.tw/" target="_blank" rel="noopener">国防安全研究院</a>梳理了 2026 年 10 月的公开招标记录。其中，浙江经济职业技术学院预算 30 万元采购“跨境 VPN 监测系统”，要求把流量实名关联到人，并生成 24 小时行为热力图。南京财经大学红山学院也编列 24.5 万元买下监控系统，专门统计师生“访敏次数”。</p>
+
+      <p>第二笔花在重新开一条窄门。持牌运营商的政企跨境专线月费动辄数千美元（约合 1.6 万至 5.8 万元人民币），大带宽高校专线年费可达百万元级别。据<a class="ref" href="https://www.storm.mg/" target="_blank" rel="noopener">风传媒</a>报道，教育网官方学术通道已接入近千所高校，单周会话超过 1.3 亿次。但全国共有 3,100 多所高校，约三分之二仍被挡在门外。</p>
+    </div>
+
+    <!-- VIZ CARD 1 -->
+    <div class="viz-card">
+      <div class="viz-title">高校跨境访问价格剪刀差与科研摩擦实证指标</div>
+      <div class="viz-sub">清剿月费十余元的民间工具后，高校先花数十万元买监测设备，再依托高价持牌专线与受限白名单恢复部分检索，形成制度性重复支出。</div>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>跨境访问与监测成本层级对比</span><span>单位：人民币估算</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">个人非持牌代理订阅（学生自费）</span><span class="bar-val">约 12 元 / 月</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:6%"></div></div>
+            <div class="bar-note">约合 1.5–2 美元/月，被列为违法违纪且面临断流与木马风险。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">单校“跨境 VPN 监测系统”招标</span><span class="bar-val">24.5–30 万元 / 校</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:42%"></div></div>
+            <div class="bar-note">2026 年 10 月浙江与南京两所高校实证招标价，绑定实名认证。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">运营商 50–100M 持牌跨境专线</span><span class="bar-val">约 1.6–5.8 万元 / 月</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:68%"></div></div>
+            <div class="bar-note">按 2,250–8,000 美元/月折算，不含上万美元单次电路开通费。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">重点高校大带宽合规专线年费</span><span class="bar-val">百万元级 / 年</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div>
+            <div class="bar-note">需工信部许可与财政预算支撑，普通地方院校难以单独承担。</div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>科研刚需与国际文献实证损耗</span><span>英繁跨源核验</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">认为失去谷歌会妨碍科研的中国科学家</span><span class="bar-val">84%</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:84%"></div></div>
+            <div class="bar-note">《自然》2010 年调查 784 名科学家，另有 78% 称会影响国际合作。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">接入教育网官方学术通道高校占比</span><span class="bar-val">约 32%（近千所）</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:32%"></div></div>
+            <div class="bar-note">对比全国逾 3,100 所高校，逾三分之二地方院校仍无官方通道。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">学术自由指数（AFI 2025）中国得分</span><span class="bar-val">0.07 / 1.00</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:7%"></div></div>
+            <div class="bar-note">位列全球 174 个国家与地区第 165 位，处于完全受限梯队。</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">谷歌个人学术站点遭封后论文引用跌幅</span><span class="bar-val">-3.8%</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width:38%"></div></div>
+            <div class="bar-note">2025 年跨国工作论文测算，年轻研究团队受损最为明显。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-tag">教育网学术通道周会话</div>
+          <div class="kpi-num">超 1.3 亿次</div>
+          <div class="kpi-desc">2026 秋季学期实测，印证校园对外文科研资源的庞大刚需。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">白名单开放站点数</div>
+          <div class="kpi-num">90 余个</div>
+          <div class="kpi-desc">覆盖核心期刊库，但明禁 YouTube 公开课与 X 学术动态。</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-tag">校内专网日志留存</div>
+          <div class="kpi-num">至少 180 天</div>
+          <div class="kpi-desc">衔接《网络安全法》六个月留痕条款，全程实名可回溯。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">公开统计盲区</div>
+          <div class="kpi-num">全国总账缺失</div>
+          <div class="kpi-desc">各校专线采购总额与全国受处分学生数均无公开统计。</div>
+        </div>
+      </div>
+      <div class="viz-source">数据出处：<a class="ref" href="https://thehill.com/" target="_blank" rel="noopener">The Hill</a>、<a class="ref" href="https://www.chinatelecomglobal.com/" target="_blank" rel="noopener">China Telecom Global</a>、<a class="ref" href="https://indsr.org.tw/" target="_blank" rel="noopener">台湾国防安全研究院</a>、<a class="ref" href="https://www.storm.mg/" target="_blank" rel="noopener">风传媒</a>、<a class="ref" href="https://doi.org/10.1038/4631012a" target="_blank" rel="noopener">Nature 2010 年调查</a>、<a class="ref" href="https://estherboler.com/The_Great_Firewall_and_Knowledge_Diffusion.pdf" target="_blank" rel="noopener">Bernard 等人 2025 年工作论文</a>及 <a class="ref" href="https://doi.org/10.25593/open-fau-1637" target="_blank" rel="noopener">FAU/V-Dem 2025 年学术自由指数</a>。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>这笔账算下来是三重消耗。国家先花钱建防火墙，高校再花钱买设备抓校内翻墙。最后，教育系统还要掏钱租合规专线，只为找回一部分原本免费的检索功能。</p>
+
+      <p>更重要的是，信息获取权由此悄悄分了层。顶尖重点高校买得起昂贵的商业数据库和合规通道。普通地方院校的学生既没有专网，又不敢在校园网开代理，只能在学术滞后和违纪风险之间二选一。</p>
+
+      <p>创新经济学早已量过这道高墙的隐性代价。发表于<a class="ref" href="https://doi.org/10.1002/smj.3179" target="_blank" rel="noopener">《战略管理期刊》</a>的实证研究发现，谷歌遭封锁后，中国发明人跨领域搜索的能力明显下降，专利经济价值随之缩水。另一项发表于 <a class="ref" href="https://arxiv.org/abs/2106.02167" target="_blank" rel="noopener">USENIX 安全会议</a>的测量显示，中国的域名审查存在大量过度封锁，许多无关的正常网站也被连带拦截。</p>
+
+      <h3 class="subhead">被记录半年的学术阅读</h3>
+
+      <p>即便在已经开通官方学术专网的高校，这套窄门也远非自由通道。</p>
+
+      <p>据<a class="ref" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">《南华早报》</a> 2026 年 12 月披露，以西安科技大学为例，学校为校内跨境学术网关出台了 6 页管理办法。师生必须提交正式申请、签署承诺书，由院系逐一审核资格、必要性与具体用途。</p>
+
+      <p>获批之后，访问范围仍锁在白名单内，且系统强制要求全量访问日志留存至少 180 天。这一数字并非校方拍脑袋，而是直接对接了<a class="ref" href="https://digichina.stanford.edu/work/translation-cybersecurity-law-of-the-peoples-republic-of-china-effective-june-1-2017/" target="_blank" rel="noopener">《网络安全法》第 21 条</a>留存网络日志不少于六个月的法定义务。</p>
+
+      <p>一位匿名中国高校教授向《南华早报》直言，这不过是“在防火长城存在的前提下不得已采取的措施”。对理工科来说，白名单能打开部分期刊和代码库，勉强解燃眉之急。对人文社科青年学者来说，外媒档案、国际组织报告和海外学术争论大多在白名单之外。</p>
+
+      <p>当每一次检索词、每一次网页点击都要实名躺在校方数据库里长达半年，阅读的性质就变了。美国学者追踪维基百科流量的<a class="ref" href="https://doi.org/10.15779/Z38SS13" target="_blank" rel="noopener">一项研究</a>发现，2013 年斯诺登披露美国政府大规模网络监控后，恐怖主义等敏感词条的浏览量随即下降约两成。<a class="ref" href="https://doi.org/10.1080/10400419009534330" target="_blank" rel="noopener">创造力心理学实验</a>也表明，持续的外部监视会直接压低原创产出。</p>
+
+      <p>长此以往，青年学者会本能地避开国际比较、当代治理和历史争议，退回纯技术化、零风险的安全选题里。</p>
+    </div>
+
+    <!-- VIZ CARD 2 -->
+    <div class="viz-card">
+      <div class="viz-title">高校师生跨境上网的四种途径与风险对比</div>
+      <div class="viz-sub">1994 年起步的中国教育网，曾是高校连通世界的学术窗口。三十年后，校园跨境上网分成了几条门槛和代价截然不同的路。</div>
+      <div class="law-grid">
+        <div class="law-card blank">
+          <div class="law-head">个人商业或免费 VPN</div>
+          <span class="law-badge">低价高风险 · 双重追责</span>
+          <p class="law-note">月费约十几至数十元，免费软件暗藏勒索木马。校园网实名绑定易触发告警，面临公安谈话与<strong>警告、留校察看入档</strong>。</p>
+        </div>
+        <div class="law-card amber">
+          <div class="law-head">高校审批制学术专网</div>
+          <span class="law-badge">白名单受限 · 180 天留痕</span>
+          <p class="law-note">需院系审核资格与用途并签承诺书。仅放行 90 余个核心站点，<strong>全量访问日志留存半年</strong>，人文社科史料大多缺席。</p>
+        </div>
+        <div class="law-card teal">
+          <div class="law-head">持牌运营商政企专线</div>
+          <span class="law-badge">合规高门槛 · 机构垄断</span>
+          <p class="law-note">由三大运营商提供合法国际电路，月费数千至数万美元。仅头部实验室与外企负担得起，普通硕博生无力单独申请。</p>
+        </div>
+        <div class="law-card">
+          <div class="law-head">切个人手机流量避险</div>
+          <span class="law-badge">灰色缝隙 · 脆弱不安</span>
+          <p class="law-note">不少学生在宿舍断开校园网、改开手机热点查外文资料。但仍受限于运营商基站日志与 1997 年旧规裁量风险。</p>
+        </div>
+      </div>
+      <div class="viz-source">依据：<a class="ref" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">SCMP</a>、<a class="ref" href="https://www.cna.com.tw/list/acn.aspx" target="_blank" rel="noopener">中央社</a>、<a class="ref" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网</a>、<a class="ref" href="https://digichina.stanford.edu/work/translation-cybersecurity-law-of-the-peoples-republic-of-china-effective-june-1-2017/" target="_blank" rel="noopener">Stanford DigiChina</a> 及 <a class="ref" href="https://doi.org/10.1177/1354856512439500" target="_blank" rel="noopener">Dong 2012 年研究</a>。</div>
+    </div>
+
+    <div class="prose-col">
+      <h3 class="subhead">校园网里的信任裂痕</h3>
+
+      <p>如果只把这轮校园严查归咎于学校懒政，未免看轻了背后的政治神经。</p>
+
+      <p>1994 年清华大学等高校牵头启动<a class="ref" href="https://doi.org/10.1177/1354856512439500" target="_blank" rel="noopener">中国教育和科研计算机网</a>时，大学曾是全社会最早向世界打开窗户的地方。三十年过去，高校校园网实行学号绑定终端设备地址，监控反而比普通家庭宽带更严密。</p>
+
+      <p>这背后有两股力量在同时推着走。一是<a class="ref" href="https://doi.org/10.1017/S0003055413000014" target="_blank" rel="noopener">政治维稳的防串联逻辑</a>。大学生高密度聚居、社交紧密。2022 年底多地高校出现抗议后，当局对境外信息在校园里横向扩散格外戒备。这也是为什么“把截图发进宿舍微信群”会立刻招来公安谈话与留校察看。加拿大多伦多大学<a class="ref" href="https://citizenlab.ca/2020/05/we-chat-they-watch/" target="_blank" rel="noopener">公民实验室</a>早已证实，微信群图片传输受图像指纹自动化监测。</p>
+
+      <p>另一股力量则是高校管理层的防御性避责。<a class="ref" href="https://doi.org/10.1080/17508487.2025.2547596" target="_blank" rel="noopener">高等教育研究</a>指出，在意识形态安全一票否决下，校领导最怕本校学生涉入敏感风波。采购监测设备、让师生签承诺书、留存 180 天日志，都在把连带责任从校方转到个人身上。</p>
+
+      <p>夹在中间的，是普通大学生的日常与信任。据<a class="ref" href="https://www.cna.com.tw/list/acn.aspx" target="_blank" rel="noopener">中央社</a> 11 月访谈，越来越多学生不敢在宿舍连校园网查资料，改开个人手机流量，在私下交谈中也学会了“自我调和”。经济学家陈玉宇与杨宇在北京高校做过一项田野实验，向约 1,800 名大学生免费提供翻墙工具，结果近半数人根本没有使用。这项发表于<a class="ref" href="https://doi.org/10.1257/aer.20171765" target="_blank" rel="noopener">《美国经济评论》</a>的研究认为，长期审查会从需求端压低年轻人获取境外信息的意愿。</p>
+
+      <blockquote class="pull">
+        “我明显感觉到教授们说话都非常小心……他们有时会半开玩笑地说：‘你们要是说这些话，小心被抓。’现在只要沾到政治，他们都如履薄冰。”
+        <cite>—— 受访中国大学生，引自 <a class="ref" href="https://www.hrw.org/report/2021/06/30/they-dont-understand-fear-we-have/how-chinas-long-reach-repression-undermines" target="_blank" rel="noopener">人权观察（HRW）</a>高校学术自由调查报告</cite>
+      </blockquote>
+
+      <p>宿舍原本是年轻人最能畅所欲言的私密空间。当一次群聊转发就可能毁掉保研与档案，防备室友、删光记录、只看安全题目，成了校园里最稳妥的生存本能。</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02 · 脉络与核查</div>
+      <h2 class="chapter-title">事件脉络与事实核查</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Timeline</span>
+        <h3>关键节点时间线</h3>
+        <p class="sub-hint">向下滑动，看中国高校校园网如何在三十年间从开放窗口演变为实名留痕的执法前哨。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">1994 年</span>
+          <p class="v-tl-body">中国首次全功能接入国际互联网。同年，清华大学等高校牵头启动中国教育和科研计算机网（CERNET），大学成为连通世界的学术窗口。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">1997 年 5 月</span>
+          <p class="v-tl-body">国务院修订《计算机信息网络国际联网管理暂行规定》，第 6、14 条禁止擅自建立或使用“其他信道”国际联网，成为日后处罚个人翻墙的核心旧规。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2017 年 6 月</span>
+          <p class="v-tl-body">《网络安全法》正式施行，第 21 条要求网络运营者留存网络日志不少于六个月。日后高校专网的 180 天留痕即以此为据。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2023 年 8 月</span>
+          <p class="v-tl-body">河北承德程序员马某因翻墙远程为海外企业写代码，被罚款 200 元并没收三年收入 105.8 万元，引发法学界对旧规扩张适用的广泛质疑。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 9 月 20 日</span>
+          <p class="v-tl-body">哈尔滨工程大学数学科学学院通报 20 名本硕学生使用校园网个人账号翻墙，虽未传播信息且属初犯，仍全员给予书面警告处分。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 10 月</span>
+          <p class="v-tl-body">浙江经济职业技术学院与南京财经大学红山学院先后编列 30 万元及 24.5 万元预算，公开招标“跨境 VPN 监测系统”。招标要求包括实名统计师生“访敏次数”。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <span class="v-tl-dot"></span>
+          <span class="v-tl-date">2026 年 12 月 9 日 – 23 日</span>
+          <p class="v-tl-body">西安公安 12 月 9 日发布大学生翻墙警示案例，把研究生查文献中勒索病毒与国安刑案并列。12 月 17 日，西安科技大学公布审批制学术网关办法，要求访问日志至少留存 180 天。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Fact Check</span>
+        <h3>常见误传与话术核查</h3>
+        <p class="sub-hint">点击展开核查结论与依据（单开互斥，再次点击收起）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法一：“研究生查文献中勒索病毒延期毕业，证明严禁学生翻墙是为了保护学生数据安全。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">漏了什么</span><span class="verdict-pill">倒果为因、回避封锁根源</span></div>
+                  <p class="myth-why">免费软件藏木马是事实，但通报回避了前置问题。如果谷歌学术、国际期刊与开源社区没有被大范围屏蔽，学生根本不必去下载来路不明的免费工具。把查文献和国安间谍案放在一起通报，是用恐吓代替提供正常的科研渠道。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网</a>还原西安公安 12 月 9 日通报全文；<a class="ref" href="https://doi.org/10.1038/4631012a" target="_blank" rel="noopener">《自然》调查</a>显示 84% 的受访中国科学家认为失去谷歌会妨碍研究。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法二：“高校已经上线了正规学术专网，学生根本不需要再自己翻墙。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不完整</span><span class="verdict-pill">覆盖率低且白名单残缺</span></div>
+                  <p class="myth-why">全国逾 3,100 所高校中，接入教育网官方学术通道的仅近千所，超三分之二地方院校没有入口。即便已接入，白名单也只放行 90 余个站点。YouTube 学术讲座、X 上的学术讨论和大量人文社科外媒史料都不在其中。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.storm.mg/" target="_blank" rel="noopener">风传媒</a>披露官方通道覆盖近千所高校及 90 余个站点；<a class="ref" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">《南华早报》</a>证实校内网关须逐层审批并留存 180 天访问日志。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法三：“新版《治安管理处罚法》已经把个人使用 VPN 正式列为治安违法行为。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill nuance">仍靠 1997 年旧规扩张适用</span></div>
+                  <p class="myth-why">2026 年 1 月生效的新版《治安管理处罚法》并未将个人使用 VPN 写入正条。警方至今仍援引 1997 年拨号时代的《暂行规定》第 6、14 条。把加密代理软件解释为私建“其他信道”，在法学界一直有争议。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.chinalawtranslate.com/en/public-security-administration-punishments-law-2025/" target="_blank" rel="noopener">China Law Translate</a> 2025 修订全文；<a class="ref" href="https://www.theguardian.com/world/2023/oct/09/chinese-programmer-ordered-to-pay-1m-yuan-for-using-virtual-private-network" target="_blank" rel="noopener">《卫报》</a>记录清华大学刑法教授劳东燕等对旧规扩张执法的公开质疑。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法四：“只要自己闷头查资料、不公开发言，在校园里翻墙就不会受处分。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么不对</span><span class="verdict-pill">基础设施层已实时留痕</span></div>
+                  <p class="myth-why">哈尔滨工程大学 20 名被警告的学生并无任何公开言论或非法获利，仅仅是用实名校园网账号连了 VPN 就被监测系统直接锁定。只要校园网部署了流量识别设备，不声不响地访问也可能招来约谈和处分。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://www.cna.com.tw/list/acn.aspx" target="_blank" rel="noopener">中央社</a>报道哈工程 20 名学生初犯未传播信息仍遭书面警告；<a class="ref" href="https://indsr.org.tw/" target="_blank" rel="noopener">国防安全研究院</a>梳理高校招标系统已要求识别代理流量并绑定真实姓名。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">说法五：“高校严打学生翻墙，纯粹是为了帮电信运营商卖高价专线赚钱。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head"><span class="myth-block-label">为什么片面</span><span class="verdict-pill nuance">政治维稳与合规生意交织</span></div>
+                  <p class="myth-why">持牌运营商和网安审计厂商确实从清剿低价代理中得到了生意。但从公开材料看，推动校园严查的主要动力是维稳、防范跨校串联，以及校方在意识形态问责下的自保。商业收益更像这套制度的副产品。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof"><a class="ref" href="https://doi.org/10.1017/S0003055413000014" target="_blank" rel="noopener">《美国政治科学评论》</a>揭示审查重心在于防范集体行动潜力；<a class="ref" href="https://doi.org/10.1080/17508487.2025.2547596" target="_blank" rel="noopener">《教育批判研究》</a>剖析高校意识形态安全化治理。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03 · 群体关系图谱</div>
+      <h2 class="chapter-title">各方利益与关系图谱</h2>
+      <p>严打个人翻墙与推行审批制专网，牵动着五个处境各异的群体。点击下方节点、连线或卡片，查看任意两方之间的利益传导与证据边界。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="group" aria-label="关系类型筛选">
+        <button type="button" class="legend-btn is-active" data-filter="all">全部关系（6）</button>
+        <button type="button" class="legend-btn" data-filter="policy"><span class="legend-swatch" style="background:#C8322B"></span>治理压力与责任转移</button>
+        <button type="button" class="legend-btn" data-filter="cost"><span class="legend-swatch" style="background:#1B365D"></span>合规寻租与经费流向</button>
+        <button type="button" class="legend-btn" data-filter="research"><span class="legend-swatch" style="background:#0F766E"></span>学术摩擦与隐性脱钩</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 420 350" aria-label="高校翻墙严查与审批专网五方关系图谱">
+            <!-- Edges -->
+            <g class="edge-group is-selected" data-edge="0" data-cat="policy">
+              <path class="edge-hit" d="M 92 86 L 328 86" />
+              <path class="edge-line" stroke="#C8322B" d="M 92 86 L 328 86" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="policy">
+              <path class="edge-hit" d="M 328 86 L 78 236" />
+              <path class="edge-line" stroke="#C8322B" d="M 328 86 L 78 236" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="policy">
+              <path class="edge-hit" d="M 92 86 L 78 236" />
+              <path class="edge-line" stroke="#C8322B" d="M 92 86 L 78 236" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="cost">
+              <path class="edge-hit" d="M 328 86 L 342 236" />
+              <path class="edge-line" stroke="#1B365D" d="M 328 86 L 342 236" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="research">
+              <path class="edge-hit" d="M 78 236 L 210 298" />
+              <path class="edge-line" stroke="#0F766E" d="M 78 236 L 210 298" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="cost">
+              <path class="edge-hit" d="M 92 86 L 342 236" />
+              <path class="edge-line" stroke="#1B365D" d="M 92 86 L 342 236" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g is-active" data-node="G1" transform="translate(92,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G1</text>
+              <text class="node-label" dy="-32">公安网安与国安部门</text>
+            </g>
+            <g class="node-g is-active" data-node="G2" transform="translate(328,86)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G2</text>
+              <text class="node-label" dy="-32">高校行政与信息中心</text>
+            </g>
+            <g class="node-g" data-node="G3" transform="translate(78,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G3</text>
+              <text class="node-label" dy="40">高校学生与青年学者</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(342,236)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G4</text>
+              <text class="node-label" dy="40">运营商与审计厂商</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(210,298)">
+              <circle class="node-circle" r="24" />
+              <text class="node-code" dy="4">G5</text>
+              <text class="node-label" dy="40">国际学术与开源生态</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane detail-panel">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">治理压力与责任转移</span>
+            <div class="detail-pager">
+              <button type="button" class="pager-btn" id="prevEdge">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button type="button" class="pager-btn" id="nextEdge">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · 尾声</div>
+      <h2 class="chapter-title">接下来看什么</h2>
+
+      <p>新学期临近，这道窄门大概率还会铺得更广。教育网官方学术通道可能继续扩围。更多高校或将效仿西安科技大学，推出带承诺书和 180 天日志的审批网关，把理工科文献检索纳入可控渠道。</p>
+
+      <p>但两个悬而未决的问题不会随白名单扩容自动消失。第一，约占全国三分之二、尚未接入通道的普通高校，能否拿到经费接入。否则，这些学校的学生只能继续在“查不到外文资料”和“冒违纪风险”之间二选一。第二，人文社科和交叉学科研究者面对半年留痕，会不会进一步退回安全选题。</p>
+
+      <p>既要求大学站上全球科学前沿，又对每一次跨出围墙的点击设卡留痕。只要这两套目标继续迎面相撞，高校实验室里的焦虑与额外损耗，就很难真正停下来。</p>
+
+      <details class="audit-drawer">
+        <summary>Reference</summary>
+        <div class="audit-body">
+          <div class="source-group-title">一、官方公开框架、法律文本与国际机构报告</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://digichina.stanford.edu/work/translation-cybersecurity-law-of-the-peoples-republic-of-china-effective-june-1-2017/" target="_blank" rel="noopener">Stanford DigiChina: Translation of the Cybersecurity Law of the PRC (Article 21)</a><span class="source-host">digichina.stanford.edu</span></li>
+            <li><a class="source-link" href="https://www.chinalawtranslate.com/en/public-security-administration-punishments-law-2025/" target="_blank" rel="noopener">China Law Translate: Public Security Administration Punishments Law (2025 Revision)</a><span class="source-host">chinalawtranslate.com</span></li>
+            <li><a class="source-link" href="https://freedomhouse.org/country/china/freedom-net" target="_blank" rel="noopener">Freedom House: Freedom on the Net — China Country Report</a><span class="source-host">freedomhouse.org</span></li>
+            <li><a class="source-link" href="https://www.hrw.org/report/2021/06/30/they-dont-understand-fear-we-have/how-chinas-long-reach-repression-undermines" target="_blank" rel="noopener">Human Rights Watch: Academic Freedom &amp; Self-Censorship Report (2021)</a><span class="source-host">hrw.org</span></li>
+            <li><a class="source-link" href="https://citizenlab.ca/2020/05/we-chat-they-watch/" target="_blank" rel="noopener">Citizen Lab (University of Toronto): We Chat, They Watch (2020)</a><span class="source-host">citizenlab.ca</span></li>
+            <li><a class="source-link" href="https://doi.org/10.25593/open-fau-1637" target="_blank" rel="noopener">FAU &amp; V-Dem Institute: Academic Freedom Index — 2025 Update</a><span class="source-host">doi.org</span></li>
+          </ul>
+
+          <div class="source-group-title">二、媒体报道、智库分析与行业资费框架</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.scmp.com/news/china" target="_blank" rel="noopener">South China Morning Post (SCMP): School VPNs, 180-Day Logging Gateways &amp; Research Trials</a><span class="source-host">scmp.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/world/2023/oct/09/chinese-programmer-ordered-to-pay-1m-yuan-for-using-virtual-private-network" target="_blank" rel="noopener">The Guardian: Chinese programmer ordered to pay 1m yuan for using VPN (2023)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://thehill.com/" target="_blank" rel="noopener">The Hill: Unofficial Proxy ("Airport") Pricing &amp; Firewall Circumvention in China</a><span class="source-host">thehill.com</span></li>
+            <li><a class="source-link" href="https://www.chinatelecomglobal.com/" target="_blank" rel="noopener">China Telecom Global: Cross-Border Enterprise IPLC / IEPL / MPLS Framework</a><span class="source-host">chinatelecomglobal.com</span></li>
+            <li><a class="source-link" href="https://www.cna.com.tw/list/acn.aspx" target="_blank" rel="noopener">中央社（CNA）：哈尔滨工程大学 20 名大学生翻墙处分与高校签署通知单报道</a><span class="source-host">cna.com.tw</span></li>
+            <li><a class="source-link" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网（UDN）：西安公安 12 月 9 日通报大学生翻墙典型警示案例报道</a><span class="source-host">udn.com</span></li>
+            <li><a class="source-link" href="https://www.worldjournal.com/" target="_blank" rel="noopener">世界日报（World Journal）：西安公安通报案例与高校实名学术网关报道</a><span class="source-host">worldjournal.com</span></li>
+            <li><a class="source-link" href="https://indsr.org.tw/" target="_blank" rel="noopener">台湾国防安全研究院（INDSR）：《国防安全双周报》第 126 期高校采购 VPN 监测系统分析</a><span class="source-host">indsr.org.tw</span></li>
+            <li><a class="source-link" href="https://www.storm.mg/" target="_blank" rel="noopener">风传媒（Storm Media）：CERNET 国际学术资源访问通道覆盖率与白名单报道</a><span class="source-host">storm.mg</span></li>
+          </ul>
+
+          <div class="source-group-title">三、学术论文与实证研究</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.1038/4631012a" target="_blank" rel="noopener">Jane Qiu, Nature 2010: A land without Google? (784 Chinese Scientists Survey)</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1002/smj.3179" target="_blank" rel="noopener">Zheng &amp; Wang, Strategic Management Journal 2020: Shadow of the Great Firewall</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://estherboler.com/The_Great_Firewall_and_Knowledge_Diffusion.pdf" target="_blank" rel="noopener">Bernard, Bøler, Chor, Gurung &amp; Lu, Working Paper 2025: The Great Firewall and Knowledge Diffusion</a><span class="source-host">estherboler.com</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1257/aer.20171765" target="_blank" rel="noopener">Chen &amp; Yang, American Economic Review 2019: The Impact of Media Censorship</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://arxiv.org/abs/2106.02167" target="_blank" rel="noopener">Hoang et al., USENIX Security 2021: Measuring China's DNS Censorship</a><span class="source-host">arxiv.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.15779/Z38SS13" target="_blank" rel="noopener">Jonathon W. Penney, Berkeley Technology Law Journal 2016: Chilling Effects and Wikipedia Use</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1080/10400419009534330" target="_blank" rel="noopener">Amabile, Goldfarb &amp; Brackfield, Creativity Research Journal 1990: Surveillance and Creativity</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1017/S0003055413000014" target="_blank" rel="noopener">King, Pan &amp; Roberts, APSR 2013: How Censorship in China Silences Collective Expression</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1080/17508487.2025.2547596" target="_blank" rel="noopener">Critical Studies in Education, 2025: Securitising the university in China</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1177/1354856512439500" target="_blank" rel="noopener">F. Dong, Convergence 2012: Controlling the Internet in China</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <div>What Now 深度特稿 · 2026-W53 · 本文基于多学科公开资料与英繁独立信源交叉核实撰写</div>
+  <div><a href="../../index.html#features">← 返回 What Now 首页</a></div>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  var tl = document.getElementById("vTimeline");
+  var tlBar = document.getElementById("vTlProgress");
+  if (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      tl.classList.add("has-js");
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function(it) { io.observe(it); });
+    }
+    var updateBar = function() {
+      if (!tlBar) return;
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 720;
+      var ratio = Math.max(0, Math.min(1, (vh * 0.65 - rect.top) / Math.max(1, rect.height)));
+      tlBar.style.height = (ratio * 100).toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+  }
+
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var accItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    accItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        accItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  var EDGES = [
+    {
+      id: 0,
+      cat: "policy",
+      catLabel: "治理压力与责任转移",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G2"],
+      pair: "G1 公安网安与国安部门 × G2 高校行政与信息中心",
+      title: "安全问责压向校园，高校把执法前哨搬进校网",
+      paragraphs: [
+        "公安高调通报大学生翻墙案例后，意识形态与网络安全问责直接落到高校领导和学工部门肩上。",
+        "为了证明履职到位，高校迅速加装流量监测、组织签署承诺书并推行实名专网，把原本的治安执法转化为日常校纪管理。"
+      ],
+      boundary: "证据边界：依据中央社、SCMP 及国防安全研究院公开报道整理；内部考核扣分细则未公开。"
+    },
+    {
+      id: 1,
+      cat: "policy",
+      catLabel: "治理压力与责任转移",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G2", "G3"],
+      pair: "G2 高校行政与信息中心 × G3 高校学生与青年学者",
+      title: "校方借承诺书与 180 天日志免责，师生独自扛下红线风险",
+      paragraphs: [
+        "学校一边考核国际期刊发表，一边要求师生签字承诺不违规翻墙，并将专网访问记录留存半年备查。",
+        "一旦个人账号触发告警，警告或留校察看直接挂钩保研与政审，校方借此完成责任切割，学生却缺乏申诉救济渠道。"
+      ],
+      boundary: "证据边界：基于西安科技大学 6 页管理办法与哈工程 20 名学生处分通报；全国校纪申诉成功率缺乏公开统计。"
+    },
+    {
+      id: 2,
+      cat: "policy",
+      catLabel: "治理压力与责任转移",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G3"],
+      pair: "G1 公安网安与国安部门 × G3 高校学生与青年学者",
+      title: "旧规口袋执法叠加恐惧宣传，浇灭学生跨界探索意愿",
+      paragraphs: [
+        "西安公安将研究生查文献中勒索病毒与国安间谍案并列，借助 1997 年暂行规定的宽泛裁量权，放大校园群体的泛化恐惧。",
+        "对尚未进入职场的大学生来说，一次谈话或档案污点足以改写前途，多数人只能选择避开敏感检索或彻底放弃跨境阅读。"
+      ],
+      boundary: "证据边界：心理寒蝉机制参照 2016 年维基百科监控实证研究与 2019 年北京高校田野实验，大陆校园大样本问卷数据缺失。"
+    },
+    {
+      id: 3,
+      cat: "cost",
+      catLabel: "合规寻租与经费流向",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G4"],
+      pair: "G2 高校行政与信息中心 × G4 运营商与审计厂商",
+      title: "教育预算流向监测大屏与高价专线，催生体制内刚需市场",
+      paragraphs: [
+        "面对校园防翻墙要求，浙江与南京部分高校单项即编列 24.5 万至 30 万元采购 VPN 监测系统，实名统计师生“访敏次数”。",
+        "清剿民间十余元代理后，高校与教育财政既要买单审计硬件，又要租用高价持牌专线，持牌运营商与网安厂商成为直接受益方。"
+      ],
+      boundary: "证据边界：招标金额来自 2026 年 10 月公开招标记录；全国近千所高校跨境专线总采购额未公开披露。"
+    },
+    {
+      id: 4,
+      cat: "research",
+      catLabel: "学术摩擦与隐性脱钩",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G3", "G5"],
+      pair: "G3 高校学生与青年学者 × G5 国际学术与开源生态",
+      title: "远距离搜索受阻，普通院校与人文社科加速边缘化",
+      paragraphs: [
+        "顶尖高校尚有官方白名单勉强维持理工科检索，但全国逾三分之二高校未接入通道，且外媒档案与前沿社区多在白名单之外。",
+        "国际实证研究显示，搜索封锁拉低了专利经济价值，也让谷歌托管论文引用减少约 3.8%，年轻科研团队受损最重。"
+      ],
+      boundary: "证据边界：创新损耗数据引自 2020 年《战略管理期刊》与 2025 年知识扩散工作论文；2026 年新规对论文产出的滞后影响尚待验证。"
+    },
+    {
+      id: 5,
+      cat: "cost",
+      catLabel: "合规寻租与经费流向",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G1", "G4"],
+      pair: "G1 公安网安与国安部门 × G4 运营商与审计厂商",
+      title: "执法清剿低价民间工具，技术审计与持牌垄断形成闭环",
+      paragraphs: [
+        "警方持续打击民间商业 VPN 与个人代理节点，客观上清除了体制外最具价格竞争力的替代方案。",
+        "与此同时，运营商国际出入口和网安厂商的深度包检测设备，又为公安与校方提供 180 天可追溯的电子证据链。"
+      ],
+      boundary: "证据边界：依据《网络安全法》第 21 条日志留存要求及运营商公开政企专线框架梳理，不推断未公开商业协议。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.catLabel;
+    badge.style.background = item.badgeBg;
+    badge.style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) { return i > curIdx && e.nodes.indexOf(code) !== -1; });
+      if (next === -1) next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W53-04", "kind": "event", "week": "2026-W53", "tags": ["防火墙执法下沉校园", "外文文献刚需与高校专网", "学术开放悖论"], "title": "高校严查个人翻墙，180天日志专网难解科研困局", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W53/04.html", "share_images": ["assets/share_04_01.jpg", "assets/share_04_02.jpg", "assets/share_04_03.jpg", "assets/share_04_04.jpg", "assets/share_04_05.jpg", "assets/share_04_06.jpg", "assets/share_04_07.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=c358c51f9f"></script>
+</body>
+</html>
