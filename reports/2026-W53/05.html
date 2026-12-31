@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>两地法院判AI裁员违法，企业降本转向隐蔽清退｜What Now</title>
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-muted: #F2F0EB;
+    --ink: #141413;
+    --ink-soft: #3D3B37;
+    --ink-muted: #76726A;
+    --line: #E4E1DA;
+    --accent: #C8322B;
+    --accent-soft: #FDF2F2;
+    --navy: #1B365D;
+    --navy-soft: #EEF4FA;
+    --teal: #0F766E;
+    --teal-soft: #EFFCF9;
+    --amber: #B45309;
+    --amber-soft: #FEF8EC;
+    --slate: #475569;
+    --radius: 10px;
+    --shadow: 0 2px 10px rgba(20, 20, 19, 0.04), 0 12px 28px rgba(20, 20, 19, 0.04);
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-muted: #272420;
+    --ink: #F2EFE9;
+    --ink-soft: #D6D0C5;
+    --ink-muted: #9E978C;
+    --line: #322E29;
+    --accent: #E05A4F;
+    --accent-soft: rgba(224, 90, 79, 0.16);
+    --navy: #93C5FD;
+    --navy-soft: rgba(147, 197, 253, 0.15);
+    --teal: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --slate: #94A3B8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.94;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a.ref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.4);
+    text-underline-offset: 3.5px;
+    text-decoration-thickness: 1.2px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  a.ref:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  header.hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    max-height: 660px;
+    height: 64vh;
+    display: flex;
+    align-items: flex-end;
+    background: #111316;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: contrast(1.03) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 14, 17, 0.18) 0%,
+      rgba(12, 14, 17, 0.46) 42%,
+      rgba(12, 14, 17, 0.89) 78%,
+      rgba(12, 14, 17, 0.98) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 38px 28px 32px;
+    color: #FFFFFF;
+  }
+  h1.hero-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(24px, 4.2vw, 40px);
+    line-height: 1.26;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  p.hero-dek {
+    font-size: clamp(14.8px, 1.9vw, 17.2px);
+    line-height: 1.66;
+    color: rgba(248, 247, 244, 0.9);
+    margin: 0 0 18px;
+    max-width: 720px;
+    text-align: left;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 12.5px;
+    color: rgba(240, 238, 233, 0.82);
+  }
+  .hero-meta-left { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero-credit { font-size: 11.5px; color: rgba(240, 238, 233, 0.64); }
+
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  :root[data-theme="dark"] .toc-bar { background: rgba(20, 19, 17, 0.94); }
+  .toc-inner {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 9px 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--surface-muted); color: var(--accent); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 46px 28px 88px;
+  }
+  .prose-col {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  section.chapter {
+    margin-bottom: 76px;
+    scroll-margin-top: 66px;
+  }
+  .chapter-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h2.chapter-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.32;
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3.subhead {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.44;
+    color: var(--ink);
+    margin: 46px 0 16px;
+  }
+  p {
+    margin: 0 0 22px;
+    color: var(--ink);
+    text-align: left;
+  }
+  blockquote.pull {
+    margin: 32px 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.4px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  blockquote.pull cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12.4px;
+    color: var(--ink-muted);
+  }
+
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+    margin: 42px auto;
+    box-shadow: var(--shadow);
+  }
+  .viz-title {
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 18.2px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .viz-sub {
+    font-size: 13.3px;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    text-align: left;
+    line-height: 1.56;
+  }
+  .viz-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+  }
+  .viz-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .viz-panel-head {
+    font-size: 13.4px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bar-row { margin-bottom: 13px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .bar-name { color: var(--ink-soft); font-weight: 600; }
+  .bar-val { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.teal { background: var(--teal); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.slate { background: var(--slate); }
+  .bar-note {
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.warn { border-top-color: var(--accent); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.teal { border-top-color: var(--teal); }
+  .kpi-tag { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; }
+  .kpi-num {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-desc { font-size: 12.6px; line-height: 1.54; color: var(--ink-soft); }
+
+  .law-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+    gap: 14px;
+  }
+  .law-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .law-card.blank { border-top-color: var(--accent); }
+  .law-card.teal { border-top-color: var(--teal); }
+  .law-card.amber { border-top-color: var(--amber); }
+  .law-head { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .law-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .law-card.blank .law-badge { background: var(--accent-soft); color: var(--accent); }
+  .law-card.teal .law-badge { background: var(--teal-soft); color: var(--teal); }
+  .law-card.amber .law-badge { background: var(--amber-soft); color: var(--amber); }
+  .law-note { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-soft); }
+
+  .viz-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.3px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  .ch2-subhead { margin: 28px auto 16px; }
+  .ch2-subhead .sub-kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch2-subhead h3 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 20.5px);
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .ch2-subhead .sub-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .v-timeline {
+    position: relative;
+    margin: 14px auto 40px;
+    padding-left: 30px;
+  }
+  .v-tl-track {
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .v-tl-progress {
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.24s ease-out;
+  }
+  .v-tl-item { position: relative; padding: 0 0 26px; }
+  .v-tl-item:last-child { padding-bottom: 4px; }
+  .v-timeline.has-js .v-tl-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v-timeline.has-js .v-tl-item.is-visible { opacity: 1; transform: translateY(0); }
+  .v-tl-dot {
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--line);
+    transition: background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    z-index: 2;
+  }
+  .v-tl-item.is-visible .v-tl-dot,
+  .v-timeline:not(.has-js) .v-tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .v-tl-date {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .v-tl-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.74;
+    color: var(--ink-soft);
+  }
+
+  .myth-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px auto 12px;
+  }
+  .myth-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .myth-item:hover { border-color: var(--ink-muted); }
+  .myth-item.is-open {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+  }
+  .myth-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    min-height: 54px;
+  }
+  .myth-claim { font-size: 15.1px; font-weight: 700; line-height: 1.54; color: var(--ink); }
+  .myth-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-icon::before,
+  .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--ink-soft);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::before { width: 10px; height: 1.8px; }
+  .myth-icon::after { width: 1.8px; height: 10px; }
+  .myth-item.is-open .myth-icon { background: var(--accent-soft); transform: rotate(45deg); }
+  .myth-item.is-open .myth-icon::before,
+  .myth-item.is-open .myth-icon::after { background: var(--accent); }
+  .myth-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .myth-item.is-open .myth-panel { grid-template-rows: 1fr; }
+  .myth-panel-inner { overflow: hidden; }
+  .myth-panel-pad {
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .myth-block { display: flex; flex-direction: column; gap: 6px; }
+  .myth-block.proof {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+  }
+  .myth-block-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .myth-block-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .verdict-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .verdict-pill.nuance { background: var(--amber-soft); color: var(--amber); }
+  .myth-why,
+  .myth-proof { margin: 0; font-size: 14.2px; line-height: 1.72; color: var(--ink-soft); }
+  .myth-why { color: var(--ink); }
+
+  .graph-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .graph-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .legend-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 99px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .legend-btn:hover { border-color: var(--ink-muted); }
+  .legend-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .graph-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .graph-canvas-wrap {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  svg.rel-svg { width: 100%; height: auto; display: block; user-select: none; }
+  .edge-hit { fill: none; stroke: transparent; stroke-width: 22; cursor: pointer; }
+  .edge-line {
+    fill: none;
+    stroke-width: 2.6;
+    opacity: 0.42;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    pointer-events: none;
+  }
+  .edge-group.is-selected .edge-line { opacity: 1; stroke-width: 4.2; }
+  .edge-group.is-dimmed .edge-line { opacity: 0.1; }
+  .node-g { cursor: pointer; }
+  .node-circle {
+    fill: var(--surface);
+    stroke: var(--navy);
+    stroke-width: 2.4;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .node-g.is-active .node-circle { fill: var(--navy); stroke: var(--accent); stroke-width: 3; }
+  .node-code { font-size: 11px; font-weight: 800; fill: var(--navy); text-anchor: middle; pointer-events: none; }
+  .node-g.is-active .node-code { fill: #FFFFFF; }
+  :root[data-theme="dark"] .node-g.is-active .node-code { fill: #0F172A; }
+  .node-label { font-size: 11.8px; font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+
+  .detail-pane {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .detail-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .detail-pager { display: flex; align-items: center; gap: 6px; }
+  .pager-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pager-btn:hover { background: var(--surface-muted); }
+  .pager-count { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding: 0 4px; }
+  .detail-title {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .detail-pair { font-size: 13px; font-weight: 700; color: var(--accent); margin: -4px 0 2px; }
+  .detail-body p { font-size: 14.3px; line-height: 1.75; margin: 0 0 11px; color: var(--ink-soft); }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-boundary {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border-left: 3px solid var(--slate);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edge-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .edge-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .edge-card:hover { border-color: var(--ink-muted); }
+  .edge-card.is-selected {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .edge-card-top { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .edge-card-title { font-size: 13.4px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+
+  details.audit-drawer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.audit-drawer summary {
+    padding: 15px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+  }
+  details.audit-drawer summary::-webkit-details-marker { display: none; }
+  details.audit-drawer summary::after {
+    content: "展开";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  details.audit-drawer[open] summary::after { content: "收起"; }
+  .audit-body {
+    padding: 0 20px 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .source-group-title { font-size: 13px; font-weight: 800; color: var(--navy); margin: 16px 0 8px; }
+  .source-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.3px;
+    line-height: 1.54;
+  }
+  .source-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 50, 43, 0.35);
+    text-underline-offset: 3px;
+  }
+  .source-link:hover { color: var(--accent); }
+  .source-host { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  footer.pub-footer {
+    max-width: 796px;
+    margin: 0 auto;
+    padding: 24px 28px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 12.8px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  footer.pub-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 40;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-top.is-visible { display: inline-flex; }
+
+  @media (max-width: 780px) {
+    .graph-stage { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.hero { min-height: 360px; height: auto; }
+    .hero-content { padding: 28px 18px 24px; }
+    main { padding: 28px 18px 64px; }
+    .toc-inner { padding: 8px 18px; }
+    .viz-card { padding: 18px 16px 16px; }
+    .graph-shell { padding: 16px 14px 18px; }
+    footer.pub-footer { padding: 18px 18px 52px; }
+  }
+</style>
+
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../../manifest.json?v=c358c51f9f" />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=c358c51f9f" />
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192-v2.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon-v2.png" />
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon-v2.png" />
+<script>
+(function(){try{var p=localStorage.getItem("insight_theme")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121211");}var sc=localStorage.getItem("insight_font_scale")||"1";document.documentElement.style.setProperty("--reader-scale",sc);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/reader_inject.css?v=c358c51f9f" />
+<script src="../../assets/analytics.js?v=c358c51f9f"></script>
+
+</head>
+<body data-read-min="8" data-pub-date="2027-01-01">
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover_05.jpg" alt="傍晚空荡的现代科技公司开放办公区，工位旁放着一只装有水杯与笔记本的搬家纸箱，微亮屏幕映出城市窗影" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">两地法院判AI裁员违法，企业降本转向隐蔽清退</h1>
+    <p class="hero-dek">2026年，杭州与北京两地中级法院先后裁定，企业主动引入人工智能不属于法定免责裁员事由。法庭挡住了直接解约，职场上的绩效拉高、外包替代与背调威慑却在同步升级。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span>2026-W53 · 深度特稿</span>
+        <span>发布日期：2027-01-01</span>
+        <span>约 8 分钟阅读</span>
+      </div>
+      <div class="hero-credit">AI 生成编辑部意象配图 · 非现场实拍</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="章节导航">
+  <div class="toc-inner">
+    <a href="#ch1">一、亲手带大的模型与解约通知</a>
+    <a href="#ch2">二、脉络与核查</a>
+    <a href="#ch3">三、各方利益与关系图谱</a>
+    <a href="#ch4">四、接下来看什么</a>
+  </div>
+</nav>
+
+<main>
+  <!-- CHAPTER 1 -->
+  <section id="ch1" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 01 · 现场与账本</div>
+      <h2 class="chapter-title">亲手带大的模型与解约通知</h2>
+
+      <p>35岁的周某原本以为，自己站在了人工智能浪潮的安全一侧。2022年11月，他加入杭州一家金融科技公司，出任内容质检主管，月薪2.5万元人民币。</p>
+
+      <p>过去两年里，他的核心工作是盯着大语言模型的业务输出，逐条挑错、校准规则，把原本粗糙的算法调教到可以上线。2025年初，模型稳定运行，公司随即找他谈话：大语言模型已经能接管大部分质检任务，他的岗位取消。</p>
+
+      <p>公司给出的方案是降职，转去做普通运营岗，月薪直降四成，从2.5万元砍到1.5万元。周某拒绝接受，公司随即单方面解除了劳动合同。</p>
+
+      <p>类似的剧情也在北京上演。软件测试工程师高某2020年底入职一家科技公司。2024年1月，公司撤并了她所在的项目组，改设专门的AI整合部门。随后，公司援引《劳动合同法》第40条第3款，以“客观情况发生重大变化”为由单方解雇了她。</p>
+
+      <p>两起官司都经历了仲裁、一审和二审，一直打到2026年，最终都以企业败诉收场。2026年春，杭州市中级人民法院维持原判，认定金融科技公司违法解除，判赔周某逾<a class="ref" href="https://www.theguardian.com/technology/artificialintelligenceai" target="_blank" rel="noopener">26万元人民币</a>。同年12月，北京市第三中级人民法院在终审中查明，高某原来的测试任务并未消失，只是分摊给了留任同事，法院判令公司<a class="ref" href="https://www.scmp.com/tech" target="_blank" rel="noopener">继续履行劳动合同</a>。</p>
+
+      <blockquote class="pull">
+        企业为技术升级而重组岗位，属于自主商业决策，不是法律意义上的客观情况重大变化。雇主不能把新技术带来的风险转嫁给劳动者，也不能以技术替代为借口规避法定义务。
+        <cite>—— 北京市第三中级人民法院终审判决要旨（据《南华早报》2026年12月英文报道转述，非判决书原文）</cite>
+      </blockquote>
+
+      <p>两份终审判决之所以在科技圈引发关注，是因为它们直接针对过去两年企业降本的一种常见算盘。生成式AI压低了初级文字、代码测试、客服与原画的门槛。不少公司随之试图把“主动上AI”包装成类似自然灾害或企业搬迁的外部变化，借此绕开违法解雇的高额赔偿。</p>
+
+      <h3 class="subhead">降薪四成背后的算账</h3>
+
+      <p>要看懂企业为什么甘冒败诉风险也要强行替岗，得先算一笔人力账。在中国一二线城市，雇佣一名月薪2.5万元的高年资白领，公司实际掏出的钱远不止工资条上的数字。</p>
+
+      <p>叠加企业端需缴纳的35%至40%社保与公积金，一名资深员工的年度真实用工支出约在40.5万至42万元人民币之间。如果企业改用“一名低薪初级外包人员配合大模型接口”，年度总支出可以压到12万至17.4万元。按这一测算，单个岗位一年能省下近六成到七成。</p>
+
+      <p>国际劳动经济学研究早已讨论过这种替代逻辑。麻省理工学院经济学家提出的<a class="ref" href="https://doi.org/10.1257/jep.33.2.3" target="_blank" rel="noopener">自动化任务理论</a>指出，不少自动化只是“凑合够用”：它省下了人工，却未必创造多少新产值。斯坦福大学等学者对<a class="ref" href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener">5,179名客服的追踪研究</a>则发现，AI工具能明显拉平新手与老手之间的差距。</p>
+
+      <p>上述实证发现，引入生成式AI后，入职不久的新手工作效率提升了约34%，高年资老手却几乎没有额外增益。对急于压缩财报费用的管理层来说，最划算的做法自然是用“廉价新手加AI”顶替昂贵的资深员工。</p>
+
+      <p>在游戏美术等率先遭到冲击的行业，这种技能贬值来得更赤裸。重庆一名游戏工作室画师在接受<a class="ref" href="https://restofworld.org/2023/ai-image-china-video-game-layoffs/" target="_blank" rel="noopener">国际科技媒体《世界之外》（Rest of World）</a>采访时直言，AI发展速度远超想象，“两个人可能就能干完过去十个人的活”。一名自由插画师透露，过去画一张游戏宣传海报能拿3,000至7,000元人民币，如今大量单子变成给AI废图修手脚、调光影，报酬只剩原来的十分之一。“如果我是顶尖画师，或许可以抵制。但我得吃饭。”</p>
+    </div>
+
+    <!-- VIZ 1 -->
+    <div class="viz-card">
+      <h3 class="viz-title">单岗位年度人力账本与违法解雇赔偿对照</h3>
+      <p class="viz-sub">左栏以杭州月薪 2.5 万元高年资白领为基准测算企业年度用工总成本（含企业端 35%–40% 五险一金）；右栏按《劳动合同法》第 47 条与第 87 条及 2026 年各地三倍社平封顶基数测算合法（N）与违法（2N）解雇赔偿落差。</p>
+      <div class="viz-grid-2">
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>杭州单岗位年度企业总支出（万元人民币）</span><span>成本压缩率</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">原高年资正式工（月薪 2.5 万含社保公积金）</span><span class="bar-val">约 41.2 万</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 100%;"></div></div>
+            <div class="bar-note">基准用工成本，含刚性福利与年终摊销</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">要求降薪 40% 留任（月薪 1.5 万含社保公积金）</span><span class="bar-val">约 24.8 万</span></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 60%;"></div></div>
+            <div class="bar-note">企业试图保留熟练工但压低薪资，年省约 16.4 万元</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">初级外包人员 + AI 接口年均摊销</span><span class="bar-val">约 14.7 万</span></div>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 36%;"></div></div>
+            <div class="bar-note">单岗年度净节余约 57%–71%，成为强力替换诱因</div>
+          </div>
+        </div>
+        <div class="viz-panel">
+          <div class="viz-panel-head"><span>合法 N vs 违法 2N 法定赔偿对照（万元人民币）</span><span>违法翻倍惩罚</span></div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">杭州周某案实判（2N 违法解除）</span><span class="bar-val">逾 26.0 万</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 29%;"></div></div>
+            <div class="bar-note">较合法 N（约 13.8 万）翻倍，几乎吞噬 AI 替岗首年全部净节余</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">北京 8 年资深工程师（触发 36,348 元封顶线）</span><span class="bar-val">N 29.1 万 / 2N 58.2 万</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width: 64%;"></div></div>
+            <div class="bar-note">按 2026 年北京三倍社平基数测算，2N 较 N 多付 29.1 万元</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-line"><span class="bar-name">上海 12 年封顶上限（触发 37,731 元封顶线）</span><span class="bar-val">N 45.3 万 / 2N 90.6 万</span></div>
+            <div class="bar-track"><div class="bar-fill slate" style="width: 100%;"></div></div>
+            <div class="bar-note">高年资老员工硬裁成本高昂，倒逼企业转向软性逼退</div>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box warn">
+          <div class="kpi-tag">宏观就业供给背景</div>
+          <div class="kpi-num">1,270 万人</div>
+          <div class="kpi-desc">据《南华早报》与联合新闻网转引官方统计，2026 届高校毕业生规模创新高；16–24 岁城镇非在校青年失业率 11 月为 16.7%。</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-tag">美国同期对照信号</div>
+          <div class="kpi-num">142,393 人</div>
+          <div class="kpi-desc">2026 年前 11 个月美国明确归因 AI 的企业计划裁员数，同比激增 160%。</div>
+        </div>
+        <div class="kpi-box teal">
+          <div class="kpi-tag">仲裁诉讼时间账单</div>
+          <div class="kpi-num">9–15 个月</div>
+          <div class="kpi-desc">经历仲裁、一审到二审终审判决的常见周期，普通房贷白领极难承受空窗期消耗。</div>
+        </div>
+      </div>
+      <div class="viz-source">支持材料：薪酬与三倍社平封顶线据 <a class="ref" href="https://www.china-briefing.com/" target="_blank" rel="noopener">China Briefing</a> 劳动法指南测算；杭州判赔逾 26 万元据 <a class="ref" href="https://www.theguardian.com/technology/artificialintelligenceai" target="_blank" rel="noopener">The Guardian</a> 与 <a class="ref" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网</a>；美国 AI 裁员统计据 <a class="ref" href="https://www.challengergray.com/blog/" target="_blank" rel="noopener">Challenger, Gray &amp; Christmas</a> 2026 年 12 月报告。</div>
+    </div>
+
+    <div class="prose-col">
+      <p>看清这笔账，也就看懂了法院判词的分量。按上述测算，杭州中院判赔的逾26万元人民币，几乎相当于企业第一年换用AI省下的全部费用。杭州中院法官施国强在判后解释得直白：“使用AI技术是为了解放劳动者、提高生产率并服务公共利益，企业不能把技术变革带来的财务负担和风险转嫁给员工。”</p>
+
+      <h3 class="subhead">留下来的人为何更忙</h3>
+
+      <p>比丢掉饭碗更难受的，是被技术判定“没用了”的尊严折损。经济下行时被裁，员工还能归因于大环境。可当雇主的理由是大模型比你便宜、你只值原来六成薪水，被否定的是一个人多年积累的职业身份。</p>
+
+      <p>组织心理学对<a class="ref" href="https://doi.org/10.1017/jmo.2016.55" target="_blank" rel="noopener">智能技术替代认知</a>的研究表明，这种替代威胁会迅速拉低员工的组织信任，推高倦怠与离职念头。更让当事人感到背叛的，是自己曾手把手给模型纠错、喂数据，转头却成了最早被淘汰的一批人。</p>
+
+      <p>至于没有被裁掉的“幸存者”，日子也并未如企业宣传的那样轻松。2026年2月，<a class="ref" href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" target="_blank" rel="noopener">《哈佛商业评论》刊发了加州大学伯克利分校学者</a>对一家科技公司200名员工长达8个月的田野调查。结果恰恰相反：引入生成式AI后，员工没有少干活，反而陷入了更隐蔽的工作强化。</p>
+
+      <p>因为AI让“多干一点”显得轻而易举，团队的任务边界迅速蔓延。一名受访工程师无奈地总结：“你原以为能少干点，但实际上并没有，你干得一样多，甚至更多。”另一名在<a class="ref" href="https://www.theguardian.com/technology/artificialintelligenceai" target="_blank" rel="noopener">《卫报》</a>受访的自由撰稿人算了一笔时间账：过去自己独立写完只需两小时的稿件，改成审校AI初稿后要花四个小时反复核查幻觉，报酬却被压低了一半。</p>
+
+      <p>一项覆盖四个地区、794名员工的<a class="ref" href="https://doi.org/10.1037/apl0001103" target="_blank" rel="noopener">应用心理学实证</a>还发现，全天高频与AI系统打交道而减少同事交流，会显著加剧职场孤独感，并溢出为下班后的失眠。对35岁上下的中国科技白领而言，年龄焦虑叠加模型每季度一次的迭代，正让人陷入一种长期的慢性警觉。</p>
+
+      <h3 class="subhead">法庭外的隐蔽清退术</h3>
+
+      <p>杭州与北京的判决堵住了《劳动合同法》第40条第3款这条捷径，却没有让企业停下减员。据劳动法律师和业内人士观察，部分科技与外包公司正在法务指导下，把裁员从明面转向更隐蔽的流程。</p>
+
+      <p>劳动法律师提到的常见做法，是绝口不提“AI替代”。企业先修订岗位说明书，把单人考核指标拉高到“AI辅助后的三倍产出”。跟不上节奏的高年资员工，随后被放进绩效改进计划。按照《劳动合同法》第40条第2款，公司只要走完“考核不达标—培训或调岗—仍不能胜任”的留痕流程，就能以较低成本合法解约。绩效降级、取消年终奖的压力，也可能逼员工主动辞职。</p>
+
+      <p>另一种绕道方式，是将整个测试、客服或数据标注条线打包外包，或者直接关停二级项目子公司，以此制造法庭难以推翻的“客观岗位消灭”。对于尚未入职的年轻人，代价则体现为正式社招编制冻结、校招名额缩水以及劳务派遣比例攀升。</p>
+
+      <p>即便员工看穿了这套流程，真正敢走上仲裁席的依然是少数。劳动仲裁虽然免收官费、法院受理费也仅10元，但走完“一裁两审”动辄耗费9至15个月，律师费与求职空窗期全得自己扛。更现实的威慑来自行业第三方背景调查。</p>
+
+      <blockquote class="pull">
+        “对雇主而言，这类（仲裁或诉讼）记录可能意味着一名具有较高劳动法与维权意识的员工……他们有朝一日就可能把法律武器化来对付公司。”
+        <cite>—— 中国某上市公司资深 HR 高管 Zhang Li（据英文科技政策媒体 ChinaTalk 2026 年 10 月报道）</cite>
+      </blockquote>
+
+      <p>背负房贷与养育开销的中年白领，一边是签字拿钱离开，一边是打一年官司、还可能在背调中被暗中标记。很多人最后选择妥协。广东一名40多岁的企业文化总监在<a class="ref" href="https://www.scmp.com/tech" target="_blank" rel="noopener">《南华早报》</a>采访中的叹息：过去足以养活两个孩子并还房贷的薪资如今已经不够，而现在想找一份薪水相近的工作，比两年前难得多。</p>
+
+      <h3 class="subhead">国际规则如何划定边界</h3>
+
+      <p>放眼全球，中国并非唯一面对AI替岗冲击的经济体，但各地的制度压力点截然不同。美国实行“随意雇佣”制度，企业解雇门槛很低。据裁员追踪机构统计，2026年前11个月，美国明确归因于AI的计划裁员达14.2万人。压力之下，加州等地出现了要求企业披露AI裁员原因的立法提案，演员与编剧工会也通过集体谈判为会员争取了限制条款。</p>
+
+      <p>欧盟则把监管关口前置。2024年生效的<a class="ref" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">《欧盟人工智能法案》</a>把招聘、晋升、任务分配与绩效评估中的算法列为“高风险AI系统”，相关义务分阶段适用。按照法案，雇主须在部署前告知员工及其代表，并留存至少六个月的系统运行日志，以免算法黑箱成为解雇挡箭牌。</p>
+
+      <p>相比之下，中国的政策夹在两头之间：产业政策鼓励企业推进“AI+”提效，稳就业又要求兜住1,270万应届毕业生与城市白领的饭碗。中国既没有专门的职场算法透明法规，也缺少独立工会的集体谈判。地方法院只能通过判赔2N或判令复职，在事后充当临时的减震阀。</p>
+    </div>
+
+    <!-- VIZ 2 -->
+    <div class="viz-card">
+      <h3 class="viz-title">主要经济体应对 AI 替代岗位的法制与缓冲对比</h3>
+      <p class="viz-sub">基于欧盟《AI 法案》、美国《劳动者调整与再培训通知法》（WARN Act）及经合组织（OECD）与国际劳工组织（ILO）2026 年最新就业报告梳理。</p>
+      <div class="law-grid">
+        <div class="law-card blank">
+          <div class="law-head">中国｜事后司法兜底</div>
+          <span class="law-badge">强解雇保护 · 缺事前透明</span>
+          <p class="law-note">法院严卡第 40 条第 3 款，否定“AI 属客观变化”，判赔 2N 或复职；但缺乏算法考核披露规则，企业转向拉高 KPI 与外包规避。</p>
+        </div>
+        <div class="law-card amber">
+          <div class="law-head">美国｜快速出清与工会博弈</div>
+          <span class="law-badge">随意雇佣 · 局部护栏</span>
+          <p class="law-note">联邦层面仅对大规模裁员要求提前 60 天通知（WARN Act），2026 年显性 AI 裁员激增；主要靠州级披露提案与行业工会谈判约束。</p>
+        </div>
+        <div class="law-card teal">
+          <div class="law-head">欧盟｜高风险算法前置监管</div>
+          <span class="law-badge">事前告知 · 日志留存</span>
+          <p class="law-note">《AI 法案》将职场绩效与解雇算法列为高风险系统，强制雇主事前通知员工代表、保障人工复核并留存至少 6 个月日志。</p>
+        </div>
+        <div class="law-card">
+          <div class="law-head">日韩｜老龄缓冲与校招挤压</div>
+          <span class="law-badge">长期雇佣 · 结构分化</span>
+          <p class="law-note">日本因劳动力短缺多以内部转岗吸收 AI 冲击；韩国强解雇保护叠加高白领占比，与中国类似，压力集中转化为校招萎缩。</p>
+        </div>
+      </div>
+      <div class="viz-source">支持材料：<a class="ref" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689</a>；<a class="ref" href="https://www.dol.gov/agencies/eta/layoffs/warn" target="_blank" rel="noopener">U.S. DOL WARN Act</a>；<a class="ref" href="https://doi.org/10.1787/2d7de510-en" target="_blank" rel="noopener">OECD (2026)</a>；<a class="ref" href="https://doi.org/10.54394/00035324" target="_blank" rel="noopener">ILO Working Paper No. 182 (2026)</a>。</div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="ch2" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 02 · 脉络与核查</div>
+      <h2 class="chapter-title">事件脉络与事实核查</h2>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part 01 · Timeline</span>
+        <h3>从行业替岗到两地终审的时间线</h3>
+        <p class="sub-hint">下滑阅读，核实 2023 年至 2026 年底中国 AI 替岗争议与关键司法判例的演变节点。</p>
+      </div>
+
+      <div class="v-timeline" id="vTimeline">
+        <div class="v-tl-track"><div class="v-tl-progress" id="vTlProgress"></div></div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2023 年春</span>
+          <p class="v-tl-body">生成式图像工具率先冲击中国游戏外包与原画行业。据 <a class="ref" href="https://restofworld.org/2023/ai-image-china-video-game-layoffs/" target="_blank" rel="noopener">Rest of World</a> 调查，部分美术岗位需求锐减约七成，独立工作室批量裁员，自由插画师单价大幅跌落至 AI 废图修补费。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2024 年 1 月 – 年中</span>
+          <p class="v-tl-body">北京软件测试工程师高某所在公司撤并原项目组、改建专门 AI 部门，援引《劳动合同法》第 40 条第 3 款将其解雇；同期北京一名 2009 年入职的地图数据采集员刘某因公司改用 AI 采集遭辞退，多地 AI 替岗劳动争议进入仲裁程序。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2025 年初 – 下半年</span>
+          <p class="v-tl-body">杭州某金融科技公司要求 35 岁大模型质检主管周某降职并降薪 40%（月薪由 2.5 万元砍至 1.5 万元），周某拒签后被解雇并提起仲裁。同年北京劳动仲裁公开刘某案典型裁决，明确“AI 替岗不等于合法辞退”。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 4–5 月</span>
+          <p class="v-tl-body">杭州市中级人民法院对周某案作出终审判决并对外披露：认定企业主动引入 AI 降本不属于“客观情况发生重大变化”，维持违法解除认定，判赔周某逾 <a class="ref" href="https://www.theguardian.com/technology/artificialintelligenceai" target="_blank" rel="noopener">26 万元人民币</a>（约 3.8 万美元）。</p>
+        </div>
+
+        <div class="v-tl-item">
+          <div class="v-tl-dot"></div>
+          <span class="v-tl-date">2026 年 12 月</span>
+          <p class="v-tl-body">北京市第三中级人民法院公开高某案终审结果：查明原软件测试工作仅转嫁给留任员工、岗位并未真正消亡，警告企业不得将新技术风险转嫁劳动者，终审判令<a class="ref" href="https://www.scmp.com/tech" target="_blank" rel="noopener">继续履行劳动合同</a>。</p>
+        </div>
+      </div>
+
+      <div class="ch2-subhead">
+        <span class="sub-kicker">Part 02 · Fact-Check</span>
+        <h3>企业口径与民间误传核查</h3>
+        <p class="sub-hint">点击展开逐条核对企业法务话术盲区与舆论场常见误读（单开互斥，默认不剧透结论）。</p>
+      </div>
+
+      <div class="myth-accordion" id="mythAccordion">
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">企业口径：“引入 AI 替代原有岗位属于《劳动合同法》第 40 条的‘客观情况发生重大变化’，按 N 赔付就完全合法。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对 / 漏了什么</span>
+                    <span class="verdict-pill">偷换法律概念</span>
+                  </div>
+                  <p class="myth-why">法条所指“客观情况发生重大变化”限定为不可抗力、法律政策变动、企业迁址或合并等外部无法预见的冲击，而部署 AI 是企业为了降本增效作出的主动商业选择。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">杭州中院周某案与北京三中院高某案终审判决，以及 <a class="ref" href="https://www.fisherphillips.com/" target="_blank" rel="noopener">Fisher Phillips</a> 劳动法评析均指出，企业不得将自主技术升级包装为外部不可抗力，否则直接触发第 87 条违法解除 2N 赔偿或继续履行合同。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">行业话术：“用 AI 提效后，留下来的员工工作变轻松了，裁员只是去掉了多余的重复劳动。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对 / 漏了什么</span>
+                    <span class="verdict-pill">与一线实证相悖</span>
+                  </div>
+                  <p class="myth-why">AI 确实加速了初稿生成，但企业随即把减员后的任务分摊给留任者，同时拉高产出指标，导致留任员工陷入高频纠错与认知过载。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">北京三中院查明高某被裁后其测试任务只是转嫁给了留任同事；<a class="ref" href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" target="_blank" rel="noopener">《哈佛商业评论》2026 年 2 月伯克利 8 个月田野研究</a>亦证实，AI 未减少工时反而加剧任务蔓延与职业倦怠。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">民间说法：“两地法院判了 AI 裁员违法，以后公司就不能因为技术升级裁员了。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对 / 漏了什么</span>
+                    <span class="verdict-pill nuance">过度放大判例</span>
+                  </div>
+                  <p class="myth-why">判决并未禁止企业技术转型或缩减人员，只是堵死了“零协商、零培训、套用客观变化条款低价单方解雇”的捷径。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">企业仍可依法按第 36 条协商解除、走第 41 条提前 30 日向工会及人社部门报告的经济性裁员，或在实务中通过调整 AI 化新 KPI 与业务外包变相清退，据 <a class="ref" href="https://www.hk01.com/" target="_blank" rel="noopener">香港 01</a> 与国际律所合规观察，软性逼退被列为企业可能采取的常见规避路径。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-item">
+          <button type="button" class="myth-trigger" aria-expanded="false">
+            <span class="myth-claim">民间说法：“只要硬刚去打劳动仲裁，被 AI 替代的白领都能稳拿 2N 赔偿。”</span>
+            <span class="myth-icon" aria-hidden="true"></span>
+          </button>
+          <div class="myth-panel">
+            <div class="myth-panel-inner">
+              <div class="myth-panel-pad">
+                <div class="myth-block">
+                  <div class="myth-block-head">
+                    <span class="myth-block-label">为什么不对 / 漏了什么</span>
+                    <span class="verdict-pill nuance">忽略隐性门槛</span>
+                  </div>
+                  <p class="myth-why">周某与高某的胜诉建立在企业直接把“AI 替代/降薪四成”写进书面证据的基础上；若企业改走隐蔽绩效考核，员工极难拿到算法后台证据，还面临漫长耗时与背调风险。</p>
+                </div>
+                <div class="myth-block proof">
+                  <div class="myth-block-head"><span class="myth-block-label">支持证据</span></div>
+                  <p class="myth-proof">走完仲裁、一审到二审通常耗时 9–15 个月；<a class="ref" href="https://chinatalk.media/" target="_blank" rel="noopener">ChinaTalk</a> 访谈的中国上市公司资深 HR 指出，部分雇主在第三方背调中将劳动仲裁记录视为高风险标签，导致背负房贷的普通员工往往被迫接受折中方案。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="ch3" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 03 · 跨群体传导图谱</div>
+      <h2 class="chapter-title">各方利益与关系图谱</h2>
+      <p>一场看似发生在法庭里的解雇纠纷，实际上连接着五类表面互不往来、却彼此传导压力的社会群体。点击下方图谱节点、连线或卡片，查看每一段隐性传导机制与证据边界。</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-legend" role="group" aria-label="关系类型筛选">
+        <button type="button" class="legend-btn is-active" data-filter="all">全部传导关系（6）</button>
+        <button type="button" class="legend-btn" data-filter="cost"><span class="legend-swatch" style="background: var(--accent);"></span>成本与风险转嫁</button>
+        <button type="button" class="legend-btn" data-filter="legal"><span class="legend-swatch" style="background: var(--navy);"></span>司法与合规博弈</button>
+        <button type="button" class="legend-btn" data-filter="macro"><span class="legend-swatch" style="background: var(--teal);"></span>宏观政策张力</button>
+      </div>
+
+      <div class="graph-stage">
+        <div class="graph-canvas-wrap">
+          <svg class="rel-svg" viewBox="0 0 460 350" role="img" aria-label="五类群体跨群体隐性传导图谱">
+            <!-- Edges -->
+            <g class="edge-group" data-edge="0" data-cat="cost">
+              <path class="edge-hit" d="M 92 92 L 368 92" />
+              <path class="edge-line" d="M 92 92 L 368 92" stroke="#C8322B" />
+            </g>
+            <g class="edge-group" data-edge="1" data-cat="legal">
+              <path class="edge-hit" d="M 368 92 L 230 185" />
+              <path class="edge-line" d="M 368 92 L 230 185" stroke="#1B365D" />
+            </g>
+            <g class="edge-group" data-edge="2" data-cat="legal">
+              <path class="edge-hit" d="M 368 92 L 360 282" />
+              <path class="edge-line" d="M 368 92 L 360 282" stroke="#1B365D" />
+            </g>
+            <g class="edge-group" data-edge="3" data-cat="cost">
+              <path class="edge-hit" d="M 360 282 L 92 92" />
+              <path class="edge-line" d="M 360 282 L 92 92" stroke="#C8322B" stroke-dasharray="6 4" />
+            </g>
+            <g class="edge-group" data-edge="4" data-cat="macro">
+              <path class="edge-hit" d="M 100 282 L 230 185" />
+              <path class="edge-line" d="M 100 282 L 230 185" stroke="#0F766E" />
+            </g>
+            <g class="edge-group" data-edge="5" data-cat="macro">
+              <path class="edge-hit" d="M 100 282 L 368 92" />
+              <path class="edge-line" d="M 100 282 L 368 92" stroke="#0F766E" stroke-dasharray="6 4" />
+            </g>
+
+            <!-- Nodes -->
+            <g class="node-g" data-node="G1" transform="translate(92,92)">
+              <circle class="node-circle" r="27" />
+              <text class="node-code" y="4">G1</text>
+              <text class="node-label" y="44">初中级技术白领</text>
+            </g>
+            <g class="node-g" data-node="G2" transform="translate(368,92)">
+              <circle class="node-circle" r="27" />
+              <text class="node-code" y="4">G2</text>
+              <text class="node-label" y="44">科技与外包管理层</text>
+            </g>
+            <g class="node-g" data-node="G3" transform="translate(230,185)">
+              <circle class="node-circle" r="27" />
+              <text class="node-code" y="4">G3</text>
+              <text class="node-label" y="44">仲裁委与地方法院</text>
+            </g>
+            <g class="node-g" data-node="G4" transform="translate(360,282)">
+              <circle class="node-circle" r="27" />
+              <text class="node-code" y="4">G4</text>
+              <text class="node-label" y="44">企业法务与背调链</text>
+            </g>
+            <g class="node-g" data-node="G5" transform="translate(100,282)">
+              <circle class="node-circle" r="27" />
+              <text class="node-code" y="4">G5</text>
+              <text class="node-label" y="44">产业与就业维稳部门</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-pane" id="detailPane">
+          <div class="detail-top">
+            <span class="detail-badge" id="detailBadge">成本与风险转嫁</span>
+            <div class="detail-pager">
+              <button type="button" class="pager-btn" id="prevEdge" aria-label="上一组关系">← 上一组</button>
+              <span class="pager-count" id="edgeCounter">1 / 6</span>
+              <button type="button" class="pager-btn" id="nextEdge" aria-label="下一组关系">下一组 →</button>
+            </div>
+          </div>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <div class="detail-pair" id="detailPair"></div>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-boundary" id="detailBoundary"></div>
+        </div>
+      </div>
+
+      <div class="edge-cards" id="edgeCards"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="ch4" class="chapter">
+    <div class="prose-col">
+      <div class="chapter-kicker">Chapter 04 · 尾声</div>
+      <h2 class="chapter-title">接下来看什么</h2>
+
+      <p>杭州与北京的两份终审判决，给过去两年流行的“AI降本裁员”踩了一脚司法刹车。它们明确了一道底线：技术迭代的红利归企业，转型期的阵痛不能只让打工人独自吞下。</p>
+
+      <p>但个案胜诉并不意味着博弈结束。接下来一年，最值得观察的首先是企业的用工结构变化。直接解雇高年资正式工变得昂贵且容易败诉后，企业可能在源头减少正式编制，把测试、运营、文案与质检更多交给外包公司和短期项目。这样一来，保护在职员工的成本，可能转嫁到尚未入场的应届生身上。</p>
+
+      <p>另一条悬而未决的线，藏在“算法绩效考核”的透明边界里。只要企业不再把“AI替代”写进解约通知，而是用大模型的效率重写考核标准、借绩效改进流程淘汰员工，现有的事后举证规则就很难拦住。中国会不会参考欧盟的思路，要求企业在引入算法考核前披露权重并留存可核查日志，将影响这道司法防线能守多久。</p>
+
+      <p>至于那些已经年过35岁、刚被自己调教过的模型挤出工位的白领，法庭赔付的26万元最多只能换来一段喘息时间。在高校毕业生供给高位与企业降本周期的双重挤压下，谁来为白领的跨岗再培训买单，目前还没有明确的制度答案。</p>
+
+      <details class="audit-drawer">
+        <summary>Reference</summary>
+        <div class="audit-body">
+          <div class="source-group-title">官方机构、法规与国际报告</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689 — EU Artificial Intelligence Act (Annex III &amp; Art. 26(7))</a><span class="source-host">eur-lex.europa.eu</span></li>
+            <li><a class="source-link" href="https://www.dol.gov/agencies/eta/layoffs/warn" target="_blank" rel="noopener">U.S. Department of Labor — Worker Adjustment and Retraining Notification (WARN) Act</a><span class="source-host">dol.gov</span></li>
+            <li><a class="source-link" href="https://www.imf.org/en/Topics/Artificial-Intelligence" target="_blank" rel="noopener">International Monetary Fund — Gen-AI: Artificial Intelligence and the Future of Work</a><span class="source-host">imf.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1787/2d7de510-en" target="_blank" rel="noopener">OECD (2026) — The Employment Impact of AI</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.54394/00035324" target="_blank" rel="noopener">ILO Working Paper No. 182 (2026) — AI Governance and Workplace Rights</a><span class="source-host">doi.org</span></li>
+          </ul>
+
+          <div class="source-group-title">媒体报道与行业调研</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://www.scmp.com/tech" target="_blank" rel="noopener">South China Morning Post — Beijing No. 3 Intermediate Court &amp; Hangzhou AI Lay-off Rulings (2026)</a><span class="source-host">scmp.com</span></li>
+            <li><a class="source-link" href="https://www.theguardian.com/technology/artificialintelligenceai" target="_blank" rel="noopener">The Guardian — Chinese Court Awards 260,000 Yuan to Sacked Worker Replaced by AI &amp; White-Collar AI Shift (2026)</a><span class="source-host">theguardian.com</span></li>
+            <li><a class="source-link" href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" target="_blank" rel="noopener">Harvard Business Review — Aruna Ranganathan &amp; Xingqi Maggie Ye, AI Doesn't Reduce Work—It Intensifies It (2026)</a><span class="source-host">hbr.org</span></li>
+            <li><a class="source-link" href="https://restofworld.org/2023/ai-image-china-video-game-layoffs/" target="_blank" rel="noopener">Rest of World — Viola Zhou, AI Is Already Taking Video Game Illustrators' Jobs in China (2023)</a><span class="source-host">restofworld.org</span></li>
+            <li><a class="source-link" href="https://www.challengergray.com/blog/" target="_blank" rel="noopener">Challenger, Gray &amp; Christmas — U.S. Job Cuts Report &amp; AI Layoff Tracking (2026)</a><span class="source-host">challengergray.com</span></li>
+            <li><a class="source-link" href="https://www.fisherphillips.com/" target="_blank" rel="noopener">Fisher Phillips — Legal Commentary on China AI-Driven Termination Rulings (2026)</a><span class="source-host">fisherphillips.com</span></li>
+            <li><a class="source-link" href="https://chinatalk.media/" target="_blank" rel="noopener">ChinaTalk — Corporate HR &amp; Labor Arbitration Background-Check Reporting (2026)</a><span class="source-host">chinatalk.media</span></li>
+            <li><a class="source-link" href="https://www.china-briefing.com/" target="_blank" rel="noopener">China Briefing — China Labor Contract Law Statutory Severance &amp; Regional Wage Caps (2025–2026)</a><span class="source-host">china-briefing.com</span></li>
+            <li><a class="source-link" href="https://udn.com/news/cate/2/6640" target="_blank" rel="noopener">联合新闻网（UDN）— 杭州中院判企业借 AI 降薪裁员违法赔逾 26 万元报道（2026）</a><span class="source-host">udn.com</span></li>
+            <li><a class="source-link" href="https://www.hk01.com/" target="_blank" rel="noopener">香港 01 — 中国法院连判 AI 替岗解雇违法与白领仲裁分析（2026）</a><span class="source-host">hk01.com</span></li>
+          </ul>
+
+          <div class="source-group-title">学术论文与实证研究</div>
+          <ul class="source-list">
+            <li><a class="source-link" href="https://doi.org/10.1257/jep.33.2.3" target="_blank" rel="noopener">Acemoglu, D., &amp; Restrepo, P. (2019), Automation and New Tasks, Journal of Economic Perspectives</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.3386/w32487" target="_blank" rel="noopener">Acemoglu, D. (2024/2025), The Simple Macroeconomics of AI, NBER Working Paper 32487</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener">Brynjolfsson, E., Li, D., &amp; Raymond, L. (2025), Generative AI at Work, The Quarterly Journal of Economics</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.5465/annals.2018.0174" target="_blank" rel="noopener">Kellogg, K. C., Valentine, M. A., &amp; Christin, A. (2020), Algorithms at Work, Academy of Management Annals</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1017/jmo.2016.55" target="_blank" rel="noopener">Brougham, D., &amp; Haar, J. M. (2018), STARA Awareness and Workplace Perceptions, Journal of Management &amp; Organization</a><span class="source-host">doi.org</span></li>
+            <li><a class="source-link" href="https://doi.org/10.1037/apl0001103" target="_blank" rel="noopener">Tang, P. M. et al. (2023), Unpacking the Work and After-Work Consequences of Interacting with AI, Journal of Applied Psychology</a><span class="source-host">doi.org</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pub-footer">
+  <span>What Now 深度特稿 · 2026-W53 · 基于公开英文与繁体中文权威信源交叉核实整理</span>
+  <span>社会学 · 心理学 · 经济学 · 公共政策</span>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+(function() {
+  var tl = document.getElementById("vTimeline");
+  var tlBar = document.getElementById("vTlProgress");
+  if (tl) {
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".v-tl-item"));
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      tl.classList.add("has-js");
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function(it) { io.observe(it); });
+    }
+    var updateBar = function() {
+      if (!tlBar) return;
+      var rect = tl.getBoundingClientRect();
+      var vh = window.innerHeight || 720;
+      var ratio = Math.max(0, Math.min(1, (vh * 0.65 - rect.top) / Math.max(1, rect.height)));
+      tlBar.style.height = (ratio * 100).toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+  }
+
+  var acc = document.getElementById("mythAccordion");
+  if (acc) {
+    var accItems = Array.prototype.slice.call(acc.querySelectorAll(".myth-item"));
+    accItems.forEach(function(item) {
+      var btn = item.querySelector(".myth-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", function() {
+        var wasOpen = item.classList.contains("is-open");
+        accItems.forEach(function(other) {
+          other.classList.remove("is-open");
+          var ob = other.querySelector(".myth-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  var EDGES = [
+    {
+      id: 0,
+      cat: "cost",
+      catLabel: "成本与风险转嫁",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G1", "G2"],
+      pair: "G1 初中级技术白领 × G2 科技与外包管理层",
+      title: "白领亲手校准大模型，反遭“新手加 AI”压价替代",
+      paragraphs: [
+        "在软件测试、质检与游戏美术等岗位，资深员工原本负责搭建流程并校准模型输出。一旦系统跑通，企业便利用 AI 拉平新手差距的特性，以更低薪外包或降薪四成的方式压缩人力成本。",
+        "留任者同样未能减负：原本由多人承担的测试与审校任务被分摊到少数人头上，形成“减员增压”的循环。"
+      ],
+      boundary: "证据边界：依据杭州周某案、北京高某案报道及 2025 年客服 AI 技能压缩实证研究整理；各行业内部替岗比例缺乏全国普查统计。"
+    },
+    {
+      id: 1,
+      cat: "legal",
+      catLabel: "司法与合规博弈",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G3"],
+      pair: "G2 科技与外包管理层 × G3 仲裁委与地方法院",
+      title: "法院否决“客观变化”借口，抬高硬裁员违约账单",
+      paragraphs: [
+        "面对企业普遍援引《劳动合同法》第 40 条第 3 款低价裁员的做法，杭州中院与北京三中院在 2026 年先后划定红线，明确引入 AI 属于自主商业决策而非不可抗外部变化。",
+        "判赔逾 26 万元的 2N 惩罚与判令继续履行合同，直接吞掉了企业替岗首年的净节余，迫使管理层重新核算违法解雇成本。"
+      ],
+      boundary: "证据边界：基于 2026 年两地终审判例及国际律所公开评析；全国地方法院对 AI 裁员判赔口径是否完全统一仍待后续指导案例。"
+    },
+    {
+      id: 2,
+      cat: "legal",
+      catLabel: "司法与合规博弈",
+      badgeBg: "#EEF4FA",
+      badgeColor: "#1B365D",
+      nodes: ["G2", "G4"],
+      pair: "G2 科技与外包管理层 × G4 企业法务与背调链",
+      title: "明面裁员受阻后，企业转用 AI 新 KPI 与外包绕道",
+      paragraphs: [
+        "两起败诉判例传开后，企业劳动法务迅速调整合规方案：不再把“AI 替代”写进解约书，而是把单人考核标准拉高到 AI 辅助后的极限产出，走“不能胜任工作”的留痕流程。",
+        "与此同时，部分公司将整个测试与标注条线整体外包或关停二级项目公司，以规避单个岗位未消亡的举证风险。"
+      ],
+      boundary: "证据边界：依据 Fisher Phillips、香港 01 与劳动法实务分析整理；企业内部 PIP 淘汰转化率未对外公开。"
+    },
+    {
+      id: 3,
+      cat: "cost",
+      catLabel: "成本与风险转嫁",
+      badgeBg: "#FDF2F2",
+      badgeColor: "#C8322B",
+      nodes: ["G4", "G1"],
+      pair: "G4 企业法务与背调链 × G1 初中级技术白领",
+      title: "漫长诉讼叠加背调隐性标红，威慑房贷白领放弃维权",
+      paragraphs: [
+        "虽然法律赋予劳动者举证倒置与低廉官费保护，但走完仲裁到二审动辄耗时 9 至 15 个月。对背负房贷与养育开支的中年白领而言，空窗期损耗极为沉重。",
+        "第三方商业背调体系往往将劳动仲裁记录视为“高维权风险”信号，令多数人在拿 N 签字走人与硬刚到底之间被迫妥协。"
+      ],
+      boundary: "证据边界：基于 ChinaTalk 对中国上市公司资深 HR 的访谈及劳动诉讼实务周期；第三方背调数据库内部黑名单覆盖率无公开统计。"
+    },
+    {
+      id: 4,
+      cat: "macro",
+      catLabel: "宏观政策张力",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G5", "G3"],
+      pair: "G5 产业与就业维稳部门 × G3 仲裁委与地方法院",
+      title: "稳就业红线托底，地方法院在事后充当社会减震阀",
+      paragraphs: [
+        "在 2026 届高校毕业生达 1,270 万人、城镇青年失业率仍处高位的背景下，若放任企业借 AI 名义批量低价清退城市白领，将迅速放大中产焦虑与消费收缩。",
+        "在缺乏专门的职场算法透明法规前，地方法院通过严卡解雇红线与公开典型案例，实质上承担了缓冲技术失业冲击的角色。"
+      ],
+      boundary: "证据边界：结合 2026 年就业统计、联合报及外媒报道归纳；司法机关与行政部门内部协调机制不作未证实推断。"
+    },
+    {
+      id: 5,
+      cat: "macro",
+      catLabel: "宏观政策张力",
+      badgeBg: "#EFFCF9",
+      badgeColor: "#0F766E",
+      nodes: ["G5", "G2"],
+      pair: "G5 产业与就业维稳部门 × G2 科技与外包管理层",
+      title: "政策既催“AI+”提效又稳用工，压力向校招增量外溢",
+      paragraphs: [
+        "一方面，产业政策鼓励科技与金融机构全速部署大模型以追赶全球竞争；另一方面，监管层又频频警示大厂与国企不要借 AI 引发集中裁员。",
+        "夹在两头要求之间的企业，往往选择保住存量编制表面稳定，却大幅收缩正式社招与应届生岗位，将调整成本向年轻求职者外溢。"
+      ],
+      boundary: "证据边界：参照 OECD 雇佣保护双重劳动力市场理论及 2026 年高 AI 暴露度白领招聘走势；各省财政补贴对企业留岗的实际效果待观察。"
+    }
+  ];
+
+  var curIdx = 0;
+  var curFilter = "all";
+  var edgeGroups = Array.prototype.slice.call(document.querySelectorAll(".edge-group"));
+  var nodeGroups = Array.prototype.slice.call(document.querySelectorAll(".node-g"));
+  var legendBtns = Array.prototype.slice.call(document.querySelectorAll(".legend-btn"));
+  var cardsWrap = document.getElementById("edgeCards");
+
+  function renderCards() {
+    if (!cardsWrap) return;
+    cardsWrap.innerHTML = "";
+    EDGES.forEach(function(e, idx) {
+      if (curFilter !== "all" && e.cat !== curFilter) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edge-card" + (idx === curIdx ? " is-selected" : "");
+      btn.innerHTML = '<div class="edge-card-top">' + e.nodes.join(" × ") + " · " + e.catLabel + '</div><div class="edge-card-title">' + e.title + "</div>";
+      btn.addEventListener("click", function() { selectEdge(idx); });
+      cardsWrap.appendChild(btn);
+    });
+  }
+
+  function selectEdge(idx) {
+    curIdx = idx;
+    var item = EDGES[idx];
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.catLabel;
+    badge.style.background = item.badgeBg;
+    badge.style.color = item.badgeColor;
+    document.getElementById("edgeCounter").textContent = (idx + 1) + " / " + EDGES.length;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPair").textContent = item.pair;
+    document.getElementById("detailBody").innerHTML = item.paragraphs.map(function(p) { return "<p>" + p + "</p>"; }).join("");
+    document.getElementById("detailBoundary").textContent = item.boundary;
+
+    edgeGroups.forEach(function(g) {
+      var eid = parseInt(g.getAttribute("data-edge"), 10);
+      var cat = g.getAttribute("data-cat");
+      var matchFilter = curFilter === "all" || cat === curFilter;
+      g.classList.toggle("is-selected", eid === idx);
+      g.classList.toggle("is-dimmed", !matchFilter);
+    });
+    nodeGroups.forEach(function(ng) {
+      var code = ng.getAttribute("data-node");
+      ng.classList.toggle("is-active", item.nodes.indexOf(code) !== -1);
+    });
+    renderCards();
+  }
+
+  edgeGroups.forEach(function(g) {
+    g.addEventListener("click", function() {
+      selectEdge(parseInt(g.getAttribute("data-edge"), 10));
+    });
+  });
+
+  nodeGroups.forEach(function(ng) {
+    ng.addEventListener("click", function() {
+      var code = ng.getAttribute("data-node");
+      var next = EDGES.findIndex(function(e, i) { return i > curIdx && e.nodes.indexOf(code) !== -1; });
+      if (next === -1) next = EDGES.findIndex(function(e) { return e.nodes.indexOf(code) !== -1; });
+      if (next !== -1) selectEdge(next);
+    });
+  });
+
+  legendBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      curFilter = btn.getAttribute("data-filter");
+      legendBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      var firstMatch = EDGES.findIndex(function(e) { return curFilter === "all" || e.cat === curFilter; });
+      selectEdge(firstMatch !== -1 ? firstMatch : 0);
+    });
+  });
+
+  document.getElementById("prevEdge").addEventListener("click", function() {
+    selectEdge((curIdx - 1 + EDGES.length) % EDGES.length);
+  });
+  document.getElementById("nextEdge").addEventListener("click", function() {
+    selectEdge((curIdx + 1) % EDGES.length);
+  });
+  selectEdge(0);
+
+  var backTop = document.getElementById("backTop");
+  if (backTop) {
+    window.addEventListener("scroll", function() {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+</script>
+
+<script>window.__READER_META__ = {"id": "2026-W53-05", "kind": "event", "week": "2026-W53", "tags": ["AI 算法替代白领岗位", "结构性裁员合规边界", "劳动法风险分配"], "title": "两地法院判AI裁员违法，企业降本转向隐蔽清退", "home_url": "../../index.html#features", "sw_url": "../../sw.js", "site_short_name": "What Now", "canonical_url": "https://watnow.pages.dev/reports/2026-W53/05.html", "share_images": ["assets/share_05_01.jpg", "assets/share_05_02.jpg", "assets/share_05_03.jpg", "assets/share_05_04.jpg", "assets/share_05_05.jpg", "assets/share_05_06.jpg", "assets/share_05_07.jpg"]};</script>
+<script src="../../assets/reader_inject.js?v=c358c51f9f"></script>
+</body>
+</html>
